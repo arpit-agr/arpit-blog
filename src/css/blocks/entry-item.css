@@ -4,7 +4,10 @@
 }
 
 .entry-item {
-	contain: content;
+	/* Skip rendering off-screen entries until they near the viewport.
+	   `auto` remembers each entry's real height once rendered. */
+	content-visibility: auto;
+	contain-intrinsic-block-size: auto 500px;
 
 	article {
 		--stack-gap: var(--space-m);
