@@ -44,12 +44,12 @@ const archiveByYear = years.map((year) => {
 	<div class="page">
 		<div>
 			<SiteHeader />
-			<main id="main">
+			<main id="main" class="flow">
 				<FeedHeader
 					sectionTitle="Archive"
 					sectionDesc="Browse all entries grouped by year and month."
 				/>
-				<div class="center pi-space-m">
+				<div class="center pi-space-l">
 					<div class="archive-list align-self-stretch">
 						{
 							archiveByYear.map(({ year, months }) => (

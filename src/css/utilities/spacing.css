@@ -34,6 +34,10 @@
 	padding: var(--space-m);
 }
 
+.p-space-l {
+	padding: var(--space-l);
+}
+
 .p-space-s-m {
 	padding: var(--space-s-m);
 }
@@ -64,6 +68,10 @@
 
 .pi-space-m {
 	padding-inline: var(--space-m);
+}
+
+.pi-space-l {
+	padding-inline: var(--space-l);
 }
 
 .pi-space-s-m {
@@ -144,6 +152,10 @@
 
 .pbs-space-m {
 	padding-block-start: var(--space-m);
+}
+
+.pbs-space-l {
+	padding-block-start: var(--space-l);
 }
 
 .pbs-space-s-xs {

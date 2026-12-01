@@ -1,6 +1,6 @@
 #about-site {
 	div:has(> .sidebar) {
-		--sidebar-gap: var(--space-m) var(--space-3xs);
+		--sidebar-gap: var(--space-m) var(--space-4xs);
 		--sidebar-min-width: auto;
 		position: relative;
 	}
@@ -18,7 +18,7 @@
 	--_size: var(--space-m);
 	position: absolute;
 	inset-block-start: calc(
-		(-1 * var(--space-m)) + (-1 / 2 * var(--_size)) +
+		(-1 * var(--space-l)) + (-1 / 2 * var(--_size)) +
 			var(--border-thickness-separator)
 	);
 	inset-inline-end: 0px;
@@ -26,11 +26,11 @@
 }
 
 .profile-pic {
-	inline-size: var(--space-4xl);
+	inline-size: calc(1.125 * var(--space-3xl));
 	border: calc(2 * var(--border-thickness-separator)) solid
 		var(--color-bg-primary);
 	outline: var(--border-thickness-separator) solid var(--color-border);
-	translate: calc(1 / 2 * var(--space-m)) calc(-1 / 2 * var(--space-m));
+	translate: calc(1 / 2 * var(--space-l)) calc(-1 / 2 * var(--space-l));
 	rotate: -2deg;
 }
 

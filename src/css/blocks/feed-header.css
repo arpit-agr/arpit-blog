@@ -1,6 +1,4 @@
 .feed-header {
-	padding-block: var(--space-m) var(--space-xs);
-
 	hgroup {
 		display: flex;
 		flex-direction: column;

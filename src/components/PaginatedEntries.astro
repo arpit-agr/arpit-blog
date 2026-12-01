@@ -10,7 +10,7 @@ const { page, entries } = Astro.props;
 {
 	page.lastPage > 1 && (
 		<nav class="pagination-control text-box-trim" aria-label="Pagination">
-			<div class="center p-space-m">
+			<div class="center p-space-l">
 				<div class="cluster align-self-stretch">
 					{page.url.prev && (
 						<a href={page.url.prev} rel="prev" class="heading-3 text-box-trim">
