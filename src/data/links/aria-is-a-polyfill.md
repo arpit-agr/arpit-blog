@@ -11,7 +11,7 @@ tags:
 
 A great way to think about ARIA, from Sara Soueidan.
 
-You only use a polyfill when something isn't supported natively. If it is, why would you use one? Similarly, if a native HTML element or attribute already provides the semantics and behaviour you need, why reach for ARIA? ARIA only provides the semantics. It doesn't change behaviour or add functionality.
+You only use a polyfill when something isn't supported natively. If it is, why would you use one? Similarly, if a native HTML element or attribute already provides the semantics and behaviour you need, why reach for ARIA? ARIA only provides the semantics. It doesn't change behaviour or add functionality, so you would have to build that yourself.
 
 Guess what? This is exactly what the [first rule of ARIA](https://www.w3.org/TR/using-aria/#rule1) says:
 
