@@ -493,7 +493,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 
 **M4 — Topics and Sources.** Needs M1 and M3.
 
-- `/tags/` as Topics.
+- ~~`/tags/` as Topics.~~ **Done 8 Dec 2026.** `/tags/` is titled Topics ("Topics | Arpit's Blog"): the intro "What I write about. For the people and publications whose work I share and cite, see Sources." (the link 404s until the Sources task), then Featured (the 8 in `src/data/topics.json`, larger, with counts) and "All 49, A to Z" in columns with counts. The old size-by-count tag cloud and the `tag-page` exception are gone. `countTopics` (`src/utils/topics.ts`) counts tags for both this page and the sidebar. `FeedHeader` takes its description from a slot when it needs links. Individual topic pages are unchanged (still titled "Tagged: css").
 - `/tags/til/` titled "Today I learned".
 - `/sources/` index and source pages.
 - Bracket and credit links.

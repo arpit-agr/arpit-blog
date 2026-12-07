@@ -33,6 +33,7 @@
 @import url(/src/css/blocks/site-sidebar.css) layer(blocks);
 @import url(/src/css/blocks/site-footer.css) layer(blocks);
 @import url(/src/css/blocks/feed-header.css) layer(blocks);
+@import url(/src/css/blocks/topics-page.css) layer(blocks);
 @import url(/src/css/blocks/entry-log.css) layer(blocks);
 @import url(/src/css/blocks/entry-title.css) layer(blocks);
 @import url(/src/css/blocks/entry-footer.css) layer(blocks);
@@ -57,5 +58,4 @@
 @import url(/src/css/utilities/flex-grid.css) layer(utilities);
 @import url(/src/css/exceptions/feed-page.css) layer(exceptions);
 @import url(/src/css/exceptions/book-gallery.css) layer(exceptions);
-@import url(/src/css/exceptions/tag-page.css) layer(exceptions);
 @import url(/src/css/exceptions/archive-page.css) layer(exceptions);

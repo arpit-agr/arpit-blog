@@ -4,17 +4,15 @@ import myImage from '@images/arpit.jpg';
 import topics from '../data/topics.json';
 import { loadAllEntries } from '@utils/loadAllEntries';
 import { getSources } from '@utils/loadSources';
+import { countTopics } from '@utils/topics';
 
 // The sidebar is for exploring and is the same on every page. No link here
 // is repeated in the navigation or the footer.
 
-const entries = await loadAllEntries();
-const tagCount = (tag: string) =>
-	entries.filter((entry) => entry.data.tags.includes(tag)).length;
-const featuredTopics = topics.featured.map((tag) => ({
-	tag,
-	count: tagCount(tag),
-}));
+const allTopics = countTopics(await loadAllEntries());
+const featuredTopics = topics.featured.map(
+	(tag) => allTopics.find((topic) => topic.tag === tag) ?? { tag, count: 0 },
+);
 
 const sources = await getSources();
 const topPeople = sources.people.filter((person) => person.url).slice(0, 3);

@@ -25,9 +25,9 @@ export const SEARCH_TITLE = "Search | Arpit's Blog";
 export const SEARCH_DESCRIPTION =
 	'Search across notes, articles and links published by Arpit Agrawal.';
 
-export const TAGS_TITLE = "Tags | Arpit's Blog";
+export const TAGS_TITLE = "Topics | Arpit's Blog";
 export const TAGS_DESCRIPTION =
-	'Browse all tags used across Arpit Agrawal’s notes, articles, and links.';
+	'What Arpit Agrawal writes about: every topic across his notes, articles and links.';
 
 export const ARCHIVE_TITLE = "Archive | Arpit's Blog";
 export const ARCHIVE_DESCRIPTION =

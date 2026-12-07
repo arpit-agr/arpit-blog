@@ -6,69 +6,54 @@ import SiteFooter from '@components/SiteFooter.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import FeedHeader from '@components/FeedHeader.astro';
 import { loadAllEntries } from '@utils/loadAllEntries';
+import { countTopics } from '@utils/topics';
+import topics from '../../data/topics.json';
 import { TAGS_TITLE, TAGS_DESCRIPTION } from '@consts';
 
-const allEntries = await loadAllEntries();
-
-// Build Map: tag → count
-const tagCountMap = new Map();
-for (const entry of allEntries) {
-	const tags = entry.data.tags || [];
-	for (const tag of tags) {
-		tagCountMap.set(tag, (tagCountMap.get(tag) || 0) + 1);
-	}
-}
-
-// Convert to array and sort alphabetically or by count (your choice)
-const tagItems = [...tagCountMap.entries()].toSorted(); // DESC by count
-
-// Get min + max
-const counts = tagItems.map(([, c]) => c);
-const min = Math.min(...counts);
-const max = Math.max(...counts);
-
-// Map a count to a “step” class (0 → 3)
-function getStepClass(count: number) {
-	if (min === max) return 'text-step-1'; // all equal
-
-	const t = (count - min) / (max - min); // normalize 0 → 1
-
-	// choose one: 4 levels
-	if (t > 0.75) return 'text-step-6 leading-tight';
-	if (t > 0.5) return 'text-step-4 leading-snug';
-	if (t > 0.25) return 'text-step-2';
-	return '';
-}
+// Topics: the featured ones (src/data/topics.json, as in the sidebar),
+// then every tag A to Z. People are Sources, not topics.
+const allTopics = countTopics(await loadAllEntries());
+const featured = topics.featured.flatMap(
+	(tag) => allTopics.find((topic) => topic.tag === tag) ?? [],
+);
 ---
 
-<BaseLayout
-	bodyClass="tag-page"
-	pageTitle={TAGS_TITLE}
-	pageDesc={TAGS_DESCRIPTION}
->
+<BaseLayout pageTitle={TAGS_TITLE} pageDesc={TAGS_DESCRIPTION}>
 	<SiteMasthead />
 	<div class="page wrapper">
 		<div>
 			<main id="main">
-				<FeedHeader
-					sectionTitle="Tags"
-					sectionDesc="Browse all tags used across my notes, articles, and links."
-				/>
-				<div class="center p-space-l">
-					<ul class="multi-col align-self-stretch" role="list">
-						{
-							tagItems.map(([tag, count]) => (
-								<li class:list={[getStepClass(count)]}>
-									<p class="cluster">
-										<a href={`/tags/${slug(tag)}/`} data-astro-prefetch>
-											{tag}
-										</a>
-										<span>({count})</span>
-									</p>
-								</li>
-							))
-						}
-					</ul>
+				<FeedHeader sectionTitle="Topics">
+					What I write about. For the people and publications whose work I
+					share and cite, see <a href="/sources/">Sources</a>.
+				</FeedHeader>
+				<div class="topics-page flow pi-space-l">
+					<section class="flow" aria-labelledby="topics-featured">
+						<h2 id="topics-featured">Featured</h2>
+						<ul class="topic-list cluster" data-size="large" role="list">
+							{
+								featured.map(({ tag, count }) => (
+									<li>
+										<a href={`/tags/${slug(tag)}/`}>{tag}</a>{' '}
+										<span class="topic-count">{count}</span>
+									</li>
+								))
+							}
+						</ul>
+					</section>
+					<section class="flow" aria-labelledby="topics-all">
+						<h2 id="topics-all">All {allTopics.length}, A to Z</h2>
+						<ul class="topic-list multi-col" role="list">
+							{
+								allTopics.map(({ tag, count }) => (
+									<li>
+										<a href={`/tags/${slug(tag)}/`}>{tag}</a>{' '}
+										<span class="topic-count">{count}</span>
+									</li>
+								))
+							}
+						</ul>
+					</section>
 				</div>
 			</main>
 		</div>
