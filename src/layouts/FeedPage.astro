@@ -3,6 +3,7 @@ import type { AnyEntry } from '@appTypes/entries';
 
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
+import SiteFooter from '@components/SiteFooter.astro';
 import FeedHeader from '@components/FeedHeader.astro';
 import PaginatedEntries from '@components/PaginatedEntries.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
@@ -44,4 +45,5 @@ const sectionDesc = page.currentPage > 1 ? `Page ${page.currentPage}` : '';
 		</div>
 		<SiteSidebar />
 	</div>
+	<SiteFooter />
 </BaseLayout>

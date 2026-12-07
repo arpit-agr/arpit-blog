@@ -1,0 +1,33 @@
+---
+// The footer holds only what the navigation and sidebar don't.
+const links = [
+	{ label: 'Archive', href: '/archive/' },
+	{ label: 'Library', href: '/library/' },
+	{ label: 'Antilibrary', href: '/antilibrary/' },
+];
+
+const { pathname } = Astro.url;
+---
+
+<footer class="site-footer wrapper">
+	<ul class="cluster" role="list">
+		{
+			links.map(({ label, href }) => (
+				<li>
+					<a
+						href={href}
+						aria-current={
+							pathname === href
+								? 'page'
+								: pathname.startsWith(href)
+									? 'true'
+									: null
+						}
+					>
+						{label}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</footer>

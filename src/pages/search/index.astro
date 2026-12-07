@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
+import SiteFooter from '@components/SiteFooter.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import FeedHeader from '@components/FeedHeader.astro';
 import SearchWithResults from '@components/SearchWithResults.astro';
@@ -31,4 +32,5 @@ import { SEARCH_TITLE, SEARCH_DESCRIPTION } from '@consts';
 		</div>
 		<SiteSidebar />
 	</div>
+	<SiteFooter />
 </BaseLayout>

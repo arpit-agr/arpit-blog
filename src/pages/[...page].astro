@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
+import SiteFooter from '@components/SiteFooter.astro';
 import PaginatedEntries from '@components/PaginatedEntries.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 
@@ -43,4 +44,5 @@ const pageTitle =
 		</div>
 		<SiteSidebar />
 	</div>
+	<SiteFooter />
 </BaseLayout>

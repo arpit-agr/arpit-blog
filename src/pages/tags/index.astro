@@ -2,6 +2,7 @@
 import { slug } from 'github-slugger';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
+import SiteFooter from '@components/SiteFooter.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import FeedHeader from '@components/FeedHeader.astro';
 import { loadAllEntries } from '@utils/loadAllEntries';
@@ -73,4 +74,5 @@ function getStepClass(count: number) {
 		</div>
 		<SiteSidebar />
 	</div>
+	<SiteFooter />
 </BaseLayout>
