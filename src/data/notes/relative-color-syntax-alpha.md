@@ -3,7 +3,10 @@ pubDate: '2025-09-17T08:31:00+05:30'
 tags:
   - 'color'
   - 'css'
+  - 'til'
 ---
+
+Today I learned, in the relative color syntax, `calc()` needs `alpha`, not `a`.
 
 [Ana Tudor wrote on Mastodon](https://mastodon.social/@anatudor/115214693132139947):
 
