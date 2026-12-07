@@ -14,10 +14,20 @@ const timestamp = z.iso
 	})
 	.pipe(z.coerce.date());
 
+// A person's name, or a list of names: 'Jim Nielsen' or ['Jeremy Wagner', 'Rachel Andrew'].
+// Output is always a list.
+const names = z
+	.union([z.string().trim().min(1), z.array(z.string().trim().min(1)).min(1)], {
+		error: "Use a quoted name like 'Jim Nielsen', or a list of quoted names",
+	})
+	.transform((value) => (typeof value === 'string' ? [value] : value));
+
 const baseCollectionFields = {
 	pubDate: timestamp,
 	tags: z.array(z.string()),
 	draft: z.boolean().optional(),
+	// People named in the post. Optional; feeds Sources as "mentioned".
+	mentions: names.optional(),
 };
 
 const notes = defineCollection({
@@ -49,6 +59,9 @@ const links = defineCollection({
 			...baseCollectionFields,
 			title: z.string(),
 			link: z.string(),
+			// Who made the linked piece. Feeds Sources as "linked".
+			by: names.optional(),
+			// Who sent me to the linked piece. Feeds Sources as "sent me".
 			via: z.object({ url: z.url(), label: z.string() }).optional(),
 		})
 		.transform((entry) => ({

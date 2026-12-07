@@ -258,7 +258,7 @@ mentions: [Adam Argyle]      # any collection; optional. Use only when Arpit exp
 
 - Neither field is ever required. A missing value is not a warning.
 - `mentions` exists because some people are only ever named in prose, and a name can't be told apart from other capitalised words without being declared once. Once a name is known from any source, other mentions are found automatically.
-- `via` keeps its shape (`url`, `label`) but is no longer links-only: one article already uses it, so M1 allows it on notes and articles too.
+- `via` is unchanged: links only (decided 7 Dec 2026). A hat tip in a note or article is credited with `mentions`.
 
 ### How people and publications are identified
 
@@ -311,9 +311,9 @@ How mentions are matched:
 
 **Topics** answer "what have I written about?" They are tags shown on `/tags/`. **Sources** answer "whose work have I encountered, cited or shared?" They are derived as above. They may share infrastructure, but the visitor-facing indexes stay separate.
 
-**Person tags were removed — Decided 7 Dec 2026.** Tags are topics only; people are recorded with `by`, `via` and `mentions`. The six former person tags (`jim-nielsen`, `simon-willison`, `jeremy-keith`, `dave-rupert`, `heydon-pickering`, `nic-chan`) were taken off 20 posts on `redesign`. 17 of those posts already credited the person with `by` or `via`; the other 3 (Dave Rupert) got `mentions`. Sources shows the same people as before.
+**Person tags were removed — Decided 7 Dec 2026.** Tags are topics only; people are recorded with `by`, `via` and `mentions`. The six former person tags (`jim-nielsen`, `simon-willison`, `jeremy-keith`, `dave-rupert`, `heydon-pickering`, `nic-chan`) were taken off 21 posts on `redesign`. 17 of those posts already credited the person with `by` or `via`; the other 4 got `mentions` (Dave Rupert ×3, Heydon Pickering ×1). Sources shows the same people as before.
 
-- **No redirects (decided 7 Dec 2026).** The six `/tags/<person>/` URLs are retired and simply stop existing after release; don't redirect them to Sources. Heydon Pickering now has one entry, so he gets no Sources page.
+- **No redirects (decided 7 Dec 2026).** The six `/tags/<person>/` URLs are retired and simply stop existing after release; don't redirect them to Sources.
 - Two links had only `jim-nielsen` as a tag; Arpit gave them topic tags: `links/just-build-websites.md` (`frameworks`, `career`) and `links/make-it-work-vs-make-it-good.md` (`software-engineering`).
 
 `piccalilli` is a topic (a publication and a course), not a person tag. It stays a topic, and `piccalil.li` gets its own Sources page.
@@ -328,8 +328,7 @@ Simulated values are in `explorations/direction-b2-sources/data/frontmatter-edit
 |---|---|---|
 | Add `by:` to links | 51 links | **Done** on `redesign`: the 47 proposed values, plus Steve Bagley (`links/crowdstruck-windows-outage-computerphile.md`), Carson Gross (`links/vendoring.md`), Jeremy Wagner and Rachel Andrew (`links/how-to-choose-your-baseline-target.md`) and Chris Coyier (`links/emoji-as-favicon.md`). The schema doesn't declare `by` yet, so it's stripped until M1. |
 | Normalise `via.label` "Jim's Blog", "Jim Nielsen's Notes" and "Jim Nielsen’s Notes" to "Jim Nielsen" | 3 links | **Done** on `redesign`, 7 Dec 2026 |
-| Add `mentions:` | 17 posts | **Done** on `redesign`, 7 Dec 2026: Temani Afif ×2, Miriam Suzanne ×2, Kevin Powell ×2, Adam Argyle, Jen Simmons, Olivia Coumans, Paweł Grzybek, Josh Comeau, Ahmad Shadeed, Brad Frost, Kilian Valkhof, Manuel Matuzović ×2, Bramus (matching his existing `by: 'Bramus'`), Tab Atkins-Bittner, David Aerne, Scott Riley (added by Arpit). A sweep found only names written as links; unlinked first-name mentions may still be missing. |
-| Add `via:` to an article | 1 post | **Done** on `redesign`, 7 Dec 2026: Jan Miksovsky on `articles/sorting-strings-that-contain-numbers-in-javascript.mdx` (a hat tip). The schema allows `via` on links only, so M1 must add it to articles (and notes, for consistency). |
+| Add `mentions:` | 20 posts | **Done** on `redesign`, 7 Dec 2026: Dave Rupert ×4, Temani Afif ×2, Miriam Suzanne ×2, Kevin Powell ×2, Manuel Matuzović ×2, and once each Adam Argyle, Jen Simmons, Olivia Coumans, Paweł Grzybek, Josh Comeau, Ahmad Shadeed, Brad Frost, Kilian Valkhof, Bramus, Tab Atkins-Bittner, David Aerne, Jan Miksovsky, Heydon Pickering, Scott Riley, Chris Coyier and James Stuckey Weber (the last four added by Arpit). A sweep found only names written as links; unlinked first-name mentions may still be missing. |
 | Remove site names from link titles | 55 titles | **Done** on `redesign` (`c9ac4a5`), 7 Dec 2026; `STYLEGUIDE.md` updated |
 | New data files: collections and featured topics | 2 small JSON files (suggested in `src/data/`) | Settled |
 
@@ -482,7 +481,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 
 **M1 — Content model and derivation (no visual change).** Needs M0.
 
-1. Add optional `by` (links), `mentions` (all collections) and `via` (notes and articles; links already have it) to `src/content.config.ts`.
+1. ~~Add optional `by` (links) and `mentions` (all collections) to `src/content.config.ts`; `via` stays links-only.~~ **Done 7 Dec 2026.** `by` and `mentions` accept a name or a list and always come out as a list. Output paths match the M0 baseline apart from the six person tags; RSS differs only in the 55 link titles and the removed person-tag categories.
 2. Port `linkSources()` into a utility (e.g. `src/utils/sources.ts`), including the counting assertion.
 3. Port the first-sentence note naming.
 4. The `by` and `via.label` migrations are already applied on `redesign`; nothing to do here.
@@ -540,7 +539,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 1. ~~Link titles vs the style guide.~~ **Decided 7 Dec 2026:** the 55 titles were edited once in `src/data/links/` (committed on `redesign`), and `STYLEGUIDE.md` now says to remove site names when copying a title. RSS and search titles change with them.
 2. ~~Entry actions.~~ **Decided 7 Dec 2026:** keep Share (Bluesky, Mastodon, copy link), Reply by email and Back on entry pages, restyled to the new design.
 3. ~~Navigation order.~~ **Decided 7 Dec 2026:** Links before Articles, as in B2.
-4. ~~`mentions` migration.~~ **Decided 7 Dec 2026:** applied to 17 posts on `redesign` (see the migrations table): the 10 remaining simulated mentions (Steve Bagley is now covered by `by:`), Temani Afif and Miriam Suzanne on one more post each, five people found by a sweep for linked names, and Scott Riley (added by Arpit). Jan Miksovsky got `via:` instead.
+4. ~~`mentions` migration.~~ **Decided 7 Dec 2026:** applied to 20 posts on `redesign` (see the migrations table): the 10 remaining simulated mentions (Steve Bagley is now covered by `by:`), Temani Afif and Miriam Suzanne on one more post each, five people found by a sweep for linked names, and Scott Riley (added by Arpit). Jan Miksovsky (a hat tip) is a mention too.
 5. **Collection.** URL **decided 7 Dec 2026:** `/collections/how-css-decides/`. Still open: the intro text (Claude's draft) and the stage placements; Arpit and Claude review both together at M5.
 6. ~~Sources URL scheme.~~ **Decided 7 Dec 2026:** `/sources/<slug>/` for both people and domains; the six former person-tag URLs are not redirected.
 7. ~~Currently reading on `/library/`.~~ **Decided 7 Dec 2026:** add the section.
