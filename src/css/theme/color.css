@@ -36,7 +36,9 @@
 		var(--color-accent) 66%,
 		var(--color-bg-primary)
 	);
-	--color-focus: var(--color-accent);
+	/* The link colour: marigold on paper is about 1.7:1, under the 3:1
+	   that focus indicators need. */
+	--color-focus: var(--color-link);
 	--color-bg-button: light-dark(
 		color-mix(in oklab, var(--color-text-primary) 8%, var(--color-bg-primary)),
 		color-mix(in oklab, var(--color-text-primary) 16%, var(--color-bg-primary))
