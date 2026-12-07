@@ -1,0 +1,108 @@
+---
+import type { GetStaticPaths } from 'astro';
+import type { AnyEntry } from '@appTypes/entries';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SiteMasthead from '@components/SiteMasthead.astro';
+import SiteFooter from '@components/SiteFooter.astro';
+import SiteSidebar from '@components/SiteSidebar.astro';
+import { getCollections } from '@utils/loadCollections';
+import { entryName } from '@utils/entryName';
+import { host } from '@utils/sources';
+import { toISO } from '@utils/date';
+
+// A collection is an index, not a feed: its map entry, then each stage
+// with its gloss and the entries placed in it.
+
+export const getStaticPaths = (async () =>
+	(await getCollections()).map((collection) => ({
+		params: { slug: collection.slug },
+		props: { collection },
+	}))) satisfies GetStaticPaths;
+
+const { collection } = Astro.props;
+
+const KINDS = { notes: 'Note', links: 'Link', articles: 'Article' };
+const shortDate = new Intl.DateTimeFormat('en-IN', {
+	day: 'numeric',
+	month: 'short',
+	year: 'numeric',
+	timeZone: 'Asia/Kolkata',
+});
+const monthYear = new Intl.DateTimeFormat('en-IN', {
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'Asia/Kolkata',
+});
+
+const meta = (entry: AnyEntry) =>
+	[
+		KINDS[entry.collection],
+		entry.collection === 'links' ? host(entry.data.link) : undefined,
+	].filter(Boolean);
+
+const dates = collection.sequence.map((entry) => entry.data.pubDate).toSorted(
+	(a, b) => a.getTime() - b.getTime(),
+);
+const span = `${monthYear.format(dates[0])} to ${monthYear.format(dates.at(-1)!)}`;
+---
+
+<BaseLayout
+	pageTitle={`${collection.title} - Collections | Arpit's Blog`}
+	pageDesc={collection.intro}
+>
+	<SiteMasthead />
+	<div class="page wrapper">
+		<div>
+			<main id="main" class="collection-page flow pi-space-l">
+				<div class="collection-header flow">
+					<p class="collection-label">Collection</p>
+					<h1>{collection.title}</h1>
+					<p class="collection-intro">{collection.intro}</p>
+					<p class="collection-note">
+						{collection.sequence.length} pieces, {span}. Steps I haven't written
+						about yet are left out.
+					</p>
+				</div>
+				<ol class="collection-stages" role="list">
+					{
+						[
+							{
+								number: '→',
+								name: 'Start here',
+								gloss: undefined,
+								entries: [collection.map],
+							},
+							...collection.stages,
+						].map(({ number, name, gloss, entries }) => (
+							<li class="collection-stage flow">
+								<h2 class="cluster">
+									<span class="collection-number" aria-hidden={number === '→' || undefined}>
+										{number}
+										{number !== '→' && <span class="visually-hidden">. </span>}
+									</span>
+									{name}
+								</h2>
+								{gloss && <p class="collection-gloss">{gloss}</p>}
+								<ul class="collection-items flow" role="list">
+									{entries.map((entry) => (
+										<li>
+											<a href={entry.absoluteURL}>{entryName(entry)}</a>
+											<span class="collection-meta">
+												{meta(entry).join(' · ')} ·{' '}
+												<time datetime={toISO(entry.data.pubDate)}>
+													{shortDate.format(entry.data.pubDate)}
+												</time>
+											</span>
+										</li>
+									))}
+								</ul>
+							</li>
+						))
+					}
+				</ol>
+			</main>
+		</div>
+		<SiteSidebar />
+	</div>
+	<SiteFooter />
+</BaseLayout>

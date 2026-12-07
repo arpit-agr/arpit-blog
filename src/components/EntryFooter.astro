@@ -5,8 +5,9 @@ import { entryName } from '@utils/entryName';
 import { formatDay, formatTime, toISO } from '@utils/date';
 import { getCredits } from '@utils/loadSources';
 import CreditList from '@components/CreditList.astro';
+import { getPlacement } from '@utils/loadCollections';
 
-// An entry's footer: time / by / via / mentions / topics. In a feed the
+// An entry's footer: time / by / via / mentions / collection / topics. In a feed the
 // time is the permalink. On the entry's own page it's the full date and
 // time, except on articles, whose dateline is under the title.
 // Credits link to Sources pages where they exist (see getCredits).
@@ -24,6 +25,7 @@ const { entry, single = false } = Astro.props;
 const { pubDate, tags } = entry.data;
 
 const { by, via, mentions } = await getCredits(entry);
+const placement = await getPlacement(entry);
 ---
 
 {
@@ -71,6 +73,14 @@ const { by, via, mentions } = await getCredits(entry);
 			mentions.length > 0 && (
 				<span>
 					mentions <CreditList credits={mentions} />
+				</span>
+			)
+		}
+		{
+			placement && (
+				<span>
+					in{' '}
+					<a href={placement.collection.url}>{placement.collection.title}</a>
 				</span>
 			)
 		}

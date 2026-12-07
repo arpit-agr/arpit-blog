@@ -1,0 +1,89 @@
+/* A collection's page: an index ordered by the stages of its map entry,
+   each numbered in marigold. */
+.collection-page {
+	--flow-space: var(--space-l);
+	padding-block: var(--space-l) var(--space-2xl);
+}
+
+.collection-header {
+	--flow-space: var(--space-2xs);
+
+	h1 {
+		font-size: var(--text-page-title);
+		font-weight: var(--font-heavy);
+	}
+}
+
+.collection-label,
+.collection-note,
+.collection-gloss,
+.collection-meta {
+	font-size: var(--text-meta);
+	color: var(--color-soft);
+}
+
+.collection-intro {
+	font-size: var(--text-section);
+	line-height: var(--leading-snug);
+	color: var(--color-ink);
+	text-wrap: pretty;
+}
+
+.collection-stage {
+	--flow-space: var(--space-2xs);
+	padding-block: var(--space-m) var(--space-2xs);
+	border-block-start: var(--border-thickness-s) solid var(--color-rule);
+
+	h2 {
+		--cluster-gap: var(--space-xs);
+		font-size: var(--text-section);
+		font-weight: var(--font-heavy);
+	}
+}
+
+.collection-number {
+	display: inline-grid;
+	place-items: center;
+	inline-size: 1.75rem;
+	block-size: 1.75rem;
+	border-radius: 50%;
+	background: var(--color-marigold);
+	color: #1b2130; /* ink on marigold in both modes */
+	font-family: var(--font-mono);
+	font-size: var(--text-meta);
+	font-weight: var(--font-bold);
+
+	@media (forced-colors: active) {
+		border: 1px solid CanvasText;
+	}
+}
+
+/* Glosses and items line up with the stage's name, after the number. */
+.collection-gloss,
+.collection-items {
+	margin-inline-start: calc(1.75rem + var(--space-xs));
+}
+
+.collection-items {
+	--flow-space: var(--space-xs);
+
+	a {
+		font-weight: var(--font-medium);
+	}
+}
+
+.collection-meta {
+	display: block;
+}
+
+/* "Part of How CSS decides, Cascading, 3 of 10" on an entry's page. */
+.collection-nav {
+	margin-block-start: var(--space-l);
+	padding-inline-start: var(--space-s);
+	border-inline-start: var(--border-thickness-xl) solid var(--color-marigold);
+	font-size: var(--text-meta);
+
+	ul {
+		margin-block-start: var(--space-3xs);
+	}
+}

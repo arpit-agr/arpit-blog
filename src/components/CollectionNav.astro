@@ -1,0 +1,42 @@
+---
+import type { AnyEntry } from '@appTypes/entries';
+import { entryName } from '@utils/entryName';
+import { getPlacement } from '@utils/loadCollections';
+
+// On an entry in a collection: where it sits, and the entries either side.
+
+interface Props {
+	entry: AnyEntry;
+}
+
+const placement = await getPlacement(Astro.props.entry);
+---
+
+{
+	placement && (
+		<nav class="collection-nav" aria-label={placement.collection.title}>
+			<p>
+				Part of{' '}
+				<a href={placement.collection.url}>{placement.collection.title}</a>,{' '}
+				{placement.stage}, {placement.position} of{' '}
+				{placement.collection.sequence.length}
+			</p>
+			<ul role="list">
+				{placement.previous && (
+					<li>
+						Before:{' '}
+						<a href={placement.previous.absoluteURL}>
+							{entryName(placement.previous)}
+						</a>
+					</li>
+				)}
+				{placement.next && (
+					<li>
+						Next:{' '}
+						<a href={placement.next.absoluteURL}>{entryName(placement.next)}</a>
+					</li>
+				)}
+			</ul>
+		</nav>
+	)
+}

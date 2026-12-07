@@ -1,0 +1,59 @@
+{
+	"_comment": "Collections are rare and hand-made. 'map' is the entry whose structure the collection borrows; its stages come from that entry's text. Entries are paths under src/data/. Placing a post in a stage is Arpit's call; the placements were confirmed on 8 Dec 2026. The build warns about posts tagged with 'warnTag' that aren't placed.",
+	"collections": [
+		{
+			"slug": "how-css-decides",
+			"title": "How CSS decides",
+			"intro": "The final value of a CSS property is the result of a multi-step calculation. These are the notes, links and articles I’ve written along the way, placed under the step each one is about.",
+			"introIsDraft": true,
+			"_introIsDraft": "The intro is Claude's draft. Replace it with your own and set introIsDraft to false.",
+			"warnTag": "cascade",
+			"map": "articles/css-value-resolution-process.mdx",
+			"stages": [
+				{
+					"name": "Filtering",
+					"gloss": "Collect all declarations that apply to a given element",
+					"entries": [
+						"articles/pseudo-elements-not-valid-inside-is.mdx"
+					]
+				},
+				{
+					"name": "Cascading",
+					"gloss": "For each property, sort by precedence and resolve competing declarations",
+					"entries": [
+						"notes/cascade/index.md",
+						"notes/css-cascade-site-update.md",
+						"notes/root-pseudo-class-specificity.md"
+					]
+				},
+				{
+					"name": "Defaulting",
+					"gloss": "Supply a value where the cascade produced none (inheritance or initial value), and resolve the CSS-wide keywords",
+					"entries": [
+						"notes/rollback-css.md",
+						"links/don-t-inherit-the-box-model.md",
+						"notes/text-decorations-propagate-to-descendants.md",
+						"articles/inherited-properties-donut-scope.md"
+					]
+				},
+				{
+					"name": "Resolving",
+					"gloss": "Absolutise the specified values as far as possible without layout",
+					"entries": [
+						"notes/undefined-custom-property.md"
+					]
+				},
+				{
+					"name": "Formatting",
+					"gloss": "Complete the remaining calculations, which require laying out the document",
+					"entries": []
+				},
+				{
+					"name": "Constraining",
+					"gloss": "Adjust the used values based on what the rendering environment can actually do",
+					"entries": []
+				}
+			]
+		}
+	]
+}

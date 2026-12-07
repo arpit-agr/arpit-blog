@@ -5,6 +5,7 @@ import topics from '../data/topics.json';
 import { loadAllEntries } from '@utils/loadAllEntries';
 import { getSources } from '@utils/loadSources';
 import { countTopics } from '@utils/topics';
+import { getCollections } from '@utils/loadCollections';
 
 // The sidebar is for exploring and is the same on every page. No link here
 // is repeated in the navigation or the footer.
@@ -21,6 +22,8 @@ const listedPublications = sources.publications.filter(
 	(publication) =>
 		publication.url || publication.entries[0].relationship !== 'cited',
 );
+
+const collections = await getCollections();
 
 const elsewhere = [
 	{ label: 'Bluesky', href: 'https://bsky.app/profile/arpit.codes' },
@@ -74,6 +77,22 @@ const feeds = [
 					publications
 				</a>
 			</p>
+		</section>
+
+		<section aria-labelledby="sidebar-collections">
+			<h2 id="sidebar-collections">Collections</h2>
+			<ul role="list">
+				{
+					collections.map((collection) => (
+						<li>
+							<a href={collection.url}>{collection.title}</a>{' '}
+							<span class="site-sidebar-count">
+								{collection.sequence.length}
+							</span>
+						</li>
+					))
+				}
+			</ul>
 		</section>
 
 		<section aria-labelledby="sidebar-about">
