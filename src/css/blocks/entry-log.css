@@ -1,5 +1,10 @@
 /* Feeds are a log grouped by day. Each day's heading sticks to the top of
-   the window while its entries scroll, with a marigold tick before it. */
+   the window while its entries scroll, with a marigold tick before it.
+   The log keeps its distance from the page header above it. */
+.entry-log {
+	padding-block-start: var(--space-m);
+}
+
 .entry-day + .entry-day {
 	margin-block-start: var(--space-l);
 }
@@ -12,7 +17,7 @@
 	margin-block-end: var(--space-s);
 	padding-block: var(--space-xs) var(--space-2xs);
 	border-block-end: var(--border-thickness-s) solid var(--color-rule);
-	background: var(--color-bg-primary);
+	background: var(--color-paper);
 	font-size: var(--text-meta);
 	font-weight: var(--font-heavy);
 	letter-spacing: normal;

@@ -1,4 +1,7 @@
-.visually-hidden:not(:active):not(:focus) {
+/* .sr-only is the class the Markdown processor gives the "Footnotes"
+   heading, which is for screen readers only. */
+.visually-hidden:not(:active):not(:focus),
+.sr-only {
 	position: absolute;
 	block-size: 1px;
 	inline-size: 1px;

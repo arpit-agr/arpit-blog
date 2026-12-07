@@ -1,8 +1,8 @@
 :root {
-	--code-font-size: 0.9em;
+	--code-font-size: 0.875em;
 	--code-font-weight: var(--font-regular);
 	--code-border-thickness: var(--border-thickness-separator);
-	--code-border-radius: var(--border-radius);
+	--code-border-radius: calc(1.5 * var(--border-thickness-l));
 	--code-padding-block: var(--space-2xs-xs);
 	--code-padding-inline: var(--space-2xs-xs);
 }

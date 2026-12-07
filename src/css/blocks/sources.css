@@ -103,7 +103,7 @@
 	/* The gap is drawn inside each segment, so the widths stay true. */
 	> span {
 		block-size: 100%;
-		border-inline-end: 2px solid var(--color-bg-primary);
+		border-inline-end: 2px solid var(--color-paper);
 
 		&:last-child {
 			border-inline-end: 0;

@@ -36,7 +36,7 @@
 		font-size: var(--text-title);
 
 		&[data-kind='article'] {
-			font-size: var(--text-page-title);
+			font-size: var(--text-display);
 			line-height: var(--leading-tight);
 			letter-spacing: -0.02em;
 		}

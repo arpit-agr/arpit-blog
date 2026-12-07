@@ -2,7 +2,7 @@
 
 .astro-code {
 	/* largely based on shiki themes min-light and min-dark  */
-	--astro-code-background: var(--color-bg-primary);
+	--astro-code-background: var(--color-tint);
 	--astro-code-foreground: light-dark(#24292eff, #b392f0);
 	--astro-code-token-constant: light-dark(#1974ce, #79b8ff);
 	--astro-code-token-string: light-dark(#2c5581, #9db1c5);
@@ -26,8 +26,7 @@
 
 		padding-block: var(--space-2xs);
 		padding-inline: var(--code-padding-inline);
-		background: oklch(from var(--color-border) l c h / calc(alpha * 0.8));
-		color: var(--color-text-primary);
+		color: var(--color-soft);
 		font-size: var(--step--2);
 		letter-spacing: var(--tracking-wider);
 		line-height: var(--leading-flat);

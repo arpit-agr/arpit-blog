@@ -26,14 +26,14 @@
 	scrollbar-gutter: stable;
 
 	color-scheme: light dark;
-	background-color: var(--color-bg-primary);
+	background-color: var(--color-paper);
 }
 
 body {
 	position: relative;
 	max-inline-size: var(--wrapper-max-width);
 	margin-inline: auto;
-	color: var(--color-text-primary);
+	color: var(--color-ink);
 	accent-color: var(--color-accent);
 	font-family: var(--font-sans-serif);
 	font-size: var(--step-0);
@@ -42,33 +42,6 @@ body {
 
 	@media (prefers-color-scheme: dark) {
 		-webkit-font-smoothing: antialiased;
-	}
-}
-
-/*
-	Measure the HTML container instead of the viewport.
-  This width automatically shrinks when a scrollbar appears.
-
-  Note: We cannot use @custom-media with @container yet.
-  (https://github.com/csstools/postcss-plugins/issues/1035)
-*/
-@container doc-root (width >= 75rem) {
-	body::before {
-		content: '';
-		position: absolute;
-		background-image: var(--grain-image);
-		background-repeat: repeat;
-		background-size: var(--space-xl) var(--space-xl);
-		mix-blend-mode: hard-light;
-		pointer-events: none;
-		opacity: 0.66;
-
-		inset-block-start: 0;
-		inset-inline-start: 50%;
-		inline-size: 100cqi;
-		block-size: 100%;
-		translate: -50% 0;
-		z-index: -1;
 	}
 }
 
@@ -83,10 +56,13 @@ h4,
 	font-weight: var(--font-medium);
 }
 
+/* A page's h1 (B2): heavy and slightly tight. Entry titles set their own. */
 h1,
 .heading-1 {
-	font-size: var(--step-2);
-	line-height: var(--leading-snug);
+	font-size: var(--text-page-title);
+	font-weight: var(--font-heavy);
+	line-height: var(--leading-tight);
+	letter-spacing: -0.015em;
 }
 
 h2,
@@ -110,14 +86,20 @@ h4,
 	letter-spacing: var(--tracking-wider);
 }
 
+/* B2: link blue with a thin underline in the same colour, thicker on
+   hover; visited links turn marigold-brown. Blocks that quieten links
+   (footers, brackets, navigation) set their own colour for both. */
 a {
-	text-decoration-thickness: 0.25rex;
-	text-underline-offset: 0.25rex;
-	text-decoration-color: var(--color-underline);
-	/*transition: text-decoration-color 100ms;*/
+	color: var(--color-link);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+
+	&:visited {
+		color: var(--color-visited);
+	}
 
 	&:hover {
-		text-decoration-color: currentColor;
+		text-decoration-thickness: 2px;
 	}
 
 	@media (forced-colors: active) {
@@ -154,7 +136,7 @@ button,
 }
 
 input {
-	background: var(--color-bg-primary);
+	background: var(--color-paper);
 
 	&:hover {
 		outline-color: var(--color-focus);
@@ -163,7 +145,7 @@ input {
 
 :where(ol, ul):not([role='list']) {
 	::marker {
-		color: var(--color-text-secondary);
+		color: var(--color-soft);
 	}
 
 	> * + * {
@@ -180,7 +162,7 @@ input {
 }
 
 hr {
-	color: var(--color-border);
+	color: var(--color-rule);
 	border-block-start-width: var(--border-thickness-separator);
 }
 
@@ -193,7 +175,7 @@ blockquote {
 	position: relative;
 	padding-inline-start: var(--space-s);
 	border-inline-start: var(--border-thickness-blockquote) solid
-		var(--color-border);
+		var(--color-rule);
 
 	> * + * {
 		margin-block-start: var(--flow-space, 0.5lh);
@@ -211,10 +193,12 @@ code {
 	line-height: var(--leading-relaxed);
 }
 
+/* Code blocks are the one box on the page: a tint, no outline. */
 pre {
 	padding: var(--code-padding-block) var(--code-padding-inline);
 	border-radius: var(--code-border-radius);
-	outline: var(--border-thickness-separator) solid var(--color-border);
+	background: var(--color-tint);
+	line-height: var(--leading-normal);
 	scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
 
 	&:hover {
@@ -225,8 +209,8 @@ pre {
 
 :not(pre) > code {
 	padding: var(--space-5xs) var(--space-4xs);
-	background: var(--color-bg-button);
-	border-radius: calc(2 * var(--code-border-radius));
+	background: var(--color-tint);
+	border-radius: var(--code-border-radius);
 }
 
 mark,

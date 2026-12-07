@@ -39,15 +39,10 @@
 
 				span:first-child {
 					text-decoration-line: underline;
-					text-decoration-thickness: 0.25rex;
-					text-underline-offset: 0.25rex;
-					text-decoration-color: var(--color-underline);
 				}
 
-				&:hover {
-					span:first-child {
-						text-decoration-color: currentColor;
-					}
+				&:hover span:first-child {
+					text-decoration-thickness: 2px;
 				}
 			}
 		}

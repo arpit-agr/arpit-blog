@@ -1,6 +1,7 @@
 ---
 // A page's h1 and an optional description: `sectionDesc` for plain
-// text, or the default slot when the description has links.
+// text, or the default slot when the description has links. The `crumb`
+// slot goes above the h1 (a topic's page: "Topics").
 interface Props {
 	sectionTitle: string;
 	sectionDesc?: string;
@@ -8,6 +9,7 @@ interface Props {
 
 const { sectionTitle, sectionDesc } = Astro.props;
 const hasDesc = !!sectionDesc || Astro.slots.has('default');
+const hasCrumb = Astro.slots.has('crumb');
 ---
 
 <div class="feed-header pbs-space-l">
@@ -15,6 +17,11 @@ const hasDesc = !!sectionDesc || Astro.slots.has('default');
 		{
 			!!sectionTitle && hasDesc ? (
 				<hgroup class="align-self-stretch">
+					{hasCrumb && (
+						<p class="feed-header-crumb">
+							<slot name="crumb" />
+						</p>
+					)}
 					<h1 class="text-box-trim">{sectionTitle}</h1>
 					<p class="text-box-trim text-balance">
 						{sectionDesc}

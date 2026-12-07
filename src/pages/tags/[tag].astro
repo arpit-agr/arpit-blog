@@ -29,8 +29,9 @@ export async function getStaticPaths() {
 const { tag } = Astro.params;
 const { entries } = Astro.props;
 
-const pageTitle = `Tagged: ${tag} | ${SITE_TITLE}`;
-const sectionTitle = `Tagged: ${tag}`;
+// B2: "Topics" above the topic's name, then how many entries it has.
+const pageTitle = `${tag} - Topics | ${SITE_TITLE}`;
+const count = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}.`;
 ---
 
 <BaseLayout {pageTitle}>
@@ -38,7 +39,9 @@ const sectionTitle = `Tagged: ${tag}`;
 	<div class="page wrapper">
 		<div>
 			<main id="main">
-				<FeedHeader {sectionTitle} />
+				<FeedHeader sectionTitle={tag} sectionDesc={count}>
+					<a slot="crumb" href="/tags/">Topics</a>
+				</FeedHeader>
 				<EntryList entries={entries} />
 			</main>
 		</div>

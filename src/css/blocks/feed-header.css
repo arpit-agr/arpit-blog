@@ -2,9 +2,14 @@
 	hgroup {
 		display: flex;
 		flex-direction: column;
-		gap: var(--stack-gap, var(--space-m));
+		gap: var(--stack-gap, var(--space-xs));
 		justify-content: var(--stack-vertical-alignment, flex-start);
 		align-items: var(--stack-horizontal-alignment, flex-start);
+	}
+
+	/* The description under the h1 is quiet, as in B2. */
+	h1 + p {
+		color: var(--color-soft);
 	}
 
 	/*h1 {
@@ -23,4 +28,10 @@
 			translate: 0 -50%;
 		}
 	}*/
+}
+
+/* Above a topic's name: the way back to Topics, as on source pages. */
+.feed-header-crumb {
+	font-size: var(--text-meta);
+	color: var(--color-soft);
 }
