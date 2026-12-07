@@ -474,7 +474,7 @@ Production changes found by the prototype (`explorations/direction-b2-ia/build.m
 
 Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 
-**M0 — Baseline (no visual change)**
+**M0 — Baseline (no visual change)**: **done 7 Dec 2026**, saved in `baseline/m0/` (built from `main` at `9b679b6`; the work happens on the existing `redesign` branch).
 
 1. Branch from `main`.
 2. Build the current site and save the list of every output path from `dist/`, plus the four RSS files, as the regression baseline.
