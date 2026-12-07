@@ -9,7 +9,7 @@ tags:
   - 'til'
 via:
   url: 'https://blog.jim-nielsen.com/2025/be-mindful-of-what-you-make-easy/index.html'
-  label: "Jim's Blog"
+  label: 'Jim Nielsen'
 ---
 
 Today I learned, that copying and pasting other people's code in your project is called vendoring. Carson Gross goes on to explain how vendoring can get pretty difficult to deal with and how that is actually its strength:

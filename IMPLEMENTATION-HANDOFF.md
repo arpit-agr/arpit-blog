@@ -333,7 +333,7 @@ Simulated values are in `explorations/direction-b2-sources/data/frontmatter-edit
 | Migration | Count | Status |
 |---|---|---|
 | Add `by:` to links | 51 links | **Done** on `redesign`: the 47 proposed values, plus Steve Bagley (`links/crowdstruck-windows-outage-computerphile.md`), Carson Gross (`links/vendoring.md`), Jeremy Wagner and Rachel Andrew (`links/how-to-choose-your-baseline-target.md`) and Chris Coyier (`links/emoji-as-favicon.md`). The schema doesn't declare `by` yet, so it's stripped until M1. |
-| Normalise `via.label` "Jim's Blog", "Jim Nielsen's Notes" and "Jim Nielsen’s Notes" to "Jim Nielsen" | 3 links | Settled |
+| Normalise `via.label` "Jim's Blog", "Jim Nielsen's Notes" and "Jim Nielsen’s Notes" to "Jim Nielsen" | 3 links | **Done** on `redesign`, 7 Dec 2026 |
 | Add `mentions:` | 11 simulated (Temani Afif, Adam Argyle, Miriam Suzanne, Kevin Powell, Jen Simmons, Olivia Coumans, Paweł Grzybek, Josh Comeau, Steve Bagley, Ahmad Shadeed, Brad Frost) | **Open.** The field is optional; Arpit decides which, if any, to add. Without them these 11 people drop out of Sources. |
 | Remove site names from link titles | 55 titles | **Done** on `redesign` (`c9ac4a5`), 7 Dec 2026; `STYLEGUIDE.md` updated |
 | New data files: collections and featured topics | 2 small JSON files (suggested in `src/data/`) | Settled |
@@ -490,7 +490,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 1. Add optional `by` (links) and `mentions` (all collections) to `src/content.config.ts`.
 2. Port `linkSources()` into a utility (e.g. `src/utils/sources.ts`), including the counting assertion.
 3. Port the first-sentence note naming.
-4. Apply the `via.label` migration after review (`by` is already applied on `redesign`; these are content commits).
+4. The `by` and `via.label` migrations are already applied on `redesign`; nothing to do here.
 5. Confirm all output paths and RSS are unchanged, apart from intended title changes.
 
 **M2 — Layout shell and tokens.** Can start alongside M1.

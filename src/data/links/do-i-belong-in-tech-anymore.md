@@ -8,7 +8,7 @@ tags:
   - 'mindset'
 via:
   url: 'https://notes.jim-nielsen.com/n/2026-04-25-1523/'
-  label: 'Jim Nielsen’s Notes'
+  label: 'Jim Nielsen'
 ---
 
 > No matter how rapidly technology changes, I am coalescing around some core beliefs:

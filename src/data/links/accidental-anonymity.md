@@ -8,7 +8,7 @@ tags:
   - 'ai'
 via:
   url: 'https://notes.jim-nielsen.com/n/2026-06-24-0911/'
-  label: "Jim Nielsen's Notes"
+  label: 'Jim Nielsen'
 ---
 
 Tom MacWright on putting yourself out there and the fear of being found out for being imperfect:
