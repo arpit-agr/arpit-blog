@@ -1,0 +1,189 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SiteMasthead from '@components/SiteMasthead.astro';
+import SiteFooter from '@components/SiteFooter.astro';
+import SiteSidebar from '@components/SiteSidebar.astro';
+import FeedHeader from '@components/FeedHeader.astro';
+import SourceBar from '@components/SourceBar.astro';
+import { loadAllEntries } from '@utils/loadAllEntries';
+import { getSources } from '@utils/loadSources';
+import { entryName } from '@utils/entryName';
+import { breakdown, type Relationship } from '@utils/sources';
+import { SOURCES_TITLE, SOURCES_DESCRIPTION } from '@consts';
+
+// Who I read, share and cite, derived from the entries (see @utils/sources).
+// Sources with two or more entries get a row and a page; the rest are
+// listed once each, by how I came to them.
+
+const { people, publications } = await getSources();
+const entryCount = (await loadAllEntries()).length;
+
+const all = [...people, ...publications];
+const involved = new Set(
+	all.flatMap((source) => source.entries.map(
+		(ref) => `${ref.entry.source.collection}/${ref.entry.source.id}`,
+	)),
+).size;
+const scale = Math.max(...all.map((source) => source.total));
+
+const peopleWithPages = people.filter((person) => person.url);
+const peopleOnce = people.filter((person) => !person.url);
+const publicationsWithPages = publications.filter((p) => p.url);
+const publicationsOnce = publications.filter((p) => !p.url);
+const publicationsOnceListed = publicationsOnce.filter(
+	(p) => p.entries[0].relationship !== 'cited',
+);
+const publicationsCitedOnce =
+	publicationsOnce.length - publicationsOnceListed.length;
+
+const onceGroups = {
+	person: {
+		linked: 'I linked to their work',
+		via: 'They sent me there',
+		mentioned: 'I mention them',
+	},
+	publication: { linked: 'I linked to it', via: 'It sent me there' },
+} as const;
+
+const byRelationship = <S extends { entries: { relationship: Relationship }[] }>(
+	sources: S[],
+	labels: Partial<Record<Relationship, string>>,
+) =>
+	Object.entries(labels).map(([relationship, label]) => ({
+		relationship,
+		label,
+		sources: sources.filter((s) => s.entries[0].relationship === relationship),
+	})).filter((group) => group.sources.length > 0);
+---
+
+<BaseLayout pageTitle={SOURCES_TITLE} pageDesc={SOURCES_DESCRIPTION}>
+	<SiteMasthead />
+	<div class="page wrapper">
+		<div>
+			<main id="main">
+				<FeedHeader sectionTitle="Sources">
+					The people and publications behind the things I link to, the people
+					who sent me there, and the ones I mention or cite in my own writing.
+					{involved} of {entryCount} entries involve at least one.
+				</FeedHeader>
+				<div class="sources-page flow pi-space-l">
+					<div class="sources-intro flow">
+						<p>
+							Each entry counts once per source, under its closest
+							relationship. For what I write <em>about</em>, see <a
+								href="/tags/">Topics</a
+							>.
+						</p>
+						<ul class="source-key cluster" aria-label="Key" role="list">
+							<li>
+								<i data-relationship="linked" aria-hidden="true"></i><b
+									>linked</b
+								>: I linked to their work
+							</li>
+							<li>
+								<i data-relationship="via" aria-hidden="true"></i><b>sent me</b
+								>: they sent me there
+							</li>
+							<li>
+								<i data-relationship="mentioned" aria-hidden="true"></i><b
+									>mentioned</b
+								> or <b>cited</b>: I mention or cite them in my own writing
+							</li>
+						</ul>
+						<nav aria-label="On this page">
+							<a href="#people">People</a> · <a href="#publications"
+								>Publications and organisations</a
+							>
+						</nav>
+					</div>
+
+					{
+						[
+							{
+								id: 'people',
+								title: 'People',
+								count: people.length,
+								rows: peopleWithPages,
+								once: byRelationship(peopleOnce, onceGroups.person),
+							},
+							{
+								id: 'publications',
+								title: 'Publications and organisations',
+								count:
+									publicationsWithPages.length + publicationsOnceListed.length,
+								rows: publicationsWithPages,
+								once: byRelationship(
+									publicationsOnceListed,
+									onceGroups.publication,
+								),
+							},
+						].map(({ id, title, count, rows, once }) => (
+							<section class="flow" aria-labelledby={id}>
+								<h2 id={id} class="sources-heading">
+									{title} <span class="sources-count">{count}</span>
+								</h2>
+								<ol class="source-rows" role="list">
+									{rows.map((source) => (
+										<li>
+											<a href={source.url}>{source.name}</a>
+											<SourceBar counts={source.counts} scale={scale} />
+											<span class="source-total">
+												{source.total}
+												<span class="visually-hidden">
+													{' '}
+													{source.total === 1 ? 'entry' : 'entries'}:
+												</span>
+											</span>
+											<span class="source-breakdown">
+												{breakdown(source.counts)}
+											</span>
+										</li>
+									))}
+								</ol>
+								<h3>Once each</h3>
+								<dl class="source-once">
+									{once.map(({ relationship, label, sources }) => (
+										<div>
+											<dt>
+												<i data-relationship={relationship} aria-hidden="true" />
+												{label} <span class="sources-count">{sources.length}</span>
+											</dt>
+											<dd>
+												{sources.map((source, i) => (
+													<>
+														<a href={source.entries[0].entry.source.absoluteURL}>
+															{source.name}
+															<span class="visually-hidden">
+																, in {entryName(source.entries[0].entry.source)}
+															</span>
+														</a>
+														{i < sources.length - 1 && ', '}
+													</>
+												))}
+											</dd>
+										</div>
+									))}
+								</dl>
+								{id === 'publications' && (
+									<p class="sources-note">
+										Not listed: {publicationsCitedOnce} more sites that I cite
+										once in passing, such as specs, tools and demos. They're
+										still linked from the posts that cite them.
+									</p>
+								)}
+							</section>
+						))
+					}
+
+					<p class="sources-note">
+						Built from the <code>by</code>, <code>via</code> and <code
+							>mentions</code
+						> fields and the links in each post. Nothing here is kept by hand.
+					</p>
+				</div>
+			</main>
+		</div>
+		<SiteSidebar />
+	</div>
+	<SiteFooter />
+</BaseLayout>

@@ -261,3 +261,10 @@ export function deriveSources<E extends SourceEntry>(
 		publicationByHost: new Map(Q.map((p) => [p.host, p])),
 	};
 }
+
+/** "linked 8 · sent me 3": a source's entries by relationship, closest first. */
+export function breakdown(counts: Record<Relationship, number>): string {
+	return RELATIONSHIPS.filter((r) => counts[r] > 0)
+		.map((r) => `${RELATIONSHIP_LABEL[r]} ${counts[r]}`)
+		.join(' · ');
+}

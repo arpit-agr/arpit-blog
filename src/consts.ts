@@ -25,6 +25,10 @@ export const SEARCH_TITLE = "Search | Arpit's Blog";
 export const SEARCH_DESCRIPTION =
 	'Search across notes, articles and links published by Arpit Agrawal.';
 
+export const SOURCES_TITLE = "Sources | Arpit's Blog";
+export const SOURCES_DESCRIPTION =
+	'The people and publications whose work Arpit Agrawal links to, was sent to, and mentions or cites.';
+
 export const TAGS_TITLE = "Topics | Arpit's Blog";
 export const TAGS_DESCRIPTION =
 	'What Arpit Agrawal writes about: every topic across his notes, articles and links.';

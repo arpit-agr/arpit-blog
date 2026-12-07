@@ -1,0 +1,210 @@
+/* Sources: the index's rows and key, and each source's page. */
+.sources-page {
+	--flow-space: var(--space-xl);
+	padding-block: var(--space-l) var(--space-2xl);
+
+	section > *,
+	.sources-intro > * {
+		--flow-space: var(--space-s);
+	}
+
+	h3 {
+		font-size: var(--text-meta);
+		font-weight: var(--font-heavy);
+		letter-spacing: normal;
+		color: var(--color-soft);
+	}
+}
+
+.sources-heading {
+	padding-block-end: var(--space-3xs);
+	border-block-end: var(--border-thickness-s) solid var(--color-rule);
+	font-size: var(--text-section);
+	font-weight: var(--font-heavy);
+
+	i {
+		margin-inline-end: var(--space-2xs);
+	}
+}
+
+.sources-count {
+	font-family: var(--font-mono);
+	font-size: var(--text-fine);
+	font-weight: var(--font-regular);
+	color: var(--color-soft);
+}
+
+.sources-note,
+.source-gloss,
+.source-meta {
+	font-size: var(--text-meta);
+	color: var(--color-soft);
+}
+
+/* The key: a swatch per relationship, the same marks as the bars. */
+.source-key {
+	--cluster-gap: var(--space-3xs) var(--space-l);
+	font-size: var(--text-meta);
+
+	b {
+		font-weight: var(--font-bold);
+	}
+
+	i {
+		margin-inline-end: var(--space-2xs);
+	}
+}
+
+/* Linked solid marigold, sent me hatched blue, mentioned or cited
+   outlined: three marks that hold up in greyscale. */
+:is(.source-bar > span, .source-key i, .sources-heading i, .source-once i) {
+	&[data-relationship='linked'] {
+		background: var(--color-marigold);
+	}
+
+	&[data-relationship='via'] {
+		--hatch: light-dark(#4f6ca8, #8aa4dc);
+		background: repeating-linear-gradient(-45deg, var(--hatch) 0 2px, transparent 2px 4px);
+		box-shadow: inset 0 0 0 1px var(--hatch);
+	}
+
+	&:is([data-relationship='mentioned'], [data-relationship='cited']) {
+		box-shadow: inset 0 0 0 1.5px var(--color-soft);
+	}
+
+	@media (forced-colors: active) {
+		forced-color-adjust: none;
+
+		&[data-relationship='linked'] {
+			background: CanvasText;
+		}
+
+		&[data-relationship='via'] {
+			background: repeating-linear-gradient(-45deg, CanvasText 0 2px, Canvas 2px 4px);
+		}
+
+		&:is([data-relationship='mentioned'], [data-relationship='cited']) {
+			box-shadow: inset 0 0 0 1.5px CanvasText;
+		}
+	}
+}
+
+:is(.source-key, .sources-heading, .source-once) i {
+	display: inline-block;
+	inline-size: 1.2rem;
+	block-size: 8px;
+	vertical-align: middle;
+}
+
+.source-bar {
+	display: flex;
+	block-size: 8px;
+
+	/* The gap is drawn inside each segment, so the widths stay true. */
+	> span {
+		block-size: 100%;
+		border-inline-end: 2px solid var(--color-bg-primary);
+
+		&:last-child {
+			border-inline-end: 0;
+		}
+	}
+}
+
+.source-rows li {
+	display: grid;
+	grid-template-columns: minmax(9rem, 13rem) minmax(3rem, 8rem) 2.5ch minmax(0, 1fr);
+	gap: var(--space-3xs) var(--space-xs);
+	align-items: center;
+	padding-block: var(--space-3xs);
+	border-block-end: 1px dotted var(--color-rule);
+
+	a {
+		overflow-wrap: anywhere;
+	}
+
+	@media (--narrow) {
+		grid-template-columns: minmax(0, 1fr) 4rem 2.5ch;
+
+		.source-breakdown {
+			grid-column: 1 / -1;
+		}
+	}
+}
+
+.source-total {
+	text-align: end;
+}
+
+.source-breakdown {
+	font-size: var(--text-meta);
+	color: var(--color-soft);
+}
+
+.source-once > div {
+	display: grid;
+	grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
+	gap: var(--space-xs);
+	padding-block: var(--space-2xs);
+	border-block-end: 1px dotted var(--color-rule);
+
+	@media (--narrow) {
+		grid-template-columns: 1fr;
+		gap: var(--space-3xs);
+	}
+}
+
+.source-once dt {
+	font-size: var(--text-meta);
+	color: var(--color-soft);
+
+	i {
+		margin-inline-end: var(--space-2xs);
+	}
+}
+
+/* A source's page. */
+.source-header {
+	--flow-space: var(--space-2xs);
+	padding-block-start: var(--space-l);
+}
+
+.source-crumb {
+	font-size: var(--text-meta);
+	color: var(--color-soft);
+}
+
+.source-summary {
+	--cluster-gap: var(--space-2xs) var(--space-s);
+	color: var(--color-soft);
+
+	.source-bar {
+		inline-size: 8rem;
+	}
+}
+
+.source-group > .source-gloss {
+	--flow-space: var(--space-3xs);
+}
+
+.source-entries {
+	--flow-space: var(--space-xl);
+
+	> li > * + * {
+		margin-block-start: var(--space-3xs);
+	}
+
+	article {
+		--flow-space: var(--space-s);
+	}
+}
+
+.source-date {
+	font-size: var(--text-meta);
+	font-weight: var(--font-bold);
+	color: var(--color-soft);
+}
+
+.source-mentions {
+	--flow-space: var(--space-s);
+}
