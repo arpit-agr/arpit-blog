@@ -31,11 +31,16 @@ const pageTitle =
 	pageDesc={SITE_DESCRIPTION}
 	ogType="website"
 >
-	<SiteBanner as="h1" />
+	<SiteBanner />
 	<div class="page">
 		<div>
 			<SiteHeader />
 			<main id="main">
+				<h1 class="visually-hidden">
+					Latest notes, links and articles{
+						page.currentPage > 1 && `, page ${page.currentPage}`
+					}
+				</h1>
 				<PaginatedEntries page={page} entries={entries} />
 			</main>
 		</div>
