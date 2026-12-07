@@ -55,6 +55,8 @@ const uniqueTags = [...new Set(books.flatMap((entry) => entry.data.tags))];
 					<p id="section-desc">{sectionDesc}</p>
 				</div>
 
+				<slot />
+
 				<fieldset class="book-filters" disabled>
 					<legend>Filter</legend>
 					<div class="cluster">

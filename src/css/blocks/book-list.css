@@ -20,7 +20,7 @@
 
 /* Title and author under each cover. */
 .book-caption {
-	h2 {
+	:is(h2, h3) {
 		font-size: var(--text-meta);
 		font-weight: var(--font-medium);
 		line-height: var(--leading-tight);

@@ -1,35 +1,30 @@
-#currently-reading {
-	header {
-		--repel-vertical-alignment: baseline;
+/* /library/: the books I'm reading now, above the gallery. */
+.currently-reading {
+	> * {
+		--flow-space: var(--space-xs);
 	}
 
-	.books-container {
-		--grid-min-item-size: 16.2rem;
-		--grid-row-gap: var(--space-s);
+	h2 {
+		font-size: var(--text-fine);
+		font-weight: var(--font-heavy);
+		letter-spacing: var(--tracking-widest);
+		text-transform: uppercase;
+	}
+
+	.grid {
+		--grid-min-item-size: min(13rem, 100%);
+		--grid-row-gap: var(--space-m);
 		--grid-column-gap: var(--space-m);
-		--grid-placement: auto-fit;
 	}
 
-	.book {
-		padding: max(2cqi, var(--space-xs));
-		flex-wrap: nowrap;
-		align-items: stretch;
-		outline: var(--border-thickness-separator) solid var(--color-border);
-		border-radius: var(--border-radius);
-		background: var(--color-bg-primary);
-		overflow: clip;
+	li {
+		--cluster-wrap: nowrap;
+		--cluster-gap: var(--space-s);
+		--cluster-vertical-alignment: center;
+	}
 
-		div:has(.cover) {
-			position: relative;
-			/*flex-basis: var(--space-6xl);*/
-			min-inline-size: var(--space-4xl);
-			min-block-size: 3rlh;
-		}
-
-		.cover {
-			position: absolute;
-			inset-block-start: 0;
-			inset-inline-end: 0;
-		}
+	.cover {
+		flex-shrink: 0;
+		inline-size: 4rem;
 	}
 }

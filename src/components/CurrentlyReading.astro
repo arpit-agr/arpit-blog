@@ -2,52 +2,34 @@
 import { getCollection } from 'astro:content';
 import BookCover from '@components/BookCover.astro';
 
-// Fetch and filter books
-const books = await getCollection('books', (entry) => {
-	return entry.data.status === 'reading';
-});
+// On /library/: the books with `status: reading`, which neither gallery
+// shows. Nothing renders when there are none.
+
+const books = await getCollection('books', ({ data }) => data.status === 'reading');
 ---
 
 {
 	!!books.length && (
-		<section id="currently-reading" aria-labelledby="currently-reading_heading">
-			<div class="center p-space-l">
-				<div class="stack align-self-stretch">
-					<header class="repel align-self-stretch">
-						<h2 class="heading-3" id="currently-reading_heading">
-							Currently reading
-						</h2>
-						<a class="text-step--1 text-box-trim-start" href="/library/">
-							View Library
-						</a>
-					</header>
-					<ul class="books-container grid align-self-stretch" role="list">
-						{books.map((item) => {
-							return (
-								<li
-									class="book repel"
-									style={{ '--dominant-color': item.data.dominantColor }}
-								>
-									<div class="stack gap-xs">
-										<h3 class="leading-snug">{item.data.title}</h3>
-										<p class="text-step--1 text-box-trim">{item.data.author}</p>
-									</div>
-									<div>
-										<div class="cover">
-											<BookCover
-												imagePath={item.data.cover}
-												widths={[128, 256]}
-												sizes="128px"
-												priority={true}
-											/>
-										</div>
-									</div>
-								</li>
-							);
-						})}
-					</ul>
-				</div>
-			</div>
+		<section class="currently-reading flow" aria-labelledby="currently-reading">
+			<h2 id="currently-reading">Currently reading</h2>
+			<ul class="grid" role="list">
+				{books.map((item) => (
+					<li class="cluster">
+						<div class="cover">
+							<BookCover
+								imagePath={item.data.cover}
+								widths={[64, 128, 192]}
+								sizes="4rem"
+								priority={true}
+							/>
+						</div>
+						<div class="book-caption">
+							<h3>{item.data.title}</h3>
+							<p>{item.data.author}</p>
+						</div>
+					</li>
+				))}
+			</ul>
 		</section>
 	)
 }
