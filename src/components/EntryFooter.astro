@@ -3,12 +3,13 @@ import type { AnyEntry } from '@appTypes/entries';
 import { slug } from 'github-slugger';
 import { entryName } from '@utils/entryName';
 import { formatDay, formatTime, toISO } from '@utils/date';
-import { getMentionedPeople } from '@utils/loadSources';
+import { getCredits } from '@utils/loadSources';
+import CreditList from '@components/CreditList.astro';
 
 // An entry's footer: time / by / via / mentions / topics. In a feed the
 // time is the permalink. On the entry's own page it's the full date and
 // time, except on articles, whose dateline is under the title.
-// Credits are text for now; M4 links them to Sources pages.
+// Credits link to Sources pages where they exist (see getCredits).
 // Pagefind skips <footer> elements, so footers stay out of excerpts. It
 // still reads the topic filters there, and on the entry's page a hidden
 // attribute makes the topics searchable: a post tagged "cascade" is found
@@ -22,12 +23,7 @@ interface Props {
 const { entry, single = false } = Astro.props;
 const { pubDate, tags } = entry.data;
 
-const list = (names: readonly string[]) =>
-	new Intl.ListFormat('en', { type: 'conjunction' }).format(names);
-
-const by = entry.collection === 'links' ? (entry.data.by ?? []) : [];
-const via = entry.collection === 'links' ? entry.data.via : undefined;
-const mentions = await getMentionedPeople(entry);
+const { by, via, mentions } = await getCredits(entry);
 ---
 
 {
@@ -57,17 +53,25 @@ const mentions = await getMentionedPeople(entry);
 				</span>
 			)
 		}
-		{by.length > 0 && <span>by {list(by)}</span>}
 		{
-			via && (
+			by.length > 0 && (
 				<span>
-					via <a href={via.url}>{list(via.label)}</a>
+					by <CreditList credits={by} />
+				</span>
+			)
+		}
+		{
+			via.length > 0 && (
+				<span>
+					via <CreditList credits={via} />
 				</span>
 			)
 		}
 		{
 			mentions.length > 0 && (
-				<span>mentions {list(mentions)}</span>
+				<span>
+					mentions <CreditList credits={mentions} />
+				</span>
 			)
 		}
 		{

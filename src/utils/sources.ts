@@ -118,7 +118,7 @@ export function host(url: string): string {
 const isPublication = (h: string) => !!h && !PLATFORMS.has(h) && !OWN.test(h);
 
 /** A via label that is a domain ('web.dev') names a publication; anything else is a person's name. */
-const isDomain = (label: string) => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(label);
+export const isDomain = (label: string) => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(label);
 
 export const personSlug = (name: string) =>
 	name

@@ -54,3 +54,14 @@
 		--flow-space: var(--space-l);
 	}
 }
+
+/* A bracket that links to the publication's Sources page reads as quiet
+   metadata, like the footer's links. */
+.entry-title-source a {
+	color: inherit;
+	text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+
+	&:hover {
+		color: var(--color-link);
+	}
+}

@@ -1,6 +1,13 @@
 import type { AnyEntry } from '@appTypes/entries';
 import { loadAllEntries } from '@utils/loadAllEntries';
-import { deriveSources, type SourceEntry, type Sources } from '@utils/sources';
+import {
+	deriveSources,
+	host,
+	isDomain,
+	personSlug,
+	type SourceEntry,
+	type Sources,
+} from '@utils/sources';
 
 export type SiteSourceEntry = SourceEntry & { source: AnyEntry };
 
@@ -27,27 +34,63 @@ export function getSources(): Promise<Sources<SiteSourceEntry>> {
 	return cached;
 }
 
-let mentionsCache: Promise<Map<string, string[]>> | undefined;
-
 // Entries are rebuilt on each load, so match them by key, not identity.
 const entryKey = (entry: AnyEntry) => `${entry.collection}/${entry.id}`;
 
+/** A name in an entry's credits, and where it links: its Sources page if it has one. */
+export interface Credit {
+	name: string;
+	href?: string;
+}
+
+export interface EntryCredits {
+	by: Credit[];
+	via: Credit[];
+	/** People with a Sources page whom the entry mentions (not linked or sent me). */
+	mentions: Credit[];
+	/** A link's site, shown in brackets after its title. */
+	site?: Credit;
+}
+
 /**
- * The people an entry mentions who have a Sources page, for its footer.
- * People it links to or was sent by are credited as "by" and "via" instead.
+ * An entry's credits, linked to Sources pages where they exist: a person's
+ * page, otherwise the `via` URL, otherwise plain text. The bracket links to
+ * the publication's page when it has one.
  */
-export async function getMentionedPeople(entry: AnyEntry): Promise<string[]> {
-	mentionsCache ??= getSources().then((sources) => {
-		const map = new Map<string, string[]>();
-		for (const person of sources.people) {
-			if (!person.url) continue;
-			for (const ref of person.entries) {
-				if (ref.relationship !== 'mentioned') continue;
-				const key = entryKey(ref.entry.source);
-				map.set(key, [...(map.get(key) ?? []), person.name]);
-			}
-		}
-		return map;
-	});
-	return (await mentionsCache).get(entryKey(entry)) ?? [];
+export async function getCredits(entry: AnyEntry): Promise<EntryCredits> {
+	const sources = await getSources();
+	const personPage = (name: string) =>
+		sources.personBySlug.get(personSlug(name))?.url ?? undefined;
+	const publicationPage = (h: string) =>
+		sources.publicationByHost.get(h)?.url ?? undefined;
+
+	const mentions = sources.people.flatMap((person) =>
+		person.url &&
+		person.entries.some(
+			(ref) =>
+				ref.relationship === 'mentioned' &&
+				entryKey(ref.entry.source) === entryKey(entry),
+		)
+			? [{ name: person.name, href: person.url }]
+			: [],
+	);
+	if (entry.collection !== 'links') return { by: [], via: [], mentions };
+
+	const { by = [], via, link } = entry.data;
+	const linkHost = host(link);
+	return {
+		by: by.map((name) => ({ name, href: personPage(name) })),
+		via: (via?.label ?? []).map((name) => ({
+			name,
+			href:
+				(isDomain(name)
+					? publicationPage(host(via!.url))
+					: personPage(name)) ?? via!.url,
+		})),
+		mentions,
+		site: {
+			name: linkHost === 'youtube.com' ? 'YouTube' : linkHost,
+			href: publicationPage(linkHost),
+		},
+	};
 }
