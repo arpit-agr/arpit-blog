@@ -1,5 +1,5 @@
 ---
-title: 'Conditional JSX in Astro — Roma’s Unpolished Posts'
+title: 'Conditional JSX in Astro'
 pubDate: '2025-12-08T12:51:00+05:30'
 link: 'https://blog.kizu.dev/conditional-jsx-in-astro/'
 tags:

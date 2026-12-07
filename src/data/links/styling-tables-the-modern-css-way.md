@@ -1,5 +1,5 @@
 ---
-title: Styling Tables the Modern CSS Way - Piccalilli
+title: 'Styling Tables the Modern CSS Way'
 link: https://piccalil.li/blog/styling-tables-the-modern-css-way
 pubDate: '2024-07-19T05:30:00+05:30'
 tags:

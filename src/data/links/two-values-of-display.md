@@ -1,5 +1,5 @@
 ---
-title: 'Digging Into The Display Property: The Two Values Of Display — Smashing Magazine'
+title: 'Digging Into The Display Property: The Two Values Of Display'
 link: https://www.smashingmagazine.com/2019/04/display-two-value/
 pubDate: '2024-05-13T05:30:00+05:30'
 via:

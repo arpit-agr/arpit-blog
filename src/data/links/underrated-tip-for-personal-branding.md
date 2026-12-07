@@ -1,5 +1,5 @@
 ---
-title: An underrated tip for personal branding | beastoftraal.com
+title: 'An underrated tip for personal branding'
 link: https://beastoftraal.com/2023/10/05/an-underrated-tip-for-personal-branding/
 pubDate: '2024-08-26T05:30:00+05:30'
 tags:

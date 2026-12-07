@@ -1,5 +1,5 @@
 ---
-title: 'The f*** off contact page - Nic Chan'
+title: 'The f*** off contact page'
 pubDate: '2025-12-08T16:21:00+05:30'
 link: 'https://www.nicchan.me/blog/the-f-off-contact-page/'
 tags:

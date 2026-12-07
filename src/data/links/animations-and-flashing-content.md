@@ -1,5 +1,5 @@
 ---
-title: 'Foundations: animations and flashing content - TetraLogical'
+title: 'Foundations: animations and flashing content'
 pubDate: '2026-12-02T10:25:26+05:30'
 link: 'https://tetralogical.com/blog/2022/01/10/animations-and-flashing-content/'
 tags:

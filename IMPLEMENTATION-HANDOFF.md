@@ -67,7 +67,7 @@ The screenshots in `explorations/direction-b2-sources/shots/` were rendered in *
 |---|---|
 | A "Margins" side column for entry metadata | Only 13% of pages had new information to put in it. See the validation report. |
 | Sizing entries by length | Note and article lengths overlap (notes 30–265 words, articles 177–611). |
-| Automatic rule-based link-title cleaning as a permanent mechanism | It got about 40 of 67 right, and invisible rules eventually strip real words. See [§7](#7-known-risks-and-unresolved-questions) for the title question. |
+| Automatic rule-based link-title cleaning as a permanent mechanism | It got about 40 of 67 right, and invisible rules eventually strip real words. Titles were edited once in frontmatter instead. |
 | Hand-kept `people.json` / `publications.json` | 8 of 10 recent links were to new sites, so the lists would need a line for almost every link. Replaced by derivation ([§3](#3-content-model)). |
 | A People link or Sources link in the main navigation | Sources is reached from the sidebar and from entry credits. |
 | A TIL badge | 15 of 16 `til` posts already open with "Today I learned". |
@@ -113,7 +113,7 @@ The screenshots in `explorations/direction-b2-sources/shots/` were rendered in *
 - **Person tags** (see [§3](#3-content-model)) are not listed among topic tags. They appear as "mentions <Name>".
 - **Credits** link to the person's Sources page if it exists, otherwise to the `via` URL, otherwise plain text. "mentions" lists only people who have a Sources page.
 - **"Linked from"** (backlinks from Arpit's own posts) on entry pages: automatic, and only where links exist (validated as reliable).
-- **Link title text**: whether site names are removed from link titles is **Open** ([§7](#7-known-risks-and-unresolved-questions)).
+- **Link title text**: site names are removed from link titles in frontmatter, once (done 7 Dec 2026). New links follow the updated `STYLEGUIDE.md` rule. There is no automatic cleaning.
 
 ### Sidebar and Topics — Settled
 
@@ -335,7 +335,7 @@ Simulated values are in `explorations/direction-b2-sources/data/frontmatter-edit
 | Add `by:` to links | 47 links | Settled in principle; values need review. Some authors are named in prose but have no `by` yet (e.g. Carson Gross on `links/vendoring.md`). |
 | Normalise `via.label` "Jim's Blog", "Jim Nielsen's Notes" and "Jim Nielsen’s Notes" to "Jim Nielsen" | 3 links | Settled |
 | Add `mentions:` | 11 simulated (Temani Afif, Adam Argyle, Miriam Suzanne, Kevin Powell, Jen Simmons, Olivia Coumans, Paweł Grzybek, Josh Comeau, Steve Bagley, Ahmad Shadeed, Brad Frost) | **Open.** The field is optional; Arpit decides which, if any, to add. Without them these 11 people drop out of Sources. |
-| Remove site names from link titles | 55 titles | **Open**: conflicts with the style guide ([§7](#7-known-risks-and-unresolved-questions)) |
+| Remove site names from link titles | 55 titles | **Done** in the working tree, 7 Dec 2026 (not yet committed); `STYLEGUIDE.md` updated |
 | New data files: collections and featured topics | 2 small JSON files (suggested in `src/data/`) | Settled |
 
 ---
@@ -543,10 +543,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 
 ### Questions for Arpit (don't decide silently)
 
-1. **Link titles vs the style guide.** `STYLEGUIDE.md` says to copy each link's title from the page's `<title>` "if the link breaks… someone can search using the title". B2 recommended a one-time edit removing site names from 55 titles (simulated in `frontmatter-edits.json`), and Arpit asked for site names to be removed. Automatic cleaning was rejected for its accuracy (about 40 of 67 right). Options:
-   - (a) edit the 55 titles once and update the style guide (RSS and search titles change too);
-   - (b) keep frontmatter verbatim and add an optional display-title field;
-   - (c) leave titles as they are.
+1. ~~Link titles vs the style guide.~~ **Decided 7 Dec 2026:** the 55 titles were edited once in `src/data/links/` (not yet committed), and `STYLEGUIDE.md` now says to remove site names when copying a title. RSS and search titles change with them.
 2. **Entry actions.** Share (Bluesky, Mastodon, copy link), Reply by email and Back exist on every live entry page but in no prototype. Keep them, restyle them, or drop them?
 3. **Navigation order.** B2 puts Links before Articles; the live site has Articles first.
 4. **`mentions` migration.** Which, if any, of the 11 simulated `mentions` to apply? Temani Afif and Miriam Suzanne would also need one each (on `notes/mac-os-scroll-bars-mouse.md` and `articles/inherited-properties-donut-scope.md`) to match their earlier counts.

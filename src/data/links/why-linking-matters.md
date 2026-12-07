@@ -1,5 +1,5 @@
 ---
-title: Every site needs a Links Page / Why linking matters | Melon's Thoughts
+title: 'Every site needs a Links Page / Why linking matters'
 link: https://thoughts.melonking.net/thoughts/every-site-needs-a-links-page-why-linking-matters
 pubDate: '2025-11-07T18:35:00+05:30'
 tags:

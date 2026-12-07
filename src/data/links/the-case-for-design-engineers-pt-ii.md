@@ -1,5 +1,5 @@
 ---
-title: The Case For Design Engineers, Pt. II - Jim Nielsen’s Blog
+title: 'The Case For Design Engineers, Pt. II'
 link: https://blog.jim-nielsen.com/2024/the-case-for-design-engineers-pt-ii/
 pubDate: '2024-04-02T05:30:00+05:30'
 tags:

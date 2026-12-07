@@ -1,5 +1,5 @@
 ---
-title: 'You’ll miss publishers when they’re gone - Andy Bell'
+title: 'You’ll miss publishers when they’re gone'
 pubDate: '2026-10-01T10:24:55+05:30'
 link: 'https://bell.bz/youll-miss-publishers-when-theyre-gone/'
 tags:

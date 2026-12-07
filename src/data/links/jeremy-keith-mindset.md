@@ -1,5 +1,5 @@
 ---
-title: 'Adactio: Journal—Mind set'
+title: 'Mind set'
 link: https://adactio.com/journal/9688
 pubDate: '2025-10-01T14:51:00+05:30'
 tags:

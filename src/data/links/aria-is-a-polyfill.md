@@ -1,5 +1,5 @@
 ---
-title: 'What a Year of Learning and Teaching Accessibility Taught Me - 24 Accessibility'
+title: 'What a Year of Learning and Teaching Accessibility Taught Me'
 pubDate: '2026-12-04T10:20:59+05:30'
 link: 'https://www.24a11y.com/2019/what-a-year-of-learning-and-teaching-accessibility-taught-me/'
 tags:

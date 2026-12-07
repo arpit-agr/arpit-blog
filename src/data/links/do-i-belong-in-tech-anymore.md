@@ -1,5 +1,5 @@
 ---
-title: 'Do I belong in tech anymore? · Ky Decker'
+title: 'Do I belong in tech anymore?'
 pubDate: '2026-04-27T10:01:00+05:30'
 link: 'https://ky.fyi/posts/ai-burnout'
 tags:

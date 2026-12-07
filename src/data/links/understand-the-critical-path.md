@@ -1,5 +1,5 @@
 ---
-title: 'Understand the critical path | web.dev'
+title: 'Understand the critical path'
 pubDate: '2026-12-02T16:02:28+05:30'
 link: 'https://web.dev/learn/performance/understanding-the-critical-path?hl=en'
 tags:

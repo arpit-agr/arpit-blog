@@ -1,5 +1,5 @@
 ---
-title: Crowdstruck (Windows Outage) - Computerphile - YouTube
+title: 'Crowdstruck (Windows Outage)'
 link: https://www.youtube.com/watch?v=rlaNMJeA1EA
 pubDate: '2024-07-24T05:30:00+05:30'
 tags:

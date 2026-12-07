@@ -1,5 +1,5 @@
 ---
-title: Blinded By the Light DOM  –  Eric’s Archived Thoughts
+title: 'Blinded By the Light DOM'
 link: https://meyerweb.com/eric/thoughts/2023/11/01/blinded-by-the-light-dom/
 pubDate: '2024-06-25T05:30:00+05:30'
 tags:
