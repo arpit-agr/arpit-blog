@@ -5,14 +5,17 @@ import { entryName } from '@utils/entryName';
 import { formatDay, formatTime, toISO } from '@utils/date';
 import { getMentionedPeople } from '@utils/loadSources';
 
-// An entry's footer in a feed: time (the permalink) / by / via / mentions /
-// topics. Credits are text for now; M4 links them to Sources pages.
+// An entry's footer: time / by / via / mentions / topics. In a feed the
+// time is the permalink. On the entry's own page it's the full date and
+// time, except on articles, whose dateline is under the title.
+// Credits are text for now; M4 links them to Sources pages.
 
 interface Props {
 	entry: AnyEntry;
+	single?: boolean;
 }
 
-const { entry } = Astro.props;
+const { entry, single = false } = Astro.props;
 const { pubDate, tags } = entry.data;
 
 const list = (names: readonly string[]) =>
@@ -23,51 +26,44 @@ const via = entry.collection === 'links' ? entry.data.via : undefined;
 const mentions = await getMentionedPeople(entry);
 ---
 
-<footer class="entry-footer">
+<footer class="entry-footer" data-single={single || undefined}>
 	<p>
-		<a class="entry-permalink" href={entry.absoluteURL} rel="bookmark"
-			><time datetime={toISO(pubDate)}>{formatTime(pubDate)}</time><span
-				class="visually-hidden"
-				>, {formatDay(pubDate)}, permalink to {entryName(entry)}</span
-			></a
-		>
 		{
-			by.length > 0 && (
-				<>
-					<span class="entry-footer-sep" aria-hidden="true">/</span> by{' '}
-					{list(by)}
-				</>
+			!single && (
+				<span>
+					<a class="entry-permalink" href={entry.absoluteURL} rel="bookmark"><time datetime={toISO(pubDate)}>{formatTime(pubDate)}</time><span class="visually-hidden">, {formatDay(pubDate)}, permalink to {entryName(entry)}</span></a>
+				</span>
 			)
 		}
+		{
+			single && entry.collection !== 'articles' && (
+				<span>
+					<time class="entry-permalink" datetime={toISO(pubDate)}>
+						{formatDay(pubDate)}, {formatTime(pubDate)}
+					</time>
+				</span>
+			)
+		}
+		{by.length > 0 && <span>by {list(by)}</span>}
 		{
 			via && (
-				<>
-					<span class="entry-footer-sep" aria-hidden="true">/</span> via{' '}
-					<a href={via.url}>{list(via.label)}</a>
-				</>
+				<span>
+					via <a href={via.url}>{list(via.label)}</a>
+				</span>
 			)
 		}
-		{
-			mentions.length > 0 && (
-				<>
-					<span class="entry-footer-sep" aria-hidden="true">/</span> mentions{' '}
-					{list(mentions)}
-				</>
-			)
-		}
+		{mentions.length > 0 && <span>mentions {list(mentions)}</span>}
 		{
 			tags.length > 0 && (
-				<>
-					<span class="entry-footer-sep" aria-hidden="true">/</span>{' '}
+				<span>
+					{single && 'tagged '}
 					{tags.map((tag, i) => (
 						<>
-							<a href={`/tags/${slug(tag)}/`} rel="tag">
-								<span class="visually-hidden">Topic: </span>{tag}
-							</a>
+							<a href={`/tags/${slug(tag)}/`} rel="tag"><span class="visually-hidden">Topic: </span>{tag}</a>
 							{i < tags.length - 1 && ', '}
 						</>
 					))}
-				</>
+				</span>
 			)
 		}
 	</p>

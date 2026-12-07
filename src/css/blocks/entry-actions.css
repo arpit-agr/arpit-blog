@@ -1,4 +1,32 @@
-.entry-actions > * {
-	border-block-start: var(--border-thickness-separator) solid
-		var(--color-border);
+/* Share and reply, after the entry's footer. The buttons (copy link,
+   edit Mastodon instance) read as links, like the rest of the row. */
+.entry-actions {
+	--flow-space: var(--space-2xs);
+	margin-block-start: var(--space-l);
+	font-size: var(--text-meta);
+
+	.cluster {
+		--cluster-gap: var(--space-3xs) var(--space-s);
+	}
+
+	button {
+		padding: 0;
+		background: none;
+		text-align: start;
+		outline-offset: 0;
+		color: var(--color-link);
+		text-decoration-line: underline;
+		text-decoration-thickness: 0.25rex;
+		text-underline-offset: 0.25rex;
+		text-decoration-color: var(--color-underline);
+
+		&:hover {
+			outline-color: transparent;
+			text-decoration-color: currentColor;
+		}
+	}
+}
+
+.entry-actions-label {
+	color: var(--color-soft);
 }

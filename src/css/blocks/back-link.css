@@ -1,5 +1,5 @@
 .back-link {
 	display: block;
-	border-block-start: var(--border-thickness-separator) solid
-		var(--color-border);
+	padding-block: var(--space-m) var(--space-l);
+	font-size: var(--text-meta);
 }

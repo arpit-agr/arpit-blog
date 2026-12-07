@@ -26,3 +26,31 @@
 	font-size: var(--text-meta);
 	color: var(--color-soft);
 }
+
+/* An entry's own page: the title is the page's h1. */
+.entry-single {
+	--flow-space: var(--space-m);
+	padding-block-start: var(--space-m);
+
+	> h1.entry-title {
+		font-size: var(--text-title);
+
+		&[data-kind='article'] {
+			font-size: var(--text-page-title);
+			line-height: var(--leading-tight);
+			letter-spacing: -0.02em;
+		}
+
+		.entry-title-source {
+			font-size: var(--text-body);
+		}
+	}
+
+	> .entry-dateline {
+		--flow-space: var(--space-2xs);
+	}
+
+	> .entry-footer {
+		--flow-space: var(--space-l);
+	}
+}

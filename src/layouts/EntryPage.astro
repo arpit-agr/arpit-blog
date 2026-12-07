@@ -1,15 +1,14 @@
 ---
 import type { AnyEntry } from '@appTypes/entries';
-import { formatDate, formatDay, formatTime, toISO } from '@utils/date';
+import { formatDay, formatTime, toISO } from '@utils/date';
+import { entryName } from '@utils/entryName';
 
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
 import EntryHeading from '@components/EntryHeading.astro';
+import EntryFooter from '@components/EntryFooter.astro';
 import BackLink from '@components/BackLink.astro';
-import PubDate from '@components/PubDate.astro';
-import LinkVia from '@components/LinkVia.astro';
-import TagList from '@components/TagList.astro';
 import EntryActions from '@components/EntryActions.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 
@@ -27,12 +26,14 @@ interface Props {
 const { entry } = Astro.props;
 const { Content } = entry;
 
-const collectionTitles = {
-	notes: `${formatDate(entry.data.pubDate)} - ${NOTES_TITLE}`,
-	articles: `${entry.data.title} - ${ARTICLES_TITLE}`,
-	links: `${entry.data.title} - ${LINKS_TITLE}`,
+// Notes are named by their first sentence.
+const name = entryName(entry);
+const sectionTitles = {
+	notes: NOTES_TITLE,
+	articles: ARTICLES_TITLE,
+	links: LINKS_TITLE,
 };
-const pageTitle = collectionTitles[entry.collection];
+const pageTitle = `${name} - ${sectionTitles[entry.collection]}`;
 ---
 
 <BaseLayout
@@ -42,74 +43,41 @@ const pageTitle = collectionTitles[entry.collection];
 >
 	<SiteMasthead />
 	<div class="page wrapper">
-		<div>
-			<div class="center pi-space-l">
-				<div class="align-self-stretch">
-					<main id="main" class="pb-space-l">
-						<article class="stack">
-							<EntryHeading entry={entry} />
-							{
-								entry.collection === 'articles' && (
-									<p class="entry-dateline">
-										<time datetime={toISO(entry.data.pubDate)}>
-											{formatDay(entry.data.pubDate)}, {formatTime(entry.data.pubDate)}
+		<div class="entry-page-column pi-space-l">
+			<main id="main">
+				<article class="entry-single flow">
+					<EntryHeading entry={entry} />
+					{
+						entry.collection === 'articles' && (
+							<p class="entry-dateline">
+								<time datetime={toISO(entry.data.pubDate)}>
+									{formatDay(entry.data.pubDate)},{' '}
+									{formatTime(entry.data.pubDate)}
+								</time>
+								{entry.data.updatedDate && (
+									<>
+										{' · updated '}
+										<time datetime={toISO(entry.data.updatedDate)}>
+											{formatDay(entry.data.updatedDate)}
 										</time>
-										{entry.data.updatedDate && (
-											<>
-												{' · updated '}
-												<time datetime={toISO(entry.data.updatedDate)}>
-													{formatDay(entry.data.updatedDate)}
-												</time>
-											</>
-										)}
-									</p>
-								)
-							}
-							<div
-								class="entry-content flow"
-								data-pagefind-body
-								data-pagefind-meta={`date:${toISO(entry.data.pubDate)}`}
-								data-pagefind-filter={`collection:${entry.collection}`}
-							>
-								<Content />
-							</div>
-							<footer class="cluster gap-2xs text-step--1">
-								<!--
-									Articles show their dates in the dateline under the title.
-									Only articles have `updatedDate`, and only links have `via`;
-									`'via' in entry.data` narrows the union type.
-								-->
-								{
-									entry.collection !== 'articles' && (
-										<PubDate date={entry.data.pubDate} />
-									)
-								}
-								{
-									'via' in entry.data && !!entry.data.via && (
-										<LinkVia
-											url={entry.data.via.url}
-											label={entry.data.via.label}
-										/>
-									)
-								}
-							</footer>
-							<footer
-								class="stack gap-2xs text-step--1 place-self-end text-align-end"
-							>
-								{!!entry.data.tags && <TagList tags={entry.data.tags} />}
-							</footer>
-						</article>
-					</main>
+									</>
+								)}
+							</p>
+						)
+					}
 					<div
-						class="entry-actions text-step--1"
-						role="region"
-						aria-label="Entry actions"
+						class="entry-content flow"
+						data-pagefind-body
+						data-pagefind-meta={`date:${toISO(entry.data.pubDate)}`}
+						data-pagefind-filter={`collection:${entry.collection}`}
 					>
-						<EntryActions entryTitle={entry.data.title} />
+						<Content />
 					</div>
-					<BackLink />
-				</div>
-			</div>
+					<EntryFooter entry={entry} single />
+				</article>
+			</main>
+			<EntryActions entryTitle={name} />
+			<BackLink />
 		</div>
 		<SiteSidebar />
 	</div>

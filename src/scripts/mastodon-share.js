@@ -33,7 +33,7 @@ if (button) {
 		if (document.querySelector('button.mastodon-edit')) return;
 		let editlink = document.createElement('button');
 		editlink.innerText = edittext;
-		editlink.classList.add('mastodon-edit', 'text-box-trim');
+		editlink.classList.add('mastodon-edit');
 		editlink.title = editlabel;
 		editlink.ariaLabel = editlabel;
 		editlink.addEventListener('click', (e) => {
