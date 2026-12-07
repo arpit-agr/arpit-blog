@@ -473,12 +473,16 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 
 **M2 — Layout shell and tokens.** Can start alongside M1.
 
-- Tokens for the B2 palette, type steps, 38rem/15rem layout, one left edge, the 56rem breakpoint.
+- ~~Tokens for the B2 palette, type steps, 38rem/15rem layout, one left edge, the 56rem breakpoint.~~ **Done 7 Dec 2026.** Added alongside the existing tokens, so nothing looks different yet; the build differs from before only by the new custom properties. Components move to them as they are restyled, and the old colour tokens (`--color-dark`, `--color-light`, `--color-brand` and their aliases) go once nothing uses them.
+  - Colour (`theme/color.css`): `--color-paper`, `-ink`, `-soft`, `-link`, `-visited`, `-rule`, `-tint`, `-marigold`, with B2's values.
+  - Type (`theme/text-roles.css`): roles on the existing Utopia scale instead of B2's fixed sizes: `--text-fine` (step −2: B2's .75–.8125rem), `--text-meta` (step −1: .875–.9375rem), `--text-body` (step 0: 1.0625–1.125rem), `--text-section` (step 1: 1.25rem), `--text-title` (step 2: 1.5rem), `--text-page-title` (step 3: 1.75rem). Entry titles lose B2's 1px over body text, and the page title is a little larger on wide screens (up to about 31px instead of 28px). Weight `--font-heavy: 750` (700 in dark mode) joins the existing weights; B2's 650 maps to `--font-bold`.
+  - Layout (`theme/layout.css`): `--measure-text: 56ch` (B2's 38rem at its 17px body; it scales with the fluid body text, so lines stay about 80 characters. B2's "about 68 characters" was wrong: Figtree averages 0.44em per character), `--measure-sidebar: 15rem`, `--gap-columns: 5rem`, `--edge`, `--frame-max-width`, and the breakpoints as custom media, `--sidebar-beside` (width ≥ 56rem) and `--narrow` (width < 36rem). `postcss-preset-env` compiles custom media across the imported files. "One left edge" is a property of the shell, not a token.
 - The inlined banner with the corrected viewBox; remove the blend overlap.
 - Header with navigation and search.
 - Sidebar (sections as in [§2](#2-design-decisions); the Sources section needs M1).
 - Footer.
 - **Fix the focus outline and gate view transitions here.**
+- **Before closing M2: Arpit to verify** whether the layout tokens in `src/css/theme/layout.css` (`--gap-columns`, `--edge`, and possibly the measures) should become Utopia fluid space tokens, like the rest of the project (asked 7 Dec 2026).
 
 **M3 — Feeds and entries.** Needs M2; credits need M1.
 

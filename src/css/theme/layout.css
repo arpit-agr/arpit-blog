@@ -1,0 +1,18 @@
+/* Redesign (B2) layout: a text column and a sidebar sharing one left edge. */
+:root {
+	/* About 80 characters of Figtree body text at any size. 1ch is the width of
+	   "0" (0.64em in Figtree), so set this on an element with body-size text. */
+	--measure-text: 56ch;
+	--measure-sidebar: 15rem;
+	--gap-columns: 5rem;
+	--edge: clamp(1rem, 4vw, 2.5rem);
+	--frame-max-width: calc(
+		var(--measure-text) + var(--measure-sidebar) + var(--gap-columns) + 2 *
+			var(--edge)
+	);
+}
+
+/* Below this the sidebar follows the content. */
+@custom-media --sidebar-beside (width >= 56rem);
+/* Sources rows stack their breakdown below this. */
+@custom-media --narrow (width < 36rem);

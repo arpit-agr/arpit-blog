@@ -6,6 +6,8 @@
 @import url(/src/css/theme/text-weights.css) layer(theme);
 @import url(/src/css/theme/leading.css) layer(theme);
 @import url(/src/css/theme/tracking.css) layer(theme);
+@import url(/src/css/theme/text-roles.css) layer(theme);
+@import url(/src/css/theme/layout.css) layer(theme);
 @import url(/src/css/theme/border.css) layer(theme);
 /*@import url(/src/css/theme/shadows.css) layer(theme);*/
 /*@import url(/src/css/theme/easings.css) layer(theme);*/

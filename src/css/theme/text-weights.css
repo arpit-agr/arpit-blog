@@ -2,10 +2,12 @@
 	--font-regular: 400;
 	--font-medium: 600;
 	--font-bold: 700;
+	--font-heavy: 750; /* page, article and section headings */
 
 	@media (prefers-color-scheme: dark) {
 		--font-regular: 350;
 		--font-medium: 550;
 		--font-bold: 650;
+		--font-heavy: 700;
 	}
 }

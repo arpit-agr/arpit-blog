@@ -61,3 +61,18 @@
 		var(--color-bg-primary)
 	);
 }
+
+/* Redesign (B2) palette. Contrast against paper is recorded in
+   IMPLEMENTATION-HANDOFF.md. Components move to these as M2 and M3 restyle
+   them; the tokens above go once nothing uses them. */
+:root {
+	--color-paper: light-dark(#ffffff, #151515);
+	--color-ink: light-dark(#1b2130, #eceae6);
+	--color-soft: light-dark(#596172, #aaa7a1);
+	--color-link: light-dark(#2c4b85, #9cb8ee);
+	--color-visited: light-dark(#8a5a00, #e6b65c);
+	--color-rule: color-mix(in oklab, var(--color-ink) 12%, var(--color-paper));
+	--color-tint: color-mix(in oklab, var(--color-ink) 4.5%, var(--color-paper));
+	/* 1.73:1 on white: decoration only, never text or the only carrier of meaning. */
+	--color-marigold: #ffb800;
+}
