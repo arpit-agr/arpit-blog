@@ -1,72 +1,70 @@
-.book-filters[disabled] {
-	opacity: 0.37;
-
-	input,
-	label {
-		cursor: not-allowed;
-	}
-}
-
+/* The tag filter on the library pages: radios drawn as small chips. */
 .book-filters {
-	--btn-border-radius: 100vmax;
-	--button-padding-inline: 1ch;
-
-	padding: unset;
+	padding: 0;
 	border: none;
 
 	legend {
-		padding: unset;
+		margin-block-end: var(--space-2xs);
+		padding: 0;
+		font-size: var(--text-fine);
+		font-weight: var(--font-heavy);
+		letter-spacing: var(--tracking-widest);
+		text-transform: uppercase;
 	}
 
-	.btn {
-		outline-offset: calc(-1 * var(--border-thickness-separator));
+	.cluster {
+		--cluster-gap: var(--space-2xs);
+	}
+
+	.cluster > div {
+		position: relative;
+		border: 1px solid var(--color-rule);
+		border-radius: var(--space-3xs);
+		font-size: var(--text-meta);
+
+		&:hover {
+			border-color: var(--color-ink);
+		}
+
+		&:has(:checked) {
+			border-color: var(--color-ink);
+			background: var(--color-ink);
+			color: var(--color-paper);
+			font-weight: var(--font-medium);
+		}
+
+		&:has(:focus-visible) {
+			outline: var(--border-thickness-focus) solid var(--color-focus);
+			outline-offset: 2px;
+		}
 	}
 
 	input {
-		/* visually hidden */
 		position: absolute;
-		block-size: 1px;
 		inline-size: 1px;
-		clip: rect(0 0 0 0);
+		block-size: 1px;
 		clip-path: inset(50%);
 		overflow: hidden;
 		white-space: nowrap;
 	}
 
-	label::after {
-		content: '';
-		position: absolute;
-		inset: 0;
+	label {
+		display: block;
+		padding: var(--space-3xs) var(--space-2xs);
+		cursor: pointer;
 	}
 
-	> div {
-		--cluster-gap: calc(1.5 * var(--space-3xs));
+	&[disabled] {
+		opacity: 0.5;
 
-		> div {
-			position: relative;
-
-			&:hover,
-			&:has(:checked) {
-				outline-color: currentColor;
-				outline-width: var(--border-thickness-focus);
-			}
-
-			&:hover {
-				background: var(--color-bg-button);
-			}
-
-			&:has(:checked):hover {
-				background: var(--color-bg-button-hover);
-			}
-
-			&:focus-within {
-				background: var(--color-bg-button-hover);
-				outline: var(--border-thickness-focus) solid var(--color-focus);
-			}
+		label {
+			cursor: not-allowed;
 		}
 	}
 
-	/*&:has(.btn:hover) .btn:not(:hover) {
-		opacity: 0.37;
-	}*/
+	@media (forced-colors: active) {
+		.cluster > div:has(:checked) {
+			border-width: 3px;
+		}
+	}
 }

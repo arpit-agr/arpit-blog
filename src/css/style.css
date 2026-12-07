@@ -46,6 +46,7 @@
 @import url(/src/css/blocks/mastodon-share.css) layer(blocks);
 @import url(/src/css/blocks/copy-to-clipboard.css) layer(blocks);
 @import url(/src/css/blocks/back-link.css) layer(blocks);
+@import url(/src/css/blocks/book-gallery.css) layer(blocks);
 @import url(/src/css/blocks/book-list.css) layer(blocks);
 @import url(/src/css/blocks/book-filters.css) layer(blocks);
 @import url(/src/css/blocks/currently-reading.css) layer(blocks);
@@ -59,5 +60,4 @@
 @import url(/src/css/utilities/typography.css) layer(utilities);
 @import url(/src/css/utilities/flex-grid.css) layer(utilities);
 @import url(/src/css/exceptions/feed-page.css) layer(exceptions);
-@import url(/src/css/exceptions/book-gallery.css) layer(exceptions);
 @import url(/src/css/exceptions/archive-page.css) layer(exceptions);

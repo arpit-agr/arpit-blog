@@ -2,7 +2,14 @@
 import { getCollection } from 'astro:content';
 import { slug } from 'github-slugger';
 import BaseLayout from '@layouts/BaseLayout.astro';
+import SiteMasthead from '@components/SiteMasthead.astro';
+import SiteFooter from '@components/SiteFooter.astro';
+import SiteSidebar from '@components/SiteSidebar.astro';
 import BookCover from '@components/BookCover.astro';
+
+// /library/ and /antilibrary/: the same gallery, filtered by status.
+// Without JavaScript the filter stays disabled and every book shows;
+// book-filters.js enables it.
 
 type Props = {
 	pageTitle: string;
@@ -13,123 +20,106 @@ type Props = {
 
 const { pageTitle, pageDesc, sectionDesc, filterStatuses } = Astro.props;
 
-// Determine which page we're on
-const path = Astro.url.pathname;
-const isLibraryPage = path.includes('/library/');
+const isLibraryPage = Astro.url.pathname.includes('/library/');
 
-// Fetch and filter books
 const books = await getCollection('books', ({ data }) =>
 	filterStatuses.includes(data.status),
 );
 
-const uniqueTags = [...new Set(books.map((entry) => entry.data.tags).flat())];
+const uniqueTags = [...new Set(books.flatMap((entry) => entry.data.tags))];
 ---
 
-<BaseLayout bodyClass="book-gallery" pageTitle={pageTitle} pageDesc={pageDesc}>
-	<div class="flow wrapper pb-space-m">
-		<a class="heading-3" href="/"> Home </a>
-		<main class="flow" id="main">
-			<header class="flow">
-				<div class="heading-group cluster gap-2xs">
-					{
-						isLibraryPage ? (
-							<Fragment>
-								<h1 aria-describedby="section-desc">Library</h1>
-								<span class="text-box-trim" aria-hidden="true">
-									/
-								</span>
-								<a class="heading-1 text-box-trim" href="/antilibrary/">
-									Antilibrary
-								</a>
-							</Fragment>
-						) : (
-							<Fragment>
-								<a class="heading-1 text-box-trim" href="/library/">
-									Library
-								</a>
-								<span class="text-box-trim" aria-hidden="true">
-									/
-								</span>
-								<h1 aria-describedby="section-desc">Antilibrary</h1>
-							</Fragment>
-						)
-					}
-				</div>
-				<p
-					id="section-desc"
-					class="text-step-1 text-box-trim"
-					aria-hidden="true"
-				>
-					{sectionDesc}
-				</p>
-			</header>
-			<fieldset class="book-filters" disabled>
-				<legend class="heading-4">Filter</legend>
-				<div class="cluster">
-					<div class="btn cluster gap-0">
-						<input name="filter" id="all" type="radio" value="all" checked="" />
-						<label class="text-box-trim" for="all">All</label>
+<BaseLayout pageTitle={pageTitle} pageDesc={pageDesc}>
+	<SiteMasthead />
+	<div class="page wrapper">
+		<div>
+			<main id="main" class="book-gallery flow pi-space-l">
+				<div class="book-gallery-header flow">
+					<div class="cluster">
+						{
+							isLibraryPage ? (
+								<>
+									<h1 aria-describedby="section-desc">Library</h1>
+									<span aria-hidden="true">/</span>
+									<a href="/antilibrary/">Antilibrary</a>
+								</>
+							) : (
+								<>
+									<a href="/library/">Library</a>
+									<span aria-hidden="true">/</span>
+									<h1 aria-describedby="section-desc">Antilibrary</h1>
+								</>
+							)
+						}
 					</div>
+					<p id="section-desc">{sectionDesc}</p>
+				</div>
+
+				<fieldset class="book-filters" disabled>
+					<legend>Filter</legend>
+					<div class="cluster">
+						<div>
+							<input name="filter" id="all" type="radio" value="all" checked />
+							<label for="all">All</label>
+						</div>
+						{
+							uniqueTags.map((tag) => {
+								const tagID = `tag-${slug(tag)}`;
+								return (
+									<div>
+										<input name="filter" id={tagID} type="radio" value={tag} />
+										<label for={tagID}>{tag}</label>
+									</div>
+								);
+							})
+						}
+					</div>
+				</fieldset>
+
+				<h2 id="books-results-count" aria-live="polite" class="visually-hidden">
+					{books.length} books
+				</h2>
+				<ul class="book-list grid" role="list">
 					{
-						uniqueTags.map((tag) => {
-							const tagID = `tag-${slug(tag)}`;
+						books.map((item, index) => {
+							const rotationAngle = `${Math.random() - 0.5}deg`;
 							return (
-								<div class="btn cluster gap-0">
-									<input name="filter" id={tagID} type="radio" value={tag} />
-									<label class="text-box-trim" for={tagID}>
-										{tag}
-									</label>
-								</div>
+								<li
+									data-tags={item.data.tags}
+									style={{ 'view-transition-name': `book-${item.id}` }}
+								>
+									<div class="book-caption">
+										<h2>{item.data.title}</h2>
+										<p>{item.data.author}</p>
+									</div>
+									<div
+										class="book-wrapper"
+										style={{
+											'--dominant-color': item.data.dominantColor,
+											rotate: rotationAngle,
+										}}
+									>
+										<div>
+											<div class="cover">
+												<BookCover
+													imagePath={item.data.cover}
+													widths={[315, 630]}
+													priority={index < 8}
+													sizes="(width < 30rem) 45vw, (width < 56rem) 28vw, 12rem"
+												/>
+											</div>
+										</div>
+									</div>
+								</li>
 							);
 						})
 					}
-				</div>
-			</fieldset>
-			<h2 id="books-results-count" aria-live="polite" class="visually-hidden">
-				{books.length} books
-			</h2>
-			<ul class="book-list grid" role="list">
-				{
-					books.map((item, index) => {
-						const viewTransitionName = `book-${item.id}`;
-						const randomNum = Math.random() * (0.5 - -0.5) - 0.5;
-						const rotationAngle = `calc(${randomNum} * 1deg)`;
-						return (
-							<li
-								data-tags={item.data.tags}
-								style={{
-									'view-transition-name': viewTransitionName,
-								}}
-							>
-								<div class="stack gap-2xs">
-									<h2 class="heading-3 leading-snug">{item.data.title}</h2>
-									<p class="text-step--1">{item.data.author}</p>
-								</div>
-								<div
-									class="book-wrapper"
-									style={{
-										'--dominant-color': item.data.dominantColor,
-										rotate: rotationAngle,
-									}}
-								>
-									<div>
-										<div class="cover">
-											<BookCover
-												imagePath={item.data.cover}
-												widths={[315, 630]}
-												priority={index < 12}
-												sizes="(width < 21.5rem) 100vw, (width <= 32.5rem) 50vw, (width < 44.25rem) 33vw, (width < 56.5rem) 25vw, (width < 69.5rem) 20vw, 16.67vw"
-											/>
-										</div>
-									</div>
-								</div>
-							</li>
-						);
-					})
-				}
-			</ul>
-		</main>
+				</ul>
+			</main>
+		</div>
+		<SiteSidebar />
 	</div>
+	<SiteFooter />
 </BaseLayout>
 
 <script src="/src/scripts/book-filters.js"></script>

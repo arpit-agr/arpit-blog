@@ -1,4 +1,4 @@
-const fieldset = document.querySelector('fieldset');
+const fieldset = document.querySelector('.book-filters');
 const inputs = fieldset.querySelectorAll('input');
 const books = Array.from(document.querySelectorAll('.book-list li'));
 let bookResultsCount = document.getElementById('books-results-count');

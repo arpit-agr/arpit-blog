@@ -1,0 +1,37 @@
+/* /library/ and /antilibrary/: the header that switches between them. */
+.book-gallery {
+	--flow-space: var(--space-xl);
+	padding-block: var(--space-l) var(--space-2xl);
+}
+
+.book-gallery-header {
+	> * {
+		--flow-space: var(--space-xs);
+	}
+
+	.cluster {
+		--cluster-gap: var(--space-2xs);
+		align-items: baseline;
+		font-size: var(--text-page-title);
+		font-weight: var(--font-heavy);
+		line-height: var(--leading-tight);
+	}
+
+	h1 {
+		font-size: inherit;
+	}
+
+	/* The slash steps back; the other page is an ordinary link. */
+	span {
+		color: var(--color-soft);
+		font-weight: var(--font-regular);
+	}
+
+	a {
+		font-weight: var(--font-medium);
+	}
+
+	p {
+		color: var(--color-soft);
+	}
+}

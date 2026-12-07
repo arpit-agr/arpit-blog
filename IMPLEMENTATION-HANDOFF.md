@@ -506,7 +506,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 
 **M6 — Library.** Needs M2.
 
-- Restyle `/library/` and `/antilibrary/` within the layout.
+- ~~Restyle `/library/` and `/antilibrary/` within the layout.~~ **Done 8 Dec 2026.** `BookGallery.astro` now uses the masthead, the `.page` columns with the sidebar, and the footer (which marks Library or Antilibrary as current); the old "Home" link and the `book-gallery` exception are gone. Kept as they were: the data, the "Library / Antilibrary" heading with the other page as a link, the descriptions, the filter radios and `book-filters.js` (now found by `.book-filters` rather than the first `fieldset`), the live count, the view transitions, the slight random tilt and the cover shadows. Restyled: the heading in page-title type; "Filter" as a small uppercase label like the sidebar's; the tags as small bordered chips, the chosen one filled in ink, with a focus outline and a thicker border in forced colours; the filter no longer sits in an outlined box; titles in meta type and authors in fine soft type under each cover. The grid fits about four covers beside the sidebar and two on a phone. Checked at 1280px and 375px. On a phone the Antilibrary's 28 tags fill most of the first screen, as before.
 - Add a Currently reading section.
 - "On my shelf" on source pages (needs M4).
 
