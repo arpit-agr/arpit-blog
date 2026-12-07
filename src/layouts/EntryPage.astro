@@ -10,6 +10,7 @@ import EntryHeading from '@components/EntryHeading.astro';
 import EntryFooter from '@components/EntryFooter.astro';
 import BackLink from '@components/BackLink.astro';
 import EntryActions from '@components/EntryActions.astro';
+import LinkedFrom from '@components/LinkedFrom.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 
 import {
@@ -75,6 +76,7 @@ const pageTitle = `${name} - ${sectionTitles[entry.collection]}`;
 					</div>
 					<EntryFooter entry={entry} single />
 				</article>
+				<LinkedFrom entry={entry} />
 			</main>
 			<EntryActions entryTitle={name} />
 			<BackLink />
