@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import SiteBanner from '@components/SiteBanner.astro';
-import SiteHeader from '@components/SiteHeader.astro';
+import SiteMasthead from '@components/SiteMasthead.astro';
 import FeedHeader from '@components/FeedHeader.astro';
 import EntryList from '@components/EntryList.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
@@ -34,10 +33,9 @@ const sectionTitle = `Tagged: ${tag}`;
 ---
 
 <BaseLayout {pageTitle}>
-	<SiteBanner />
+	<SiteMasthead />
 	<div class="page">
 		<div>
-			<SiteHeader />
 			<main id="main">
 				<FeedHeader {sectionTitle} />
 				<EntryList entries={entries} />

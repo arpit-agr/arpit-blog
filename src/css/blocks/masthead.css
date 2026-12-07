@@ -1,0 +1,24 @@
+/* Banner over tagline at every width, then navigation and search, which
+   repel on one row when they fit. Layout comes from .flow and .repel; this
+   adds the spacing and the marigold rule, which runs edge to edge. */
+.masthead {
+	padding-block: var(--space-m) var(--space-s);
+	border-block-end: var(--border-thickness-xl) solid var(--color-marigold);
+	/* Carry the rule past the body's max width to both edges of the window. */
+	border-image: linear-gradient(var(--color-marigold) 0 0) 0 0 1 0 / 0 0
+		var(--border-thickness-xl) 0 / 0 100vw;
+}
+
+.masthead-tagline {
+	font-size: var(--text-meta);
+	color: var(--color-soft);
+
+	a,
+	a:visited {
+		color: inherit;
+	}
+}
+
+.masthead-bar {
+	--repel-gap: var(--space-2xs) var(--space-l);
+}

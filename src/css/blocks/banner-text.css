@@ -1,7 +1,13 @@
 .banner-text {
+	inline-size: clamp(15rem, 40vw, 23rem);
+
 	&:focus-within:not(:has(a:active), :has(a:hover)) {
 		outline: var(--border-thickness-focus) solid var(--color-focus);
-		outline-offset: calc(-1 * var(--border-thickness-separator));
+		outline-offset: var(--space-3xs);
+	}
+
+	a {
+		display: block;
 	}
 
 	svg {
@@ -11,7 +17,7 @@
 		pointer-events: none;
 
 		path {
-			fill: var(--color-accent);
+			fill: var(--color-marigold);
 		}
 	}
 }

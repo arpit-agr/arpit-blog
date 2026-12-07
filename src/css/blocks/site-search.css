@@ -1,0 +1,46 @@
+.site-search {
+	form {
+		--cluster-gap: var(--space-3xs);
+		--cluster-wrap: nowrap;
+	}
+
+	input,
+	button {
+		font: inherit;
+		font-size: var(--text-meta);
+		padding: var(--space-3xs) var(--space-2xs);
+		border: 1px solid;
+		border-radius: var(--space-3xs);
+
+		&:hover {
+			outline-color: transparent;
+		}
+	}
+
+	input {
+		inline-size: 13rem;
+		border-color: color-mix(in oklab, var(--color-ink) 35%, var(--color-paper));
+		background: var(--color-paper);
+		color: var(--color-ink);
+	}
+
+	button {
+		font-weight: var(--font-medium);
+		border-color: var(--color-ink);
+		background: var(--color-ink);
+		color: var(--color-paper);
+		cursor: pointer;
+	}
+
+	@media (--narrow) {
+		&,
+		form {
+			inline-size: 100%;
+		}
+
+		input {
+			flex: 1;
+			inline-size: auto;
+		}
+	}
+}

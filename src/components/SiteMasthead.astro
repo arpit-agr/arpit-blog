@@ -1,0 +1,20 @@
+---
+import SiteBanner from '@components/SiteBanner.astro';
+import SiteNav from '@components/SiteNav.astro';
+import SiteSearch from '@components/SiteSearch.astro';
+
+// The search page has its own, larger form.
+const onSearchPage = /^\/search\/?$/.test(Astro.url.pathname);
+---
+
+<header class="masthead flow flow-space-xs pi-space-l">
+	<SiteBanner />
+	<p class="masthead-tagline">
+		The online home of <a href="https://arpit.codes/">Arpit Agrawal</a>, a web
+		designer-developer from India.
+	</p>
+	<div class="masthead-bar repel flow-space-s">
+		<SiteNav />
+		{!onSearchPage && <SiteSearch />}
+	</div>
+</header>

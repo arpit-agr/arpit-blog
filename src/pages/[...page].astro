@@ -2,8 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 
 import BaseLayout from '@layouts/BaseLayout.astro';
-import SiteBanner from '@components/SiteBanner.astro';
-import SiteHeader from '@components/SiteHeader.astro';
+import SiteMasthead from '@components/SiteMasthead.astro';
 import PaginatedEntries from '@components/PaginatedEntries.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import CurrentlyReading from '@components/CurrentlyReading.astro';
@@ -31,10 +30,9 @@ const pageTitle =
 	pageDesc={SITE_DESCRIPTION}
 	ogType="website"
 >
-	<SiteBanner />
+	<SiteMasthead />
 	<div class="page">
 		<div>
-			<SiteHeader />
 			<main id="main">
 				<h1 class="visually-hidden">
 					Latest notes, links and articles{

@@ -1,8 +1,7 @@
 ---
 import { slug } from 'github-slugger';
 import BaseLayout from '@layouts/BaseLayout.astro';
-import SiteBanner from '@components/SiteBanner.astro';
-import SiteHeader from '@components/SiteHeader.astro';
+import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import FeedHeader from '@components/FeedHeader.astro';
 import { loadAllEntries } from '@utils/loadAllEntries';
@@ -46,10 +45,9 @@ function getStepClass(count: number) {
 	pageTitle={TAGS_TITLE}
 	pageDesc={TAGS_DESCRIPTION}
 >
-	<SiteBanner />
+	<SiteMasthead />
 	<div class="page">
 		<div>
-			<SiteHeader />
 			<main id="main">
 				<FeedHeader
 					sectionTitle="Tags"

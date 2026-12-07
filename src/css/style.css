@@ -26,7 +26,9 @@
 @import url(/src/css/blocks/skip-link.css) layer(blocks);
 @import url(/src/css/blocks/page.css) layer(blocks);
 @import url(/src/css/blocks/banner-text.css) layer(blocks);
+@import url(/src/css/blocks/masthead.css) layer(blocks);
 @import url(/src/css/blocks/site-nav.css) layer(blocks);
+@import url(/src/css/blocks/site-search.css) layer(blocks);
 @import url(/src/css/blocks/feed-header.css) layer(blocks);
 @import url(/src/css/blocks/entry-item.css) layer(blocks);
 @import url(/src/css/blocks/entry-content.css) layer(blocks);

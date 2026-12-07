@@ -1,4 +1,4 @@
-search {
+search:not(.site-search) {
 	input,
 	button {
 		&:not(:hover, :focus-visible) {

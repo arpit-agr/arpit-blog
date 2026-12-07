@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import SiteBanner from '@components/SiteBanner.astro';
-import SiteHeader from '@components/SiteHeader.astro';
+import SiteMasthead from '@components/SiteMasthead.astro';
 import FeedHeader from '@components/FeedHeader.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import { loadAllEntries } from '@utils/loadAllEntries';
@@ -40,10 +39,9 @@ const archiveByYear = years.map((year) => {
 	pageTitle={ARCHIVE_TITLE}
 	pageDesc={ARCHIVE_DESCRIPTION}
 >
-	<SiteBanner />
+	<SiteMasthead />
 	<div class="page">
 		<div>
-			<SiteHeader />
 			<main id="main" class="flow">
 				<FeedHeader
 					sectionTitle="Archive"

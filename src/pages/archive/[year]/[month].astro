@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import SiteBanner from '@components/SiteBanner.astro';
-import SiteHeader from '@components/SiteHeader.astro';
+import SiteMasthead from '@components/SiteMasthead.astro';
 import FeedHeader from '@components/FeedHeader.astro';
 import EntryList from '@components/EntryList.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
@@ -39,10 +38,9 @@ const pageDescription = `All notes, articles, and links published in ${monthName
 ---
 
 <BaseLayout {pageTitle} pageDesc={pageDescription}>
-	<SiteBanner />
+	<SiteMasthead />
 	<div class="page">
 		<div>
-			<SiteHeader />
 			<main id="main">
 				<FeedHeader sectionTitle={`Archive: ${monthName} ${year}`} />
 				<EntryList entries={filtered} />

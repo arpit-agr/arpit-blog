@@ -9,12 +9,12 @@ const navLinks = [
 		href: '/notes/',
 	},
 	{
-		label: 'Articles',
-		href: '/articles/',
-	},
-	{
 		label: 'Links',
 		href: '/links/',
+	},
+	{
+		label: 'Articles',
+		href: '/articles/',
 	},
 ];
 
@@ -44,15 +44,14 @@ function getLinkState(href: string, pathname: string) {
 }
 ---
 
-<nav class="site-nav center pi-space-l" aria-label="Main">
-	<ul class="cluster align-self-stretch" role="list">
+<nav class="site-nav" aria-label="Main">
+	<ul class="cluster" role="list">
 		{
 			navLinks.map((link) => {
 				const { isCurrent, isActive } = getLinkState(link.href, pathname);
 				return (
-					<li class="nav-item heading-3">
+					<li>
 						<a
-							class="text-box-trim"
 							href={link.href}
 							aria-current={isCurrent ? 'page' : isActive ? 'true' : null}
 						>

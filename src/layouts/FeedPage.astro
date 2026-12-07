@@ -2,8 +2,7 @@
 import type { AnyEntry } from '@appTypes/entries';
 
 import BaseLayout from '@layouts/BaseLayout.astro';
-import SiteBanner from '@components/SiteBanner.astro';
-import SiteHeader from '@components/SiteHeader.astro';
+import SiteMasthead from '@components/SiteMasthead.astro';
 import FeedHeader from '@components/FeedHeader.astro';
 import PaginatedEntries from '@components/PaginatedEntries.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
@@ -36,10 +35,9 @@ const sectionDesc = page.currentPage > 1 ? `Page ${page.currentPage}` : '';
 	pageDesc={description}
 	ogType="website"
 >
-	<SiteBanner />
+	<SiteMasthead />
 	<div class="page">
 		<div>
-			<SiteHeader />
 			<main id="main">
 				<FeedHeader {sectionTitle} {sectionDesc} />
 				<PaginatedEntries page={page} entries={entries} />
