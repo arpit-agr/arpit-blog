@@ -1,0 +1,45 @@
+/* The search page: a wide version of the header's search form, then
+   results in the feeds' type. With JavaScript, results come as you type,
+   so Search gives way to Clear. */
+.site-search[data-size='page'] {
+	form {
+		max-inline-size: var(--measure-text);
+	}
+
+	input[type='search'] {
+		flex: 1;
+		inline-size: auto;
+		font-size: var(--text-body);
+	}
+
+	.js & .search-btn,
+	.no-js & .clear-btn {
+		display: none;
+	}
+
+	.js & [type='search']::-webkit-search-cancel-button {
+		-webkit-appearance: none;
+	}
+}
+
+.search-page {
+	--flow-space: var(--space-l);
+	padding-block: var(--space-m) var(--space-xl);
+}
+
+#search-results-count {
+	margin-block-end: var(--space-m);
+	font-size: var(--text-meta);
+	font-weight: var(--font-heavy);
+	letter-spacing: normal;
+}
+
+#search-results-list {
+	--flow-space: var(--space-l);
+}
+
+/* Set on the children: set on the item, it would also shrink the gap
+   above the item. */
+.search-result > * {
+	--flow-space: var(--space-2xs);
+}

@@ -46,11 +46,16 @@ const pageTitle = `${name} - ${sectionTitles[entry.collection]}`;
 	<div class="page wrapper">
 		<div class="entry-page-column pi-space-l">
 			<main id="main">
-				<article class="entry-single flow">
+				<article
+					class="entry-single flow"
+					data-pagefind-body
+					data-pagefind-meta={`date:${toISO(entry.data.pubDate)}`}
+					data-pagefind-filter={`collection:${entry.collection}`}
+				>
 					<EntryHeading entry={entry} />
 					{
 						entry.collection === 'articles' && (
-							<p class="entry-dateline">
+							<p class="entry-dateline" data-pagefind-ignore>
 								<time datetime={toISO(entry.data.pubDate)}>
 									{formatDay(entry.data.pubDate)},{' '}
 									{formatTime(entry.data.pubDate)}
@@ -66,12 +71,7 @@ const pageTitle = `${name} - ${sectionTitles[entry.collection]}`;
 							</p>
 						)
 					}
-					<div
-						class="entry-content flow"
-						data-pagefind-body
-						data-pagefind-meta={`date:${toISO(entry.data.pubDate)}`}
-						data-pagefind-filter={`collection:${entry.collection}`}
-					>
+					<div class="entry-content flow">
 						<Content />
 					</div>
 					<EntryFooter entry={entry} single />

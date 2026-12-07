@@ -9,6 +9,10 @@ import { getMentionedPeople } from '@utils/loadSources';
 // time is the permalink. On the entry's own page it's the full date and
 // time, except on articles, whose dateline is under the title.
 // Credits are text for now; M4 links them to Sources pages.
+// Pagefind skips <footer> elements, so footers stay out of excerpts. It
+// still reads the topic filters there, and on the entry's page a hidden
+// attribute makes the topics searchable: a post tagged "cascade" is found
+// by "cascade" even when the word isn't in its text.
 
 interface Props {
 	entry: AnyEntry;
@@ -26,6 +30,15 @@ const via = entry.collection === 'links' ? entry.data.via : undefined;
 const mentions = await getMentionedPeople(entry);
 ---
 
+{
+	single && tags.length > 0 && (
+		<span
+			hidden
+			data-pagefind-index-attrs="data-topics"
+			data-topics={tags.join(', ')}
+		/>
+	)
+}
 <footer class="entry-footer" data-single={single || undefined}>
 	<p>
 		{
@@ -52,14 +65,18 @@ const mentions = await getMentionedPeople(entry);
 				</span>
 			)
 		}
-		{mentions.length > 0 && <span>mentions {list(mentions)}</span>}
+		{
+			mentions.length > 0 && (
+				<span>mentions {list(mentions)}</span>
+			)
+		}
 		{
 			tags.length > 0 && (
 				<span>
 					{single && 'tagged '}
 					{tags.map((tag, i) => (
 						<>
-							<a href={`/tags/${slug(tag)}/`} rel="tag"><span class="visually-hidden">Topic: </span>{tag}</a>
+							<a href={`/tags/${slug(tag)}/`} rel="tag"><span class="visually-hidden">Topic: </span><span data-pagefind-filter="tag">{tag}</span></a>
 							{i < tags.length - 1 && ', '}
 						</>
 					))}

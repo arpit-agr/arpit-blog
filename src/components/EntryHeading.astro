@@ -11,6 +11,11 @@ interface Props {
 
 const { as: Tag = 'h1', entry, linkedTitle = false } = Astro.props as Props;
 
+// The data-pagefind-* attributes only count on entry pages, the only
+// pages with data-pagefind-body. Notes give Pagefind their first sentence
+// as the title through an attribute: indexing the hidden heading would
+// repeat it in excerpts.
+
 // The site a link points to, shown in brackets after its title.
 const linkHost = (url: string) => {
 	const h = host(url);
@@ -20,7 +25,16 @@ const linkHost = (url: string) => {
 
 {
 	entry.collection === 'notes' && (
-		<Tag class="visually-hidden">{firstSentence(entry.body ?? '')}</Tag>
+		<>
+			<Tag class="visually-hidden" data-pagefind-ignore>
+				{firstSentence(entry.body ?? '')}
+			</Tag>
+			<span
+				hidden
+				data-pagefind-meta="title[data-title]"
+				data-title={firstSentence(entry.body ?? '')}
+			/>
+		</>
 	)
 }
 {
@@ -37,8 +51,8 @@ const linkHost = (url: string) => {
 {
 	entry.collection === 'links' && (
 		<Tag class="entry-title">
-			<a href={entry.data.link}>{entry.data.title}</a>{' '}
-			<span class="entry-title-source">({linkHost(entry.data.link)})</span>
+			<a href={entry.data.link} data-pagefind-meta="title">{entry.data.title}</a>{' '}
+			<span class="entry-title-source" data-pagefind-meta="site">({linkHost(entry.data.link)})</span>
 		</Tag>
 	)
 }

@@ -1,47 +1,28 @@
-<div>
-	<div class="center pi-space-l">
-		<div class="align-self-stretch">
-			<search>
-				<form
-					id="search-form"
-					class="stack"
-					action="https://duckduckgo.com/"
-					method="get"
-				>
-					<label
-						class:list={['heading-1', 'text-box-trim', 'visually-hidden']}
-						for="search-term"
-					>
-						Search
-					</label>
-					<div class="align-self-stretch">
-						<input
-							class="text-box-trim"
-							type="search"
-							id="search-term"
-							name="q"
-							placeholder="Type to search…"
-						/>
-						<input hidden name="sites" value="arpit.blog" />
-						<!-- search and clear button -->
-						<div class="sidebar">
-							<!-- search button -->
-							<button type="submit" class="search-btn">Search</button>
-							<!-- clear button -->
-							<button class="clear-btn" aria-label="Clear search term">
-								Clear
-							</button>
-						</div>
-					</div>
-				</form>
-			</search>
-			<!-- search results -->
-			<div id="search-results" class="flow hidden">
-				<h2 id="search-results-count" class="heading-4" aria-live="polite">
-					Results
-				</h2>
-				<ul id="search-results-list"></ul>
-			</div>
-		</div>
+---
+// Pagefind results as you type (src/scripts/search.js). Without
+// JavaScript the form searches arpit.blog on DuckDuckGo.
+---
+
+<div class="search-page flow pi-space-l">
+	<search class="site-search" data-size="page">
+		<form id="search-form" class="cluster" action="https://duckduckgo.com/" method="get">
+			<label class="visually-hidden" for="search-term">Search this site</label>
+			<input
+				type="search"
+				id="search-term"
+				name="q"
+				placeholder="Type to search…"
+				autocomplete="off"
+			/>
+			<input type="hidden" name="sites" value="arpit.blog" />
+			<button type="submit" class="search-btn">Search</button>
+			<button type="button" class="clear-btn" aria-label="Clear search term">
+				Clear
+			</button>
+		</form>
+	</search>
+	<div id="search-results" class="hidden">
+		<h2 id="search-results-count" aria-live="polite">Results</h2>
+		<ol id="search-results-list" class="flow" role="list"></ol>
 	</div>
 </div>
