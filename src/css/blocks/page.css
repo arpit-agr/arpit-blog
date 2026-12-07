@@ -1,35 +1,22 @@
+/* The text column and the sidebar, laid out by the .sidebar composition:
+   the sidebar sits beside the text while the text keeps at least 65% of the
+   width, and follows it below that (about 56rem). No boxes or rules between
+   them; the sidebar draws its own rule when it follows the text.
+
+   The text column's components still pad themselves by --edge, so the
+   column itself has none, and the gap allows for that padding. */
 .page {
-	--sidebar-gap: 0;
-	--sidebar-min-width: 22.4rem;
-	background: var(--color-bg-primary);
-	outline: var(--border-thickness-separator) solid var(--color-border);
+	--wrapper-max-width: var(--frame-max-width);
+	--gutter: 0;
+	--sidebar-min-width: calc(var(--measure-sidebar) + 2 * var(--edge));
+	--sidebar-gap: max(0px, calc(var(--gap-columns) - 2 * var(--edge)));
 
-	> aside {
-		--stack-gap: var(--space-s);
-		position: relative;
-
-		> * + * {
-			border-block-start: var(--border-thickness-separator) solid
-				var(--color-border);
-		}
-
-		&::before {
-			content: '';
-			position: absolute;
-			inset-inline-start: 0;
-			inset-block-start: 0;
-			inline-size: var(--border-thickness-separator);
-			block-size: 100%;
-			border-inline-start: var(--border-thickness-separator) solid
-				var(--color-border);
-
-			@container (width > 50vi) {
-				inline-size: 100%;
-				block-size: var(--border-thickness-separator);
-				border-inline-start: unset;
-				border-block-start: var(--border-thickness-separator) solid
-					var(--color-border);
-			}
-		}
+	/* Keep lines at the measure when the sidebar follows the text: .sidebar
+	   lets the text column grow to the full row then. Beside the sidebar this
+	   changes nothing, since the frame already leaves exactly this width.
+	   The 2 × --edge is the padding the column's components add themselves;
+	   drop it once M3 restyles them. */
+	> :first-child {
+		max-inline-size: calc(var(--measure-text) + 2 * var(--edge));
 	}
 }

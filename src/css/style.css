@@ -29,6 +29,7 @@
 @import url(/src/css/blocks/masthead.css) layer(blocks);
 @import url(/src/css/blocks/site-nav.css) layer(blocks);
 @import url(/src/css/blocks/site-search.css) layer(blocks);
+@import url(/src/css/blocks/site-sidebar.css) layer(blocks);
 @import url(/src/css/blocks/feed-header.css) layer(blocks);
 @import url(/src/css/blocks/entry-item.css) layer(blocks);
 @import url(/src/css/blocks/entry-content.css) layer(blocks);
@@ -43,7 +44,6 @@
 @import url(/src/css/blocks/currently-reading.css) layer(blocks);
 @import url(/src/css/blocks/astro-code.css) layer(blocks);
 @import url(/src/css/blocks/search.css) layer(blocks);
-@import url(/src/css/blocks/socials.css) layer(blocks);
 @import url(/src/css/utilities/region.css) layer(utilities);
 @import url(/src/css/utilities/visually-hidden.css) layer(utilities);
 /*@import url(/src/css/utilities/text-fit.css) layer(utilities);*/
@@ -59,4 +59,3 @@
 @import url(/src/css/exceptions/tag-page.css) layer(exceptions);
 @import url(/src/css/exceptions/archive-page.css) layer(exceptions);
 @import url(/src/css/exceptions/search-with-results.css) layer(exceptions);
-@import url(/src/css/exceptions/about-site.css) layer(exceptions);

@@ -1,0 +1,59 @@
+/* Sections stack in a single column beside the text, and form a grid of
+   columns when the sidebar follows the text, under a marigold rule. */
+.site-sidebar {
+	container-type: inline-size;
+	padding: var(--space-s) var(--edge) var(--space-xl);
+	font-size: var(--text-meta);
+
+	h2 {
+		margin-block-end: var(--space-2xs);
+		font-size: var(--text-fine);
+		font-weight: var(--font-heavy);
+		letter-spacing: var(--tracking-widest);
+		text-transform: uppercase;
+	}
+
+	ul {
+		--cluster-gap: var(--space-3xs) var(--space-s);
+	}
+
+	p + p,
+	ul + p {
+		margin-block-start: var(--space-3xs);
+	}
+}
+
+.site-sidebar-sections {
+	--grid-placement: auto-fit;
+	--grid-min-item-size: min(14rem, 100%);
+	--grid-row-gap: var(--space-l);
+	--grid-column-gap: var(--space-xl);
+
+	/* Wider than half the window means it follows the text. */
+	@container (width > 50vi) {
+		padding-block-start: var(--space-m);
+		border-block-start: var(--border-thickness-xl) solid var(--color-marigold);
+	}
+}
+
+.site-sidebar-count {
+	font-family: var(--font-mono);
+	font-size: var(--text-fine);
+	color: var(--color-soft);
+}
+
+.site-sidebar-more {
+	font-size: var(--text-fine);
+}
+
+.site-sidebar-me {
+	--cluster-gap: var(--space-xs);
+	--cluster-wrap: nowrap;
+	--cluster-vertical-alignment: flex-start;
+
+	img {
+		inline-size: 3.5rem;
+		block-size: 3.5rem;
+		border-radius: 50%;
+	}
+}

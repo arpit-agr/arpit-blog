@@ -5,7 +5,6 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
 import PaginatedEntries from '@components/PaginatedEntries.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
-import CurrentlyReading from '@components/CurrentlyReading.astro';
 
 import { loadAllEntries } from '@utils/loadAllEntries';
 import { SITE_DESCRIPTION, SITE_TITLE } from '@consts';
@@ -31,7 +30,7 @@ const pageTitle =
 	ogType="website"
 >
 	<SiteMasthead />
-	<div class="page">
+	<div class="page wrapper">
 		<div>
 			<main id="main">
 				<h1 class="visually-hidden">
@@ -42,8 +41,6 @@ const pageTitle =
 				<PaginatedEntries page={page} entries={entries} />
 			</main>
 		</div>
-		<SiteSidebar>
-			<CurrentlyReading />
-		</SiteSidebar>
+		<SiteSidebar />
 	</div>
 </BaseLayout>

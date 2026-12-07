@@ -2,6 +2,8 @@
    repel on one row when they fit. Layout comes from .flow and .repel; this
    adds the spacing and the marigold rule, which runs edge to edge. */
 .masthead {
+	--wrapper-max-width: var(--frame-max-width);
+	--gutter: var(--edge);
 	padding-block: var(--space-m) var(--space-s);
 	border-block-end: var(--border-thickness-xl) solid var(--color-marigold);
 	/* Carry the rule past the body's max width to both edges of the window. */

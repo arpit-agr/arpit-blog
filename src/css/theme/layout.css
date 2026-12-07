@@ -5,14 +5,14 @@
 	--measure-text: 56ch;
 	--measure-sidebar: 15rem;
 	--gap-columns: 5rem;
-	--edge: clamp(1rem, 4vw, 2.5rem);
+	/* Space between the window and the content's left edge. */
+	--edge: var(--space-l);
+	/* The masthead and the columns share this width, so their edges line up. */
 	--frame-max-width: calc(
 		var(--measure-text) + var(--measure-sidebar) + var(--gap-columns) + 2 *
 			var(--edge)
 	);
 }
 
-/* Below this the sidebar follows the content. */
-@custom-media --sidebar-beside (width >= 56rem);
 /* Sources rows stack their breakdown below this. */
 @custom-media --narrow (width < 36rem);
