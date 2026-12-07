@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
@@ -10,6 +11,7 @@ import { getSources } from '@utils/loadSources';
 import { entryName } from '@utils/entryName';
 import { formatDay, toISO } from '@utils/date';
 import { breakdown, RELATIONSHIPS, type Relationship } from '@utils/sources';
+import { booksBy } from '@utils/shelf';
 
 // One person's or publication's entries, grouped by relationship: the
 // links in full, the mentions and citations as a compact list.
@@ -23,6 +25,19 @@ export const getStaticPaths = (async () => {
 
 const { source } = Astro.props;
 const isPerson = source.type === 'person';
+
+// Books by this person in the library, linked to the page that shows them.
+const shelf = isPerson
+	? booksBy(
+			source.name,
+			(await getCollection('books')).map((book) => book.data),
+		)
+	: [];
+const SHELF_STATUS = {
+	reading: ['reading now', '/library/'],
+	read: ['read', '/library/'],
+	unread: ['not yet read', '/antilibrary/'],
+} as const;
 
 const KINDS = { notes: 'Note', links: 'Link', articles: 'Article' };
 
@@ -80,6 +95,22 @@ const groups = RELATIONSHIPS.filter((r) => source.counts[r] > 0).map((r) => ({
 						source.type === 'publication' && (
 							<p>
 								<a href={`https://${source.host}/`}>{source.host}</a>
+							</p>
+						)
+					}
+					{
+						shelf.length > 0 && (
+							<p class="source-shelf">
+								On my shelf:{' '}
+								{shelf.map((book, i) => (
+									<>
+										<cite>{book.title}</cite> (
+										<a href={SHELF_STATUS[book.status][1]}>
+											{SHELF_STATUS[book.status][0]}
+										</a>
+										){i < shelf.length - 1 ? ', ' : ''}
+									</>
+								))}
 							</p>
 						)
 					}
