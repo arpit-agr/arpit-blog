@@ -1,0 +1,236 @@
+{
+	"_comment": "Simulated frontmatter edits. In production these would be one-time edits to the posts themselves: an optional by field (47 links), cleaned titles (56 links) and 3 via labels normalised to the person's name. Nothing here is read at publish time; the prototype applies it as if the frontmatter already said so.",
+	"edits": {
+		"links/aria-is-a-polyfill.md": {
+			"by": "Sara Soueidan",
+			"title": "What a Year of Learning and Teaching Accessibility Taught Me"
+		},
+		"links/understand-the-critical-path.md": {
+			"title": "Understand the critical path"
+		},
+		"links/animations-and-flashing-content.md": {
+			"title": "Foundations: animations and flashing content"
+		},
+		"links/don-t-inherit-the-box-model.md": {
+			"title": "Don't Inherit the Box Model"
+		},
+		"links/document-currentScript.md": {
+			"by": "Lean Rada"
+		},
+		"links/miss-publishers-when-they-are-gone.md": {
+			"by": "Andy Bell",
+			"title": "You’ll miss publishers when they’re gone"
+		},
+		"links/modern-web-guidance-starting-point.md": {
+			"by": "Brecht De Ruyte",
+			"title": "Modern Web Guidance as a starting point for my own token skills: getting agents to write better CSS"
+		},
+		"links/make-it-work-vs-make-it-good.md": {
+			"by": "Jim Nielsen",
+			"title": "Make It Work vs. Make It Good"
+		},
+		"links/emoji-as-favicon.md": {
+			"title": "How To Use an Emoji as a Favicon Easily"
+		},
+		"links/accidental-anonymity.md": {
+			"by": "Tom MacWright",
+			"title": "Accidental anonymity",
+			"via.label": "Jim Nielsen"
+		},
+		"links/don-t-be-a-meat-proxy.md": {
+			"by": "Niklas Gruhn"
+		},
+		"links/should-you-use-ai-for-a-task.md": {
+			"by": "Bruce Schneier",
+			"title": "Should You Use AI for a Task? Here’s a Simple Way to Decide"
+		},
+		"links/vendoring.md": {
+			"title": "Vendoring",
+			"via.label": "Jim Nielsen"
+		},
+		"links/our-css-isn-t-opinionated-enough.md": {
+			"by": "Craig Abbott",
+			"title": "Our CSS isn't opinionated enough"
+		},
+		"links/asking-for-human-attention-demonstrate-human-effort.md": {
+			"by": "Tom Bedor",
+			"title": "If You are Asking for Human Attention, Demonstrate Human Effort"
+		},
+		"links/small-html-pages.md": {
+			"by": "Jim Nielsen",
+			"title": "Reminder: You Can Stitch Together Lots of Little HTML Pages With Navigations For Interactions"
+		},
+		"links/nobody-gets-promoted-for-simplicity.md": {
+			"title": "Nobody Gets Promoted for Simplicity"
+		},
+		"links/ai-maintenance-costs.md": {
+			"by": "James Shore",
+			"title": "You Need AI That Reduces Maintenance Costs"
+		},
+		"links/accessibility-carrots-and-sticks.md": {
+			"by": "Sheri Byrne-Haber",
+			"title": "Getting Developers to Care about Accessibility: Carrots and Sticks"
+		},
+		"links/do-i-belong-in-tech-anymore.md": {
+			"by": "Ky Decker",
+			"title": "Do I belong in tech anymore?",
+			"via.label": "Jim Nielsen"
+		},
+		"links/css-containment.md": {
+			"by": "Harry Roberts",
+			"title": "What Is CSS Containment and How Can I Use It?"
+		},
+		"links/writing-code-is-cheap-now.md": {
+			"by": "Simon Willison",
+			"title": "Writing code is cheap now"
+		},
+		"links/magic.md": {
+			"by": "Jeremy Keith",
+			"title": "Magic"
+		},
+		"links/what-is-agentic-engineering.md": {
+			"by": "Simon Willison",
+			"title": "What is agentic engineering?"
+		},
+		"links/you-might-debate-it-if-you-could-see-it.md": {
+			"by": "Jim Nielsen",
+			"title": "You Might Debate It — If You Could See It"
+		},
+		"links/text-underline-position.md": {
+			"by": "Stuart Robson",
+			"title": "Underlining Links With CSS"
+		},
+		"links/future-of-software-chris-lattner.md": {
+			"title": "The Claude C Compiler: What It Reveals About the Future of Software"
+		},
+		"links/frontend-architecture-longevity-framework-churn.md": {
+			"by": "Zach Leatherman"
+		},
+		"links/saying-no.md": {
+			"by": "Jim Nielsen",
+			"title": "Saying “No” In an Age of Abundance"
+		},
+		"links/easy-vs-simple.md": {
+			"by": "Jim Nielsen",
+			"title": "Easy Measures Doing, Simple Measures Understanding"
+		},
+		"links/reckoning-frontends-lost-decade-alex-russell.md": {
+			"by": "Alex Russell",
+			"title": "Reckoning: Frontend's Lost Decade"
+		},
+		"links/how-to-choose-your-baseline-target.md": {
+			"title": "How to choose your Baseline target"
+		},
+		"links/jason-pamental-the-life-of-p.md": {
+			"by": "Jason Pamental",
+			"title": "The Life of p"
+		},
+		"links/software-design-can-learn-from-games.md": {
+			"by": "Andy Allen",
+			"title": "Config 2024: Serious play (Andy Allen, Software Designer, !Boring)"
+		},
+		"links/developer-job-jason-lengstorf.md": {
+			"by": "Jason Lengstorf",
+			"title": "do THIS to get a developer job in 2024"
+		},
+		"links/the-fuck-off-contact-page.md": {
+			"by": "Nic Chan",
+			"title": "The f*** off contact page"
+		},
+		"links/conditional-jsx-in-astro.md": {
+			"by": "Roman Komarov",
+			"title": "Conditional JSX in Astro"
+		},
+		"links/html-and-typescript.md": {
+			"by": "Mandy Michael"
+		},
+		"links/using-responsive-images-in-html.md": {
+			"title": "Using responsive images in HTML"
+		},
+		"links/difference-between-ts-ignore-and-ts-expect-error.md": {
+			"by": "Stefan Judis",
+			"title": "The difference between @ts-ignore and @ts-expect-error"
+		},
+		"links/why-linking-matters.md": {
+			"title": "Every site needs a Links Page / Why linking matters"
+		},
+		"links/ai-art-the-oatmeal.md": {
+			"title": "A cartoonist's review of AI art"
+		},
+		"links/view-transitions-handling-aspect-ratio-changes.md": {
+			"by": "Jake Archibald"
+		},
+		"links/html-meta-tag-automatically-refresh-page.md": {
+			"by": "Nic Chan",
+			"title": "How I used 11ty to power a world-class museum's digital infrastructure with Nic Chan"
+		},
+		"links/astro-rss-mdx.md": {
+			"by": "Donnie D’Amato"
+		},
+		"links/alt-decision-tree.md": {
+			"title": "An alt Decision Tree"
+		},
+		"links/piccalilli-card-accessibility-hover-effects.md": {
+			"title": "While you’re fixing the fun stuff, fix the important stuff too"
+		},
+		"links/jeremy-keith-mindset.md": {
+			"by": "Jeremy Keith",
+			"title": "Mind set"
+		},
+		"links/how-the-web-works.md": {
+			"title": "Browsing the web"
+		},
+		"links/missed-connections-jim-nielsens-blog.md": {
+			"by": "Jim Nielsen",
+			"title": "Missed Connections"
+		},
+		"links/idea-to-power-your-personal-brand-content-game.md": {
+			"by": "Karthik Srinivasan",
+			"title": "An idea to power your personal brand’s content game"
+		},
+		"links/underrated-tip-for-personal-branding.md": {
+			"by": "Karthik Srinivasan",
+			"title": "An underrated tip for personal branding"
+		},
+		"links/just-build-websites.md": {
+			"by": "Jim Nielsen",
+			"title": "Just Build Websites"
+		},
+		"links/personal-branding-is-like-your-credit-score.md": {
+			"by": "Karthik Srinivasan"
+		},
+		"links/crowdstruck-windows-outage-computerphile.md": {
+			"title": "Crowdstruck (Windows Outage)"
+		},
+		"links/testing-html-with-modern-css.md": {
+			"by": "Heydon Pickering"
+		},
+		"links/styling-tables-the-modern-css-way.md": {
+			"by": "Michelle Barker",
+			"title": "Styling Tables the Modern CSS Way"
+		},
+		"links/blinded-by-the-light-dom.md": {
+			"by": "Eric Meyer",
+			"title": "Blinded By the Light DOM"
+		},
+		"links/html-web-components.md": {
+			"by": "Jeremy Keith",
+			"title": "HTML web components"
+		},
+		"links/dave-rupert-test-in-forced-colors-mode.md": {
+			"by": "Dave Rupert",
+			"title": "You Want border-color: transparent, Not border: none"
+		},
+		"links/two-values-of-display.md": {
+			"title": "Digging Into The Display Property: The Two Values Of Display"
+		},
+		"links/embrace-the-platform.md": {
+			"by": "Bramus",
+			"title": "Embrace the Platform"
+		},
+		"links/the-case-for-design-engineers-pt-ii.md": {
+			"by": "Jim Nielsen",
+			"title": "The Case For Design Engineers, Pt. II"
+		}
+	}
+}

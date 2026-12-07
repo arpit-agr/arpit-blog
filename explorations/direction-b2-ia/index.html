@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B2: information architecture decisions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a critical evaluation of the second iteration: each claim sits next to the evidence that could have broken it
+   IDEA   the prototype is the argument; this page is the measurement around it
+   COLOUR paper and ink, marigold rules; verdict colours always carry a word
+   LAYOUT 70ch column; screenshot triptychs at full width */
+:root{color-scheme:light dark;--bg:light-dark(#fefbf9,#1d1c1c);--ink:light-dark(#2c4b85,#f3efea);--soft:light-dark(#566a90,#bdb6af);--rule:color-mix(in oklab,var(--ink) 13%,var(--bg));--panel:color-mix(in oklab,var(--ink) 4%,var(--bg));--marigold:#ffb800;--mono:ui-monospace,Menlo,Consolas,monospace;--ok:light-dark(#3d6b1f,#9fd17a);--mid:light-dark(#8a5a00,#ffcf5a);--no:light-dark(#b44a3a,#f09a8a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+a{color:inherit;text-decoration-thickness:.25rex;text-underline-offset:.25rex;text-decoration-color:light-dark(#a87500,#ffb800)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.15;text-wrap:balance;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.4vw,44px);margin:.2em 0 .4em}
+h2{font-size:clamp(23px,3vw,29px);margin:3.5rem 0 .8rem;padding-top:1.4rem;border-top:3px solid var(--marigold)}
+h3{font-size:19px;margin:2rem 0 .5rem}
+p,li{max-width:70ch}
+.col{max-width:84rem;margin:0 auto;padding:clamp(24px,4vw,48px) max(16px,4vw) 4rem}
+.toc{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule);overflow-x:auto}
+.toc ul{display:flex;gap:1.3rem;margin:0 auto;padding:12px max(16px,4vw);list-style:none;max-width:84rem;font-size:15px;font-weight:500;white-space:nowrap}
+.toc li{flex:none}.toc a{text-decoration-color:transparent}.toc a:hover{text-decoration-color:currentColor}
+.crumb,.small{font-size:14px;color:var(--soft)}
+.lede{font-size:20px;line-height:1.5;max-width:66ch}
+.verdict{background:var(--panel);border-inline-start:6px solid var(--marigold);padding:1.1rem 1.3rem;border-radius:0 6px 6px 0;max-width:76ch}
+.verdict p{margin:0 0 .6rem}.verdict p:last-child{margin:0}.verdict ul{margin:.3rem 0 .7rem;padding-inline-start:1.2rem}
+.go{display:flex;flex-wrap:wrap;gap:.5rem .8rem;margin:1.2rem 0;padding:0;list-style:none}
+.go a{display:inline-block;border:1.5px solid var(--rule);border-radius:6px;padding:.45rem .8rem;font-size:15px;font-weight:500;text-decoration:none}
+.go a:hover{border-color:var(--ink)}
+.ev{background:var(--panel);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0;font-size:15px;max-width:76ch}
+.ev p{margin:0 0 .45rem}.ev p:last-child{margin:0}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0 .4rem}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0 .4rem}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,200px));gap:1.2rem;margin:1rem 0}
+figure{margin:0}
+figcaption{font-size:14px;font-weight:600;margin-bottom:.35rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+figcaption a{font-weight:400}
+.shot{display:block;max-height:560px;overflow:auto;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.phones .shot{max-height:none}
+.scroll{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:start;font-size:14px;color:var(--soft);padding-bottom:.4rem}
+th,td{text-align:start;vertical-align:top;padding:.6rem .9rem .6rem 0;border-bottom:1px solid var(--rule)}
+thead th{font-size:13px;color:var(--soft);font-weight:500}
+tbody th{font-weight:600;min-width:9rem}
+.ok,.mid,.no{font-weight:700}.ok{color:var(--ok)}.mid{color:var(--mid)}.no{color:var(--no)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem 2.5rem}
+.two ul,.plain{padding-inline-start:1.1rem;margin:.4rem 0}.two li,.plain li{margin:.4rem 0}
+.card{border:1px solid var(--rule);border-radius:8px;padding:1rem 1.2rem}.card h3{margin-top:0}
+.card.keep{border:2px solid var(--ok)}.card.test{border:2px solid var(--mid)}.card.drop{border:2px solid var(--no)}
+pre{background:var(--panel);border-radius:6px;padding:.9rem 1rem;overflow-x:auto;font:14px/1.5 var(--mono);max-width:76ch}
+@media (max-width:52rem){.tri,.duo{grid-template-columns:1fr}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (forced-colors:active){.card.keep,.card.test,.card.drop{border-color:CanvasText}}
+.y{font-weight:700}.n{color:var(--soft)}td.res{font-size:14px}.lost{color:var(--no);font-weight:600}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Sections"><ul><li><a href="#summary">Summary</a></li><li><a href="#sources">Sources</a></li><li><a href="#tags">People tags</a></li><li><a href="#sidebar">Sidebar</a></li><li><a href="#search">Search</a></li><li><a href="#changes">Recommended changes</a></li></ul></nav>
+<main class="col">
+<p class="crumb">Exploration · not production · <code>src/</code> untouched · nothing committed</p>
+<h1>Direction B2: information architecture decisions</h1>
+<p class="lede">No visual changes. The B2 prototype at <a href="../direction-b2/out/index.html"><code>direction-b2/</code></a> is untouched for your review. This variant, <a href="out/index.html"><code>direction-b2-ia/</code></a>, uses the same CSS to test a lighter Sources model, a new sidebar and working search.</p>
+<ul class="go">
+<li><a href="out/index.html">IA prototype home</a></li>
+<li><a href="out/tag-jim-nielsen.html">Jim Nielsen</a></li>
+<li><a href="out/tag-dave-rupert.html">Dave Rupert</a></li>
+<li><a href="out/site-developer-mozilla-org.html">developer.mozilla.org</a></li>
+<li><a href="out/topics.html">Topics and people</a></li>
+<li><a href="out/search.html?q=cascade">Search: cascade</a></li>
+</ul>
+<p class="small">Search needs a local server: from <code>explorations/</code> run <code>python3 -m http.server</code> and open <code>/direction-b2-ia/out/</code>. Opened as files, everything except search works.</p>
+
+<h2 id="summary">Summary</h2>
+<div class="verdict">
+<p><strong>Sources:</strong> add one optional field, <code>by:</code>, and nothing else.</p>
+<ul>
+<li>Keep <code>via</code> as it is.</li>
+<li>Identify publications by their domain.</li>
+<li>Generate a page only when a person or site recurs.</li>
+<li>B2's <code>people.json</code> and <code>publications.json</code> (about 72 hand-kept lines) are dropped.</li>
+</ul>
+<p><strong>People tags:</strong> keep all seven. Each becomes that person's page at the same URL, grouped by relationship: their writing, things they sent me to, and posts about them.</p>
+<ul>
+<li>Compared with the live tag pages, nothing is lost.</li>
+<li>Compared with the B2 prototype, two notes drop off because they only mention the person in prose.</li>
+</ul>
+<p><strong>Sidebar:</strong> Topics, Collections, About, Elsewhere, Subscribe, with no link repeated elsewhere. Currently reading moves to <code>/library/</code>.</p>
+<p><strong>Search:</strong> the live Pagefind setup is reused almost unchanged. It's tested here against the real content and has a no-JS fallback.</p>
+</div>
+
+<h2 id="sources">1. Sources</h2>
+<p>The three needs are different, and each has a different answer.</p>
+<div class="scroll"><table>
+<thead><tr><th>Need</th><th>What the frontmatter already has</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><th scope="row">Attribution to authors</th><td>Nothing structured. Of 67 links, the author is in the title on 21 and in the first line of the body on 17. On 9 it can only be guessed from a personal domain. 20 name no one at all.</td><td><strong>Add an optional <code>by:</code></strong> (a name or a list of names). A one-time edit fills it on 47 links; after that, write it when you know it.</td></tr>
+<tr><th scope="row">Credit for who sent me there</th><td><code>via: {url, label}</code> on the links where it applies. It is reliable.</td><td><strong>Keep <code>via</code> unchanged.</strong> Normalise the 3 Jim Nielsen labels once.</td></tr>
+<tr><th scope="row">Publications and organisations</th><td>The <code>link</code> URL. Its domain identifies the publication without ambiguity.</td><td><strong>Use the domain; no data file.</strong> The bracket after a link title shows the domain (<em>where</em>), and the entry footer shows by and via (<em>who</em>). Pretty names such as “Piccalilli” would need a hand-kept list, and the domain is good enough.</td></tr>
+<tr><th scope="row">Discovering recurring sources</th><td>Derivable from the three above.</td><td><strong>Generate pages only when something recurs.</strong>
+<ul>
+<li>A person gets a page if they're tagged or appear on 2 or more entries: 9 people.</li>
+<li>A site gets a page if it has 2 or more links and isn't a platform or someone's personal site: 3 sites (piccalil.li, web.dev, developer.mozilla.org).</li>
+<li>Everyone else is credited inline and linked to their URL.</li>
+</ul></td></tr>
+</tbody></table></div>
+<div class="ev">
+<p><strong>Why <code>by:</code> is necessary.</strong> Without it, authorship has to be scraped from titles or prose, which is what B2 did with a 48-name list, or guessed from domains, which is wrong for publications. Dave Rupert's Frontend Masters article and Simon Willison's guide posts are two examples. One field you already know when you write a link is less maintenance than either.</p>
+<p><strong>What the lighter model gives up.</strong> Prose mentions aren't indexed. Manuel Matuzović is mentioned in 5 posts and Temani Afif in 3; Adam Argyle, Miriam Suzanne, Kevin Powell and Jen Simmons in 2 each. If you want any of them findable, tag those posts. That's your choice per person, not a data file.</p>
+<p><strong>One rule stays in code:</strong> a short list of platforms (YouTube, GitHub, Medium, Mastodon and so on) that never get a site page. The list only changes if you start linking to a new platform.</p>
+</div>
+<p>The simulated one-time edits are listed in <a href="data/frontmatter-edits.json"><code>data/frontmatter-edits.json</code></a>: <code>by</code> on 47 links, cleaned titles on 55, and the 3 via labels. In production these become edits to the posts themselves. The titles are cleaned only by removing the site name; none of your writing is changed.</p>
+
+<h2 id="tags">2. Reconciling the seven people tags</h2>
+<p>The seven tags are used 24 times. None of them is retired. Each person's page is served at the existing tag URL (<code>/tags/jim-nielsen/</code> stays). The tag adds one relationship that <code>by</code> and <code>via</code> can't express: <em>this post is about them</em>.</p>
+<p><strong>Tag and source are not interchangeable.</strong></p>
+<ul>
+<li><code>jim-nielsen</code> means “Jim wrote this”.</li>
+<li><code>dave-rupert</code> mostly means “this responds to Dave” (3 of 4 posts).</li>
+<li><code>piccalilli</code> is a publication and a course.</li>
+</ul>
+<p>Keeping the tags is what preserves those meanings.</p>
+<p class="small">✓ = present. “Other mention” = named or linked in the body only. Tag counts match the live site.</p>
+
+<h3>Jim Nielsen: tag 8 → page 11</h3>
+<div class="scroll"><table><caption>Page: tag-jim-nielsen.html. 8 by him, 3 via him.</caption><thead><tr><th>Post</th><th>Tag</th><th>via</th><th>by</th><th>Other mention</th><th>On the new page</th></tr></thead><tbody><tr><th scope="row"><a href="out/links-make-it-work-vs-make-it-good.html">Make It Work vs. Make It Good</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-small-html-pages.html">Reminder: You Can Stitch Together Lots of Little HTML Pages…</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-you-might-debate-it-if-you-could-see-it.html">You Might Debate It — If You Could See It</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-saying-no.html">Saying “No” In an Age of Abundance</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-easy-vs-simple.html">Easy Measures Doing, Simple Measures Understanding</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-missed-connections-jim-nielsens-blog.html">Missed Connections</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-just-build-websites.html">Just Build Websites</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-the-case-for-design-engineers-pt-ii.html">The Case For Design Engineers, Pt. II</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-accidental-anonymity.html">Accidental anonymity</a></th><td class="n">–</td><td class="y">✓</td><td class="n">–</td><td>–</td><td class="res ">Things they sent me to</td></tr><tr><th scope="row"><a href="out/links-vendoring.html">Vendoring</a></th><td class="n">–</td><td class="y">✓</td><td class="n">–</td><td>–</td><td class="res ">Things they sent me to</td></tr><tr><th scope="row"><a href="out/links-do-i-belong-in-tech-anymore.html">Do I belong in tech anymore?</a></th><td class="n">–</td><td class="y">✓</td><td class="n">–</td><td>–</td><td class="res ">Things they sent me to</td></tr></tbody></table></div>
+<p><strong>Why 8 becomes 11:</strong> the tag only marks posts Jim wrote. Three links he sent you to (<em>Accidental anonymity</em>, <em>Vendoring</em>, <em>Do I belong in tech anymore?</em>) carry his name in <code>via</code> but were never tagged. The page shows them under their own heading, so the 8 tagged posts still read as his writing. Nothing is lost.</p>
+
+<h3>Simon Willison: tag 3 → page 8</h3>
+<div class="scroll"><table><caption>Page: tag-simon-willison.html. 2 by him, 6 via him.</caption><thead><tr><th>Post</th><th>Tag</th><th>via</th><th>by</th><th>Other mention</th><th>On the new page</th></tr></thead><tbody><tr><th scope="row"><a href="out/links-writing-code-is-cheap-now.html">Writing code is cheap now</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-what-is-agentic-engineering.html">What is agentic engineering?</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-don-t-be-a-meat-proxy.html">Don't be a meat proxy</a></th><td class="y">✓</td><td class="y">✓</td><td class="n">–</td><td>named in text</td><td class="res ">Sent me to</td></tr><tr><th scope="row"><a href="out/links-document-currentScript.html">Inline rendering with document.currentScript</a></th><td class="n">–</td><td class="y">✓</td><td class="n">–</td><td>–</td><td class="res ">Sent me to</td></tr><tr><th scope="row"><a href="out/links-should-you-use-ai-for-a-task.html">Should You Use AI for a Task?</a></th><td class="n">–</td><td class="y">✓</td><td class="n">–</td><td>–</td><td class="res ">Sent me to</td></tr><tr><th scope="row"><a href="out/links-ai-maintenance-costs.html">You Need AI That Reduces Maintenance Costs</a></th><td class="n">–</td><td class="y">✓</td><td class="n">–</td><td>–</td><td class="res ">Sent me to</td></tr><tr><th scope="row"><a href="out/links-future-of-software-chris-lattner.html">The Claude C Compiler: What It Reveals…</a></th><td class="n">–</td><td class="y">✓</td><td class="n">–</td><td>–</td><td class="res ">Sent me to</td></tr><tr><th scope="row"><a href="out/links-pedagogy-recommendations.html">Pedagogy Recommendations</a></th><td class="n">–</td><td class="y">✓</td><td class="n">–</td><td>–</td><td class="res ">Sent me to</td></tr></tbody></table></div>
+<p>You tagged one of six vias. The page gains five without any tagging. Nothing is lost.</p>
+
+<h3>Jeremy Keith: tag 2 → page 6</h3>
+<div class="scroll"><table><caption>Page: tag-jeremy-keith.html. 3 by him, 3 via him.</caption><thead><tr><th>Post</th><th>Tag</th><th>via</th><th>by</th><th>Other mention</th><th>On the new page</th></tr></thead><tbody><tr><th scope="row"><a href="out/links-jeremy-keith-mindset.html">Mind set</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-html-web-components.html">HTML web components</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-magic.html">Magic</a></th><td class="n">–</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-nobody-gets-promoted-for-simplicity.html">Nobody Gets Promoted for Simplicity</a></th><td class="n">–</td><td class="y">✓</td><td class="n">–</td><td>–</td><td class="res ">Sent me to</td></tr><tr><th scope="row"><a href="out/links-disable-pointer-events-on-link-images.html">Web development tip: disable pointer events on link images</a></th><td class="n">–</td><td class="y">✓</td><td class="n">–</td><td>–</td><td class="res ">Sent me to</td></tr><tr><th scope="row"><a href="out/links-html-and-typescript.html">HTML and Typescript.</a></th><td class="n">–</td><td class="y">✓</td><td class="n">–</td><td>–</td><td class="res ">Sent me to</td></tr><tr><th scope="row"><a href="out/notes-web-day-out-2026.html">Note: Web Day Out 2026</a></th><td class="n">–</td><td class="n">–</td><td class="n">–</td><td>named and linked (adactio.com)</td><td class="res lost">Not listed</td></tr></tbody></table></div>
+<p><em>Magic</em> is his but untagged; <code>by</code> catches it. The <em>Web Day Out</em> note mentions and links him but has no tag, so the light model doesn't list it. B2 did, through its names list. <strong>Fix if wanted:</strong> add the tag to that note.</p>
+
+<h3>Dave Rupert: tag 4 → page 4</h3>
+<div class="scroll"><table><caption>Page: tag-dave-rupert.html. 1 by him, 3 about him.</caption><thead><tr><th>Post</th><th>Tag</th><th>via</th><th>by</th><th>Other mention</th><th>On the new page</th></tr></thead><tbody><tr><th scope="row"><a href="out/links-dave-rupert-test-in-forced-colors-mode.html">You Want border-color: transparent, Not border: none</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-don-t-be-a-meat-proxy.html">Don't be a meat proxy</a></th><td class="y">✓</td><td class="n">–</td><td class="n">–</td><td>named and linked</td><td class="res ">About them</td></tr><tr><th scope="row"><a href="out/notes-inverted-themes-with-light-dark.html">Note: Inverted themes with light-dark()</a></th><td class="y">✓</td><td class="n">–</td><td class="n">–</td><td>named and linked</td><td class="res ">About them</td></tr><tr><th scope="row"><a href="out/articles-transparent-borders.html">Article: Transparent borders</a></th><td class="y">✓</td><td class="n">–</td><td class="n">–</td><td>named in text</td><td class="res ">About them</td></tr><tr><th scope="row"><a href="out/notes-whiskey-web-and-whatnot-ai-anxiety.html">Note: Whiskey Web and Whatnot</a></th><td class="n">–</td><td class="n">–</td><td class="n">–</td><td>named in text</td><td class="res lost">Not listed</td></tr></tbody></table></div>
+<p>This is the case that shows tags matter: three of the four posts are <em>about</em> Dave, and only the tag records that. The <em>Whiskey Web and Whatnot</em> note names him but isn't tagged, so it drops off. <strong>Fix if wanted:</strong> tag it.</p>
+<p>Corrected in this round: the page used to say “Their site: frontendmasters.com”. A person's site is now claimed only from a domain with 2 or more links, all by that person. That holds for Jim, Simon, Jeremy and Karthik Srinivasan.</p>
+
+<h3>Heydon Pickering: tag 2 → page 2</h3>
+<div class="scroll"><table><caption>Page: tag-heydon-pickering.html. 1 by him, 1 about him.</caption><thead><tr><th>Post</th><th>Tag</th><th>via</th><th>by</th><th>Other mention</th><th>On the new page</th></tr></thead><tbody><tr><th scope="row"><a href="out/links-testing-html-with-modern-css.html">Testing HTML With Modern CSS</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/notes-heydon-html-article-element.html">Note: Heydon's post on the article element</a></th><td class="y">✓</td><td class="n">–</td><td class="n">–</td><td>named and linked</td><td class="res ">About them</td></tr></tbody></table></div>
+
+<h3>Nic Chan: tag 2 → page 2</h3>
+<div class="scroll"><table><caption>Page: tag-nic-chan.html. 2 by them.</caption><thead><tr><th>Post</th><th>Tag</th><th>via</th><th>by</th><th>Other mention</th><th>On the new page</th></tr></thead><tbody><tr><th scope="row"><a href="out/links-the-fuck-off-contact-page.html">The f*** off contact page</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr><tr><th scope="row"><a href="out/links-html-meta-tag-automatically-refresh-page.html">How I used 11ty to power a world-class museum's…</a></th><td class="y">✓</td><td class="n">–</td><td class="y">✓</td><td>–</td><td class="res ">Their writing</td></tr></tbody></table></div>
+
+<h3>piccalilli: tag 3 → topic page 3, plus site page piccalil.li</h3>
+<div class="scroll"><table><caption>Pages: tag-piccalilli.html (topic) and site-piccalil-li.html (3 links, cited in 1).</caption><thead><tr><th>Post</th><th>Tag</th><th>via</th><th>by</th><th>Other mention</th><th>On the new page</th></tr></thead><tbody><tr><th scope="row"><a href="out/notes-mindful-design-course.html">Note: Mindful Design course</a></th><td class="y">✓</td><td class="n">–</td><td class="n">–</td><td>links to piccalil.li</td><td class="res ">Topic page; “Cited in” on the site page</td></tr><tr><th scope="row"><a href="out/links-piccalilli-card-accessibility-hover-effects.html">While you’re fixing the fun stuff, fix the important stuff too</a></th><td class="y">✓</td><td class="n">–</td><td class="n">–</td><td>–</td><td class="res ">Topic page and site page</td></tr><tr><th scope="row"><a href="out/links-styling-tables-the-modern-css-way.html">Styling Tables the Modern CSS Way</a></th><td class="y">✓</td><td class="n">–</td><td class="n">–</td><td>–</td><td class="res ">Topic page and site page</td></tr><tr><th scope="row"><a href="out/links-redesigning-piccalilli-the-first-part-of-the-design-process.html">Redesigning Piccalilli: the first part…</a></th><td class="n">–</td><td class="n">–</td><td class="n">–</td><td>domain only</td><td class="res ">Site page only</td></tr></tbody></table></div>
+<p>This one is a publication, not a person, so the tag stays an ordinary topic and the generated site page covers all 3 links from the domain. One link (<em>Redesigning Piccalilli</em>) isn't tagged; the site page catches it. The course note is a topic, not a link to the site, so it's best served by the tag. Keep both.</p>
+
+<h3>New pages with no tag</h3>
+<p>The 2-or-more rule also creates pages for <a href="out/tag-karthik-srinivasan.html">Karthik Srinivasan</a> (3 by), <a href="out/tag-sara-soueidan.html">Sara Soueidan</a> (1 by, 1 via) and <a href="out/tag-stefan-judis.html">Stefan Judis</a> (1 by, 1 via).</p>
+<ul>
+<li>Their URL is <code>/tags/&lt;name&gt;/</code>, so tagging them later changes nothing.</li>
+<li>If 2 feels too low, raise the threshold to 3; that leaves Karthik and the seven tagged people.</li>
+</ul>
+
+<div class="duo">
+<figure><figcaption>Jim Nielsen page <a href="out/tag-jim-nielsen.html">open</a></figcaption><div class="shot"><img src="shots/person-jim-d.jpg" alt="Jim Nielsen page: heading, facts line, then 'Their writing I linked to (8)' and 'Things they sent me to (3)'." loading="lazy"></div></figure>
+<figure><figcaption>Dave Rupert page <a href="out/tag-dave-rupert.html">open</a></figcaption><div class="shot"><img src="shots/person-dave-d.jpg" alt="Dave Rupert page: 'Their writing I linked to (1)' and 'Posts about them (3)'." loading="lazy"></div></figure>
+</div>
+
+<h2 id="sidebar">3. Sidebar</h2>
+<p>The main content is for reading and the sidebar is for exploring. The order is:</p>
+<ol class="plain">
+<li><strong>Topics:</strong> 8 selected topics, then “All topics and people”.</li>
+<li><strong>Collections.</strong></li>
+<li><strong>About:</strong> photo, name, email.</li>
+<li><strong>Elsewhere:</strong> social links.</li>
+<li><strong>Subscribe:</strong> RSS.</li>
+</ol>
+<div class="ev">
+<p><strong>No repeated links.</strong> The navigation keeps Notes, Links, Articles and search. The sidebar keeps exploration. The footer drops to Archive, Library and Antilibrary, so topics, collections and About no longer appear twice.</p>
+<p><strong>Currently reading is removed.</strong> It's a status, not a way into the archive, and it's the one section that goes stale. It belongs on <code>/library/</code>, where the books already live. If a current book is by someone with a page, such as Jeremy Keith or Manuel Matuzović, that page can link to it.</p>
+<p><strong>On post pages</strong> the sidebar is the same, and shorter than before, so on a short note it no longer towers over the content. <strong>On phones</strong> it follows the post after a marigold rule, as one more chance to explore once you've finished reading.</p>
+</div>
+<div class="phones" style="grid-template-columns:minmax(0,2fr) minmax(0,200px)">
+<figure><figcaption>Note page, desktop <a href="out/notes-rollback-css.html">open</a></figcaption><div class="shot"><img src="shots/note-d.jpg" alt="A note page at desktop width with the five-section sidebar beside it." loading="lazy"></div></figure>
+<figure><figcaption>Note page, phone</figcaption><div class="shot"><img src="shots/note-m.jpg" alt="The same note on a phone: the post first, then the sidebar sections after a marigold rule." loading="lazy"></div></figure>
+</div>
+
+<h2 id="search">4. Search</h2>
+<p><strong>How it works now (live):</strong></p>
+<ul>
+<li><code>astro-pagefind</code> indexes every element marked <code>data-pagefind-body</code> in <code>EntryPage.astro</code> at build time.</li>
+<li><code>/search/</code> loads <code>/pagefind/pagefind.js</code> through <code>src/scripts/search.js</code>, with a debounce and <code>?q=</code> kept in the URL.</li>
+<li>The sidebar box redirects to <code>/search/?q=</code>.</li>
+<li>Without JS, both forms submit to DuckDuckGo with <code>sites=arpit.blog</code>.</li>
+</ul>
+<p><strong>In this prototype</strong> the same pieces are reused:</p>
+<ul>
+<li>The same attributes on the entry article: <code>data-pagefind-body</code>, <code>meta="date:…"</code> and <code>filter="collection:…"</code>.</li>
+<li>The same Pagefind binary from <code>node_modules</code>.</li>
+<li>An adapted copy of <code>search.js</code>.</li>
+<li>The same DuckDuckGo fallback.</li>
+</ul>
+<p>The search box moves from the sidebar to the header, after the navigation, and submits to the search page.</p>
+<div class="scroll"><table>
+<thead><tr><th>Test</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Index</th><td>114 entry pages indexed; tag, topic and index pages excluded, as on the live site.</td></tr>
+<tr><th scope="row">“cascade”</th><td class="ok">4 results: the article, and notes <em>cascade</em>, <em>css-cascade-site-update</em> and <em>rollback-css</em>. A fifth post, <em>root-pseudo-class-specificity</em>, has the word only as a tag, which Pagefind doesn't index. See the changes below.</td></tr>
+<tr><th scope="row">“tabindex”</th><td class="ok">3 notes, with highlighted excerpts.</td></tr>
+<tr><th scope="row">Note titles</th><td>Fixed during testing: notes have a hidden <code>h1</code> that leaked into excerpts. It now carries <code>data-pagefind-ignore</code>, and the title is passed as metadata.</td></tr>
+<tr><th scope="row">Header box → search page</th><td>Works; <code>?q=</code> is kept, so results can be linked and the back button works.</td></tr>
+<tr><th scope="row">No JavaScript</th><td>The form submits to DuckDuckGo limited to the site, as on the live site.</td></tr>
+</tbody></table></div>
+<div class="duo">
+<figure><figcaption>Search, desktop <a href="out/search.html?q=cascade">open</a></figcaption><div class="shot"><img src="shots/search-d.jpg" alt="Search page with the query 'cascade' and four results, each with title, kind, date and a highlighted excerpt." loading="lazy"></div></figure>
+<figure><figcaption>Search, phone</figcaption><div class="shot" style="max-width:260px"><img src="shots/search-m.jpg" alt="The same search results on a phone." loading="lazy"></div></figure>
+</div>
+<p><strong>Changes needed in production</strong> (small, and all in existing files):</p>
+<ul class="plain">
+<li>In <code>EntryPage.astro</code>:
+<ul>
+<li>Add <code>data-pagefind-meta="title"</code> to the link title.</li>
+<li>Add the hidden note title as metadata, and <code>data-pagefind-ignore</code> on the entry footer.</li>
+<li>Optionally add <code>data-pagefind-filter="tag"</code> so tag-only matches are found.</li>
+</ul></li>
+<li>Move the search form from <code>SidebarSearch.astro</code> to the header. The redirect logic stays the same.</li>
+<li>Update the result template in <code>search.js</code> to show the site and the kind · date footer.</li>
+<li>Keep the <code>netlify.toml</code> cache rule for <code>/pagefind/*</code>.</li>
+<li>Search stays disabled in <code>astro dev</code>, as it is now. Test it with <code>astro build &amp;&amp; astro preview</code>.</li>
+</ul>
+
+<h2 id="changes">5. Recommended changes</h2>
+<div class="two">
+<div class="card keep"><h3>Adopt</h3><ul>
+<li>Optional <code>by:</code> in the links schema, plus the one-time migration.</li>
+<li><code>via</code> unchanged; normalise 3 labels.</li>
+<li>Domain as the publication; no people or publications data files.</li>
+<li>Person pages at the existing tag URLs; site pages only for recurring, non-platform domains.</li>
+<li>The five-section sidebar; the footer reduced to Archive · Library · Antilibrary.</li>
+<li>Currently reading moved to <code>/library/</code>.</li>
+<li>Pagefind reused with the attribute changes above; search in the header.</li>
+</ul></div>
+<div class="card test"><h3>Your call</h3><ul>
+<li>Tag the two notes that drop off (Jeremy's <em>Web Day Out</em>, Dave's <em>Whiskey Web</em>) and any prose-only people you want findable (Manuel Matuzović is the main one).</li>
+<li>The threshold for untagged people: 2 (9 pages) or 3 (8 pages).</li>
+<li>Whether to show pretty publication names; that would mean a small list. Domains are recommended for now.</li>
+</ul></div>
+<div class="card drop"><h3>Drop from B2</h3><ul>
+<li><code>people.json</code> (48 people) and <code>publications.json</code> (24 sources).</li>
+<li>The separate Sources index. Its People and Sites sections fold into “Topics and people”.</li>
+<li>Scanning prose for names.</li>
+</ul></div>
+</div>
+<p class="small">Build: <code>node explorations/direction-b2-ia/build.mjs &amp;&amp; node_modules/.bin/pagefind --site explorations/direction-b2-ia/out</code></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natural sorting of strings that contain numbers in JavaScript · Arpit's Blog (prototype)</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="240" height="25"></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Writing</a></li><li><a href="topics.html">Topics</a></li><li><a href="library.html">Library</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main"><article class="entry">
+<header class="ehead"><h1>Natural sorting of strings that contain numbers in JavaScript</h1><p class="meta"><del><time datetime="2025-04-18T05:30:00+05:30">Friday, 18 April 2025</time></del> <ins>Revised <time datetime="2026-01-06T20:18:00+05:30">Tuesday, 6 January 2026</time></ins></p></header>
+<div class="body flow"><p>In JavaScript, things get interesting when you need to sort strings that contain numbers in a way that matches human expectations.</p>
+<pre tabindex="0"><code class="language-js">const files = ['IMG_2.png', 'IMG_1.png', 'IMG_10.png', 'IMG_20.png'];
+files.sort();
+// Output: ['IMG_1.png', 'IMG_10.png', 'IMG_2.png', 'IMG_20.png']
+</code></pre>
+<p>This happens because, by default, when no compare function is provided, JavaScript’s array <code>sort()</code> method converts the elements into strings, then compares their sequences of UTF-16 code unit values.</p>
+<p>This behaviour is well documented on <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort">MDN</a>.</p>
+<p>So, how do we sort arrays like the ones above in a more accurate, human-friendly order?</p>
+<p>This is where the <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator/compare"><code>compare()</code> method of the <code>Intl.Collator</code> API</a> with the <code>numeric: true</code> option shines. It provides the natural sorting behaviour that correctly handles numbers alongside other characters.</p>
+<p>When <code>numeric: true</code> is set, the collator detects numeric substrings inside the strings and parses those substrings as actual numbers, not as sequences of digits. And then it compares the numbers numerically, not character by character.</p>
+<pre tabindex="0"><code class="language-js">const naturalOrder = new Intl.Collator(undefined, {
+	numeric: true,
+}).compare;
+
+const files = ['IMG_2.png', 'IMG_1.png', 'IMG_10.png', 'IMG_20.png'];
+files.sort((a, b) =&gt; naturalOrder(a, b));
+// Output: ['IMG_1.png', 'IMG_2.png', 'IMG_10.png', 'IMG_20.png']
+</code></pre>
+<p>Hat tip to <a href="https://jan.miksovsky.com/posts/2025/04-17-zero-dependencies">Jan Miksovsky</a>, whose <a href="https://github.com/WebOrigami/pondlife-zero-deps">zero dependencies SSG project</a> led me to discover this.</p>
+</div>
+
+<footer class="efoot meta">Tagged <a href="topics.html#t-javascript">javascript</a></footer></article></main>
+<footer class="site"><p>Prototype for validation. Content from arpit.blog, rendered by a test script; some MDX features are not reproduced.</p></footer></body></html>

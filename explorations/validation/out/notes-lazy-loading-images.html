@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today I learned, via Calibre&#39;s article on Lazy Loading Images, there is a… · Arpit's Blog (prototype)</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="240" height="25"></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Writing</a></li><li><a href="topics.html">Topics</a></li><li><a href="library.html">Library</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main"><article class="entry">
+<header class="ehead"><h1 class="vh">Note, Thursday, 26 November 2026</h1><p class="meta"><time datetime="2026-11-26T12:43:18+05:30">Thursday, 26 November 2026</time></p></header>
+<div class="body flow"><p>Today I learned, via <a href="https://calibreapp.com/blog/native-lazy-loading#how-far-ahead-each-browser-fetches-lazy-images">Calibre's article on Lazy Loading Images</a>, there is a difference in how far ahead each browser fetches lazy images.</p>
+<blockquote>
+<table>
+<thead>
+<tr>
+<th>Browser</th>
+<th>Images</th>
+<th>Iframes</th>
+<th>Video and audio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome, 4G</td>
+<td>1,250px</td>
+<td>2,500px</td>
+<td>1,250px</td>
+</tr>
+<tr>
+<td>Chrome, 3G</td>
+<td>2,500px</td>
+<td>3,500px</td>
+<td>2,500px</td>
+</tr>
+<tr>
+<td>Chrome, 2G</td>
+<td>6,000px</td>
+<td>6,000px</td>
+<td>6,000px</td>
+</tr>
+<tr>
+<td>Firefox</td>
+<td>600px</td>
+<td>600px</td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td>Safari</td>
+<td>One viewport</td>
+<td>0px</td>
+<td>Not supported</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<p>Additionally, there is a difference in how horizontal lazy loading works in Chrome, Safari and Firefox. Via <a href="https://web.dev/articles/browser-level-image-lazy-loading#:~:text=Chrome%20121%20changed,Safari%20and%20Firefox.">web.dev's article on Browser-level image lazy loading for the web</a>:</p>
+<blockquote>
+<p>Chrome 121 changed the behavior for horizontal-scrolling images like carousels. These now use the same thresholds as vertical scrolling. This means for the carousel use case, images will be loaded before they visible in the viewport. This means the image loading is less likely to be noticeable to the user, but at the cost of more downloads. Use the Horizontal Lazy Loading demo to compare behaviour in Chrome versus Safari and Firefox.</p>
+</blockquote>
+</div>
+
+<footer class="efoot meta">Tagged <a href="topics.html#t-html">html</a>, <a href="topics.html#t-images">images</a>, <a href="topics.html#t-web-performance">web-performance</a>, <a href="topics.html#t-til">til</a></footer></article></main>
+<footer class="site"><p>Prototype for validation. Content from arpit.blog, rendered by a test script; some MDX features are not reproduced.</p></footer></body></html>

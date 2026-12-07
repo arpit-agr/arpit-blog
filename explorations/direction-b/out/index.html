@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arpit&#39;s Blog</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="mast"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="220" height="23"></a><p class="tagline">The online home of Arpit Agrawal, a web designer-developer from India.</p></div>
+<nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">Everything</a></li><li><a href="notes.html">Notes</a></li><li><a href="links.html">Links</a></li><li><a href="articles.html">Articles</a></li><li><a href="til.html">TIL</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main" class="wide"><div class="withrail"><div class="logcol"><h1 class="vh">Everything, newest first</h1><section class="day" aria-labelledby="d-links-aria-is-a-polyfill.html"><h2 id="d-links-aria-is-a-polyfill.html"><time datetime="2026-12-04">Friday, 4 December 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-aria-is-a-polyfill.html" aria-label="Permalink, Friday, 4 December 2026 10:20 am"><time datetime="2026-12-04T10:20:59+05:30">10:20 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://www.24a11y.com/2019/what-a-year-of-learning-and-teaching-accessibility-taught-me/">What a Year of Learning and Teaching Accessibility Taught Me - 24 Accessibility</a> <span class="src">24a11y.com</span></h3><div class="body"><blockquote>
+<p>ARIA is a polyfill for HTML semantics.</p>
+</blockquote>
+<p>A great way to think about ARIA, from Sara Soueidan.</p>
+<p>You only use a polyfill when something isn’t supported natively. If it is, why would you use one? Similarly, if a native HTML element or attribute already provides the semantics and behaviour you need, why reach for ARIA? ARIA only provides the semantics. It doesn’t change behaviour or add functionality, so you would have to build that yourself.</p>
+<p>Guess what? This is exactly what the <a href="https://www.w3.org/TR/using-aria/#rule1">first rule of ARIA</a> says:</p>
+<blockquote>
+<p>If you <em>can</em> use a native HTML element or attribute with the semantics and behavior you require <strong>already built in</strong>, instead of re-purposing an element and adding an ARIA role, state or property to make it accessible, <strong>then do so</strong>.</p>
+<p><strong>Under what circumstances may this not be possible?</strong></p>
+<ul>
+<li>If the feature is available in HTML but it is not implemented or it is implemented, but <a href="https://www.html5accessibility.com/">accessibility support</a> is not.</li>
+<li>If the visual design constraints rule out the use of a particular native element, because the element cannot be styled as required.</li>
+<li>If the feature is <a href="https://www.tpgi.com/aria-in-html-there-goes-the-neighborhood/#html5na">not currently available in HTML</a>.</li>
+</ul>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-sara-soueidan.html">Sara Soueidan</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-accessibility.html">accessibility</a> <a class="tag" href="tag-semantic-html.html">semantic-html</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-understand-the-critical-path.html"><h2 id="d-links-understand-the-critical-path.html"><time datetime="2026-12-02">Wednesday, 2 December 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-understand-the-critical-path.html" aria-label="Permalink, Wednesday, 2 December 2026 4:02 pm"><time datetime="2026-12-02T16:02:28+05:30">4:02 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://web.dev/learn/performance/understanding-the-critical-path?hl=en">Understand the critical path | web.dev</a> <span class="src">web.dev</span></h3><div class="body"><p>Before the browser can render a single pixel, it has to work through the following steps. It is known as the critical rendering path.</p>
+<blockquote>
+<ul>
+<li>Constructing the Document Object Model (DOM) from the HTML.</li>
+<li>Constructing the CSS Object Model (CSSOM) from the CSS.</li>
+<li>Applying any JavaScript that alters the DOM or CSSOM.</li>
+<li>Constructing the render tree from the DOM and CSSOM.</li>
+<li>Perform style and layout operations on the page to see what elements fit where.</li>
+<li>Paint the pixels of the elements in memory.</li>
+<li>Composite the pixels if any of them overlap.</li>
+<li>Physically draw all the resulting pixels to screen.</li>
+</ul>
+</blockquote>
+<p>Two kinds of resources block the rendering path.</p>
+<ol>
+<li>
+<p><strong>Render-blocking resources</strong> (mainly CSS) let the browser keep parsing the HTML but stop it from rendering anything. A stylesheet’s blocking reach depends on where it sits. A <code>&lt;link&gt;</code> halfway down the <code>&lt;body&gt;</code> holds up only the part of the page below it. A stylesheet in the <code>&lt;head&gt;</code> comes before everything visible, so it holds up the whole page. That’s why critical-path work is mostly about what’s in your <code>&lt;head&gt;</code>.</p>
+</li>
+<li>
+<p><strong>Parser-blocking resources</strong> (synchronous JS in the <code>&lt;head&gt;</code>) pause HTML parsing and block rendering until they are loaded and evaluated. The browser discovers what else it needs (stylesheets, images, more scripts) by parsing the HTML. A script that pauses the parser therefore also delays the browser from discovering its next tasks. Browsers try to reduce this delay with a preload scanner. The preload scanner reads ahead through the content that has arrived and requests high-priority resources in the background, so they may already be in flight or downloaded when the parser gets to them. This helps, but it doesn’t remove the delay.</p>
+</li>
+</ol>
+<p>What to do about it:</p>
+<ul>
+<li><code>defer</code>: for most scripts. Downloads in the background, runs after the HTML is parsed, in order.</li>
+<li><code>async</code>: for independent scripts like analytics. Downloads in the background, runs as soon as it arrives.</li>
+</ul>
+<p>The article also shows how to identify these blocking resources with Lighthouse and WebPageTest. It also extends the idea to the critical contentful rendering path: everything needed before the main content (not just the first pixel) appears.</p>
+</div><p class="foot"><a class="tag" href="tag-web-performance.html">web-performance</a> <a class="tag" href="tag-javascript.html">javascript</a></p></div>
+</article><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-animations-and-flashing-content.html" aria-label="Permalink, Wednesday, 2 December 2026 10:25 am"><time datetime="2026-12-02T10:25:26+05:30">10:25 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://tetralogical.com/blog/2022/01/10/animations-and-flashing-content/">Foundations: animations and flashing content - TetraLogical</a> <span class="src">tetralogical.com</span></h3><div class="body"><blockquote>
+<ul>
+<li>Animation to communicate change on a page such as an accordion opening, is better than animation intended to disrupt and grab attention such as a flashing advert</li>
+<li>Animation caused by a person interacting with the page is better than animation that occurs automatically</li>
+</ul>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-accessibility.html">accessibility</a> <a class="tag" href="tag-animations.html">animations</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-lazy-loading-images.html"><h2 id="d-notes-lazy-loading-images.html"><time datetime="2026-11-26">Thursday, 26 November 2026</time></h2><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-lazy-loading-images.html" aria-label="Permalink, Thursday, 26 November 2026 12:43 pm"><time datetime="2026-11-26T12:43:18+05:30">12:43 pm</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, via Calibre&#39;s article on Lazy Loading Images, there is a difference in…</h3><div class="body"><p>Today I learned, via <a href="https://calibreapp.com/blog/native-lazy-loading#how-far-ahead-each-browser-fetches-lazy-images">Calibre’s article on Lazy Loading Images</a>, there is a difference in how far ahead each browser fetches lazy images.</p>
+<blockquote>
+<table>
+<thead>
+<tr>
+<th>Browser</th>
+<th>Images</th>
+<th>Iframes</th>
+<th>Video and audio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome, 4G</td>
+<td>1,250px</td>
+<td>2,500px</td>
+<td>1,250px</td>
+</tr>
+<tr>
+<td>Chrome, 3G</td>
+<td>2,500px</td>
+<td>3,500px</td>
+<td>2,500px</td>
+</tr>
+<tr>
+<td>Chrome, 2G</td>
+<td>6,000px</td>
+<td>6,000px</td>
+<td>6,000px</td>
+</tr>
+<tr>
+<td>Firefox</td>
+<td>600px</td>
+<td>600px</td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td>Safari</td>
+<td>One viewport</td>
+<td>0px</td>
+<td>Not supported</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<p>Additionally, there is a difference in how horizontal lazy loading works in Chrome, Safari and Firefox. Via <a href="https://web.dev/articles/browser-level-image-lazy-loading#:~:text=Chrome%20121%20changed,Safari%20and%20Firefox.">web.dev’s article on Browser-level image lazy loading for the web</a>:</p>
+<blockquote>
+<p>Chrome 121 changed the behavior for horizontal-scrolling images like carousels. These now use the same thresholds as vertical scrolling. This means for the carousel use case, images will be loaded before they visible in the viewport. This means the image loading is less likely to be noticeable to the user, but at the cost of more downloads. Use the Horizontal Lazy Loading demo to compare behaviour in Chrome versus Safari and Firefox.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-images.html">images</a> <a class="tag" href="tag-web-performance.html">web-performance</a></p></div>
+</article><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-lazy-loading-js-enabled.html" aria-label="Permalink, Thursday, 26 November 2026 11:58 am"><time datetime="2026-11-26T11:58:17+05:30">11:58 am</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, lazy loading only works when JavaScript is enabled.</h3><div class="body"><p>Today I learned, lazy loading only works when JavaScript is enabled.</p>
+<p>As per the <a href="https://html.spec.whatwg.org/multipage/urls-and-fetching.html#lazy-loading-attributes">HTML spec</a>,</p>
+<blockquote>
+<p>This is an anti-tracking measure, because if a user agent supported lazy loading when scripting is disabled, it would still be possible for a site to track a user’s approximate scroll position throughout a session, by strategically placing images in a page’s markup such that a server can track how many images are requested and when.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-images.html">images</a> <a class="tag" href="tag-web-performance.html">web-performance</a></p></div>
+</article><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-don-t-inherit-the-box-model.html" aria-label="Permalink, Thursday, 26 November 2026 11:08 am"><time datetime="2026-11-26T11:08:01+05:30">11:08 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://www.oddbird.net/2025/09/04/box-model/">Don&#39;t Inherit the Box Model | OddBird</a> <span class="src">oddbird.net</span></h3><div class="body"><blockquote>
+<p>While inheritance is a core concept in CSS, only a small minority of properties ever do it. Inheritance is part of the ‘defaulting’ process, which determines what to do when no value has been explicitly provided for a given property on a given element. Some properties, like <code>color</code> and <code>font</code> revert to the value used on the parent element. They <em>inherit</em> the value. But most of the properties we use – <code>background</code>, <code>border</code>, <code>margin</code>, <code>padding</code>, <code>display</code>, and so on – revert instead to their <em>initial</em> value defined in the specification.</p>
+<p>There are more properties in each category, but I think at this point the distinction should be clear. Some properties apply to <em>the contents</em>, and those are the properties that inherit. Other properties apply to <em>the box</em>, and do not inherit.</p>
+</blockquote>
+</div><p class="foot">part of <a href="collection-how-css-decides.html">How CSS decides</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-css.html">css</a></p></div>
+</article><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-positive-tabindex-value.html" aria-label="Permalink, Thursday, 26 November 2026 10:51 am"><time datetime="2026-11-26T10:51:48+05:30">10:51 am</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, elements with a positive tabindex value are focused first, from the…</h3><div class="body"><p>Today I learned, elements with a positive <code>tabindex</code> value are focused first, from the lowest value up, before <code>tabindex=“0”</code> in sequential keyboard navigation.</p>
+<p>I was completely unaware of this behaviour. I guess because I had only ever used <code>tabindex=“0”</code> (for scrollable overflow containers) and <code>tabindex=“-1”</code> (to remove an element from sequential keyboard navigation) until now.</p>
+<p>Also, via <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex">MDN’s reference page on <code>tabindex</code> HTML global attribute</a>:</p>
+<blockquote>
+<p>Some focusable HTML elements have a default tabindex value of 0 set under the hood by the user agent. These elements are an <code>&lt;a&gt;</code> or <code>&lt;area&gt;</code> with <code>href</code> attribute, <code>&lt;button&gt;</code>, <code>&lt;frame&gt;</code> , <code>&lt;iframe&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;object&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>, and SVG <code>&lt;a&gt;</code> element, or a <code>&lt;summary&gt;</code> element that provides summary for a <code>&lt;details&gt;</code> element.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-accessibility.html">accessibility</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-use-the-html-spec-to-write-better-html.html"><h2 id="d-notes-use-the-html-spec-to-write-better-html.html"><time datetime="2026-11-06">Friday, 6 November 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-use-the-html-spec-to-write-better-html.html" aria-label="Permalink, Friday, 6 November 2026 12:05 pm"><time datetime="2026-11-06T12:05:25+05:30">12:05 pm</time></a></div>
+<div class="txt"><h3 class="vh">Note: When in doubt, I’ve relied on Caninclude to check which HTML elements can be included…</h3><div class="body"><p>When in doubt, I’ve relied on <a href="https://caninclude.onrender.com">Caninclude</a> to check which HTML elements can be included inside each other, because navigating the HTML spec felt daunting. But today I stumbled upon Olivia Coumans’s article, <a href="https://oliviac.dev/blog/how-to-use-the-html-specification-to-write-better-html/">“How to use the HTML specification to write better HTML”</a>, and it does exactly what it says on the tin.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-semantic-html.html">semantic-html</a> <a class="tag" href="tag-web-platform.html">web-platform</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-just-javascript.html"><h2 id="d-notes-just-javascript.html"><time datetime="2026-10-23">Friday, 23 October 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-just-javascript.html" aria-label="Permalink, Friday, 23 October 2026 11:05 am"><time datetime="2026-10-23T11:05:39+05:30">11:05 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: What&#39;s the value of b after the following code runs?</h3><div class="body"><p>What’s the value of <code>b</code> after the following code runs?</p>
+<pre tabindex="0" data-lang="js" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> a </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 10</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> b </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> a;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">a </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span></code></pre>
+<p>It’s 10. Even though I had gotten it right, I couldn’t have explained why.</p>
+<p>Dan Abramov and Maggie Appleton’s course, <a href="https://justjavascript.com/learn">Just JavaScript</a>, helped me develop a better mental model of how it works and now it’s free to access for everyone.</p>
+</div><p class="foot"><a class="tag" href="tag-javascript.html">javascript</a> <a class="tag" href="tag-course.html">course</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-document-currentScript.html"><h2 id="d-links-document-currentScript.html"><time datetime="2026-10-19">Monday, 19 October 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-document-currentScript.html" aria-label="Permalink, Monday, 19 October 2026 11:15 am"><time datetime="2026-10-19T11:15:48+05:30">11:15 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://leanrada.com/notes/inline-rendering-currentscript/">Inline rendering with document.currentScript</a> <span class="src">leanrada.com</span></h3><div class="body"><p>Today I learned about <code>document.currentScript</code> thanks to Lean Rada.</p>
+<p>Using <code>document.currentScript</code> with the <code>replaceWith()</code> method, the footer can update itself and fix one of the most common problems on the web: a stale copyright year.</p>
+<pre tabindex="0" data-lang="html" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">footer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	©</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">noscript</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>2026&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">noscript</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">script</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">		document.currentScript.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">replaceWith</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Date</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getFullYear</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">());</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">script</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">footer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"></span></code></pre>
+<p>As mentioned on <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/currentScript">MDN</a>, <code>document.currentScript</code> <q>returns the <code>&lt;script&gt;</code> element whose script is currently being processed and isn’t a JavaScript module</q>.</p>
+<p>So when the above script runs, the <code>document.currentScript</code> returns the <code>script</code> element. However, a script can only change the page when it explicitly touches the DOM, so we use the <code>replaceWith()</code> method. It swaps the returned <code>script</code> element for the year.</p>
+<p>Before I learned about <code>document.currentScript</code>, I would have used a templating language and set up a cron job to rebuild the site every 1st Jan. Or I would have used the <code>textContent</code> property, which needs an <code>id</code> or a selector to find the element. <code>document.currentScript</code> is much more convenient since it already knows where it is.</p>
+</div><p class="foot">by <a class="person" href="person-lean-rada.html">Lean Rada</a> <span aria-hidden="true">·</span> via <a class="person" href="person-simon-willison.html">Simon Willison</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-javascript.html">javascript</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-miss-publishers-when-they-are-gone.html"><h2 id="d-links-miss-publishers-when-they-are-gone.html"><time datetime="2026-10-01">Thursday, 1 October 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-miss-publishers-when-they-are-gone.html" aria-label="Permalink, Thursday, 1 October 2026 10:24 am"><time datetime="2026-10-01T10:24:55+05:30">10:24 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://bell.bz/youll-miss-publishers-when-theyre-gone/">You’ll miss publishers when they’re gone - Andy Bell</a> <span class="src">bell.bz</span></h3><div class="body"><blockquote>
+<p>Let me make it clear: without people at the top of their game sharing their experience and knowledge — regardless of whatever “game changing” technology is in place — we are pulling up the ladders and committing our industry to stagnation and death. We’ve already fucked it up over the last few years for junior developers by instead of investing in them, playing the slot machines (also known as LLMs) to — you guessed it — make the money number go up, but there’s still hope for recovery.</p>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-andy-bell.html">Andy Bell</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-learning.html">learning</a> <a class="tag" href="tag-ai.html">ai</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-tabindex--1.html"><h2 id="d-notes-tabindex--1.html"><time datetime="2026-09-02">Wednesday, 2 September 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-tabindex--1.html" aria-label="Permalink, Wednesday, 2 September 2026 3:56 pm"><time datetime="2026-09-02T15:56:00+05:30">3:56 pm</time></a></div>
+<div class="txt"><h3 class="vh">Note: tabindex=&quot;-1&quot; (or any negative value) makes an element focusable if it isn&#39;t already,…</h3><div class="body"><p><code>tabindex=&quot;-1&quot;</code> (or any negative value) makes an element focusable if it isn’t already, and removes it from the tab order. It can still receive focus programmatically or by click, but not via the <kbd>Tab</kbd> key.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-accessibility.html">accessibility</a></p></div>
+</article><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-headings-in-modal-dialogs.html" aria-label="Permalink, Wednesday, 2 September 2026 10:44 am"><time datetime="2026-09-02T10:44:00+05:30">10:44 am</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned that modal s opened with showModal() can have their own .</h3><div class="body"><p>Today I learned that modal <code>&lt;dialog&gt;</code>s opened with <code>showModal()</code> can have their own <code>&lt;h1&gt;</code>.</p>
+<p>I discovered this while reading <a href="https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/html/html.md">Modern Web Guidance’s HTML guide</a>. I was skeptical at first because it’s bad practice to have multiple <code>&lt;h1&gt;</code>s on a single web page.</p>
+<p>But this exception for modal dialogs made sense when I learned what <code>showModal()</code> does. It makes the rest of the page <code>inert</code> and as mentioned on <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert">MDN</a>, <code>inert</code> HTML elements and their flat tree descendants <q>are hidden from assistive technologies as they are excluded from the accessibility tree</q>. So while the modal dialog is open there is no other <code>&lt;h1&gt;</code> to compete with.</p>
+<p>I’m not sure if there is consensus on this because I have seen many examples where an <code>&lt;h2&gt;</code> was used instead.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-accessibility.html">accessibility</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-modern-web-guidance-starting-point.html"><h2 id="d-links-modern-web-guidance-starting-point.html"><time datetime="2026-08-31">Monday, 31 August 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-modern-web-guidance-starting-point.html" aria-label="Permalink, Monday, 31 August 2026 5:01 pm"><time datetime="2026-08-31T17:01:00+05:30">5:01 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://utilitybend.com/blog/modern-web-guidance-antigravity-and-my-own-design-token-skills/">Modern Web Guidance as a starting point for my own token skills: getting agents to write better CSS | utilitybend</a> <span class="src">utilitybend.com</span></h3><div class="body"><p>Excellent article by Brecht De Ruyte on Modern Web Guidance: specifically what it is, how it works and how he pairs it with his own skills.</p>
+</div><p class="foot">by <a class="person" href="person-brecht-de-ruyte.html">Brecht De Ruyte</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-ai.html">ai</a> <a class="tag" href="tag-agentic-engineering.html">agentic-engineering</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-curse-of-indiscipline.html"><h2 id="d-notes-curse-of-indiscipline.html"><time datetime="2026-08-30">Sunday, 30 August 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-curse-of-indiscipline.html" aria-label="Permalink, Sunday, 30 August 2026 10:18 am"><time datetime="2026-08-30T10:18:00+05:30">10:18 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: Hemant Mohapatra on X:</h3><div class="body"><p><a href="https://x.com/MohapatraHemant/status/2086255070585495862">Hemant Mohapatra on X</a>:</p>
+<blockquote>
+<p>The curse of discipline is that every day looks the same. The curse of indiscipline is that every year does.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-mindset.html">mindset</a> <a class="tag" href="tag-quote.html">quote</a></p></div>
+</article></section><section class="day" aria-labelledby="d-articles-css-value-resolution-process.html"><h2 id="d-articles-css-value-resolution-process.html"><time datetime="2026-08-27">Thursday, 27 August 2026</time></h2><article class="entry k-article">
+<div class="gut"><span class="kind" title="Article">Article</span><a class="time" href="articles-css-value-resolution-process.html" aria-label="Permalink, Thursday, 27 August 2026 2:55 pm"><time datetime="2026-08-27T14:55:00+05:30">2:55 pm</time></a><span class="len">292 words</span></div>
+<div class="txt"><h3 class="t"><a href="articles-css-value-resolution-process.html">CSS value resolution process</a></h3><div class="body"><p>Once the browser has parsed a document and built the DOM tree, it has to assign a value to every property for every element in the flat tree <sup><a href="#fn-articlescssvalueresoluti-1" id="ref-articlescssvalueresoluti-1" aria-label="Footnote 1">1</a></sup>, and in turn for every box those elements generate.</p>
+<p>The final value of a CSS property for a given element is the result of a multi-step calculation:</p>
+<dl class="flow">
+	<div>
+		<dt>1. Filtering:</dt>
+		<dd>Collect all declarations that apply to a given element</dd>
+		<dd>→ Output: declared values (zero or many per property)</dd>
+	</div>
+	<div>
+		<dt>2. <a href="https://cascade.arpit.codes/">Cascading</a>:</dt>
+		<dd>
+			For each property, sort by precedence and resolve competing declarations
+		</dd>
+		<dd>→ Output: cascaded value (at most one; may be none)</dd>
+	</div>
+	<div>
+		<dt>3. Defaulting:</dt>
+		<dd>
+			Supply a value where the cascade produced none (inheritance or initial
+			value), and resolve the CSS-wide keywords <sup><a href="#fn-articlescssvalueresoluti-2" id="ref-articlescssvalueresoluti-2" aria-label="Footnote 2">2</a></sup> when they are the cascaded
+			value of a property
+		</dd>
+		<dd>→ Output: specified value</dd>
+	</div>
+</dl>
+<p>This results in exactly one specified value for every property (including custom properties) on every element. The remaining stages work out how those styles interact and what actually gets painted.</p>
+<dl class="flow">
+	<div>
+		<dt>4. Resolving:</dt>
+		<dd>
+			Absolutise the specified values as far as possible <em>without</em> layout <sup><a href="#fn-articlescssvalueresoluti-3" id="ref-articlescssvalueresoluti-3" aria-label="Footnote 3">3</a></sup>
+		</dd>
+		<dd>→ Output: computed values (this is what inherits to children)</dd>
+	</div>
+	<div>
+		<dt>5. Formatting:</dt>
+		<dd>
+			Complete the remaining calculations, which require laying out the document
+		</dd>
+		<dd>→ Output: used values <sup><a href="#fn-articlescssvalueresoluti-4" id="ref-articlescssvalueresoluti-4" aria-label="Footnote 4">4</a></sup></dd>
+	</div>
+	<div>
+		<dt>6. Constraining:</dt>
+		<dd>
+			Adjust the used values based on what the rendering environment can
+			actually do
+		</dd>
+		<dd>→ Output: actual values</dd>
+	</div>
+</dl>
+<section class="footnotes" aria-label="Footnotes"><ol><li id="fn-articlescssvalueresoluti-1">The DOM tree with any shadow trees flattened in <a href="#ref-articlescssvalueresoluti-1" aria-label="Back to reference 1">↩</a></li><li id="fn-articlescssvalueresoluti-2"><code>initial</code>, <code>inherit</code>, <code>unset</code>, <code>revert</code> <a href="#ref-articlescssvalueresoluti-2" aria-label="Back to reference 2">↩</a></li><li id="fn-articlescssvalueresoluti-3">For e.g. <code>width: auto</code> computes to <code>auto</code>, because you can’t resolve it without knowing the ancestors’ layout; the used value is a real length like 100px. <a href="#ref-articlescssvalueresoluti-3" aria-label="Back to reference 3">↩</a></li><li id="fn-articlescssvalueresoluti-4">Used values only exist for properties that apply to that element or box type. For e.g. <code>flex</code> has no used value on an element that isn’t a flex item. <a href="#ref-articlescssvalueresoluti-4" aria-label="Back to reference 4">↩</a></li></ol></section></div><p class="foot">part of <a href="collection-how-css-decides.html">How CSS decides</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-css.html">css</a></p></div>
+</article></section><section class="day" aria-labelledby="d-articles-pseudo-elements-not-valid-inside-is.html"><h2 id="d-articles-pseudo-elements-not-valid-inside-is.html"><time datetime="2026-08-20">Thursday, 20 August 2026</time></h2><article class="entry k-article">
+<div class="gut"><span class="kind" title="Article">Article</span><a class="time" href="articles-pseudo-elements-not-valid-inside-is.html" aria-label="Permalink, Thursday, 20 August 2026 7:29 pm"><time datetime="2026-08-20T19:29:00+05:30">7:29 pm</time></a><span class="len">352 words</span></div>
+<div class="txt"><h3 class="t"><a href="articles-pseudo-elements-not-valid-inside-is.html">Pseudo-elements are not valid inside :is(), :where(), and &amp;</a></h3><div class="body"><p>A <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements">pseudo-element</a> is not a valid selector inside <code>:is()</code> or <code>:where()</code>. As per the <a href="https://www.w3.org/TR/selectors-4/#:~:text=Pseudo%2Delements%20cannot%20be%20represented%20by%20the%20matches%2Dany%20pseudo%2Dclass%3B%20they%20are%20not%20valid%20within%20:is().">Selectors Level 4 spec</a>:</p>
+<blockquote>
+<p>Pseudo-elements cannot be represented by the matches-any pseudo-class; they are not valid within <code>:is()</code>.</p>
+</blockquote>
+<p>The nesting selector <code>&amp;</code> behaves the same way. It desugars to the parent rule’s selector list wrapped in <code>:is()</code>.</p>
+<p>However, neither of them fails loudly. <code>:is()</code> and <code>:where()</code> take a <em>forgiving</em> selector list, so an invalid argument is dropped and the rest of the rule carries on. Similarly, nesting inside a pseudo-element rule parses fine. The nested style rule just never matches anything, unless the parent list also contains non-pseudo-element selectors.</p>
+<pre tabindex="0" data-lang="css" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* exmaple 1 */</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card::before</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">	content</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	.dark</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D"> &#x26;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">		color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">red</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* `&#x26;` can't represent `.card::before`, so this matches nothing */</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+<p>Either hoist the element out to the top level.</p>
+<pre tabindex="0" data-lang="css" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* exmaple 2 */</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card::before</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">	content</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.dark</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> .card::before</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">	color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">red</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+<p>Or restructure so <code>&amp;</code> refers to the element and the pseudo-element is nested in it.</p>
+<pre tabindex="0" data-lang="css" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* exmaple 3 */</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">	&#x26;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">::before</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">		content</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	.dark</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D"> &#x26;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">::before</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">		color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">red</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+<p>A pseudo-element in the parent selector list doesn’t poison the whole list. <code>&amp;</code> drops just that entry and still represents the rest.</p>
+<pre tabindex="0" data-lang="css" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* exmaple 4 */</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card::before</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">	color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">black</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	.dark</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D"> &#x26;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">		color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">red</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* matches `.card`, but not `.card::before` */</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+<p>The nested rule desugars to <code>.dark :is(.card, .card::before)</code>, and the forgiving list throws out the pseudo-element, leaving <code>.dark :is(.card)</code>. So the element turns red while its <code>::before</code> stays black.</p>
+<p>From Chrome 130 / Safari 18.2 / Firefox 132 and onwards, bare declarations nested inside an at-rule are the exception. They do apply to the pseudo-element.</p>
+<pre tabindex="0" data-lang="css" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* exmaple 5 */</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card::before</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">	content</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">	color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">black</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">	@media</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (prefers-color-scheme: dark) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">		color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">white</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* applies to `.card::before` */</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+<p>Wrap those same declarations in <code>&amp; { ... }</code> and they stop applying.</p>
+<pre tabindex="0" data-lang="css" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* exmaple 6 */</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card::before</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">	content</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">	color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">black</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">	@media</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (prefers-color-scheme: dark) {</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">		&#x26;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">			color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">white</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* matches nothing */</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">		}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+<p>So why does example 6 not work?</p>
+<p>The reason is that declarations can’t sit loose inside a nested at-rule as far as the CSSOM is concerned. A <code>CSSMediaRule</code> exposes rules, and declarations only live on a style rule, so the parser has to wrap them in <em>something</em>. Examples 5 and 6 differ in what that something is.</p>
+<p>Example 5 wraps them in a <a href="https://drafts.csswg.org/css-nesting-1/#nested-declarations-rule">nested declarations rule</a>:</p>
+<blockquote>
+<p>It matches the exact same elements and pseudo-elements as its parent style rule, with the same specificity behavior.</p>
+</blockquote>
+<p>Whereas example 6 wraps them in <code>&amp; { ... }</code> and <code>&amp;</code> obeys selector rules: it desugars to <code>:is(.card::before)</code>, which can’t represent the pseudo-element, so nothing matches.</p>
+<p>Further reading:</p>
+<ul>
+<li><a href="https://web.dev/blog/css-nesting-cssnesteddeclarations">CSS nesting improves with CSSNestedDeclarations</a></li>
+<li><a href="https://github.com/w3c/csswg-drafts/issues/7433">[css-nesting] How to resolve nested CSS with pseudo elements in the parent
+#7433</a></li>
+</ul>
+</div><p class="foot">part of <a href="collection-how-css-decides.html">How CSS decides</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-selectors.html">selectors</a> <a class="tag" href="tag-css.html">css</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-make-it-work-vs-make-it-good.html"><h2 id="d-links-make-it-work-vs-make-it-good.html"><time datetime="2026-08-19">Wednesday, 19 August 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-make-it-work-vs-make-it-good.html" aria-label="Permalink, Wednesday, 19 August 2026 10:46 pm"><time datetime="2026-08-19T22:46:00+05:30">10:46 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://blog.jim-nielsen.com/2026/make-it-work-make-it-good/">Make It Work vs. Make It Good - Jim Nielsen’s Blog</a> <span class="src">blog.jim-nielsen.com</span></h3><div class="body"><p>I love how Jim Nielsen articulates the difference between making it work and making it good. “Does it work?” is exactly the kind of signal an LLM can be trained against: the tests pass or they don’t. There’s no equivalent for “Is it good?”, is there?</p>
+<blockquote>
+<p>“Make it work” is the first 90% of the work. “Make it good” is the other 90%.</p>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-jim-nielsen.html">Jim Nielsen</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-jim-nielsen.html">jim-nielsen</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-emoji-as-favicon.html"><h2 id="d-links-emoji-as-favicon.html"><time datetime="2026-08-18">Tuesday, 18 August 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-emoji-as-favicon.html" aria-label="Permalink, Tuesday, 18 August 2026 10:11 am"><time datetime="2026-08-18T10:11:00+05:30">10:11 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://css-tricks.com/emoji-as-a-favicon/">How To Use an Emoji as a Favicon Easily | CSS-Tricks</a> <span class="src">css-tricks.com</span></h3><div class="body"><p>Here’s the one-liner Chris Coyier uses:</p>
+<pre tabindex="0" data-lang="html" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">link</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	rel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"icon"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	href</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"data:image/svg+xml,</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&#x3C;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22></span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&#x3C;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">text y=%22.9em%22 font-size=%2290%22>🎯</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&#x3C;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/text></span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&#x3C;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/svg>"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/></span></span>
+<span class="line"></span></code></pre>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-accidental-anonymity.html"><h2 id="d-links-accidental-anonymity.html"><time datetime="2026-08-15">Saturday, 15 August 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-accidental-anonymity.html" aria-label="Permalink, Saturday, 15 August 2026 8:31 pm"><time datetime="2026-08-15T20:31:00+05:30">8:31 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://macwright.com/2026/06/24/accidental-anonymity">Accidental anonymity - macwright.com</a> <span class="src">macwright.com</span></h3><div class="body"><p>Tom MacWright on putting yourself out there and the fear of being found out for being imperfect:</p>
+<blockquote>
+<p>putting your art, writing, expression out to be judged by others is an act of bravery as much as talent, and a lot of people lack bravery. Sorry to say it but if you need your work to be polished and beyond reproach, that’s a determination and character problem, not a skill problem.</p>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-tom-macwright.html">Tom MacWright</a> <span aria-hidden="true">·</span> via <a class="person" href="person-jim-nielsen.html">Jim Nielsen</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-career.html">career</a> <a class="tag" href="tag-ai.html">ai</a></p></div>
+</article></section><nav class="pager" aria-label="Pages"><span></span><span>Page 1 of 6</span><a href="index-2.html" rel="next">Older →</a></nav></div><aside class="rail" aria-labelledby="rail-people">
+<section><h2 id="rail-people">People I learn from</h2><ol class="ppl"><li><a href="person-jim-nielsen.html">Jim Nielsen</a><span class="seg" aria-hidden="true"><span class="s-wrote" style="width:72.7%"></span><span class="s-via" style="width:27.3%"></span><span class="s-men" style="width:0.0%"></span></span><span class="n">11<span class="vh"> entries</span></span></li><li><a href="person-simon-willison.html">Simon Willison</a><span class="seg" aria-hidden="true"><span class="s-wrote" style="width:18.2%"></span><span class="s-via" style="width:54.5%"></span><span class="s-men" style="width:0.0%"></span></span><span class="n">8<span class="vh"> entries</span></span></li><li><a href="person-jeremy-keith.html">Jeremy Keith</a><span class="seg" aria-hidden="true"><span class="s-wrote" style="width:27.3%"></span><span class="s-via" style="width:27.3%"></span><span class="s-men" style="width:9.1%"></span></span><span class="n">7<span class="vh"> entries</span></span></li><li><a href="person-bramus.html">Bramus</a><span class="seg" aria-hidden="true"><span class="s-wrote" style="width:9.1%"></span><span class="s-via" style="width:0.0%"></span><span class="s-men" style="width:36.4%"></span></span><span class="n">5<span class="vh"> entries</span></span></li><li><a href="person-dave-rupert.html">Dave Rupert</a><span class="seg" aria-hidden="true"><span class="s-wrote" style="width:9.1%"></span><span class="s-via" style="width:0.0%"></span><span class="s-men" style="width:36.4%"></span></span><span class="n">5<span class="vh"> entries</span></span></li><li><a href="person-manuel-matuzovic.html">Manuel Matuzović</a><span class="seg" aria-hidden="true"><span class="s-wrote" style="width:0.0%"></span><span class="s-via" style="width:0.0%"></span><span class="s-men" style="width:45.5%"></span></span><span class="n">5<span class="vh"> entries</span></span></li><li><a href="person-chris-coyier.html">Chris Coyier</a><span class="seg" aria-hidden="true"><span class="s-wrote" style="width:0.0%"></span><span class="s-via" style="width:9.1%"></span><span class="s-men" style="width:18.2%"></span></span><span class="n">3<span class="vh"> entries</span></span></li><li><a href="person-karthik-srinivasan.html">Karthik Srinivasan</a><span class="seg" aria-hidden="true"><span class="s-wrote" style="width:27.3%"></span><span class="s-via" style="width:0.0%"></span><span class="s-men" style="width:0.0%"></span></span><span class="n">3<span class="vh"> entries</span></span></li><li><a href="person-sara-soueidan.html">Sara Soueidan</a><span class="seg" aria-hidden="true"><span class="s-wrote" style="width:9.1%"></span><span class="s-via" style="width:9.1%"></span><span class="s-men" style="width:9.1%"></span></span><span class="n">3<span class="vh"> entries</span></span></li><li><a href="person-temani-afif.html">Temani Afif</a><span class="seg" aria-hidden="true"><span class="s-wrote" style="width:0.0%"></span><span class="s-via" style="width:0.0%"></span><span class="s-men" style="width:27.3%"></span></span><span class="n">3<span class="vh"> entries</span></span></li><li><a href="person-adam-argyle.html">Adam Argyle</a><span class="seg" aria-hidden="true"><span class="s-wrote" style="width:0.0%"></span><span class="s-via" style="width:0.0%"></span><span class="s-men" style="width:18.2%"></span></span><span class="n">2<span class="vh"> entries</span></span></li><li><a href="person-heydon-pickering.html">Heydon Pickering</a><span class="seg" aria-hidden="true"><span class="s-wrote" style="width:9.1%"></span><span class="s-via" style="width:0.0%"></span><span class="s-men" style="width:9.1%"></span></span><span class="n">2<span class="vh"> entries</span></span></li></ol>
+<p class="small"><a href="people.html">All 48 people</a>. Counts are entries, not mentions.</p></section>
+<section aria-labelledby="rail-coll"><h2 id="rail-coll">Collection</h2><p><a href="collection-how-css-decides.html">How CSS decides</a></p><p class="small">10 notes, links and articles, placed along the steps CSS takes to settle a value.</p></section>
+<section aria-labelledby="rail-made"><h2 id="rail-made">Made</h2><p><a href="https://cascade.arpit.codes/">CSS cascade, a visual explainer</a></p></section>
+</aside></div></main>
+<footer class="site"><p><a href="https://arpit.blog/search/">Search</a> · <a href="https://arpit.blog/archive/">Archive</a> · <a href="https://arpit.blog/tags/">Tags</a> · Feeds: <a href="https://arpit.blog/notes/rss.xml">notes feed</a>, <a href="https://arpit.blog/links/rss.xml">links feed</a>, <a href="https://arpit.blog/articles/rss.xml">articles feed</a> · <a href="mailto:hello@arpit.codes">hello@arpit.codes</a></p>
+<p class="proto">Direction B prototype. Content from arpit.blog, rendered by a test script in <code>explorations/direction-b</code>. Footer links go to the live site.</p></footer></body></html>

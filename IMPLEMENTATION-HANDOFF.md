@@ -1,0 +1,571 @@
+# Implementation handoff: arpit.blog redesign (Direction B2)
+
+Prepared 7 December 2026, at the end of the design exploration. This is the primary context for the session that implements the redesign in the Astro app.
+
+**Ground rules for the implementing session**
+
+- Design exploration is finished. Don't produce new visual directions. Engineering problems found during implementation should be solved in the spirit of the references below. Anything that would change what readers see or how Arpit publishes goes in [§7](#7-known-risks-and-unresolved-questions) as a question, not a silent decision.
+- Work on a branch. Don't commit to `main`, merge or deploy without Arpit's approval. Use a Netlify deploy preview for review.
+- Every existing public URL must keep working (see [§4](#4-existing-functionality-to-preserve)).
+- The prototypes are static-site generators written for exploration (`build.mjs` + `site.css`), not Astro code. Port their behaviour, markup and design intent into the existing Astro app and CSS architecture. Don't copy them in wholesale.
+- Arpit publishes mostly from his phone, through GitHub's web editor: 186 of 231 content commits, one file per commit. Every new frontmatter field must stay optional, and a post with none of them must build.
+
+Legend used below: **Settled** = decided by Arpit, or proposed and accepted without objection. **Open** = needs Arpit. **Recommendation** = Claude's proposal that hasn't been explicitly confirmed.
+
+---
+
+## 1. Final design direction
+
+**Direction B2, second iteration**: a personal log that names its sources. Content comes first and metadata follows in footers and brackets. Banner, tagline, navigation, day headings, text and footers share one left edge, and nothing is framed or centred. The sidebar is a quiet index for exploring. Marigold is used as a system, not decoration.
+
+### Authoritative references
+
+| Part of the design | Authoritative reference | Notes |
+|---|---|---|
+| Overall look: palette, type, spacing, one left edge, masthead, feeds, day headings, entry presentation, article/note/link pages, collection page | `explorations/direction-b2/site.css`, `explorations/direction-b2/build.mjs`, output in `explorations/direction-b2/out/` (`index.html`, `notes-*.html`, `links-*.html`, `articles-*.html`, `collection-how-css-decides.html`) | The B2 *Sources* pages and sidebar in this folder are **superseded** (see next rows). |
+| Sources index and individual source pages, entry credits (`by` / `via` / `mentions`), sidebar contents and order, Topics page, person-tag handling | `explorations/direction-b2-sources/` (`build.mjs`, `site.css`, `out/sources.html`, `out/source-*.html`, `out/topics.html`, `data/frontmatter-edits.json`) | Latest and authoritative for everything Sources-related. Same visual language as B2. |
+| Search page and header search form | `explorations/direction-b2-ia/search.js` and the search section of `explorations/direction-b2-ia/build.mjs` (also copied into `direction-b2-sources/`) | Adapted from live `src/scripts/search.js`; tested against a real Pagefind index. |
+| Decision records (read these, don't reimplement them) | `explorations/direction-b2/index.html` (B2 evaluation), `explorations/direction-b2-ia/index.html` (IA decisions: sources model, tag reconciliation, sidebar, search), `explorations/direction-b2-sources/index.html` (Sources comparison and counts), `explorations/validation/report.html` (earlier validation: accessibility checks, the case against automatic title cleaning) | |
+| **Not references** | `explorations/creative-direction/`, `explorations/direction-b/` (first B), `explorations/comparison/`, `explorations/validation/` prototype visuals, `explorations/direction-b2/data/people.json` and `publications.json` | Kept for history. The hand-kept people/publications lists were rejected. |
+
+To view prototypes, serve `explorations/` over HTTP (search needs it):
+
+```bash
+cd explorations && python3 -m http.server 8765
+```
+
+Rebuild a prototype from the repo root:
+
+```bash
+node explorations/direction-b2-sources/build.mjs && node_modules/.bin/pagefind --site explorations/direction-b2-sources/out
+```
+
+The screenshots in `explorations/direction-b2-sources/shots/` were rendered in **dark mode**; those in `direction-b2/shots/` are light.
+
+### What to carry forward from B2 (precisely)
+
+- **Palette.** From `explorations/direction-b2/site.css` `:root`. Contrast was measured with the WCAG formula on 7 Dec 2026:
+
+  | Role | Light | Contrast | Dark | Contrast |
+  |---|---|---|---|---|
+  | Paper | `#ffffff` | — | `#151515` | — |
+  | Ink | `#1b2130` | 16.07:1 | `#eceae6` | 15.2:1 |
+  | Soft text | `#596172` | 6.22:1 | `#aaa7a1` | 7.61:1 |
+  | Link | `#2c4b85` | 8.56:1 | `#9cb8ee` | 9.13:1 |
+  | Visited | `#8a5a00` | 5.93:1 | `#e6b65c` | 9.75:1 |
+
+  Marigold `#ffb800` is reserved for the banner, the current nav item, day-heading ticks, collection step numbers, source bars and the rule under the masthead. It is **1.73:1 on white**, so it must never be the only carrier of meaning, and never text.
+- **Type.** Figtree, the existing local variable subset. Hierarchy comes from weight more than size. Footers and brackets are one step smaller than body text. Article titles are heavier and tighter.
+- **Layout.** Text column about 38rem (about 68 characters), sidebar 15rem. Below 56rem the sidebar follows the content after a marigold rule. There are no boxes except code blocks.
+- **Day headings.** Small bold date headings (`h2`) over a plain log, each with a square marigold tick.
+- **Brackets.** The source domain in brackets after a link title.
+- **Entry footers.** In the order time / credits / collection / topics.
+
+### Rejected along the way (don't reintroduce)
+
+| Rejected | Why |
+|---|---|
+| A "Margins" side column for entry metadata | Only 13% of pages had new information to put in it. See the validation report. |
+| Sizing entries by length | Note and article lengths overlap (notes 30–265 words, articles 177–611). |
+| Automatic rule-based link-title cleaning as a permanent mechanism | It got about 40 of 67 right, and invisible rules eventually strip real words. See [§7](#7-known-risks-and-unresolved-questions) for the title question. |
+| Hand-kept `people.json` / `publications.json` | 8 of 10 recent links were to new sites, so the lists would need a line for almost every link. Replaced by derivation ([§3](#3-content-model)). |
+| A People link or Sources link in the main navigation | Sources is reached from the sidebar and from entry credits. |
+| A TIL badge | 15 of 16 `til` posts already open with "Today I learned". |
+| A library subdomain | It would cut the link between books and the people Arpit cites. |
+| A Sources link in the footer | Decided 7 Dec 2026. |
+| A manual publication-name mapping (e.g. "MDN") | Decided 7 Dec 2026: domains are acceptable. |
+
+---
+
+## 2. Design decisions
+
+### Banner and tagline — Settled
+
+- Inline the SVG from `src/images/banner.svg` with `viewBox="0 0 958 131"`. The file currently declares `0 15 958 60`, but the glyphs run from y 0 to 131. The live site hides the clipping with `overflow: visible`. The full viewBox makes the focus ring wrap the whole lettering.
+- The banner is always **stacked above** the tagline, at every width. The tagline is "The online home of [Arpit Agrawal](https://arpit.codes/), a web designer-developer from India." (`SITE_DESCRIPTION` in `src/consts.ts`).
+- The live banner overlaps the page using `mix-blend-mode` (`src/css/blocks/banner-text.css`, `.banner-text:has(+ .page)`). B2 has no overlap: the banner sits above, with a marigold rule under the masthead. Remove the overlap rules deliberately, and check the focus and hover states afterwards.
+- Home page `h1`: the live site uses the banner as the home `h1` (`<SiteBanner as="h1" />` in `src/pages/[...page].astro`). B2 uses a visually hidden `h1`, "Latest notes, links and articles", and keeps the banner as a link labelled "Arpit's Blog, home". Follow B2 unless Arpit objects (minor; listed in [§7](#7-known-risks-and-unresolved-questions)).
+
+### Navigation and search — Settled
+
+- Main navigation: **Home, Notes, Links, Articles**. B2 orders it this way; the live order is Home, Notes, Articles, Links (see [§7](#7-known-risks-and-unresolved-questions)).
+- Keep the live `aria-current` logic from `src/components/SiteNav.astro`: `"page"` on the root page and `"true"` on its paginated and entry pages.
+- No People, Sources or TIL items in the navigation.
+- A search form follows the navigation in the header (same row on wide screens). It submits `GET /search/?q=…`. It is hidden on `/search/` itself. The sidebar search (`src/components/SidebarSearch.astro`) goes away.
+- The search page keeps the live mechanism ([§4](#4-existing-functionality-to-preserve)): Pagefind, a debounce, `?q=` kept in the URL with `replaceState`, an `aria-live` result count, and a no-JS form that submits to DuckDuckGo with `sites=arpit.blog`.
+- Result template (from `direction-b2-ia/search.js`): title link, site (for links), excerpt with `<mark>`, then a "Kind · date" line.
+
+### Homepage and entry presentation — Settled
+
+- The home page and the Notes, Links and Articles feeds are a log grouped under **day headings**. Entries are shown in full, with **20 per page**, as now.
+- Pagination reads "← Newer · Page n of N · Older →". The live site shows only "Newer entries / Older entries". Keep `rel="prev"` / `rel="next"` and `aria-label="Pagination"` (or "Pages").
+- No kind labels and no leading time before entries; metadata goes in the footer.
+- **Notes**: no visible title. Wherever a note must be named (lists, "Linked from", Sources, collection, `<title>`, search title), use its **first sentence**, cut at about 80–90 characters. This replaces the live "Note - date", which doesn't say where a link goes. The hidden heading also uses the first sentence.
+- **Links**: the title links to the external URL, followed by `(domain)` in brackets. The bracket links to the publication's Sources page when one exists, and is plain text otherwise. The body is rendered as written.
+- **Articles**: title (`h1` on the article page), with a quiet date line under it on the article page only, so readers know how old the code is. The updated date is shown as a date only, never a diff (Arpit prunes when he revises). No word count.
+- **TILs**: no badge. `til` remains an ordinary tag; its page is titled "Today I learned" (`/tags/til/`).
+
+### Entry titles, dates, credits and footers — Settled
+
+- **Footer order**: time (permalink) / `by …` / `via …` / `mentions …` / `in <collection>` / topic tags. On single-entry pages the time becomes the full date and time, plus "updated <date>" where applicable.
+- **Permalink accessible name** includes the entry: "5:30 am, Tuesday, 21 May 2024, permalink to <title or first sentence>".
+- **Topic tag links** carry a visually hidden "Topic:" prefix, so they don't collide with Sources links that have the same name.
+- **Person tags** (see [§3](#3-content-model)) are not listed among topic tags. They appear as "mentions <Name>".
+- **Credits** link to the person's Sources page if it exists, otherwise to the `via` URL, otherwise plain text. "mentions" lists only people who have a Sources page.
+- **"Linked from"** (backlinks from Arpit's own posts) on entry pages: automatic, and only where links exist (validated as reliable).
+- **Link title text**: whether site names are removed from link titles is **Open** ([§7](#7-known-risks-and-unresolved-questions)).
+
+### Sidebar and Topics — Settled
+
+The sidebar is for exploring and is the same on every page. Its order (from `direction-b2-sources/build.mjs`, `sidebar()`):
+
+1. **Topics**: 8 featured topics with counts, then "All topics".
+2. **Sources**: "Whose work I read, share and cite: most often <top 3 people>." and "All N people and M publications".
+3. **Collections**: How CSS decides, with a count.
+4. **About**: photo, name linked to arpit.codes, email.
+5. **Elsewhere**: Bluesky, Mastodon, GitHub, CodePen, LinkedIn (same targets as `src/components/Socials.astro`).
+6. **Subscribe**: the four RSS feeds.
+
+Further sidebar decisions:
+
+- No link is repeated between the navigation, the sidebar and the footer.
+- The footer is **Archive · Library · Antilibrary** only (no Sources, no Topics).
+- **Currently reading** is removed from the sidebar (Recommendation, accepted without objection). The three books with `status: reading` currently appear *only* in the sidebar: `/library/` shows `read` and `/antilibrary/` shows `unread`. So `/library/` needs a "Currently reading" section. See Library below.
+- **Topics** answer "what have I written about?" They are listed on `/tags/` (titled **Topics**): featured topics, then all topic tags A–Z. Person tags are excluded. The intro links to Sources.
+- The featured list is curated in a small data file (prototype: `explorations/direction-b2-sources/data/topics.json`). The prototype's rule for choosing them: subjects (not people, formats or `til`), used on 5 or more entries, still in use in 2026.
+
+### Sources index and individual source pages — Settled
+
+Authoritative: `explorations/direction-b2-sources/out/sources.html` and `source-*.html`.
+
+**Index**
+
+- An introduction explaining what Sources are, plus coverage ("105 of 114 entries involve at least one").
+- The counting rule: each entry counts once per source, under its closest relationship.
+- A cross-link to Topics.
+- A **visible legend** (`<ul>`, labelled "Key") that defines the words used in every row: *linked*, *sent me*, *mentioned/cited*.
+- A jump nav: People · Publications and organisations.
+
+**People**
+
+- One row each for people with 2 or more entries: name, bar, total, breakdown text ("linked 8 · sent me 3").
+- **Once each**: a description list grouped by relationship ("I linked to their work", "They sent me there", "I mention them"). Each name links **directly to the entry**, with a hidden ", in <entry name>".
+
+**Publications and organisations**
+
+- Rows for domains with 2 or more entries.
+- "Once each" lists only links with no named author, under "I linked to it" or "It sent me there".
+- Domains cited once in passing (31 at present: specs, tools, demos) are **not listed**. A sentence gives their count.
+
+**Bars**
+
+- Segments are in a fixed order: linked, then sent me, then mentioned/cited.
+- Widths are count divided by the largest total on the page, so all rows share one scale.
+- Treatments: **solid** marigold (linked), **hatched** blue (sent me), **outline** (mentioned/cited). A 2px gap is drawn inside each segment's width so the proportions hold.
+- Bars are `aria-hidden`. The written breakdown carries the meaning.
+- In forced colours: solid, striped and outlined CanvasText.
+
+**Source pages**
+
+- Generated only for sources with **2 or more entries**, or a person with an existing person tag. At present that's 16 people and 14 publications.
+- Layout: breadcrumb "Sources / Person" or "Sources / Publication", the name, a bar scaled to that source's total, the breakdown, their own site (if it can be determined), and "On my shelf" (books by them in `books.json`).
+- Three groups, each headed by its legend mark and a one-line explanation:
+  - People: "Their work I linked to" and "Things they sent me to" (full entries); "Where I mention them" (a compact list with the **sentence that names them**, or "tagged x" / "links to example.com").
+  - Publications: "What I linked to" and "Things it sent me to" (full entries); "Where I cite it" (a compact list with the link text used).
+
+**Navigation**: no primary-navigation link. Routes in are the sidebar, entry credits, link brackets and the Topics cross-link.
+
+**URLs** (Recommendation; not yet confirmed): `/sources/`, `/sources/<person-slug>/` and `/sources/<domain-slug>/` (e.g. `/sources/developer-mozilla-org/`).
+
+### Collections — the CSS cascade collection
+
+**Settled**
+
+- One collection, **How CSS decides**, rendered as an **index**, not full posts:
+  1. a short introduction;
+  2. "Start here": the map article `articles/css-value-resolution-process.mdx`;
+  3. the stages taken from that article, each with its gloss, listing linked titles with "Note · 29 Mar 2026" or "Link · domain · date".
+- The six stages are Filtering, Cascading, Defaulting, Resolving, Formatting and Constraining. Stages with no posts are omitted (currently Formatting and Constraining).
+- Entry pages in the collection show "Part of How CSS decides, <stage>, n of N", with Before/Next links.
+- Collection data lives in a small hand-made file (prototype: `explorations/direction-b2-sources/data/collections.json`). Placing a post in a stage is Arpit's editorial judgement and a desk task.
+
+**Recommendation**: a build **warning** (not a failure) for `cascade`-tagged posts that aren't placed in a stage.
+
+**Open**
+
+- The intro text is a **Claude draft**, flagged as such in the JSON. Arpit must write it.
+- The stage placements are Claude's suggestions.
+- The collection's URL.
+
+### Library and antilibrary
+
+**Settled**: keep `/library/` and `/antilibrary/` under the main domain, not a subdomain.
+
+**Recommendation**
+
+- Keep their existing data, components and filter behaviour (`src/layouts/BookGallery.astro`, `src/scripts/book-filters.js`) and restyle them within the new layout.
+- Add a "Currently reading" section to `/library/` for `status: reading` books.
+- No other redesign of the gallery is specified.
+
+### Responsive behaviour — Settled
+
+- Below 56rem the sidebar follows the content after a marigold rule.
+- Below about 36rem, Sources rows become name, bar and count on one line with the breakdown underneath, and "Once each" groups stack.
+- Long domains wrap (`overflow-wrap: anywhere`).
+- Code blocks scroll inside themselves and remain keyboard-scrollable (`tabindex="0"`).
+- Target: no horizontal overflow from 320 to 1440px, and usable at 200% text.
+
+---
+
+## 3. Content model
+
+### Existing frontmatter (`src/content.config.ts`)
+
+All three collections extend `rssSchema` from `@astrojs/rss`, plus these fields:
+
+| Collection | Fields |
+|---|---|
+| All | `pubDate` (quoted ISO timestamp with offset, e.g. `'2025-02-05T09:00:00+05:30'`, coerced to `Date`), `tags: string[]` (required), `draft?: boolean` |
+| `notes` (`src/data/notes/`) | No title |
+| `articles` (`src/data/articles/`) | `title`, `updatedDate?` |
+| `links` (`src/data/links/`) | `title`, `link`, `via?: { url, label }` |
+| `books` (`src/data/books.json`) | `id`, `title`, `subtitle?`, `author`, `cover`, `tags`, `status: unread / read / reading`, `dominantColor` |
+
+**Conventions** (`STYLEGUIDE.md`): tags are quoted, lowercase and hyphenated. All 61 tags in use are already slug-safe (checked with `github-slugger`). Link titles are copied from the page's `<title>`.
+
+Real example, `src/data/links/vendoring.md`:
+
+```yaml
+title: '</> htmx ~ Vendoring'
+pubDate: '2026-07-17T10:33:00+05:30'
+link: 'https://htmx.org/essays/vendoring/'
+tags:
+  - 'dependencies'
+  - 'javascript'
+  - 'til'
+via:
+  url: 'https://blog.jim-nielsen.com/2025/be-mindful-of-what-you-make-easy/index.html'
+  label: "Jim's Blog"
+```
+
+### New optional fields — Settled
+
+```yaml
+by: Dave Rupert              # links only; a name or a list of names. Who made the linked thing.
+mentions: [Adam Argyle]      # any collection; optional. Use only when Arpit explicitly wants the association.
+```
+
+- Neither field is ever required. A missing value is not a warning.
+- `mentions` exists because some people are only ever named in prose, and a name can't be told apart from other capitalised words without being declared once. Once a name is known from any source, other mentions are found automatically.
+- `via` is unchanged.
+
+### How people and publications are identified
+
+There are **no hand-kept lists**. The logic is `linkSources()` in `explorations/direction-b2-sources/build.mjs`.
+
+**Known people**
+
+- every name in `by`, in `via.label` (when the label is a person; see below) and in `mentions`;
+- plus the authors in `books.json`, split on commas, with "(Tr. …)" removed. This is how Manuel Matuzović and Jeremy Keith are recognised.
+
+**Is a `via` a person or a publication?** It's a publication if the label contains a dot or the word "Blog": `web.dev`, `kottke.org`, "Frontend Masters Blog". Otherwise it's a person, and that publication is identified by the via URL's domain.
+
+**Publications** are domains, with `www.` stripped. These never count as sources:
+
+- **Platforms**, held in a code constant, not content data: youtube.com, github.com, x.com, twitter.com, mastodon.social, bsky.app, codepen.io, medium.com, en.wikipedia.org, front-end.social, linkedin.com, stackoverflow.com, example.com.
+- **Arpit's own domains**: anything matching `arpit.blog` or `arpit.codes`.
+
+**Whose site is a domain?** It belongs to a person (and is credited to them rather than counted as a publication) when:
+
+- all its links are `by` one person, **and** there are 2 or more of those links; or
+- the domain carries that person's name (daverupert.com, bram.us, nicchan.me, matuzo.at); or
+- it's a single link by a single named author, and nothing else on the site refers to that domain.
+
+A person's "Their site" line shows only domains with 2 or more of their links, or domains that carry their name.
+
+### Relationships
+
+| | People | Publications |
+|---|---|---|
+| **linked** | The link's `by` | The link's domain (if not someone's own site) |
+| **sent me** (`via`) | `via` naming a person | `via` naming a publication |
+| **mentioned / cited** | Any of: their full name in Arpit's **own words** (accent-insensitive); a link to their own site; an existing person tag; `mentions` | A link to the domain inside a post, other than the post's own `link` |
+
+How mentions are matched:
+
+- **Quoted passages are skipped.** Markdown `>` lines and `<blockquote>` are removed before matching. This is how the false match "Vale" in "the Vale of Shadows", inside a quote of Eric Meyer, was fixed.
+- **Only full names match.** First names alone ("Miriam") are not matched.
+
+### Counting without double-counting — Settled
+
+- Each entry counts **once per source**, under its closest relationship: linked, then sent me, then mentioned (people) or cited (publications).
+- The total equals the sum of the segments. The prototype throws if it doesn't; keep that as a build assertion.
+- At present **36 entries have two relationships with the same source**, mostly a link both `by` Jim Nielsen and tagged `jim-nielsen`. A naive sum would give Jim 19 instead of 11.
+- Current figures, from `explorations/direction-b2-sources/stats.json`:
+  - 49 people, of whom 16 have pages and 33 appear once;
+  - 53 publication domains: 14 recurring, 8 linked once, 31 cited once and unlisted;
+  - 105 of 114 published entries involve a source.
+
+### Topics and Sources are different — Settled
+
+**Topics** answer "what have I written about?" They are tags shown on `/tags/`. **Sources** answer "whose work have I encountered, cited or shared?" They are derived as above. They may share infrastructure, but the visitor-facing indexes stay separate.
+
+**Person tags** are a tag whose slug equals a known person's slug. Today there are six:
+
+- `jim-nielsen`, `simon-willison`, `jeremy-keith`, `dave-rupert`, `heydon-pickering`, `nic-chan`.
+
+How they behave:
+
+- They are **kept**, not retired: they record "this post is about them", which `by` and `via` can't.
+- They feed Sources as *mentioned*.
+- They are hidden from Topics and from footer topic lists.
+- `/tags/<person>/` must redirect to `/sources/<person>/`.
+- A tag and a `by` are not interchangeable. `dave-rupert` mostly marks posts *about* Dave (3 of 4); `jim-nielsen` marks posts *by* Jim.
+
+`piccalilli` is a topic (a publication and a course), not a person tag. It stays a topic, and `piccalil.li` gets its own Sources page.
+
+Per-person reconciliation tables are in `explorations/direction-b2-ia/index.html#tags`.
+
+### Required content migrations
+
+Simulated values are in `explorations/direction-b2-sources/data/frontmatter-edits.json`. In production these are one-time edits to the posts. **Claude inferred all of these values, so Arpit should review them before they are applied.**
+
+| Migration | Count | Status |
+|---|---|---|
+| Add `by:` to links | 47 links | Settled in principle; values need review. Some authors are named in prose but have no `by` yet (e.g. Carson Gross on `links/vendoring.md`). |
+| Normalise `via.label` "Jim's Blog", "Jim Nielsen's Notes" and "Jim Nielsen’s Notes" to "Jim Nielsen" | 3 links | Settled |
+| Add `mentions:` | 11 simulated (Temani Afif, Adam Argyle, Miriam Suzanne, Kevin Powell, Jen Simmons, Olivia Coumans, Paweł Grzybek, Josh Comeau, Steve Bagley, Ahmad Shadeed, Brad Frost) | **Open.** The field is optional; Arpit decides which, if any, to add. Without them these 11 people drop out of Sources. |
+| Remove site names from link titles | 55 titles | **Open**: conflicts with the style guide ([§7](#7-known-risks-and-unresolved-questions)) |
+| New data files: collections and featured topics | 2 small JSON files (suggested in `src/data/`) | Settled |
+
+---
+
+## 4. Existing functionality to preserve
+
+Inventory from `src/` at commit `6dc656e`, and from the local `dist/` build. Prototypes cover only part of this.
+
+### URLs and routing
+
+The site is `https://arpit.blog` with `trailingSlash: 'always'` (`astro.config.mjs`). There are **no redirects today**: no `public/_redirects` and no redirect rules in `netlify.toml`.
+
+| URL | Source | Notes |
+|---|---|---|
+| `/`, `/2/` … | `src/pages/[...page].astro` | All entries, 20 per page |
+| `/notes/`, `/notes/2/`, `/notes/YYYY/MM/<id>/` | `src/pages/notes/[...page].astro`, `[...slug].astro` | The same pattern for `/links/` and `/articles/` |
+| `/archive/`, `/archive/YYYY/MM/` | `src/pages/archive.astro`, `archive/[year]/[month].astro` | Must be kept; linked from the new footer |
+| `/tags/`, `/tags/<tag>/` | `src/pages/tags/index.astro`, `[tag].astro` | Becomes Topics. Person tags redirect to Sources. |
+| `/search/` | `src/pages/search/index.astro` | Shows "Search is disabled in Dev mode." under `astro dev` |
+| `/library/`, `/antilibrary/` | `src/pages/library/index.astro`, `antilibrary/index.astro`, `src/layouts/BookGallery.astro` | Filter radios enhanced by `book-filters.js` |
+| `/rss.xml`, `/notes/rss.xml`, `/articles/rss.xml`, `/links/rss.xml` | `src/pages/**/rss.xml.js`, `src/utils/rss.ts` | See RSS below |
+
+How entry URLs are built:
+
+- `YYYY/MM` is computed in **Asia/Kolkata** by `getYearMonth()` in `src/utils/date.ts`. Netlify builds in UTC, so changing this would move posts.
+- Folder posts drop `/index`: `notes/cascade/index.md` is served at `/notes/2026/03/cascade/` (checked in `dist/`).
+- Changing a post's `pubDate` month changes its URL.
+
+Two route details:
+
+- `src/pages/tags/[tag].astro` uses the raw tag as the param, while the tags index and `TagList.astro` link to `slug(tag)`. That's safe today because every tag is slug-safe, but it's fragile.
+- Drafts are excluded **only in production** (`import.meta.env.PROD` in `src/utils/collection.ts`). There are 13 drafts, which appear in `astro dev`.
+
+### RSS
+
+- There are four feeds, each with full rendered HTML. Relative `src`/`href` are absolutised with the site origin.
+- Notes use `description`; articles and links use `content`.
+- **A link item's `<link>` is the external URL**, from frontmatter. Article and note items link to the entry page.
+- Titles come from frontmatter, so editing link titles changes RSS titles too.
+- `netlify.toml` caches `/*.xml` for an hour.
+
+### Search (Pagefind)
+
+- `astro-pagefind` (^2.0.1) runs after the build, and Rolldown treats `/pagefind/pagefind.js` as external (`astro.config.mjs`).
+- Indexing: `src/layouts/EntryPage.astro` puts `data-pagefind-body`, `data-pagefind-meta="date:<ISO>"` and `data-pagefind-filter="collection:<name>"` on the entry content.
+- The search UI is `src/components/SearchWithResults.astro` and `src/scripts/search.js`:
+  - a 300ms debounce;
+  - `?q=` kept in the URL with `replaceState`;
+  - an `aria-live` count;
+  - excerpts escaped, with `<mark>` restored;
+  - a clear button;
+  - a DuckDuckGo no-JS fallback.
+
+Production changes found by the prototype (`explorations/direction-b2-ia/build.mjs`):
+
+- Put `data-pagefind-meta="title"` on the link title and `data-pagefind-meta="site"` on the bracket.
+- For notes, add `data-pagefind-ignore` to the hidden heading and give the title through an attribute meta: `<span hidden data-pagefind-meta="title[data-title]" data-title="…">`. Without this, the hidden heading repeated inside excerpts.
+- Put `data-pagefind-ignore` on entry footers and the article dateline.
+- **Recommendation:** add `data-pagefind-filter="tag"` so posts whose only match is a tag can be found. "cascade" returns 4 results, but a fifth post has the word only as a tag.
+- **Keep** the `netlify.toml` comment and rule: `/pagefind/*` must stay at `max-age=0`.
+
+### Markdown, MDX, images and footnotes
+
+- **Code highlighting**: Shiki with the `css-variables` theme and `defaultColor: false`. Token colours are in `src/css/blocks/astro-code.css` (`light-dark()`). Shiki gives `<pre>` `tabindex="0"`, confirmed in `dist/` during validation.
+- **MDX**: no posts import components. The MDX files contain raw HTML instead: `<dl class="flow">` in `articles/css-value-resolution-process.mdx`, demo `<div>`/`<button>` markup in `articles/transparent-borders/index.mdx` and `articles/selector-scoping-element-query-selector.mdx`. Global styles such as `dl.flow` must keep working.
+- **Footnotes**: GFM footnotes in `articles/css-value-resolution-process.mdx`.
+- **Raw HTML in Markdown posts**: `<kbd>` in `notes/tabindex--1.md`, `<details>` and an `<iframe>` in `notes/positive-tabindex-value.md`, `<dl>` in `notes/rollback-css.md`. There are no Markdown tables in the content.
+- **Co-located images**: `articles/transparent-borders/` (.jpg, .webp), `notes/cascade/cascade.jpeg`, and `articles/cool-fonts/` (a draft). Astro optimises them.
+- **Book covers**: through `src/components/BookCover.astro`, with `scripts/update-book-colors.mjs` (`npm run books:colors`) writing `dominantColor`.
+- **Heading demotion in lists**: `src/components/EntryList.astro` passes `H2`–`H6` components to `<entry.Content components={…}>` to demote post headings. Whether this affects `.md` posts (as opposed to `.mdx`) is **unverified**; check heading levels in feeds.
+
+### Page chrome and behaviour
+
+- **Head** (`src/components/BaseHead.astro`):
+  - `no-js`/`js` class swap;
+  - Astro Fonts API with Figtree preloaded;
+  - title and description;
+  - Open Graph tags with `og:locale en_IN`;
+  - canonical URL;
+  - favicons in production only, and an emoji favicon in dev;
+  - `rel="me"` links (Mastodon, email) and `fediverse:creator`;
+  - four RSS `alternate` links.
+- **Entry actions** (`src/components/EntryActions.astro`): share to Bluesky, share to Mastodon (`mastodon-share.js`), copy link (`copy-to-clipboard.js`), and reply by email with a prefilled subject. There is also a Back link (`<back-link>` custom element, `back-link.js`). **None of these appear in the prototypes** ([§7](#7-known-risks-and-unresolved-questions)).
+- **Updated articles**: the live site shows the original date in `<del>` and the updated date in `<ins>`. B2 shows dates only ("· updated <date>"); both avoid showing diffs.
+- **View transitions**: `@view-transition { navigation: auto; }` (`src/css/global.css`, line 1).
+- **HTML minifier**: `astro-html-minifier-next` with `caseSensitive: true` and `continueOnMinifyError: false`. Inline SVG and attribute casing must survive it.
+- **CSS architecture** (README): layers in the order reset → theme → global → composition → blocks → utilities → exceptions, with Utopia fluid type and space (`postcss-utopia`), `oklch` and `light-dark()` colours. **Recommendation:** express B2's values as tokens within this system rather than importing `site.css`.
+
+### Existing accessibility features to keep
+
+- A skip link (`SkipLink.astro`) to `#main`.
+- `aria-current` in the navigation.
+- Visually hidden text: "Posted on", "Discovered via", "RSS" after feed names, "To This Entry" on Copy link.
+- Sections labelled with `aria-labelledby`.
+- The `aria-live` search count.
+- `aria-label="Pagination"`.
+- `:target` scroll margin under the sticky header.
+- `scroll-behavior: smooth` only under `prefers-reduced-motion: no-preference` (`src/css/reset.css`).
+- Forced-colours rules in `src/css/global.css`.
+- Decorative images with empty `alt`.
+
+---
+
+## 5. Accessibility and engineering requirements
+
+### Verified findings
+
+| Finding | Where verified | Status |
+|---|---|---|
+| The live focus outline is marigold, about **1.68:1** on paper, below the 3:1 that WCAG 1.4.11 asks of focus indicators. `a:focus-visible` also removes the underline. | Validation report §4, measured on arpit.blog. On 7 Dec 2026 the code was unchanged: `--color-focus: var(--color-accent)` in `src/css/theme/color.css`; `:focus-visible` at `src/css/global.css` lines 253–254; underline removal at line 121. The ratio was not re-measured. | **Must fix.** B2 uses a 3px outline in the link colour (8.56:1 light). |
+| `@view-transition { navigation: auto }` isn't gated by `prefers-reduced-motion` | Code inspection, `src/css/global.css` line 1 | Gate it, or confirm browser behaviour |
+| `og:image` defaults to `/images/opengraph.png`, which exists in neither `public/images/` nor the local `dist/images/` | Local files; `TODO.md` lists "Update social image URL" | Pre-existing. Not in redesign scope unless Arpit says so. |
+| B2 prototype: 257 pages, each with one `h1`, no skipped heading levels, no duplicate ids, no images without `alt`, no empty links. No horizontal overflow at 375px on the nine heaviest pages. Keyboard order: skip link, banner, tagline link, navigation, search, content. | `explorations/direction-b2/audit.mjs`, B2 evaluation | Re-run against the Astro build |
+| Sources: each row reads "Jim Nielsen, link · 11 entries: linked 8 · sent me 3". The bars are hidden. Segment widths sum correctly. The bars are distinguishable in greyscale. Only links are focusable, in reading order. | Browser checks of `direction-b2-sources/out/sources.html`, plus a greyscale render (`shots/bars-grey.jpg`) | Re-check after porting |
+| Pagefind on the prototype: "cascade" returns 4 results and "tabindex" returns 3. The note-heading leak was fixed with `data-pagefind-ignore`. | `direction-b2-ia/out/search.html` over HTTP | Re-test with the production build |
+| B2 palette contrast (table in [§1](#1-final-design-direction)) | Computed with the WCAG formula, 7 Dec 2026 | Marigold is 1.73:1 on white: decoration only |
+
+### Assumptions and untested areas
+
+- **Never tested**:
+  - a screen reader pass (VoiceOver on macOS and iOS; NVDA);
+  - Windows High Contrast / forced colours (the CSS is written but has never been rendered);
+  - real phones at default and largest text size;
+  - search on the production build or a deploy preview.
+- **The usability study has not been run.** It is designed in `explorations/validation/report.html` §5. Whether readers reach Sources through brackets and credits is unknown.
+- **Validation checks need repeating on the Astro build**: zoom at 200%, widths 320–1440, reduced motion. They were run on the validation prototype, not on B2.
+- **Not prototyped**: the library restyle, the archive pages, the entry actions and the 404 page. None exist in B2.
+
+### Engineering constraints
+
+- **Stack**: Astro ^7.4, MDX, `@astrojs/rss`, `astro-pagefind`, `astro-html-minifier-next`, `sharp`. Don't add dependencies without a clear reason; source derivation needs none.
+- **Date logic** goes through `src/utils/date.ts` (Temporal, pinned to Asia/Kolkata). Reuse it for day headings and labels.
+- **Build** is `npm run build` = `astro check && astro build`. Type errors fail the build.
+- **New checks**: start new content checks (unplaced cascade posts, broken internal links, count assertions) as **warnings**. Fail only on internal invariants. A phone-published post must never fail the build because of optional metadata.
+- **Netlify**: `netlify.toml` deliberately has no `[build]` section; build settings live in the Netlify UI. Redirects (person tags) should go in `public/_redirects` or `[[redirects]]`. Mind the file's caching comments.
+- **Pages**: the existing `.page` / sidebar composition and the `container-type-inline` sidebar may be replaced, but keep the CSS layer order.
+
+---
+
+## 6. Implementation sequence
+
+Each milestone ends in a reviewable deploy preview. Dependencies are noted.
+
+**M0 — Baseline (no visual change)**
+
+1. Branch from `main`.
+2. Build the current site and save the list of every output path from `dist/`, plus the four RSS files, as the regression baseline.
+3. Record `astro check` status.
+
+**M1 — Content model and derivation (no visual change).** Needs M0.
+
+1. Add optional `by` (links) and `mentions` (all collections) to `src/content.config.ts`.
+2. Port `linkSources()` into a utility (e.g. `src/utils/sources.ts`), including the counting assertion.
+3. Port the first-sentence note naming.
+4. After Arpit reviews the values, apply the `by` and `via.label` migrations (these are content commits).
+5. Confirm all output paths and RSS are unchanged, apart from intended title changes.
+
+**M2 — Layout shell and tokens.** Can start alongside M1.
+
+- Tokens for the B2 palette, type steps, 38rem/15rem layout, one left edge, the 56rem breakpoint.
+- The inlined banner with the corrected viewBox; remove the blend overlap.
+- Header with navigation and search.
+- Sidebar (sections as in [§2](#2-design-decisions); the Sources section needs M1).
+- Footer.
+- **Fix the focus outline and gate view transitions here.**
+
+**M3 — Feeds and entries.** Needs M2; credits need M1.
+
+- Day headings, entry footers, permalink names, link title and bracket, article dateline, pagination text.
+- Single-entry pages, including entry actions (once [§7](#7-known-risks-and-unresolved-questions) is answered).
+- "Linked from" backlinks.
+- Pagefind attribute changes; search page and header form.
+- Check feeds, RSS, the archive and search.
+
+**M4 — Topics and Sources.** Needs M1 and M3.
+
+- `/tags/` as Topics, with person tags excluded.
+- `/tags/til/` titled "Today I learned".
+- `/sources/` index and source pages.
+- Person-tag redirects.
+- Bracket and credit links.
+
+**M5 — Collection.** Needs M3.
+
+- Collection data file and page, "Part of" navigation on entries, the unplaced-post warning.
+- Arpit supplies the intro text and confirms the placements.
+
+**M6 — Library.** Needs M2.
+
+- Restyle `/library/` and `/antilibrary/` within the layout.
+- Add a Currently reading section.
+- "On my shelf" on source pages (needs M4).
+
+**M7 — QA and release.**
+
+- Diff output paths and RSS against M0.
+- Re-run the heading, id, alt and overflow audit at 320–1440px.
+- Keyboard pass.
+- Arpit's manual tests: screen reader, forced colours, real phone, search on the deploy preview.
+- Merge and deploy only with Arpit's approval.
+
+---
+
+## 7. Known risks and unresolved questions
+
+### Questions for Arpit (don't decide silently)
+
+1. **Link titles vs the style guide.** `STYLEGUIDE.md` says to copy each link's title from the page's `<title>` "if the link breaks… someone can search using the title". B2 recommended a one-time edit removing site names from 55 titles (simulated in `frontmatter-edits.json`), and Arpit asked for site names to be removed. Automatic cleaning was rejected for its accuracy (about 40 of 67 right). Options:
+   - (a) edit the 55 titles once and update the style guide (RSS and search titles change too);
+   - (b) keep frontmatter verbatim and add an optional display-title field;
+   - (c) leave titles as they are.
+2. **Entry actions.** Share (Bluesky, Mastodon, copy link), Reply by email and Back exist on every live entry page but in no prototype. Keep them, restyle them, or drop them?
+3. **Navigation order.** B2 puts Links before Articles; the live site has Articles first.
+4. **`mentions` migration.** Which, if any, of the 11 simulated `mentions` to apply? Temani Afif and Miriam Suzanne would also need one each (on `notes/mac-os-scroll-bars-mouse.md` and `articles/inherited-properties-donut-scope.md`) to match their earlier counts.
+5. **Collection**: the intro text (the current one is Claude's draft), the stage placements, and the URL (e.g. `/collections/how-css-decides/`).
+6. **Sources URL scheme**: `/sources/<slug>/` for both people and domains (proposed).
+7. **Currently reading on `/library/`**: confirm the new section. It is the only place `status: reading` books would appear.
+8. **Home page `h1`**: the banner (live) or a hidden heading (B2).
+
+### Risks for the implementer
+
+- **Heuristics can misattribute.** Domain ownership, via-label classification ("contains a dot or 'Blog'") and full-name matching are rules, not knowledge. Known limits:
+  - css-tip.com (Temani Afif's site) counts as a publication;
+  - first names alone aren't matched;
+  - subdomains aren't merged (`courses.oddbird.net` and `oddbird.net`);
+  - a new library author whose surname appears in a cited domain could claim it.
+
+  Keep the rules in one module, with the stats output (people, publications, multi-relation entries) available for inspection at build time.
+- **URL stability.** Person tags move to Sources and need redirects. Don't rename tags; retitle instead, because renaming means editing every member file.
+- **Thin pages and thresholds.** Pages appear at 2 or more entries or for a tagged person. Bars are scaled to the largest total (currently developer.mozilla.org, 12), so a new very large source compresses every bar.
+- **Search titles change.** Notes will be titled by their first sentence instead of "Note - date", in search, `<title>` and Sources. The live `search.js` has a "Note - date" special case to update.
+- **Phone publishing.** YAML mistakes in `by` or `mentions` (e.g. an unquoted name containing a colon) fail schema validation. Keep both fields as simple strings or lists, and say so in `STYLEGUIDE.md`.
+- **Heading levels in feeds.** See the unverified heading-demotion note in [§4](#4-existing-functionality-to-preserve).

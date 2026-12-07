@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margins, reviewed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  an adversarial review: findings first, evidence beside every claim, plain about what was wrong
+   IDEA   the same materials as the first report, so the two read as one document and its correction
+   PICTURE what the 114 published posts actually do, as one sorted bar per move
+   COLOUR paper, ink blue, marigold for what survives, muted red for what is discarded
+   TYPE   Figtree + ui-monospace for counts and file names
+   LAYOUT 68ch column; wide bands for the tally, the stress-test table and the cascade timeline */
+:root{color-scheme:light dark;--bg:light-dark(#fefbf9,#1d1c1c);--ink:light-dark(#2c4b85,#f3efea);--soft:light-dark(#566a90,#bdb6af);--rule:color-mix(in oklab,var(--ink) 13%,var(--bg));--panel:color-mix(in oklab,var(--ink) 4%,var(--bg));--marigold:#ffb800;--held:light-dark(#b44a3a,#f09a8a);--mono:ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-thickness:.25rex;text-underline-offset:.25rex;text-decoration-color:color-mix(in oklab,var(--marigold) 80%,var(--bg))}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.15;text-wrap:balance;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.6vw,48px);margin:.2em 0 .4em}
+h2{font-size:clamp(23px,3vw,29px);margin:3rem 0 .8rem;padding-top:1.4rem;border-top:3px solid var(--marigold)}
+h3{font-size:19px;margin:2rem 0 .5rem}
+p,li{max-width:68ch}
+.band{padding:clamp(24px,4vw,56px) max(16px,5vw)}
+.col{max-width:72rem;margin:0 auto}
+.toc{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule);overflow-x:auto}
+.toc ul{display:flex;gap:1.4rem;margin:0 auto;padding:12px max(16px,5vw);list-style:none;max-width:82rem;font-size:15px;font-weight:500;white-space:nowrap}
+.toc li{flex:none}.toc a{text-decoration-color:transparent}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:start}
+.lede{font-size:20px;line-height:1.5}
+.verdict{background:var(--panel);border-inline-start:6px solid var(--marigold);padding:1.1rem 1.3rem;border-radius:0 6px 6px 0}
+.verdict p{margin:0 0 .6rem}.verdict p:last-child{margin:0}
+.bars h3{margin-top:0}
+.bar{display:grid;grid-template-columns:13.5rem minmax(0,1fr);gap:.8rem;align-items:center;margin:.35rem 0;font-size:14px}
+.bar .t{height:22px;display:flex;align-items:center}
+.bar .t span{height:100%;background:color-mix(in oklab,var(--ink) 22%,var(--bg));border-radius:2px;display:flex;align-items:center;justify-content:flex-end;padding-inline-end:6px;font:500 12px var(--mono);color:var(--ink);min-width:2.2em}
+.bar.hi .t span{background:var(--marigold);color:#14213d}
+.bar.was .t span{background:var(--held);color:#fff}
+.cap{font-size:14px;color:var(--soft);margin-top:.7rem}
+.ev{background:var(--panel);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0;font-size:15px}
+.ev p{margin:0 0 .45rem}.ev p:last-child{margin:0}
+.small{font-size:14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+.two ul{padding-inline-start:1.1rem;margin:.4rem 0}.two li{margin:.35rem 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;vertical-align:top;padding:.65rem .9rem .65rem 0;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--soft);font-weight:500}
+td:first-child{font-weight:700;white-space:nowrap}
+.ok{color:light-dark(#3d6b1f,#9fd17a);font-weight:700}.no{color:var(--held);font-weight:700}.mid{color:light-dark(#8a5a00,#ffcf5a);font-weight:700}
+.tl{position:relative;height:190px;margin:1.5rem 18px .5rem;border-bottom:2px solid var(--ink)}
+.tl .q{position:absolute;bottom:-1.7rem;font:12px var(--mono);color:var(--soft);translate:-50% 0;white-space:nowrap}
+.tl .q::before{content:'';position:absolute;left:50%;bottom:1.55rem;width:1px;height:8px;background:var(--ink)}
+.mk{position:absolute;translate:-50% 50%;width:30px;height:30px;display:grid;place-items:center;font:700 13px var(--mono);border-radius:50%;background:var(--bg);border:2px solid var(--ink);color:var(--ink)}
+.mk.art{border-radius:4px;background:var(--ink);color:var(--bg)}
+.mk.made{background:var(--marigold);border-color:#14213d;color:#14213d;rotate:45deg;border-radius:4px}.mk.made b{rotate:-45deg}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:14px;color:var(--soft);margin:2.4rem 0 1rem}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend i{display:inline-block;width:14px;height:14px;border:2px solid var(--ink);border-radius:50%}
+.legend i.a{border-radius:3px;background:var(--ink)}.legend i.m{background:var(--marigold);rotate:45deg;border-radius:2px}
+.items{list-style:none;padding:0;margin:0;columns:2;column-gap:2.5rem;font-size:15px}
+.items li{break-inside:avoid;display:grid;grid-template-columns:2rem minmax(0,1fr);margin:0 0 .6rem}
+.items b{font-family:var(--mono)}
+.items span{display:block;font-size:13px;color:var(--soft)}
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.opt div{border:1px solid var(--rule);border-radius:8px;padding:.9rem 1.1rem}
+.opt div.pick{border:2px solid var(--marigold);background:var(--panel)}
+.opt h4{margin:0 0 .3rem;font-size:16px}
+.opt p{margin:0;font-size:15px}
+.spec{border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.3rem;margin:1rem 0;max-width:46rem;background:var(--bg)}
+.spec .lbl{font-size:13px;color:var(--soft);margin:0 0 .8rem}
+.spec .thread{border-top:1px solid var(--rule);margin-top:1rem;padding-top:.7rem;font-size:15px;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;justify-content:space-between}
+.spec .thread span{color:var(--soft)}
+.kept{margin:0;font-size:19px;line-height:1.5;font-weight:500}
+.cite{margin:.4rem 0 0;font-size:15px;color:var(--soft)}
+.verdicts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 2rem}
+.verdicts section{border-top:4px solid var(--rule);padding-top:.6rem}
+.verdicts section.s{border-color:var(--marigold)}.verdicts section.d{border-color:var(--held)}
+.verdicts h3{margin:.2rem 0 .4rem}
+.verdicts ul{padding-inline-start:1.1rem;margin:0}.verdicts li{margin:.35rem 0;font-size:16px}
+@media (max-width:900px){.top,.two,.verdicts,.opt{grid-template-columns:minmax(0,1fr);gap:1.4rem}.items{columns:1}}
+@media (max-width:600px){.bar{grid-template-columns:minmax(0,1fr);gap:.15rem}.tl{height:170px}.mk{width:22px;height:22px;font-size:11px}.tl .q.alt{display:none}table.stack thead{display:none}table.stack tr{display:grid;padding:.6rem 0;border-bottom:1px solid var(--rule)}table.stack td{border:0;padding:.15rem 0;white-space:normal}}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Sections"><ul>
+ <li><a href="index.html">← First report</a></li><li><a href="#thesis">Thesis</a></li><li><a href="#concept">Concept</a></li><li><a href="#ia">Cascade case study</a></li><li><a href="#combine">Combining ideas</a></li><li><a href="#revised">Revised recommendation</a></li>
+</ul></nav>
+<main>
+<section class="band"><div class="col top">
+ <div>
+  <p class="small">Adversarial review of Direction A · 7 December 2026</p>
+  <p class="small"><b>Validated since:</b> several of these recommendations didn't survive testing. See <a href="../validation/report.html">the Phase 4 validation</a>.</p>
+  <h1>I overstated the thesis. The layout survives; the story doesn't.</h1>
+  <p class="lede">Only 7 of 114 published posts record a belief that changed. The most common single thing the site does is keep a passage someone else wrote, with little or no comment. The margin still earns its place as somewhere to put sources. The notebook framing, the struck-through belief and the corrections page don't.</p>
+  <div class="verdict">
+   <p><b>Revised recommendation: Margins, narrowed.</b> A reading layout whose margin carries provenance (when, from whom, via whom, what it connects to) only when there is some. Link posts lead with the passage you kept. Related work is joined by <em>threads</em> and backlinks, not series. Revisions to articles are shown, not labelled.</p>
+   <p>The site describes nothing about you. The structure does that: who you learned from, what you kept, what grew out of what, and what you revised.</p>
+  </div>
+ </div>
+ <figure class="bars" style="margin:0" aria-labelledby="tally-h">
+  <h3 id="tally-h">What each of the 114 published posts mainly does</h3>
+  <div class="bar"><span>Link with commentary</span><div class="t"><span style="width:58%">39</span></div></div>
+  <div class="bar hi"><span>Kept passage, ≤12 own words</span><div class="t"><span style="width:42%">28</span></div></div>
+  <div class="bar"><span>Explains something</span><div class="t"><span style="width:13.4%">9</span></div></div>
+  <div class="bar was"><span>Records a changed belief</span><div class="t"><span style="width:10.4%">7</span></div></div>
+  <div class="bar"><span>States a new fact (TIL)</span><div class="t"><span style="width:10.4%">7</span></div></div>
+  <div class="bar"><span>Personal moment</span><div class="t"><span style="width:9%">6</span></div></div>
+  <div class="bar"><span>Made something</span><div class="t"><span style="width:6%">4</span></div></div>
+  <div class="bar"><span>Reminder to future self</span><div class="t"><span style="width:6%">4</span></div></div>
+  <div class="bar"><span>Other (praise, wish, gap, trail)</span><div class="t"><span style="width:14.9%">10</span></div></div>
+  <p class="cap">Links are split by how many words of yours sit outside quotes and code. Notes and articles are classified by hand from a full read, one primary move each; another reader would split some differently. Scale: 39 = 58% of the track.</p>
+ </figure>
+</div></section>
+
+<section class="band" id="thesis"><div class="col">
+ <h2>1 · The thesis, tested: real, but a minority behaviour</h2>
+ <h3>The strongest support</h3>
+ <div class="ev">
+  <p>“Until now, I was under the impression that <code>grid-auto-rows</code> and <code>grid-auto-columns</code> size only implicit grid tracks.” <span class="small">grid-auto-rows, Feb 2025</span></p>
+  <p>“I used to believe that, mouse or not, users needed to explicitly change the scrollbar appearance to get the classic scrollbars.” <span class="small">macOS scrollbars, Dec 2025</span></p>
+  <p>“Initially, I had assumed "same parity" meant "same value"…” <span class="small">parity, May 2026</span></p>
+  <p>“I was skeptical at first because it's bad practice to have multiple <code>&lt;h1&gt;</code>s on a single web page.” <span class="small">headings in modal dialogs, Sep 2026</span></p>
+  <p>Also: glasses as assistive technology; assuming OKpalette's 3D text was JavaScript; selector scoping in <code>querySelector()</code> (“totally unexpected”). Seven posts in all. Add four more that admit a gap without a wrong belief (Just JavaScript, <code>@ts-expect-error</code>, responsive images, view transitions) and it is 11 of 114, about 10%.</p>
+ </div>
+ <h3>What contradicts it</h3>
+ <ul>
+  <li><b>28 of 67 links</b> have twelve or fewer words of your own: the curse-of-indiscipline quote, “Libraries are bits of other people's code…”, small HTML pages, Clearleft's support policy. No belief, no change: the post is the passage.</li>
+  <li><b>Reminders for future you</b> record nothing changing: rollback values, <code>tabindex="-1"</code>, what a web page is, the <code>alt</code> attribute.</li>
+  <li><b>Announcements and purchases:</b> State of the Browser 💃🏻, Poetic CSS, Mindful Design, Whimsical Animations.</li>
+  <li><b>Wishes aimed at the platform, not yourself:</b> custom properties in <code>&lt;meta&gt;</code>, <code>light-dark()</code> for non-colours.</li>
+  <li><b>Convictions that never move.</b> Platform first, accessibility as skill, effort over shortcuts: steady across 2024–2026. If anything, the site is notable for how consistent its values are.</li>
+ </ul>
+ <h3>Patterns I underweighted or missed</h3>
+ <div class="two">
+  <ul>
+   <li><b>Keeping passages.</b> The largest single behaviour. This is the old commonplace book: copying out what is worth keeping, with a source and sometimes a line of reaction.</li>
+   <li><b>Effort as the point.</b> AI is joint fourth among your tags (13 posts), and nearly every one is about human effort: “There are no shortcuts”, “demonstrate human effort”, the gym-versus-forklift analogy, “Make it good is the other 90%”. You also act it out: five courses in two years, CodePen demos, “Even though I had gotten it right, I couldn't have explained why.”</li>
+   <li><b>Writing for later.</b> “jotted it down for my future self”. The site is partly your own reference.</li>
+  </ul>
+  <ul>
+   <li><b>Vocation and doubt.</b> “I've always felt like an imposter”, “what hope do I have? 🙈”, Tom MacWright on the bravery of publishing imperfect work, Nic Chan's contact page.</li>
+   <li><b>Making.</b> The cascade explainer, a scroll-triggered nav demo, refactoring your site after proofreading Ahmad Shadeed's article.</li>
+   <li><b>Lightness.</b> “Oh boy! My mind is completely fried.”, laughing through a web-dev podcast, a font made of onion slices. The writing is funnier than the design.</li>
+  </ul>
+ </div>
+ <h3>Verdict on the thesis</h3>
+ <p>I elevated changing your mind because it is distinctive and quotes well, not because it dominates. A more defensible reading: <b>you keep what helped you do the work properly, you say where it came from, and you do the work yourself.</b> Corrected beliefs are one product of that, along with kept passages, reference notes and things you made. A design built only around corrections would misdescribe most of the site.</p>
+</div></section>
+
+<section class="band" id="concept"><div class="col">
+ <h2>2 · Margins, stress-tested against every kind of content</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Content</th><th>Verdict</th><th>Where it strains</th><th>Change</th></tr></thead>
+  <tbody>
+   <tr><td>Long technical articles</td><td class="ok">Works</td><td>Sources and spec references sit naturally in a margin (Tufte, Gwern). But a third column narrows code blocks, and my “same day” note on the grid article was a one-off coincidence presented as a feature.</td><td>Code and tables may span text and margin. Margin notes come only from real data: sources, via, thread, backlinks.</td></tr>
+   <tr><td>Personal observations</td><td class="no">Strains</td><td>A two-line note (the curse-of-indiscipline quote, the State of the Browser note) has nothing for a margin; a monospace date gutter makes it feel like a form. On the glasses note the struck-through “belief” repeated the post's own sentence above itself. That was decoration.</td><td>Short notes are plain text with a quiet date. No apparatus.</td></tr>
+   <tr><td>Kept passages (28 links)</td><td class="mid">Partly</td><td>The passage is the post; the margin only holds a citation. The “how I got here” chain exists in about six posts; drawing it as a diagram overstates what prose already says.</td><td>Lead with the passage, cite under it, via inline. Drop the chain diagram.</td></tr>
+   <tr><td>Links with commentary (39)</td><td class="ok">Works</td><td>Source and via in the margin, your words in the column. Fine.</td><td>Keep, with the quote you chose shown before the page title.</td></tr>
+   <tr><td>Collections and series</td><td class="no">Contrived</td><td>Ordering the cascade by the six steps of value resolution only works because you wrote that article; tabindex, AI or text decoration have no such mechanism. Empty “Nothing written here yet” steps invent a plan you never stated, and they tell rather than show.</td><td>Threads and backlinks (section 3). Show only what exists.</td></tr>
+   <tr><td>Library, explainer, demos</td><td class="ok">Outside</td><td>None of these should be notebook pages.</td><td>Margins is a layout for entries, not a site-wide costume. The library keeps its shelf.</td></tr>
+  </tbody>
+ </table></div>
+ <h3>Where the first prototype told instead of showed</h3>
+ <ul>
+  <li>The masthead: “who writes down what he learns, and what he had wrong.”</li>
+  <li>Nav items named Notebook, Chapters, Corrections.</li>
+  <li>Labels such as “what I had” and “today I learned” on coloured strips, and the planned <code>was:</code> field that would ask you to restate your post as a before and after.</li>
+ </ul>
+ <p>All of these go. If changing your mind is part of who you are, it already shows in your sentences, in articles that carry a revised date, and in threads where a 2024 note sits behind a 2026 one.</p>
+</div></section>
+
+<section class="band" id="ia"><div class="col">
+ <h2>3 · The cascade: a body of work that already connects itself</h2>
+ <p>Nine short pieces, one long article and one external tool, over fourteen months. Drawn at true time scale:</p>
+ <div class="tl" role="img" aria-label="Timeline from October 2025 to December 2026 showing eleven cascade-related pieces; the explainer and its update arrive in late March and early April 2026, and the value resolution article arrives in late August 2026 after eight shorter posts.">
+  <span class="q" style="left:0%">Oct 2025</span><span class="q alt" style="left:20.2%">Jan</span><span class="q" style="left:39.9%">Apr 2026</span><span class="q alt" style="left:59.9%">Jul</span><span class="q" style="left:80%">Oct 2026</span>
+  <span class="mk" style="left:4.8%;bottom:0"><b>1</b></span>
+  <span class="mk" style="left:32.2%;bottom:0"><b>2</b></span>
+  <span class="mk art" style="left:36%;bottom:84px"><b>3</b></span>
+  <span class="mk" style="left:36%;bottom:42px"><b>4</b></span>
+  <span class="mk made" style="left:39.3%;bottom:128px"><b>5</b></span>
+  <span class="mk" style="left:40.6%;bottom:0"><b>6</b></span>
+  <span class="mk" style="left:51.8%;bottom:0"><b>7</b></span>
+  <span class="mk art" style="left:70.8%;bottom:0"><b>8</b></span>
+  <span class="mk art" style="left:72.4%;bottom:42px"><b>9</b></span>
+  <span class="mk" style="left:92.3%;bottom:0"><b>10</b></span>
+ </div>
+ <div class="legend"><span><i></i>note or link</span><span><i class="a"></i>article</span><span><i class="m"></i>made: cascade.arpit.codes (note and tool)</span></div>
+ <ol class="items">
+  <li><b>1</b><div>TIL: <code>:root</code> outranks <code>html</code><span>Oct 2025 · tags: selectors, cascade</span></div></li>
+  <li><b>2</b><div>Rollback values (<code>initial</code> … <code>revert-layer</code>)<span>Feb 2026 · tags: cascade</span></div></li>
+  <li><b>3</b><div>Inherited properties leak through the donut scope<span>Mar 2026 · already links to 2 and 4</span></div></li>
+  <li><b>4</b><div>Undefined custom properties<span>Mar 2026 · tags: custom-properties</span></div></li>
+  <li><b>5</b><div>Visual explainer of the CSS Cascade<span>Mar 2026 · external tool + note</span></div></li>
+  <li><b>6</b><div>Explainer rebuilt with subgrid<span>Apr 2026 · tags: grid · a revision of 5</span></div></li>
+  <li><b>7</b><div>Text decorations propagate, not inherit<span>May 2026 · tags: text-decoration</span></div></li>
+  <li><b>8</b><div>Pseudo-elements not valid inside <code>:is()</code><span>Aug 2026 · tags: selectors</span></div></li>
+  <li><b>9</b><div>CSS value resolution process<span>Aug 2026 · links to 5</span></div></li>
+  <li><b>10</b><div>Don't Inherit the Box Model (OddBird)<span>Nov 2026 · link</span></div></li>
+ </ol>
+ <p class="small">Ten markers, eleven pieces: marker 5 is both the note and the tool. Item 8 is my inclusion; the boundary of a thread is your call.</p>
+ <h3>What the evidence says</h3>
+ <ul>
+  <li><b>You already connect these by hand.</b> The donut-scope article links to the rollback and undefined-custom-property notes; the value-resolution article and both explainer notes link to cascade.arpit.codes. That is four of these pieces linking to others without any system.</li>
+  <li><b>Tags can't carry it.</b> Only 3 of the 11 are tagged <code>cascade</code>; the rest are <code>selectors</code>, <code>grid</code>, <code>custom-properties</code>, <code>text-decoration</code>, <code>css</code>.</li>
+  <li><b>The order matters, but isn't a sequence.</b> The long article came after eight short pieces. Nobody should read “part 3 of 9”; it wasn't planned that way.</li>
+ </ul>
+ <h3>Four ways to show it belongs together, compared</h3>
+ <div class="opt">
+  <div><h4>A formal series</h4><p>Numbered, ordered, with a landing page. Rejected: it implies a plan and a finish line that never existed.</p></div>
+  <div><h4>Tags</h4><p>Already present, flat, inconsistently applied, no notion of time or of which piece is the synthesis. Keep for search; not enough on their own.</p></div>
+  <div class="pick"><h4>Backlinks, automatic</h4><p>Every entry lists the entries that link to it, built from the links you already write. Zero extra writing. Today it would connect seven of the eleven pieces, and it grows with your habit.</p></div>
+  <div class="pick"><h4>Threads, optional</h4><p>A single frontmatter value such as <code>thread: cascade</code>, no order, no numbering. It gives each entry a quiet line and previous/next, and gives the thread a page drawn like the timeline above, where the shape (a burst in March, the article arriving after eight notes) says what a sentence would otherwise have to.</p></div>
+ </div>
+ <p>Two more structural signals, both already half-built:</p>
+ <ul>
+  <li><b>Revisions belong to the thing revised.</b> Note 6 is a revision of the explainer. Shown on the explainer's entry as a dated revision, it demonstrates the work changing. Your articles already mark changed dates with <code>&lt;del&gt;</code> and <code>&lt;ins&gt;</code>; a one-line dated note per revision extends that.</li>
+  <li><b>Made things are objects, not notes.</b> The explainer is the most significant piece in the thread and currently looks like any other note. A “made” entry with its image gives it the weight it has.</li>
+ </ul>
+ <div class="spec" aria-label="Specimen: the thread line at the foot of a note">
+  <p class="lbl">Specimen: the foot of note 7, with a thread and backlinks. All text from the posts; the counts are computed.</p>
+  <p style="margin:0">Today I learned via Paweł Grzybek's post on Mastodon, where Temani Afif pointed out that text decorations propagate to their descendants, they aren't inherited.</p>
+  <p class="small" style="margin:.6rem 0 0">Monday 25 May 2026 · css, text-decoration</p>
+  <div class="thread"><span>Cascade thread · 7 of 10 entries, Oct 2025 – Nov 2026</span><span>← <a href="#">Explainer rebuilt with subgrid</a> · <a href="#">Pseudo-elements not valid inside :is()</a> →</span></div>
+ </div>
+</div></section>
+
+<section class="band" id="combine"><div class="col">
+ <h2>4 · Ideas worth combining, without the metaphors</h2>
+ <div class="two">
+  <div>
+   <h3>From B · Via</h3>
+   <ul>
+    <li><b>Lead with the kept passage.</b> Now the best-supported idea in the investigation: 28 posts are the passage.</li>
+    <li><b>Show via in the feed</b>, not only on the entry page.</li>
+    <li><b><code>:visited</code> colour</b> on outbound links. Useful on a site that is mostly links.</li>
+    <li><b>Sources on long articles</b>, as a short list, not liner-note credits.</li>
+    <li><b>A people page</b> generated from <code>via</code> and named sources, as the links page Melonking argues for. An index at the end of the site, not a sidebar hero.</li>
+   </ul>
+   <h3>From C · Timetable</h3>
+   <ul>
+    <li><b>Previous and next within a thread.</b></li>
+    <li><b>The home page as a real list with times</b>: dense and scannable.</li>
+    <li>Not the lines, colours, signage or “not yet built” track.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Not explored the first time</h3>
+   <ul>
+    <li><b>Entries sized by substance.</b> On the index, a kept passage is one line, a note two, an article a title and its summary. The mix of what you do becomes visible as shape, with no type badges.</li>
+    <li><b>Books and courses connected to what came of them.</b> The parity note came from an Eloquent JavaScript exercise, a book currently on your shelf as “reading”. The glasses note came from Practical Accessibility. A book page listing “notes from this book” shows learning by doing without a word of self-description.</li>
+    <li><b>The kept passage as its own form</b>, set as a quotation with attribution beneath, not as a link post with a borrowed title. Closer to a commonplace book than a bookmark.</li>
+    <li><b>Rereading.</b> Commonplace books exist to be reread. A quiet “earlier in this thread” on an entry page brings a 2024 note back next to a 2026 one. Lower priority; it needs more history than you have yet.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="spec" aria-label="Specimen: a kept passage">
+  <p class="lbl">Specimen: <code>links/magic.md</code> as a kept passage. Verbatim; nothing added.</p>
+  <blockquote style="margin:0;border:0;padding:0"><p class="kept">“Libraries are bits of other people’s code that I call from my code. Frameworks are other people’s code that call bits of my code.”</p></blockquote>
+  <p class="cite">Jeremy Keith, <a href="https://adactio.com/journal/22399">Adactio: Journal—Magic</a> · Tuesday 24 March 2026 · frameworks</p>
+ </div>
+</div></section>
+
+<section class="band" id="revised"><div class="col">
+ <h2>5 · Revised recommendation</h2>
+ <div class="verdicts">
+  <section class="s"><h3>What survives</h3><ul>
+   <li>A comfortable single reading column with a margin for provenance, used only when there is something to put in it.</li>
+   <li>The home page as an index, not 20 full posts.</li>
+   <li>Leading with the passage you chose instead of the source page's title.</li>
+   <li>Everything from the first report's “retain” list: banner, palette, Figtree, the measure, the engineering, the library, publishing by Markdown file.</li>
+  </ul></section>
+  <section class="d"><h3>What is discarded</h3><ul>
+   <li>The notebook framing and its vocabulary in nav and masthead.</li>
+   <li>The struck-through belief device and the <code>was:</code> field.</li>
+   <li>The corrections page.</li>
+   <li>Collections ordered by mechanism, and empty “not yet written” stages.</li>
+   <li>The chain diagram and “same day” margin notes.</li>
+   <li>Direction C's metaphor entirely.</li>
+  </ul></section>
+  <section><h3>What changes</h3><ul>
+   <li>The thesis: from “changes his mind” to keeping, crediting and doing the work.</li>
+   <li>Collections become threads (optional, unordered) plus automatic backlinks.</li>
+   <li>Revisions are attached to what they revise; made things get their own form.</li>
+   <li>Kept passages become a form of their own; type is shown by shape, not labels.</li>
+   <li>Books and courses link to the notes they produced.</li>
+  </ul></section>
+  <section><h3>What remains uncertain</h3><ul>
+   <li>My classification is one reader's judgement. Phase 4 should ask other people to describe the site before seeing my reading of it.</li>
+   <li>Whether visitors notice provenance at all, or read the margin as clutter.</li>
+   <li>Whether a margin column survives long code blocks between 900px and 1200px.</li>
+   <li>Whether adding <code>thread:</code> on your phone is easy enough that you'll do it.</li>
+   <li>Whether the people you cite would welcome a page under their name.</li>
+   <li>Whether the 28 kept passages are the site's character or a phase: leading with them makes them more visible either way.</li>
+  </ul></section>
+ </div>
+ <h3>Is Margins still the recommendation?</h3>
+ <p>Yes, narrowed, and honest about where it moved. The revision takes the strongest idea from B (lead with the passage, credit the source) and keeps what B handled badly: long explanations, things you made, and a reading column that suits a 500-word article. It is now less a concept than a set of structural decisions: an index, a provenance margin, kept passages as a form, threads, backlinks, revisions, and books linked to their notes. If Phase 4 shows that visitors ignore the margin, the rest still stands without it.</p>
+ <p class="small">Found in passing: <code>articles/transparent-borders/index.mdx</code> links to <code>/blog/testing-in-forced-colors-mode/</code>, which returns 404 on arpit.blog. Not changed.</p>
+</div></section>
+</main>
+</body>
+</html>

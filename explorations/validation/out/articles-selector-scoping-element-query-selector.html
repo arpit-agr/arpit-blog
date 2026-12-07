@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selector scoping in element.querySelector() and element.querySelectorAll() · Arpit's Blog (prototype)</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="240" height="25"></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Writing</a></li><li><a href="topics.html">Topics</a></li><li><a href="library.html">Library</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main"><article class="entry">
+<header class="ehead"><h1>Selector scoping in element.querySelector() and element.querySelectorAll()</h1><p class="meta"><time datetime="2025-12-02T14:57:00+05:30">Tuesday, 2 December 2025</time></p></header>
+<div class="body flow"><p>I was reading the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelector">MDN docs for <code>element.querySelector()</code></a> and learnt something totally unexpected about selector scope when this method is called on an element.</p>
+<p>Let’s say I have the following HTML:</p>
+<pre tabindex="0"><code class="language-html">&lt;div&gt;
+	&lt;p&gt;This is a paragraph and it has a &lt;span&gt;span inside&lt;/span&gt; it.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+	const baseElement = document.querySelector('p');
+	// Note: We are querying relative to the &lt;p&gt; element, not the document
+	const matchedSpan = baseElement.querySelector('div span');
+	console.log(matchedSpan);
+&lt;/script&gt;
+</code></pre>
+<p>Once the above JavaScript is executed, what do you expect to happen?</p>
+<p>I expected it to log <code>null</code> to the console. My reasoning was simple: I am calling the method on <code>baseElement</code> (the <code>&lt;p&gt;</code> tag), and that paragraph clearly does not contain a <code>&lt;div&gt;</code> inside it.</p>
+<p>But here's what actually gets logged to the console:</p>
+<pre tabindex="0"><code class="language-console">&lt;span&gt;span inside&lt;/span&gt;
+</code></pre>
+<p>This surprisingly returns the <code>&lt;span&gt;</code> from <em>inside</em> the <code>&lt;p&gt;</code>.</p>
+<p>Why does this happen? MDN explains it like this:</p>
+<blockquote>
+<p>[…] <code>selectors</code> is first applied to the whole document, not the <code>baseElement</code>, to generate an initial list of potential elements. The resulting elements are then examined to see if they are descendants of <code>baseElement</code>.</p>
+</blockquote>
+<p>Note: <code>element.querySelectorAll()</code> also applies selector scoping in the same manner.</p>
+<p>If we want to restrict the selector to the element on which it is called then we should use the <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:scope"><code>:scope</code> pseudo-class</a>.</p>
+<pre tabindex="0"><code class="language-js">const scopedQuery = baseElement.querySelector(':scope div span');
+console.log(scopedQuery); // Returns null, as expected
+</code></pre>
+<p>As mentioned in the <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:scope">MDN docs for <code>:scope</code></a>, this works because:</p>
+<blockquote>
+<p>When used within a DOM API call — such as <code>querySelector()</code>, <code>querySelectorAll()</code>, <code>matches()</code>, or <code>Element.closest()</code> — <code>:scope</code> matches the element on which the method was called.</p>
+</blockquote>
+</div>
+
+<footer class="efoot meta">Tagged <a href="topics.html#t-javascript">javascript</a>, <a href="topics.html#t-selectors">selectors</a></footer></article></main>
+<footer class="site"><p>Prototype for validation. Content from arpit.blog, rendered by a test script; some MDX features are not reproduced.</p></footer></body></html>

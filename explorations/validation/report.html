@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margins, validated</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a validation report: each claim sits next to the test that could have broken it, and says whether it did
+   IDEA   same materials as the first report and the review, so the three read as one document
+   COLOUR paper, ink blue; green / amber / red only for verdicts, always with a word beside them
+   TYPE   Figtree + ui-monospace for counts and file names
+   LAYOUT 68ch column; wide tables scroll inside their own box */
+:root{color-scheme:light dark;--bg:light-dark(#fefbf9,#1d1c1c);--ink:light-dark(#2c4b85,#f3efea);--soft:light-dark(#566a90,#bdb6af);--rule:color-mix(in oklab,var(--ink) 13%,var(--bg));--panel:color-mix(in oklab,var(--ink) 4%,var(--bg));--marigold:#ffb800;--mono:ui-monospace,Menlo,Consolas,monospace;--ok:light-dark(#3d6b1f,#9fd17a);--mid:light-dark(#8a5a00,#ffcf5a);--no:light-dark(#b44a3a,#f09a8a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+a{color:inherit;text-decoration-thickness:.25rex;text-underline-offset:.25rex;text-decoration-color:light-dark(#a87500,#ffb800)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.15;text-wrap:balance;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.6vw,46px);margin:.2em 0 .4em}
+h2{font-size:clamp(23px,3vw,29px);margin:3.5rem 0 .8rem;padding-top:1.4rem;border-top:3px solid var(--marigold)}
+h3{font-size:19px;margin:2rem 0 .5rem}
+p,li{max-width:68ch}
+.col{max-width:72rem;margin:0 auto;padding:clamp(24px,4vw,48px) max(16px,5vw) 4rem}
+.toc{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule);overflow-x:auto}
+.toc ul{display:flex;gap:1.4rem;margin:0 auto;padding:12px max(16px,5vw);list-style:none;max-width:82rem;font-size:15px;font-weight:500;white-space:nowrap}
+.toc li{flex:none}.toc a{text-decoration-color:transparent}.toc a:hover{text-decoration-color:currentColor}
+.crumb{font-size:15px;color:var(--soft)}
+.lede{font-size:20px;line-height:1.5}
+.verdict{background:var(--panel);border-inline-start:6px solid var(--marigold);padding:1.1rem 1.3rem;border-radius:0 6px 6px 0;max-width:72ch}
+.verdict p{margin:0 0 .6rem}.verdict p:last-child{margin:0}.verdict ul{margin:.3rem 0 .6rem;padding-inline-start:1.2rem}
+.ev{background:var(--panel);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0;font-size:15px;max-width:72ch}
+.ev p{margin:0 0 .45rem}.ev p:last-child{margin:0}
+.small{font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:start;font-size:14px;color:var(--soft);padding-bottom:.4rem}
+th,td{text-align:start;vertical-align:top;padding:.65rem .9rem .65rem 0;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--soft);font-weight:500}
+tbody th{font-size:15px;color:var(--ink);font-weight:700;min-width:12rem}
+.ok,.mid,.no{font-weight:700;white-space:nowrap}
+.ok{color:var(--ok)}.mid{color:var(--mid)}.no{color:var(--no)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem 2.5rem}
+.two ul,.plain{padding-inline-start:1.1rem;margin:.4rem 0}.two li,.plain li{margin:.4rem 0}
+.card{border:1px solid var(--rule);border-radius:8px;padding:1rem 1.2rem}
+.card h3{margin-top:0}
+.card.go{border:2px solid var(--ok)}.card.hold{border:2px solid var(--mid)}.card.drop{border:2px solid var(--no)}
+pre{background:var(--panel);border-radius:6px;padding:.9rem 1rem;overflow-x:auto;font:14px/1.5 var(--mono);max-width:72ch}
+ol.steps li{margin:.5rem 0}
+.bar{display:grid;grid-template-columns:11rem minmax(0,1fr) 4rem;gap:.8rem;align-items:center;margin:.3rem 0;font-size:14px;max-width:46rem}
+.bar .t{height:18px;background:var(--rule);border-radius:2px;overflow:hidden}
+.bar .t span{display:block;height:100%;background:var(--ink)}
+.bar b{font:500 13px var(--mono)}
+@media (forced-colors:active){.bar .t span{background:CanvasText}.card.go,.card.hold,.card.drop{border-color:CanvasText}}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Sections"><ul>
+<li><a href="#verdict">Verdict</a></li>
+<li><a href="#plan">Hypotheses</a></li>
+<li><a href="#cases">Seven cases</a></li>
+<li><a href="#cost">Maintenance</a></li>
+<li><a href="#a11y">Technical &amp; a11y</a></li>
+<li><a href="#study">Usability study</a></li>
+<li><a href="#decisions">Decisions</a></li>
+<li><a href="#model">Content model</a></li>
+<li><a href="#proceed">What proceeds</a></li>
+</ul></nav>
+<main class="col">
+<p class="crumb"><a href="../creative-direction/index.html">Phases 1–3</a> → <a href="../creative-direction/review.html">Adversarial review</a> → Phase 4 validation → <a href="../comparison/index.html">Live site and prototype, side by side</a></p>
+<h1>Margins, validated</h1>
+<p class="lede">I tested the revised Margins against all 114 published posts. I built a prototype from the real files, broke it on purpose, and ran it at every width from 320 to 1440px. Several of its assumptions didn't hold. What survives is quieter than the review proposed, and most of it is plumbing rather than presentation.</p>
+<p class="small">Method: the build script <code>explorations/validation/build.mjs</code> reads <code>src/data</code> without changing it and writes the <a href="out/index.html">prototype</a>. <code>src/</code> is untouched. Numbers on this page come from <code>results.json</code>, which the script writes on every run.</p>
+
+<section aria-labelledby="verdict"><h2 id="verdict">Verdict</h2>
+<div class="verdict">
+<p><b>Proceed now.</b> These are cheap, invisible, and good for the site whatever it looks like:</p>
+<ul>
+<li>A build-time check that fails on broken internal links. It caught a real one on the first run.</li>
+<li>Automatic "Linked from" lists.</li>
+<li>Topics made by promoting tags you already use.</li>
+<li>Notes named by their first sentence wherever a link has to name them.</li>
+<li>A fix for the live site's focus outline, which fails WCAG contrast.</li>
+</ul>
+<p><b>Test before building.</b> Leading index rows with the kept passage, and the side-column margin. In both cases the evidence cuts the other way from the review's expectation (details below).</p>
+<p><b>Drop.</b></p>
+<ul>
+<li>Sizing entries by length: notes and articles overlap.</li>
+<li>Automatic cleaning of link titles: it got 40 of 67 right.</li>
+<li>The People page: the "via" labels aren't names.</li>
+<li>Book pages for now: one of 58 books has a note that points to it.</li>
+</ul>
+</div>
+<p>The site this points to is visually close to today's. The difference is that posts know about each other. That fits your last principle: express the content and make it worth exploring, without performing distinctiveness.</p>
+</section>
+
+<section aria-labelledby="plan"><h2 id="plan">1. Validation plan: hypotheses and methods</h2>
+<p>Each assumption from the review, with what would support it, what would contradict it, how I tested it, and what happened. "Not yet tested" means the test needs people. Section 6 designs that study.</p>
+<div class="scroll"><table>
+<caption>Six assumptions; four could be tested against content, two need people.</caption>
+<thead><tr><th scope="col">Assumption</th><th scope="col">Would support it</th><th scope="col">Would contradict it</th><th scope="col">Method</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">A conditional margin earns its column</th><td>Most entries have something to put in it, beyond what the page already shows</td><td>The margin is usually empty, or holds only what the page already says (Found via)</td><td>Generated the margin for all 114 entries and counted what's in it</td><td><span class="no">Contradicted</span><br>34 of 114 get a margin. On 19 of those it only holds "Found via", which the live site already shows. New information appears on 15 pages (13%).</td></tr>
+<tr><th scope="row">Link posts should lead with the kept passage</th><td>Kept passages are short, self-contained, and read clearly as someone else's words</td><td>Passages are long or structured and get cut mid-thought; readers take the quote for your words</td><td>Structural rule (first block is a quote) on all 67 links; measured each opening quote; rendered the index</td><td><span class="mid">Partly</span><br>The rule is clean: 26 links. But quotes run 7–169 words (median 49), 5 contain lists that flatten badly, and only 6 are under 30 words. Misattribution needs the study.</td></tr>
+<tr><th scope="row">The index helps discovery</th><td>People find a named piece and something related to it without search</td><td>People fall back to search, or never notice topics and Linked from</td><td>Usability tasks 2 and 3</td><td><span class="mid">Not yet tested</span></td></tr>
+<tr><th scope="row">Entries can be sized by content</th><td>Notes are reliably shorter than articles, so length signals kind</td><td>Lengths overlap</td><td>Word counts, quotes and code excluded</td><td><span class="no">Contradicted</span><br>Notes run 30–265 words, articles 177–611. Show kind through form (heading, quote, plain paragraph), not size.</td></tr>
+<tr><th scope="row">Backlinks and optional threads are cheap and reliable</th><td>Generated with no new metadata; failures are detectable</td><td>They need curation, or break silently on rename</td><td>Built them; simulated a rename, a redate, an unpublish and a tag typo</td><td><span class="ok">Supported</span>, with a caveat<br>Reliable, but you link between your own posts only 4 times, so 3 entries get backlinks. Each breaking change was caught by the check.</td></tr>
+<tr><th scope="row">The site stays distinctive without a unifying metaphor</th><td>Unprimed readers describe it in terms of its content ("short notes on CSS, quotes he kept")</td><td>They describe it as a generic blog, or can't say what it offers</td><td>Usability opening task (5-second + describe-to-a-friend), prototype against live</td><td><span class="mid">Not yet tested</span><br>By your principle this is the least important hypothesis. Generic but clear passes.</td></tr>
+</tbody></table></div>
+</section>
+
+<section aria-labelledby="cases"><h2 id="cases">2. The seven information-architecture cases, with real posts</h2>
+<p>Every page below is generated from the post's actual file. Nothing is rewritten.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Case</th><th scope="col">Post</th><th scope="col">What the prototype does</th><th scope="col">What it taught</th></tr></thead>
+<tbody>
+<tr><th scope="row">Short personal note</th><td><a href="out/notes-sotb-2026.html">Attending State of the Browser</a></td><td>No title, no margin. The h1 is visually hidden ("Note, date"); the date shows.</td><td>Notes have no title, so any list that links to one needs a name. "Note, Saturday 14 March 2026" doesn't say where the link goes. Fixed: the first sentence, cut at 80 characters.</td></tr>
+<tr><th scope="row">Link with a kept passage</th><td><a href="out/links-magic.html">Adactio: Journal—Magic</a></td><td>The index row leads with the quote and the source title follows; the entry page shows the title as h1 and Found via in the margin.</td><td>Works for a 24-word quote. On <a href="out/links-animations-and-flashing-content.html">Animations and flashing content</a> a list collapses into one run-on line. The page title ("Adactio: Journal—Magic") is the site's, not yours. Cleaning it automatically fails (below).</td></tr>
+<tr><th scope="row">Long technical article with code</th><td><a href="out/articles-inherited-properties-donut-scope.html">Inherited properties leak through the donut scope</a></td><td>Title, body and code at 62ch; the margin holds Topic (5 of 10), Earlier/Later and nothing else. It sits beside the text from 1024px.</td><td>A 91-character code line scrolls inside its block at every width. 11 of 29 code blocks have lines over 62 characters, as they do today. The margin doesn't make code worse.</td></tr>
+<tr><th scope="row">Collection</th><td><a href="out/topic-cascade.html">How CSS decides</a> (topic), <a href="out/topic-tabindex.html">tabindex</a></td><td>Oldest first, numbered, with a small timeline.</td><td>Built from one tag added to 10 files. Membership in several topics is free (tags are a list). No post is in two topics today.</td></tr>
+<tr><th scope="row">A book that influenced writing</th><td><a href="out/book-eloquent-java-script.html">Eloquent JavaScript</a></td><td>A book page listing notes that link to the book's site.</td><td>Detection found one note (parity in maths) for one of 58 books. Without links you'd add by hand, the book layer is empty. <span class="no">Drop for now.</span></td></tr>
+<tr><th scope="row">Interactive tool</th><td><a href="out/made-cascade-explainer.html">CSS cascade, a visual explainer</a></td><td>A page for the thing, and an "About something I made" line on the 3 posts that link to cascade.arpit.codes.</td><td>Detection by URL is reliable. It needs one entry in <code>made.json</code> per project, which is the only genuinely new data.</td></tr>
+<tr><th scope="row">Revised article and the notes before it</th><td><a href="out/articles-sorting-strings-that-contain-numbers-in-javascript.html">Sorting strings that contain numbers</a>; <a href="out/notes-rollback-css.html">rollback note</a> → donut-scope article</td><td>Revision shows as <code>&lt;del&gt;</code> original date, <code>&lt;ins&gt;</code> "Revised" date. Notes that came before an article show Linked from, because the article links to them.</td><td>Your 2026-01-06 revision deleted 89 lines, including the "my mental model was wrong" narrative. You prune when you revise, so the site must never show diffs or old text. Showing dates only respects that.</td></tr>
+</tbody></table></div>
+</section>
+
+<section aria-labelledby="cost"><h2 id="cost">3. Maintenance cost</h2>
+<h3>Creating and editing a topic, step by step</h3>
+<p>This is exactly what I simulated for "How CSS decides". In the real site it would be:</p>
+<ol class="steps">
+<li>Pick a tag you already use, or a new word, for example <code>cascade</code>.</li>
+<li>Add it to the <code>tags</code> line of each post that belongs. In the cascade case that was 7 of 10 posts. 3 already had it, and the live site already has a <code>/tags/cascade/</code> page.</li>
+<li>Add one entry to a small topics list: the tag, a title, and an optional description.
+<pre>{ "cascade": { "title": "How CSS decides",
+  "description": "Notes, links and articles on the cascade, defaulting and inheritance." } }</pre></li>
+<li>Done. Order, "3 of 10", Earlier/Later and the topic page are computed.</li>
+</ol>
+<p><b>Several topics per post:</b> yes, for free, because tags are already a list. <b>Editing a topic later:</b> retitling is one line. Renaming the tag itself means editing every member file (10 here). The build can only see that as a topic that shrank, so don't rename tags; retitle instead.</p>
+
+<h3>Your phone</h3>
+<p>186 of your 231 content commits came from GitHub's web editor, one file per commit, and 71 were quick "Update" fixes. I can't test your phone or your GitHub login, so here is what the evidence says about each task:</p>
+<ul class="plain">
+<li><b>New post in a topic:</b> one more word on a line you already fill in. No new cost.</li>
+<li><b>Kept passage:</b> no new cost. 26 of your links already start with a quote, and the site would read that structure.</li>
+<li><b>Adding an old post to a topic:</b> one commit per post on the phone. Ten posts is ten edits. That's a desk job; never something a topic should require.</li>
+<li><b>New topic or new made thing:</b> a second file. Two-file edits are the thing to avoid on a phone, but these happen a few times a year.</li>
+</ul>
+<p>A timed task in section 6 checks this with you.</p>
+
+<h3>Rename, removal, revision</h3>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Change</th><th scope="col">What breaks</th><th scope="col">Caught?</th><th scope="col">Cost to fix</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rename a file</th><td>The URL changes; 2 links from the donut-scope article break</td><td><span class="ok">Yes</span>, by the build check</td><td>Edit the linking posts, or add a redirect. You have done 8 renames so far.</td></tr>
+<tr><th scope="row">Change the month in <code>pubDate</code></th><td>The URL changes (year/month are in it), with the same effect as a rename</td><td><span class="ok">Yes</span></td><td>As above. Worth knowing: fixing a date can move a post.</td></tr>
+<tr><th scope="row">Unpublish (<code>draft: true</code>)</th><td>Inbound links 404</td><td><span class="ok">Yes</span></td><td>Remove the links, or accept them as a known warning</td></tr>
+<tr><th scope="row">Typo in a tag</th><td>The post silently leaves its topic; "tabindx" shrank the topic to 2</td><td><span class="ok">Yes</span>, as "tabindx → tabindex?"</td><td>One edit</td></tr>
+<tr><th scope="row">Revise a post</th><td>Nothing. Backlinks recompute; the dates show the revision</td><td>n/a</td><td>Set <code>updatedDate</code>, as you already do</td></tr>
+<tr><th scope="row">Old-scheme link already live</th><td><code>transparent-borders</code> links to <code>/blog/testing-in-forced-colors-mode/</code>, which 404s on arpit.blog today</td><td><span class="ok">Found on the first run</span></td><td>One edit, worth making regardless</td></tr>
+</tbody></table></div>
+
+<h3>Editorial effort estimate</h3>
+<div class="bar"><span>Per new post</span><span class="t"><span style="width:2%"></span></span><b>~0 min</b></div>
+<div class="bar"><span>Backlinks</span><span class="t"><span style="width:1%"></span></span><b>0</b></div>
+<div class="bar"><span>New topic, once</span><span class="t"><span style="width:30%"></span></span><b>~15 min</b></div>
+<div class="bar"><span>Retro-tagging 10 posts</span><span class="t"><span style="width:45%"></span></span><b>~20 min</b></div>
+<div class="bar"><span>A made thing</span><span class="t"><span style="width:10%"></span></span><b>~3 min</b></div>
+<div class="bar"><span>Fixing a broken link</span><span class="t"><span style="width:10%"></span></span><b>~3 min</b></div>
+<p class="small">Estimates, not measurements. They assume the desk for retro-tagging and the phone for everything else. None of it is required: a post with no topic, no backlinks and no via is a complete post with no margin, and that's the normal case (80 of 114). Optional metadata stays optional.</p>
+</section>
+
+<section aria-labelledby="a11y"><h2 id="a11y">4. Technical and accessibility checks</h2>
+<p>I ran these in a real browser against the generated pages, and checked the live site where the question applied to it. Automated checks found the problems, but they don't replace you using a screen reader or forced colours. Those are listed at the end of this section, for you to do.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Check</th><th scope="col">Method</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Widths 320–1440px</th><td>Set the viewport to 320, 375, 768, 900, 1024, 1100, 1200, 1280 and 1440px; measured page overflow and whether the margin overlaps the text</td><td><span class="ok">Pass</span> No horizontal overflow at any width; the margin never overlaps the text.</td></tr>
+<tr><th scope="row">The 900–1200px range</th><td>Same, focused on the breakpoint</td><td><span class="mid">Works; open question</span> Up to 1023px the margin falls below the text, from 1024px it sits beside. Below is just as readable, and only 15 pages have anything new to put there. A single below-the-text layout everywhere removes the breakpoint entirely.</td></tr>
+<tr><th scope="row">Long code blocks</th><td>Measured scrolling blocks; checked keyboard access</td><td><span class="ok">Pass</span> Blocks scroll inside themselves. The live site's Shiki output already gives each <code>&lt;pre&gt;</code> <code>tabindex="0"</code> (confirmed in <code>dist/</code>), so keyboard users can scroll it. The prototype now does the same.</td></tr>
+<tr><th scope="row">Keyboard order</th><td>Tabbed through an entry page and the index</td><td><span class="ok">Pass</span> Skip link → logo → nav → links in the text → margin → tags. The margin comes after the text in source order even when it sits beside it. A 3px ink outline is visible on everything.</td></tr>
+<tr><th scope="row">Live site focus outline</th><td>Tabbed through arpit.blog</td><td><span class="no">Fail (live site)</span> The outline is marigold, 2.5px, on paper: about 1.68:1, below the 3:1 that WCAG 1.4.11 asks of focus indicators. <code>a:focus-visible</code> also removes the underline (<code>src/css/global.css</code>, lines 121 and 253–254). Fix it whatever else happens.</td></tr>
+<tr><th scope="row">Reading order</th><td>DOM order on every case page</td><td><span class="ok">Pass</span> Heading, date, body, "About this entry" aside, tags. Visual and source order agree on mobile; on desktop the aside is beside the text but still read after it.</td></tr>
+<tr><th scope="row">Headings and landmarks</th><td>Script audit of 8 case pages</td><td><span class="ok">Pass after fix</span> One h1 per page. Landmarks: header, nav "Main", main, aside "About this entry", footer. The topic pages jumped h1→h3; fixed with a hidden "Entries" h2.</td></tr>
+<tr><th scope="row">Link purpose</th><td>Grouped links by accessible name and looked for the same name going to different places</td><td><span class="ok">Pass after fix</span> Index note links were named "26 Nov, note", with 3 different targets sharing that name. Margin links said "Note, Saturday…". Both now carry the note's first sentence. 0 ambiguous names across 159 links on the index.</td></tr>
+<tr><th scope="row">Zoom and text size</th><td>200% text at 1280px; 320px width (equivalent to 400% zoom on 1280)</td><td><span class="ok">Pass</span> No overflow. At 200% text the margin stays beside the text (602px body, 480px margin). At 320px the header takes 104px.</td></tr>
+<tr><th scope="row">Colour contrast</th><td>Computed ratios</td><td><span class="ok">Pass after fix</span> Ink 8.31:1; secondary text 5.86:1; dark mode 16.5:1 and 9.74:1. The prototype's link underline was 2.75:1, now darkened to <code>#a87500</code> (3.91:1).</td></tr>
+<tr><th scope="row">Reduced motion</th><td>Stylesheet review</td><td><span class="ok">Pass</span> The only motion is the cross-page view transition, which is enabled only under <code>prefers-reduced-motion: no-preference</code>.</td></tr>
+<tr><th scope="row">Forced colours</th><td>Stylesheet review only; can't be emulated here</td><td><span class="mid">Static pass; needs a real test</span> Kinds are told apart by element (heading, blockquote, paragraph), not colour. The timeline is <code>aria-hidden</code>, with system colours for article markers. Quote marks are CSS content and will survive.</td></tr>
+</tbody></table></div>
+<div class="ev">
+<p><b>Manual tests only you can run</b> (about an hour):</p>
+<ol>
+<li>VoiceOver on iOS and macOS, and NVDA if you have Windows. On the index, can you tell kept passage, note, link and article apart by ear? A kept row is announced as a blockquote; nothing announces a plain link row as a link post.</li>
+<li>Windows High Contrast: the timeline markers and the focus outline.</li>
+<li>A real phone at default and largest text, on <a href="out/articles-inherited-properties-donut-scope.html">the donut-scope article</a> and <a href="out/index.html">the index</a>.</li>
+</ol>
+</div>
+</section>
+
+<section aria-labelledby="study"><h2 id="study">5. A small usability study</h2>
+<p><b>Who:</b> 5–6 people, at least 2 who aren't web developers, and at least 1 who uses a screen reader or magnification if you can find them. <b>What:</b> the prototype and the live site, half seeing each first. <b>How:</b> remote or in person, thinking aloud, about 25 minutes, recorded with consent.</p>
+<p>Nothing in the instructions mentions topics, margins, kept passages or backlinks. If people don't find those, that is the result.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Task (as read to the participant)</th><th scope="col">Tests</th><th scope="col">Measure</th><th scope="col">Success looks like</th></tr></thead>
+<tbody>
+<tr><th scope="row">"Look at this page for five seconds." Hide it. "What is this site, and what would you expect to find on it?"</th><td>Understanding what the site offers</td><td>Their words, coded for content ("CSS notes", "quotes") against generic ("a blog")</td><td>4 of 6 name the kind of content</td></tr>
+<tr><th scope="row">"Arpit once wrote about what happens when tabindex has a positive value. Find it."</th><td>Finding a particular piece</td><td>Success, time, path (index, topic, search)</td><td>Found in under 90 seconds by most, on both sites</td></tr>
+<tr><th scope="row">"You've just read this." Open the donut-scope article. "Is there anything else here you'd want to read next? Show me how you'd get there."</th><td>Discovering related work</td><td>Whether they use Earlier/Later, Linked from, or the topic, unprompted</td><td>At least half follow a relation on the prototype; compare against the live site</td></tr>
+<tr><th scope="row">Show four index rows: a kept passage, a link, a note, an article. "What's the difference between these?" Then: "Whose words is this?" on the kept row</th><td>Telling kinds apart; misattribution of quotes</td><td>Correct sorts; who they think wrote the quote</td><td>Most sort them correctly; nobody credits the quote to Arpit</td></tr>
+<tr><th scope="row">"Find something Arpit made, not wrote."</th><td>Navigating without explanation</td><td>Success, path</td><td>Reaches the cascade explainer</td></tr>
+<tr><th scope="row">Closing: "What would you call this site to a friend?"</th><td>Distinctiveness, last and least</td><td>Their words</td><td>Anything content-specific</td></tr>
+</tbody></table></div>
+<h3>A timed task for you: publishing from your phone</h3>
+<p>Over two weeks, keep publishing as normal. Once, on your phone, also time three tasks:</p>
+<ul class="plain">
+<li>Add <code>cascade</code> to an existing post's tags.</li>
+<li>Publish a link that opens with a quote.</li>
+<li>Add a line to the topics list.</li>
+</ul>
+<p>Note any frontmatter mistake the build catches. If the third task feels like friction, topics stay desk-only, and that's fine.</p>
+</section>
+
+<section aria-labelledby="decisions"><h2 id="decisions">6. Decisions</h2>
+<div class="two">
+<div>
+<h3>Supported by evidence</h3>
+<ul>
+<li><b>Detect kind from structure.</b> A link whose first block is a quote is a kept passage: 26 posts. The rule has no threshold to tune. The word-count rule it replaces didn't hold, because own-word counts run continuously from 5 to 58 with no natural break.</li>
+<li><b>Topics are promoted tags.</b> No new frontmatter field. Several topics per post come free.</li>
+<li><b>Linked from is automatic.</b> It's reliable, needs no input, and shows up only where you actually linked.</li>
+<li><b>A build-time internal-link check.</b> It caught every rename, redate and unpublish scenario, plus one real broken link.</li>
+<li><b>Show link titles verbatim.</b> Automatic cleaning changed 48 of 67 titles and got about 40 right. It missed "Adactio: Journal—" and "James Shore:", and left "| Alex Russell | performance.now() 2024". If you want better titles, write your own going forward.</li>
+<li><b>Show kind through form, not length.</b> Notes and articles overlap in length.</li>
+<li><b>Name notes by their first sentence</b> wherever a link points to one.</li>
+<li><b>Show revisions as dates only.</b> Never diffs.</li>
+<li><b>Fix the live focus outline,</b> and restore the underline on focus.</li>
+</ul>
+</div>
+<div>
+<h3>Still uncertain</h3>
+<ul>
+<li><b>The side column.</b> New information on 13% of pages. A below-the-text block at every width may serve as well with less code. Decide after the discovery task.</li>
+<li><b>Leading with the kept passage.</b> It reads well for short quotes and cuts long ones mid-thought. Options: the first sentence of the quote only, or the title first with the quote beneath. Decide after the misattribution task.</li>
+<li><b>Should the index show kept passages at all?</b> Or do they belong on topic pages and entries only? You can't settle this without readers.</li>
+<li><b>Topics beyond two.</b> Cascade (10) and tabindex (3) are real. Whether there are five more, only you can say by reading your own archive.</li>
+<li><b>Earlier/Later together with Linked from.</b> On the undefined-custom-property note both point to the same article. De-duplicate, or keep both because they mean different things?</li>
+</ul>
+<h3>Dropped</h3>
+<ul>
+<li>Sizing by length</li>
+<li>Title cleaning</li>
+<li>The People page: the via labels are site names, handles and people mixed together</li>
+<li>Book pages until books link to notes</li>
+<li>A <code>thread</code> or <code>was:</code> field</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="model"><h2 id="model">7. Content-model changes</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Change</th><th scope="col">Where</th><th scope="col">Required of you?</th></tr></thead>
+<tbody>
+<tr><th scope="row">None to post frontmatter</th><td><code>src/content.config.ts</code> unchanged</td><td>No</td></tr>
+<tr><th scope="row">Topics list: tag → title, description</th><td>A new small JSON file in <code>src/data</code></td><td>Only to create a topic</td></tr>
+<tr><th scope="row"><code>made.json</code>: id, title, url, date</th><td>A new small JSON file in <code>src/data</code></td><td>Once per project</td></tr>
+<tr><th scope="row">Optional <code>url</code> on a book</th><td><code>books.json</code></td><td>No; deferred anyway</td></tr>
+<tr><th scope="row">Kind from structure</th><td>A helper used by templates</td><td>No: write link posts as you already do</td></tr>
+<tr><th scope="row">Backlinks</th><td>Computed at build</td><td>No</td></tr>
+<tr><th scope="row">Internal-link and tag-typo check</th><td>Build step; warn first, fail once clean</td><td>Fix what it reports</td></tr>
+<tr><th scope="row">Note names</th><td>A helper: first sentence, at most 80 characters</td><td>No</td></tr>
+</tbody></table></div>
+</section>
+
+<section aria-labelledby="proceed"><h2 id="proceed">8. What proceeds to implementation</h2>
+<div class="two">
+<div class="card go"><h3>Proceed</h3>
+<ol>
+<li>Fix the focus outline and restore the focus underline (live accessibility bug).</li>
+<li>Fix the broken <code>/blog/testing-in-forced-colors-mode/</code> link.</li>
+<li>Add the internal-link check to the build.</li>
+<li>Add computed "Linked from" lists, shown below the text.</li>
+<li>Promote <code>cascade</code> to a topic: the topics file, a topic page, and "n of N" with Earlier/Later on its posts.</li>
+<li>Add the note-name helper.</li>
+</ol>
+<p class="small">Each is small, reversible, and useful whatever the visual direction.</p></div>
+<div class="card hold"><h3>Hold for the study</h3>
+<ul><li>The side-column margin</li><li>Kept passages leading index rows</li><li><code>made.json</code> and made pages (cheap, but only 1 project today)</li><li>More topics</li></ul></div>
+<div class="card drop"><h3>Don't build</h3>
+<ul><li>Length-based sizing</li><li>Title cleaning</li><li>People page</li><li>Book pages</li><li>New thread fields</li></ul></div>
+</div>
+<p>The review's spine survives: a site whose structure lets a reader see a topic develop over time. It doesn't need a metaphor or a column to do that. It needs posts to know about each other, and a check that keeps those connections from breaking.</p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pseudo-elements are not valid inside :is(), :where(), and &amp; · Arpit's Blog (prototype)</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="240" height="25"></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Writing</a></li><li><a href="topics.html">Topics</a></li><li><a href="library.html">Library</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main"><article class="entry has-margin">
+<header class="ehead"><h1>Pseudo-elements are not valid inside :is(), :where(), and &amp;</h1><p class="meta"><time datetime="2026-08-20T19:29:00+05:30">Thursday, 20 August 2026</time></p></header>
+<div class="body flow"><p>A <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements">pseudo-element</a> is not a valid selector inside <code>:is()</code> or <code>:where()</code>. As per the <a href="https://www.w3.org/TR/selectors-4/#:~:text=Pseudo%2Delements%20cannot%20be%20represented%20by%20the%20matches%2Dany%20pseudo%2Dclass%3B%20they%20are%20not%20valid%20within%20:is().">Selectors Level 4 spec</a>:</p>
+<blockquote>
+<p>Pseudo-elements cannot be represented by the matches-any pseudo-class; they are not valid within <code>:is()</code>.</p>
+</blockquote>
+<p>The nesting selector <code>&amp;</code> behaves the same way. It desugars to the parent rule's selector list wrapped in <code>:is()</code>.</p>
+<p>However, neither of them fails loudly. <code>:is()</code> and <code>:where()</code> take a <em>forgiving</em> selector list, so an invalid argument is dropped and the rest of the rule carries on. Similarly, nesting inside a pseudo-element rule parses fine. The nested style rule just never matches anything, unless the parent list also contains non-pseudo-element selectors.</p>
+<pre tabindex="0"><code class="language-css">/* exmaple 1 */
+.card::before {
+	content: '';
+
+	.dark &amp; {
+		color: red; /* `&amp;` can't represent `.card::before`, so this matches nothing */
+	}
+}
+</code></pre>
+<p>Either hoist the element out to the top level.</p>
+<pre tabindex="0"><code class="language-css">/* exmaple 2 */
+.card::before {
+	content: '';
+}
+
+.dark .card::before {
+	color: red;
+}
+</code></pre>
+<p>Or restructure so <code>&amp;</code> refers to the element and the pseudo-element is nested in it.</p>
+<pre tabindex="0"><code class="language-css">/* exmaple 3 */
+.card {
+	&amp;::before {
+		content: '';
+	}
+
+	.dark &amp;::before {
+		color: red;
+	}
+}
+</code></pre>
+<p>A pseudo-element in the parent selector list doesn't poison the whole list. <code>&amp;</code> drops just that entry and still represents the rest.</p>
+<pre tabindex="0"><code class="language-css">/* exmaple 4 */
+.card,
+.card::before {
+	color: black;
+
+	.dark &amp; {
+		color: red; /* matches `.card`, but not `.card::before` */
+	}
+}
+</code></pre>
+<p>The nested rule desugars to <code>.dark :is(.card, .card::before)</code>, and the forgiving list throws out the pseudo-element, leaving <code>.dark :is(.card)</code>. So the element turns red while its <code>::before</code> stays black.</p>
+<p>From Chrome 130 / Safari 18.2 / Firefox 132 and onwards, bare declarations nested inside an at-rule are the exception. They do apply to the pseudo-element.</p>
+<pre tabindex="0"><code class="language-css">/* exmaple 5 */
+.card::before {
+	content: '';
+	color: black;
+
+	@media (prefers-color-scheme: dark) {
+		color: white; /* applies to `.card::before` */
+	}
+}
+</code></pre>
+<p>Wrap those same declarations in <code>&amp; { ... }</code> and they stop applying.</p>
+<pre tabindex="0"><code class="language-css">/* exmaple 6 */
+.card::before {
+	content: '';
+	color: black;
+
+	@media (prefers-color-scheme: dark) {
+		&amp; {
+			color: white; /* matches nothing */
+		}
+	}
+}
+</code></pre>
+<p>So why does example 6 not work?</p>
+<p>The reason is that declarations can't sit loose inside a nested at-rule as far as the CSSOM is concerned. A <code>CSSMediaRule</code> exposes rules, and declarations only live on a style rule, so the parser has to wrap them in <em>something</em>. Examples 5 and 6 differ in what that something is.</p>
+<p>Example 5 wraps them in a <a href="https://drafts.csswg.org/css-nesting-1/#nested-declarations-rule">nested declarations rule</a>:</p>
+<blockquote>
+<p>It matches the exact same elements and pseudo-elements as its parent style rule, with the same specificity behavior.</p>
+</blockquote>
+<p>Whereas example 6 wraps them in <code>&amp; { ... }</code> and <code>&amp;</code> obeys selector rules: it desugars to <code>:is(.card::before)</code>, which can't represent the pseudo-element, so nothing matches.</p>
+<p>Further reading:</p>
+<ul>
+<li><a href="https://web.dev/blog/css-nesting-cssnesteddeclarations">CSS nesting improves with CSSNestedDeclarations</a></li>
+<li><a href="https://github.com/w3c/csswg-drafts/issues/7433">[css-nesting] How to resolve nested CSS with pseudo elements in the parent
+#7433</a></li>
+</ul>
+</div>
+<aside class="margin" aria-label="About this entry"><div class="thread"><p><span class="lbl">Topic</span> <a href="topic-cascade.html">How CSS decides</a>, 8 of 10</p><ul><li>Earlier: <a href="notes-text-decorations-propagate-to-descendants.html">Today I learned via Paweł Grzybek&#39;s post on Mastodon, where Temani Afif…</a></li><li>Later: <a href="articles-css-value-resolution-process.html">CSS value resolution process</a></li></ul></div></aside>
+<footer class="efoot meta">Tagged <a href="topics.html#t-selectors">selectors</a>, <a href="topics.html#t-css">css</a>, <a href="topics.html#t-cascade">cascade</a></footer></article></main>
+<footer class="site"><p>Prototype for validation. Content from arpit.blog, rendered by a test script; some MDX features are not reproduced.</p></footer></body></html>

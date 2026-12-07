@@ -1,0 +1,33 @@
+{
+	"_comment": "Publications and organisations: sources that are not one person. 'kind' is publication (writes and publishes), organisation (a company, standards body or project) or channel (video only). 'domains' identify links to them; 'names' are what to look for in prose and in page titles; 'via' are via labels that mean them. A personal site whose author I never name is listed here as a publication, because I can't honestly credit a person.",
+	"publications": [
+		{ "slug": "mdn", "name": "MDN", "kind": "publication", "domains": ["developer.mozilla.org"], "names": ["MDN", "MDN Web Docs"], "titleNames": ["MDN", "Learn web development", "HTML", "CSS"] },
+		{ "slug": "web-dev", "name": "web.dev", "kind": "publication", "domains": ["web.dev"], "names": ["web.dev"], "via": ["web.dev"], "titleNames": ["web.dev", "Articles"] },
+		{ "slug": "piccalilli", "name": "Piccalilli", "kind": "publication", "domains": ["piccalil.li"], "names": ["Piccalilli"], "tag": "piccalilli" },
+		{ "slug": "css-tricks", "name": "CSS-Tricks", "kind": "publication", "domains": ["css-tricks.com"], "names": ["CSS-Tricks"] },
+		{ "slug": "frontend-masters", "name": "Frontend Masters Blog", "kind": "publication", "domains": ["frontendmasters.com"], "names": ["Frontend Masters"], "via": ["Frontend Masters Blog"], "titleNames": ["Frontend Masters Blog"] },
+		{ "slug": "smashing-magazine", "name": "Smashing Magazine", "kind": "publication", "domains": ["smashingmagazine.com"], "names": ["Smashing Magazine"] },
+		{ "slug": "24-accessibility", "name": "24 Accessibility", "kind": "publication", "domains": ["24a11y.com"], "names": ["24 Accessibility"] },
+		{ "slug": "the-oatmeal", "name": "The Oatmeal", "kind": "publication", "domains": ["theoatmeal.com"], "names": ["The Oatmeal"] },
+		{ "slug": "terrible-software", "name": "Terrible Software", "kind": "publication", "domains": ["terriblesoftware.org"], "names": ["Terrible Software"] },
+		{ "slug": "melons-thoughts", "name": "Melon’s Thoughts", "kind": "publication", "domains": ["thoughts.melonking.net"], "names": ["Melon's Thoughts", "Melon’s Thoughts"] },
+		{ "slug": "parentheticallyspeaking", "name": "parentheticallyspeaking.org", "kind": "publication", "domains": ["parentheticallyspeaking.org"], "names": [] },
+		{ "slug": "w3c", "name": "W3C", "kind": "organisation", "domains": ["w3.org"], "names": ["W3C"], "titleNames": ["W3C", "Web Accessibility Initiative (WAI)"] },
+		{ "slug": "whatwg", "name": "WHATWG", "kind": "organisation", "domains": ["html.spec.whatwg.org"], "names": ["WHATWG", "HTML spec", "HTML specification"] },
+		{ "slug": "csswg", "name": "CSS Working Group", "kind": "organisation", "domains": ["drafts.csswg.org"], "names": ["CSSWG"] },
+		{ "slug": "tetralogical", "name": "TetraLogical", "kind": "organisation", "domains": ["tetralogical.com"], "names": ["TetraLogical"] },
+		{ "slug": "oddbird", "name": "OddBird", "kind": "organisation", "domains": ["oddbird.net", "courses.oddbird.net"], "names": ["OddBird"] },
+		{ "slug": "clearleft", "name": "Clearleft", "kind": "organisation", "domains": ["browsersupport.clearleft.com", "clearleft.com"], "names": ["Clearleft"] },
+		{ "slug": "modular", "name": "Modular", "kind": "organisation", "domains": ["modular.com"], "names": ["Modular"] },
+		{ "slug": "htmx", "name": "htmx", "kind": "organisation", "domains": ["htmx.org"], "names": [], "titleNames": ["</> htmx"] },
+		{ "slug": "lapcat-software", "name": "Lapcat Software", "kind": "organisation", "domains": ["lapcatsoftware.com"], "names": [] },
+		{ "slug": "computerphile", "name": "Computerphile", "kind": "channel", "domains": [], "names": ["Computerphile"] },
+		{ "slug": "figma", "name": "Figma", "kind": "channel", "domains": [], "names": ["Figma"] },
+		{ "slug": "11ty-meetup", "name": "11ty Meetup", "kind": "channel", "domains": [], "names": ["11ty Meetup"] },
+		{ "slug": "performance-now", "name": "performance.now()", "kind": "channel", "domains": [], "names": ["performance.now() 2024"] }
+	],
+	"unconfirmed": {
+		"Vale": "a via label pointing to a Bluesky account; the post doesn't give a full name",
+		"Chris Lattner": "named in the filename of future-of-software-chris-lattner.md but not in the post"
+	}
+}

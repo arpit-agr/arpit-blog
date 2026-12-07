@@ -1,0 +1,5 @@
+{
+	"_comment": "Topics shown in the sidebar. Chosen from 55 tags: subjects (not people, formats or 'til'), used on 5 or more entries, still in use in 2026. Order is by count. Edit freely; every other tag stays reachable from 'All topics'.",
+	"featured": ["css", "html", "accessibility", "ai", "design", "javascript", "software-engineering", "web-platform"],
+	"notTopics": ["til", "video", "resource", "course", "quote", "jim-nielsen", "dave-rupert", "simon-willison", "jeremy-keith", "heydon-pickering", "nic-chan", "piccalilli"]
+}

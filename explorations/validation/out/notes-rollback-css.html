@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I keep forgetting how each of the following CSS values rolls back a… · Arpit's Blog (prototype)</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="240" height="25"></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Writing</a></li><li><a href="topics.html">Topics</a></li><li><a href="library.html">Library</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main"><article class="entry has-margin">
+<header class="ehead"><h1 class="vh">Note, Wednesday, 25 February 2026</h1><p class="meta"><time datetime="2026-02-25T10:10:00+05:30">Wednesday, 25 February 2026</time></p></header>
+<div class="body flow"><p>I keep forgetting how each of the following CSS values rolls back a declaration to a different point in the cascade. It was about time I jotted it down for my future self before it slips my mind again for the 1000th time.</p>
+<dl class="flow">
+	<div>
+		<dt>
+			<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/initial">
+				<code>initial</code>
+			</a>
+		</dt>
+		<dd>Applies the initial value as defined in the CSS spec</dd>
+	</div>
+	<div>
+		<dt>
+			<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/unset">
+				<code>unset</code>
+			</a>
+		</dt>
+		<dd>Inherits or falls back to the initial value</dd>
+	</div>
+	<div>
+		<dt>
+			<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/revert">
+				<code>revert</code>
+			</a>
+		</dt>
+		<dd>Reverts to the user agent's default value</dd>
+	</div>
+	<div>
+		<dt>
+			<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/revert-layer">
+				<code>revert-layer</code>
+			</a>
+		</dt>
+		<dd>Rolls back to the value in a previous cascade layer</dd>
+	</div>
+</dl>
+</div>
+<aside class="margin" aria-label="About this entry"><div class="thread"><p><span class="lbl">Topic</span> <a href="topic-cascade.html">How CSS decides</a>, 2 of 10</p><ul><li>Earlier: <a href="notes-root-pseudo-class-specificity.html">Today I learned, :root (0-1-0) has a higher specificity than html (0-0-1).</a></li><li>Later: <a href="notes-undefined-custom-property.html">What happens when the var() CSS function references a custom property that is…</a></li></ul></div><div><p class="lbl">Linked from</p><ul><li><a href="articles-inherited-properties-donut-scope.html">Inherited properties leak through the donut scope</a></li></ul></div></aside>
+<footer class="efoot meta">Tagged <a href="topics.html#t-cascade">cascade</a>, <a href="topics.html#t-css">css</a></footer></article></main>
+<footer class="site"><p>Prototype for validation. Content from arpit.blog, rendered by a test script; some MDX features are not reproduced.</p></footer></body></html>

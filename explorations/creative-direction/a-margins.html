@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction A: Margins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a working notebook: calm, exact, honest about what is not yet understood
+   IDEA   a ruled exercise book with a wide left margin, where the margin carries dates, sources and corrections
+   PICTURE the understanding diff: the old belief struck through, the new one written under it
+   COLOUR existing tokens: ink blue on paper, marigold for what is newly learned
+   TYPE   Figtree (already self-hosted on arpit.blog) + ui-monospace for dates
+   LAYOUT margin column | text column (60ch) | sidenote column; on phones the margin becomes a line above */
+:root{color-scheme:light dark;--bg:light-dark(#fefbf9,#1d1c1c);--ink:light-dark(#2c4b85,#fefbf9);--soft:light-dark(#5b6f95,#c9c3bd);--rule:color-mix(in oklab,var(--ink) 12%,var(--bg));--marigold:#ffb800;--mark:light-dark(oklch(0.8383 0.1982 80.76 / .35),oklch(0.62 0.15 80 / .45));--was:light-dark(#9b3b2f,#f0a191);--mono:ui-monospace,'Cascadia Code',Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-thickness:.25rex;text-underline-offset:.25rex;text-decoration-color:color-mix(in oklab,var(--marigold) 75%,var(--bg))}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+code{font-family:var(--mono);font-size:.88em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:color-mix(in oklab,var(--ink) 6%,var(--bg));padding:1em;border-radius:4px;font-size:15px;line-height:1.5}
+blockquote{margin:0;padding-inline-start:1em;border-inline-start:3px solid var(--rule)}
+h1,h2,h3{font-weight:500;line-height:1.2;text-wrap:balance}
+.proto{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule);font-size:14px;padding:10px max(16px,4vw);display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+.proto b{font-weight:700}
+.proto a{text-decoration-color:transparent}.proto a:hover{text-decoration-color:currentColor}
+.spec{border-top:1px solid var(--rule);padding:clamp(28px,5vw,64px) max(16px,4vw)}
+.spec>header{max-width:76rem;margin:0 auto 2rem;color:var(--soft);font-size:14px}
+.spec>header h2{color:var(--ink);font-size:1.35rem;margin:.2em 0}
+.masthead{max-width:76rem;margin:0 auto;padding:clamp(20px,4vw,40px) max(16px,4vw) 0}
+.masthead img{width:min(560px,90%);height:auto;display:block}
+.masthead p{margin:.4em 0 0;max-width:46ch}
+.masthead nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:1rem;font-weight:500}
+/* the ledger: margin | text | sidenotes */
+.page{max-width:76rem;margin:0 auto;display:grid;grid-template-columns:10rem minmax(0,60ch) minmax(0,1fr);column-gap:2.5rem}
+.page>*{grid-column:2}
+.m{grid-column:1;font:13px/1.5 var(--mono);color:var(--soft);text-align:end;padding-top:.35em}
+.m b{display:block;color:var(--ink);font-weight:500}
+.side{grid-column:3;font-size:14px;line-height:1.5;color:var(--soft);border-inline-start:1px solid var(--rule);padding-inline-start:1rem;align-self:start}
+.side p{margin:0 0 .6em}
+.side strong{color:var(--ink);font-weight:500}
+.row{display:contents}
+/* index rows */
+.month{grid-column:1/-1;font:500 13px/1 var(--mono);color:var(--soft);margin:2rem 0 .5rem;padding-bottom:.5rem;border-bottom:1px solid var(--rule)}
+.month:first-child{margin-top:0}
+.item{grid-column:2;margin:.5rem 0 1rem}
+.item p{margin:0}
+.item .src{font-size:14px;color:var(--soft)}
+.kind{font:12px/1 var(--mono);padding:2px 5px;border:1px solid var(--rule);border-radius:3px;margin-inline-start:.4em;vertical-align:1px;white-space:nowrap}
+/* the understanding diff */
+.diff{margin:.4rem 0 0;display:grid;gap:2px}
+.diff p{margin:0;padding:.35em .7em;border-radius:3px}
+.diff .was{color:var(--was);background:color-mix(in oklab,var(--was) 8%,var(--bg))}
+.diff .was del{text-decoration-thickness:1px;text-decoration-color:color-mix(in oklab,var(--was) 60%,transparent)}
+.diff .now{background:var(--mark)}
+.diff .now ins{text-decoration:none}
+.diff .lbl{font:12px/1 var(--mono);display:block;margin-bottom:.3em;opacity:.8}
+/* entries */
+.entry h1{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .6rem}
+.entry p{margin:0 0 1rem}
+.entry h2{font-size:1.25rem;margin:1.8rem 0 .6rem}
+.chain{list-style:none;margin:0;padding:0;position:relative}
+.chain li{position:relative;padding:0 0 .9em 1.1rem}
+.chain li::before{content:'';position:absolute;left:0;top:.45em;width:7px;height:7px;border-radius:50%;background:var(--marigold)}
+.chain li:not(:last-child)::after{content:'';position:absolute;left:3px;top:1.1em;bottom:-.1em;width:1px;background:var(--rule)}
+.linkhead{font-size:1.15rem;font-weight:500;margin:0 0 .3rem}
+.linkhead small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+/* collection */
+.stage{grid-column:1/-1;display:grid;grid-template-columns:subgrid;margin-bottom:1.5rem}
+.stage .m{font-size:13px}
+.stage .m b{font-size:15px}
+.stage ul{grid-column:2;margin:0;padding:0;list-style:none;border-inline-start:3px solid var(--marigold);padding-inline-start:1rem}
+.stage.empty ul{border-color:var(--rule);color:var(--soft);font-style:italic}
+.stage li{margin:0 0 .6em}
+.stage li span{display:block;font-size:14px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);max-width:60ch}
+@media (max-width:900px){
+ .page{grid-template-columns:minmax(0,1fr);max-width:62ch}
+ .page>*,.m,.side,.item,.month,.stage,.stage ul{grid-column:1}
+ .stage{display:block}
+ .m{text-align:start;padding:0;margin-top:1rem}
+ .m b{display:inline;margin-inline-end:.5em}
+ .side{border-inline-start:0;border-top:1px dashed var(--rule);padding:.6rem 0 0;margin:0 0 1rem}
+}
+@media (prefers-reduced-motion:no-preference){.diff .now{transition:background .2s}}
+</style>
+</head>
+<body>
+<nav class="proto" aria-label="Prototype">
+ <b>Direction A · Margins</b>
+ <a href="index.html">← Report</a>
+ <a href="#home">Home</a><a href="#observation">Observation</a><a href="#link">Link</a><a href="#article">Article</a><a href="#collection">Collection</a>
+</nav>
+
+<main>
+<section class="spec" id="home" aria-labelledby="h-home">
+ <header><p>Specimen 1 of 5 · the home page as an index, not a feed</p><h2 id="h-home">Home</h2><p>One line per entry, grouped by month. Notes show their first sentence; links show the line you chose to quote. Where a note records a changed belief, the old belief is shown struck through.</p></header>
+ <div class="masthead">
+  <img src="banner.svg" alt="Arpit's Blog">
+  <p>The notebook of Arpit Agrawal, a web designer-developer from India, who writes down what he learns, and what he had wrong.</p>
+  <nav aria-label="Main"><a href="#home">Notebook</a><a href="#collection">Chapters</a><a href="#home">Corrections</a><a href="#home">Library</a><a href="#home">Search</a></nav>
+ </div>
+ <div class="page" style="margin-top:2rem">
+  <h3 class="month">December 2026</h3>
+  <div class="m">Dec 4</div>
+  <div class="item"><p>“ARIA is a polyfill for HTML semantics.” <span class="kind">link</span></p><p class="src">A great way to think about ARIA, from Sara Soueidan. · 24a11y.com</p></div>
+  <div class="m">Dec 2</div>
+  <div class="item"><p>Before the browser can render a single pixel, it has to work through the following steps. <span class="kind">link</span></p><p class="src">Understand the critical path · web.dev</p></div>
+  <div class="m">Dec 2</div>
+  <div class="item"><p>Foundations: animations and flashing content <span class="kind">link</span></p><p class="src">tetralogical.com</p></div>
+
+  <h3 class="month">November 2026</h3>
+  <div class="m">Nov 26</div>
+  <div class="item"><p>Today I learned, lazy loading only works when JavaScript is enabled. <span class="kind">TIL</span></p></div>
+  <div class="m">Nov 26</div>
+  <div class="item"><p>Today I learned, elements with a positive <code>tabindex</code> value are focused first, from the lowest value up, before <code>tabindex=“0”</code> in sequential keyboard navigation. <span class="kind">TIL</span></p>
+   <div class="diff"><p class="was"><span class="lbl">what I had</span><del>I was completely unaware of this behaviour.</del></p></div></div>
+  <div class="m">Nov 26</div>
+  <div class="item"><p>Don't Inherit the Box Model <span class="kind">link</span></p><p class="src">oddbird.net</p></div>
+  <div class="m">Nov 6</div>
+  <div class="item"><p>When in doubt, I’ve relied on Caninclude to check which HTML elements can be included inside each other, because navigating the HTML spec felt daunting. <span class="kind">note</span></p></div>
+
+  <h3 class="month">October 2026</h3>
+  <div class="m">Oct 23</div>
+  <div class="item"><p>What's the value of <code>b</code> after the following code runs? <span class="kind">note</span></p>
+   <div class="diff"><p class="was"><span class="lbl">what I had</span><del>Even though I had gotten it right, I couldn’t have explained why.</del></p><p class="now"><span class="lbl">now</span><ins>Dan Abramov and Maggie Appleton's course, Just JavaScript, helped me develop a better mental model of how it works</ins></p></div></div>
+  <div class="m">Oct 19</div>
+  <div class="item"><p>Today I learned about <code>document.currentScript</code> thanks to Lean Rada. <span class="kind">link</span></p><p class="src">leanrada.com · via Simon Willison</p></div>
+
+  <h3 class="month">From the corrections page</h3>
+  <div class="m">Feb 5, 2025</div>
+  <div class="item"><div class="diff">
+   <p class="was"><span class="lbl">until now</span><del>Until now, I was under the impression that <code>grid-auto-rows</code> and <code>grid-auto-columns</code> size only implicit grid tracks.</del></p>
+   <p class="now"><span class="lbl">today I learned</span><ins><code>grid-auto-columns</code> and <code>grid-auto-rows</code> size implicit tracks as well as any explicit tracks that are not explicitly sized by by <code>grid-template-rows</code> or <code>grid-template-columns</code>.</ins></p></div></div>
+  <div class="m">May 13, 2026</div>
+  <div class="item"><div class="diff">
+   <p class="was"><span class="lbl">initially</span><del>Initially, I had assumed "same parity" meant "same value", which is roughly what it means in English.</del></p>
+   <p class="now"><span class="lbl">now</span><ins>However, in maths it's narrower. It just means both numbers are even or both are odd.</ins></p></div></div>
+ </div>
+ <p class="note page" style="margin-top:2rem"><span>All text is verbatim from the published posts. The struck-through lines would come from an optional <code>was:</code> field in frontmatter that you fill in yourself; nothing is generated.</span></p>
+</section>
+
+<section class="spec" id="observation" aria-labelledby="h-obs">
+ <header><p>Specimen 2 of 5 · a short personal observation · <code>notes/specs-assitive-tech.md</code></p><h2 id="h-obs">Observation</h2></header>
+ <article class="page entry">
+  <div class="m"><b>Aug 10, 2026</b>note · TIL</div>
+  <div>
+   <div class="diff" style="margin-bottom:1.2rem">
+    <p class="was"><span class="lbl">what I had</span><del>I've worn glasses for most of my life, but I've never really thought of myself as someone who uses assistive technology.</del></p>
+    <p class="now"><span class="lbl">today I learned</span><ins>spectacles/eyeglasses are a form of assistive technology.</ins></p>
+   </div>
+   <p>Today I learned, through <a href="https://practical-accessibility.today/">Sara Soueidan’s course, Practical Accessibility</a>, that spectacles/eyeglasses are a form of assistive technology.</p>
+   <p>I've worn glasses for most of my life, but I've never really thought of myself as someone who uses assistive technology.</p>
+   <p>It made me realize how easily we can think of assistive technology as something that exists for “people with disabilities,” rather than something many of us may rely on ourselves.</p>
+  </div>
+  <aside class="side" aria-label="Margin notes"><p><strong>Learned from</strong><br>Sara Soueidan, <i>Practical Accessibility</i></p><p><strong>Also in the notebook</strong><br>Aug 10: also tagged accessibility, 13 entries</p></aside>
+ </article>
+</section>
+
+<section class="spec" id="link" aria-labelledby="h-link">
+ <header><p>Specimen 3 of 5 · a link with commentary · <code>links/don-t-be-a-meat-proxy.md</code></p><h2 id="h-link">Link</h2><p>The trail of who led to whom is lifted out of the prose and drawn in the margin. It is already in the post; it just isn't visible as a shape.</p></header>
+ <article class="page entry">
+  <div class="m"><b>Aug 4, 2026</b>link</div>
+  <div>
+   <p class="linkhead"><a href="https://gruhn.me/blog/2026-08-03/">Don't be a meat proxy</a><small>gruhn.me</small></p>
+   <p>Niklas Gruhn, on relaying AI output verbatim:</p>
+   <blockquote><p>By all means, prompt AI. But don't just relay the output. Read it, understand it, validate it, and then write a response in your own words (a decent certificate that you've done the prior steps). Making that effort is value you can add.</p></blockquote>
+   <p style="margin-top:1rem">This reminds me of <a href="https://simonwillison.net/2023/Aug/27/wordcamp-llms/">Simon Willison's rule</a>, <q>I will not publish anything that takes someone else longer to read than it took me to write.</q></p>
+   <p>Among friends I'll sometimes skip the rewrite and share a link with the prompt in it instead. As <a href="https://daverupert.com/2026/04/claude-no/">Dave Rupert</a> mentioned, he wants the prompt because it shows the context you gave the machine and your understanding of the problem: <q>I'd rather have the original prompt so I can just ask the machine myself.</q> It's the least bad way to relay, not an alternative to doing the work.</p>
+  </div>
+  <aside class="side" aria-label="How I got here">
+   <p><strong>How I got here</strong></p>
+   <ol class="chain">
+    <li>Simon Willison linked it</li>
+    <li>Niklas Gruhn wrote it</li>
+    <li>it reminded me of Simon’s 2023 rule</li>
+    <li>and of Dave Rupert asking for the prompt</li>
+   </ol>
+  </aside>
+ </article>
+</section>
+
+<section class="spec" id="article" aria-labelledby="h-art">
+ <header><p>Specimen 4 of 5 · a longer technical explanation · <code>articles/why-is-grid-row-1--1-not-working.mdx</code> (opening sections)</p><h2 id="h-art">Article</h2><p>Spec quotations get a margin reference; the note you published the same day sits beside the paragraph it explains.</p></header>
+ <article class="page entry">
+  <div class="m"><b>Feb 5, 2025</b>article · 417 words</div>
+  <h1>Why is <code>grid-row: 1/-1</code> not working?</h1>
+  <div class="m"></div>
+  <div>
+   <p>The <code>grid-row</code> grid-placement property is shorthand for <code>grid-row-start</code> and <code>grid-row-end</code>.</p>
+<pre><code>.grid-item {
+	grid-row: 1/-1;
+	/* is equivalent to */
+	grid-row-start: 1;
+	grid-row-end: -1;
+}</code></pre>
+   <p>In the above declaration, we use integers to position and size the grid item by line numbers.</p>
+   <p>As per the <a href="https://www.w3.org/TR/css-grid-1/">spec</a>:</p>
+   <blockquote><p>Numeric indexes in the grid-placement properties count from the edges of the explicit grid. Positive indexes count from the start side (starting from 1 for the start-most explicit line), while negative indexes count from the end side (starting from -1 for the end-most explicit line).</p></blockquote>
+   <p style="margin-top:1rem">The important bit is the explicit grid. This begs the question …</p>
+   <h2>What is the explicit grid?</h2>
+   <p>As per the <a href="https://www.w3.org/TR/css-grid-1/#explicit-grids">spec</a>:</p>
+   <blockquote><p>The three properties <code>grid-template-rows</code>, <code>grid-template-columns</code>, and <code>grid-template-areas</code> together define the explicit grid of a grid container by specifying its explicit grid tracks.</p></blockquote>
+   <p style="margin-top:1rem">Simply put, the explicit grid consists of manually defined rows and columns.</p>
+   <p class="note">… continues: the implicit grid, Jen Simmons’ four-point summary, further reading.</p>
+  </div>
+  <aside class="side" aria-label="Margin notes">
+   <p><strong>Same day, in the notebook</strong><br>“Until now, I was under the impression that <code>grid-auto-rows</code> and <code>grid-auto-columns</code> size only implicit grid tracks.”</p>
+   <p><strong>Sources</strong><br>CSS Grid Layout Level 1, §7.1<br>Manuel Matuzović on CSS-Tricks<br>Jen Simmons, paraphrased</p>
+  </aside>
+ </article>
+</section>
+
+<section class="spec" id="collection" aria-labelledby="h-col">
+ <header><p>Specimen 5 of 5 · a collection of related posts</p><h2 id="h-col">Chapter: how CSS decides</h2><p>The cascade posts, ordered not by date but by the six steps of your own article on the CSS value resolution process. Steps you haven't written about are left visibly empty.</p></header>
+ <div class="page">
+  <div class="stage"><div class="m"><b>1</b>Filtering</div><ul>
+   <li><a href="#">Pseudo-elements are not valid inside :is(), :where(), and &amp;</a><span>article · Aug 2026</span></li>
+   <li><a href="#">Selector scoping in element.querySelector() and element.querySelectorAll()</a><span>article · Dec 2025</span></li></ul></div>
+  <div class="stage"><div class="m"><b>2</b>Cascading</div><ul>
+   <li><a href="#">I built a visual explainer of the CSS Cascade</a><span>note · Mar 2026 · cascade.arpit.codes</span></li>
+   <li><a href="#">Today I learned, <code>:root</code> (0-1-0) has a higher specificity than <code>html</code> (0-0-1).</a><span>TIL · Oct 2025</span></li>
+   <li><a href="#">I keep forgetting how each of the following CSS values rolls back a declaration to a different point in the cascade.</a><span>note · Feb 2026</span></li></ul></div>
+  <div class="stage"><div class="m"><b>3</b>Defaulting</div><ul>
+   <li><a href="#">Inherited properties leak through the donut scope</a><span>article · Mar 2026</span></li>
+   <li><a href="#">Don't Inherit the Box Model</a><span>link · Nov 2026 · oddbird.net</span></li>
+   <li><a href="#">Text decorations propagate to their descendants, they aren't inherited.</a><span>TIL · May 2026</span></li>
+   <li><a href="#">What happens when the <code>var()</code> CSS function references a custom property that is undefined?</a><span>note · Mar 2026</span></li></ul></div>
+  <div class="stage empty"><div class="m"><b>4</b>Resolving</div><ul><li>Nothing written here yet.</li></ul></div>
+  <div class="stage empty"><div class="m"><b>5</b>Formatting</div><ul><li>Nothing written here yet.</li></ul></div>
+  <div class="stage empty"><div class="m"><b>6</b>Constraining</div><ul><li>Nothing written here yet.</li></ul></div>
+ </div>
+ <p class="note page">Entry text is verbatim (first sentence or title). The grouping is an editorial choice you would make once, in a small data file.</p>
+</section>
+</main>
+</body>
+</html>

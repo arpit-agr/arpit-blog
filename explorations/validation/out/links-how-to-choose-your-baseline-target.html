@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to choose your Baseline target  |  Articles  |  web.dev · Arpit's Blog (prototype)</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="240" height="25"></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Writing</a></li><li><a href="topics.html">Topics</a></li><li><a href="library.html">Library</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main"><article class="entry has-margin">
+<header class="ehead"><h1 class="linkhead"><a href="https://web.dev/articles/how-to-choose-your-baseline-target">How to choose your Baseline target  |  Articles  |  web.dev</a> <span class="meta">web.dev</span></h1><p class="meta"><time datetime="2026-01-05T13:52:00+05:30">Monday, 5 January 2026</time></p></header>
+<div class="body flow"><p>Jeremy Wagner and Rachel Andrew explain how to use analytics to select a Baseline target and what to do when you don't have any real user data.</p>
+<p>In cases where there isn't any real user data:</p>
+<blockquote>
+<p>[…] you can get a general idea of support for different Baseline targets through <a href="https://rumarchive.com/insights/#baseline">RUM Archive Insights</a>, even allowing you to filter down to the country level.</p>
+</blockquote>
+<p>They also address a practical follow-up question: <strong>what to do about features that don’t meet your chosen Baseline target.</strong></p>
+<p>Baseline doesn’t prescribe a specific path here, but the authors suggest a useful framework for categorizing features based on their &quot;failure mode&quot;:</p>
+<blockquote>
+<ul>
+<li><strong>Enhancement:</strong> If the feature is used in an unsupported browser, the experience is not broken. The experience could possibly be degraded, but may not likely be noticeable to the user. Example: <code>loading=&quot;lazy&quot;</code>.</li>
+<li><strong>Additive:</strong> The feature provides some additive benefits that may be noticeable—such as changes in page styling or some functionality. The difference may not be noticeable to users if the feature is unsupported, barring comparison in a browser that does support it. Example: Subgrid</li>
+<li><strong>Critical:</strong> If the feature is unsupported, the user will have a negative user experience—possibly even one that's broken altogether. Example: File System Access API used as a central and necessary feature.</li>
+</ul>
+</blockquote>
+<p>They also highlight <a href="https://browsersupport.clearleft.com/">Clearleft's browser support policy</a>, where they target Baseline Widely available while still evaluating whether newer features can be used as progressive enhancements before ruling them out entirely.</p>
+</div>
+<aside class="margin" aria-label="About this entry"><p><span class="lbl">Found via</span> <a href="https://frontendmasters.com/blog/browserslist-baseline/">Frontend Masters Blog</a></p></aside>
+<footer class="efoot meta">Tagged <a href="topics.html#t-browser-support">browser-support</a>, <a href="topics.html#t-progressive-enhancement">progressive-enhancement</a></footer></article></main>
+<footer class="site"><p>Prototype for validation. Content from arpit.blog, rendered by a test script; some MDX features are not reproduced.</p></footer></body></html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today I learned, adding tabindex=&quot;-1&quot; to skip link targets is likely no… · Arpit's Blog (prototype)</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="240" height="25"></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Writing</a></li><li><a href="topics.html">Topics</a></li><li><a href="library.html">Library</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main"><article class="entry has-margin">
+<header class="ehead"><h1 class="vh">Note, Thursday, 21 May 2026</h1><p class="meta"><time datetime="2026-05-21T15:01:00+05:30">Thursday, 21 May 2026</time></p></header>
+<div class="body flow"><p>Today I learned, adding <code>tabindex=&quot;-1&quot;</code> to skip link targets is likely no longer necessary in modern browsers.</p>
+<p>Manuel Matuzović <a href="https://www.matuzo.at/blog/2026/skip-links-tabindex">tested skip links without <code>tabindex=&quot;-1&quot;</code> on targets</a> across major browsers and screen readers on macOS, Windows and Android, concluding it is safe to remove in most setups, thanks to <a href="https://html.spec.whatwg.org/multipage/interaction.html#sequential-focus-navigation">sequential focus navigation starting point</a>.</p>
+<p>Furthermore, adding <code>tabindex=&quot;-1&quot;</code> to skip link targets also introduces a regression in usability. With <code>tabindex=&quot;-1&quot;</code> on <code>main</code>, clicking on any non-interactive area inside <code>main</code> makes <code>main</code> itself the focus starting point. So, the next tab press sends focus to the first focusable element in <code>main</code>, not the next one after where the user clicked. The gov.uk team <a href="https://github.com/alphagov/govuk_elements/pull/534">removed <code>tabindex</code> from <code>main</code></a> for this reason.</p>
+</div>
+<aside class="margin" aria-label="About this entry"><div class="thread"><p><span class="lbl">Topic</span> <a href="topic-tabindex.html">tabindex</a>, 1 of 3</p><ul><li>Later: <a href="notes-tabindex--1.html">tabindex=&quot;-1&quot; (or any negative value) makes an element focusable if it isn&#39;t…</a></li></ul></div></aside>
+<footer class="efoot meta">Tagged <a href="topics.html#t-html">html</a>, <a href="topics.html#t-accessibility">accessibility</a>, <a href="topics.html#t-til">til</a>, <a href="topics.html#t-tabindex">tabindex</a></footer></article></main>
+<footer class="site"><p>Prototype for validation. Content from arpit.blog, rendered by a test script; some MDX features are not reproduced.</p></footer></body></html>

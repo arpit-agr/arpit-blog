@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagged web-performance · Arpit's Blog</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="mast"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="220" height="23"></a><p class="tagline">The online home of Arpit Agrawal, a web designer-developer from India.</p></div>
+<nav aria-label="Main"><ul><li><a href="index.html">Everything</a></li><li><a href="notes.html">Notes</a></li><li><a href="links.html">Links</a></li><li><a href="articles.html">Articles</a></li><li><a href="til.html">TIL</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main" class=""><div class="logcol"><div class="intro"><h1>Tagged <em>web-performance</em></h1><p class="small">3 entries</p></div><section class="day" aria-labelledby="d-links-understand-the-critical-path.html"><h2 id="d-links-understand-the-critical-path.html"><time datetime="2026-12-02">Wednesday, 2 December 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-understand-the-critical-path.html" aria-label="Permalink, Wednesday, 2 December 2026 4:02 pm"><time datetime="2026-12-02T16:02:28+05:30">4:02 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://web.dev/learn/performance/understanding-the-critical-path?hl=en">Understand the critical path | web.dev</a> <span class="src">web.dev</span></h3><div class="body"><p>Before the browser can render a single pixel, it has to work through the following steps. It is known as the critical rendering path.</p>
+<blockquote>
+<ul>
+<li>Constructing the Document Object Model (DOM) from the HTML.</li>
+<li>Constructing the CSS Object Model (CSSOM) from the CSS.</li>
+<li>Applying any JavaScript that alters the DOM or CSSOM.</li>
+<li>Constructing the render tree from the DOM and CSSOM.</li>
+<li>Perform style and layout operations on the page to see what elements fit where.</li>
+<li>Paint the pixels of the elements in memory.</li>
+<li>Composite the pixels if any of them overlap.</li>
+<li>Physically draw all the resulting pixels to screen.</li>
+</ul>
+</blockquote>
+<p>Two kinds of resources block the rendering path.</p>
+<ol>
+<li>
+<p><strong>Render-blocking resources</strong> (mainly CSS) let the browser keep parsing the HTML but stop it from rendering anything. A stylesheet’s blocking reach depends on where it sits. A <code>&lt;link&gt;</code> halfway down the <code>&lt;body&gt;</code> holds up only the part of the page below it. A stylesheet in the <code>&lt;head&gt;</code> comes before everything visible, so it holds up the whole page. That’s why critical-path work is mostly about what’s in your <code>&lt;head&gt;</code>.</p>
+</li>
+<li>
+<p><strong>Parser-blocking resources</strong> (synchronous JS in the <code>&lt;head&gt;</code>) pause HTML parsing and block rendering until they are loaded and evaluated. The browser discovers what else it needs (stylesheets, images, more scripts) by parsing the HTML. A script that pauses the parser therefore also delays the browser from discovering its next tasks. Browsers try to reduce this delay with a preload scanner. The preload scanner reads ahead through the content that has arrived and requests high-priority resources in the background, so they may already be in flight or downloaded when the parser gets to them. This helps, but it doesn’t remove the delay.</p>
+</li>
+</ol>
+<p>What to do about it:</p>
+<ul>
+<li><code>defer</code>: for most scripts. Downloads in the background, runs after the HTML is parsed, in order.</li>
+<li><code>async</code>: for independent scripts like analytics. Downloads in the background, runs as soon as it arrives.</li>
+</ul>
+<p>The article also shows how to identify these blocking resources with Lighthouse and WebPageTest. It also extends the idea to the critical contentful rendering path: everything needed before the main content (not just the first pixel) appears.</p>
+</div><p class="foot"><a class="tag" href="tag-web-performance.html">web-performance</a> <a class="tag" href="tag-javascript.html">javascript</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-lazy-loading-images.html"><h2 id="d-notes-lazy-loading-images.html"><time datetime="2026-11-26">Thursday, 26 November 2026</time></h2><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-lazy-loading-images.html" aria-label="Permalink, Thursday, 26 November 2026 12:43 pm"><time datetime="2026-11-26T12:43:18+05:30">12:43 pm</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, via Calibre&#39;s article on Lazy Loading Images, there is a difference in…</h3><div class="body"><p>Today I learned, via <a href="https://calibreapp.com/blog/native-lazy-loading#how-far-ahead-each-browser-fetches-lazy-images">Calibre’s article on Lazy Loading Images</a>, there is a difference in how far ahead each browser fetches lazy images.</p>
+<blockquote>
+<table>
+<thead>
+<tr>
+<th>Browser</th>
+<th>Images</th>
+<th>Iframes</th>
+<th>Video and audio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome, 4G</td>
+<td>1,250px</td>
+<td>2,500px</td>
+<td>1,250px</td>
+</tr>
+<tr>
+<td>Chrome, 3G</td>
+<td>2,500px</td>
+<td>3,500px</td>
+<td>2,500px</td>
+</tr>
+<tr>
+<td>Chrome, 2G</td>
+<td>6,000px</td>
+<td>6,000px</td>
+<td>6,000px</td>
+</tr>
+<tr>
+<td>Firefox</td>
+<td>600px</td>
+<td>600px</td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td>Safari</td>
+<td>One viewport</td>
+<td>0px</td>
+<td>Not supported</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<p>Additionally, there is a difference in how horizontal lazy loading works in Chrome, Safari and Firefox. Via <a href="https://web.dev/articles/browser-level-image-lazy-loading#:~:text=Chrome%20121%20changed,Safari%20and%20Firefox.">web.dev’s article on Browser-level image lazy loading for the web</a>:</p>
+<blockquote>
+<p>Chrome 121 changed the behavior for horizontal-scrolling images like carousels. These now use the same thresholds as vertical scrolling. This means for the carousel use case, images will be loaded before they visible in the viewport. This means the image loading is less likely to be noticeable to the user, but at the cost of more downloads. Use the Horizontal Lazy Loading demo to compare behaviour in Chrome versus Safari and Firefox.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-images.html">images</a> <a class="tag" href="tag-web-performance.html">web-performance</a></p></div>
+</article><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-lazy-loading-js-enabled.html" aria-label="Permalink, Thursday, 26 November 2026 11:58 am"><time datetime="2026-11-26T11:58:17+05:30">11:58 am</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, lazy loading only works when JavaScript is enabled.</h3><div class="body"><p>Today I learned, lazy loading only works when JavaScript is enabled.</p>
+<p>As per the <a href="https://html.spec.whatwg.org/multipage/urls-and-fetching.html#lazy-loading-attributes">HTML spec</a>,</p>
+<blockquote>
+<p>This is an anti-tracking measure, because if a user agent supported lazy loading when scripting is disabled, it would still be possible for a site to track a user’s approximate scroll position throughout a session, by strategically placing images in a page’s markup such that a server can track how many images are requested and when.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-images.html">images</a> <a class="tag" href="tag-web-performance.html">web-performance</a></p></div>
+</article></section></div></main>
+<footer class="site"><p><a href="https://arpit.blog/search/">Search</a> · <a href="https://arpit.blog/archive/">Archive</a> · <a href="https://arpit.blog/tags/">Tags</a> · Feeds: <a href="https://arpit.blog/notes/rss.xml">notes feed</a>, <a href="https://arpit.blog/links/rss.xml">links feed</a>, <a href="https://arpit.blog/articles/rss.xml">articles feed</a> · <a href="mailto:hello@arpit.codes">hello@arpit.codes</a></p>
+<p class="proto">Direction B prototype. Content from arpit.blog, rendered by a test script in <code>explorations/direction-b</code>. Footer links go to the live site.</p></footer></body></html>

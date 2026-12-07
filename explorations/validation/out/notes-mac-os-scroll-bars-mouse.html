@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today I learned that on macOS, with the default scrollbar setting enabled,… · Arpit's Blog (prototype)</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="240" height="25"></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Writing</a></li><li><a href="topics.html">Topics</a></li><li><a href="library.html">Library</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main"><article class="entry">
+<header class="ehead"><h1 class="vh">Note, Thursday, 18 December 2025</h1><p class="meta"><time datetime="2025-12-18T21:07:00+05:30">Thursday, 18 December 2025</time></p></header>
+<div class="body flow"><p>Today I learned that on macOS, with the default scrollbar setting enabled, classic scrollbars are shown automatically when a mouse is connected. I used to believe that, mouse or not, users needed to explicitly change the scrollbar appearance to get the classic scrollbars.</p>
+<p>This is relevant for everyone who builds websites because when classic scrollbars are shown, the value of <code>100vw</code> includes the scrollbar width. This can cause an unexpected horizontal overflow if the layout relies on <code>100vw</code> for full-width elements. Additionally, they affect media queries, which assume scrollbars don’t exist when evaluating viewport width.</p>
+<p>Having said that, these aren’t new issues. Classic scrollbars are shown by default on Windows, where the same behaviours apply.</p>
+<p>Further reading:</p>
+<ul>
+<li><a href="https://web.dev/blog/viewport-units">The large, small, and dynamic viewport units | Blog | web.dev</a></li>
+<li><a href="https://www.smashingmagazine.com/2023/12/new-css-viewport-units-not-solve-classic-scrollbar-problem/">New CSS Viewport Units Do Not Solve The Classic Scrollbar Problem — Smashing Magazine</a></li>
+<li><a href="https://css-tip.com/width-scrollbar/">Get the scrollbar width using only CSS</a></li>
+<li><a href="https://frontendmasters.com/blog/full-bleed-layout-with-modern-css/">Full-Bleed Layout with Modern CSS – Frontend Masters Blog</a></li>
+</ul>
+</div>
+
+<footer class="efoot meta">Tagged <a href="topics.html#t-css">css</a>, <a href="topics.html#t-til">til</a></footer></article></main>
+<footer class="site"><p>Prototype for validation. Content from arpit.blog, rendered by a test script; some MDX features are not reproduced.</p></footer></body></html>

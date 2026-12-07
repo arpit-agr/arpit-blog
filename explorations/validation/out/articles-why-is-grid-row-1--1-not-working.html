@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why is `grid-row: 1/-1` not working? · Arpit's Blog (prototype)</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="240" height="25"></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Writing</a></li><li><a href="topics.html">Topics</a></li><li><a href="library.html">Library</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main"><article class="entry">
+<header class="ehead"><h1>Why is `grid-row: 1/-1` not working?</h1><p class="meta"><time datetime="2025-02-05T05:30:00+05:30">Wednesday, 5 February 2025</time></p></header>
+<div class="body flow"><p>The <code>grid-row</code> grid-placement property is shorthand for <code>grid-row-start</code> and <code>grid-row-end</code>.</p>
+<pre tabindex="0"><code class="language-css">.grid-item {
+	grid-row: 1/-1;
+	/* is equivalent to */
+	grid-row-start: 1;
+	grid-row-end: -1;
+}
+</code></pre>
+<p>In the above declaration, we use integers to position and size the grid item by line numbers.</p>
+<p>As per the <a href="https://www.w3.org/TR/css-grid-1/#:~:text=Numeric,-indexes%20in%20the">spec</a>:</p>
+<blockquote>
+<p>Numeric indexes in the grid-placement properties count from the edges of the explicit grid. Positive indexes count from the start side (starting from 1 for the start-most explicit line), while negative indexes count from the end side (starting from -1 for the end-most explicit line).</p>
+</blockquote>
+<p>The important bit is the explicit grid. This begs the question …</p>
+<h2>What is the explicit grid?</h2>
+<p>As per the <a href="https://www.w3.org/TR/css-grid-1/#explicit-grids">spec</a>:</p>
+<blockquote>
+<p>The three properties <code>grid-template-rows</code>, <code>grid-template-columns</code>, and <code>grid-template-areas</code> together define the explicit grid of a grid container by specifying its explicit grid tracks.</p>
+</blockquote>
+<p>Simply put, the explicit grid consists of manually defined rows and columns.</p>
+<blockquote>
+<p>The size of the explicit grid is determined by the larger of the number of rows/columns defined by <code>grid-template-areas</code> and the number of rows/columns sized by <code>grid-template-rows</code>/<code>grid-template-columns</code>. Any rows/columns defined by <code>grid-template-areas</code> but not sized by <code>grid-template-rows</code>/<code>grid-template-columns</code> take their size from the <code>grid-auto-rows</code>/<code>grid-auto-columns</code> properties. If these properties don’t define any explicit tracks the explicit grid still contains one grid line in each axis.</p>
+</blockquote>
+<p>That last bit is what leads to line -1 being the same line as 1 because the explicit grid still contains one grid line in each axis.</p>
+<h2>What is the implicit grid?</h2>
+<p>As <a href="https://css-tricks.com/difference-explicit-implicit-grids/#aa-implicit-grids">Manuel Matuzovic</a> puts it:</p>
+<blockquote>
+<p>If there are more grid items than cells in the grid or when a grid item is placed outside of the explicit grid, the grid container automatically generates grid tracks by adding grid lines to the grid. The explicit grid together with these additional implicit tracks and lines forms the so called implicit grid.</p>
+</blockquote>
+<h2>Conclusion</h2>
+<p>Paraphrasing <a href="https://x.com/jensimmons/status/1239587367046037504">Jen Simmons</a>:</p>
+<ul>
+<li>-1 is the last line of the <em>explicit</em> grid</li>
+<li>If you haven't defined any explicit rows, then all your rows are implicit</li>
+<li>For implicit rows, -1 is the same line as 1</li>
+<li>Define explicit rows and <code>grid-row: 1/-1</code> will work as expected</li>
+</ul>
+<h2>Further Reading</h2>
+<ul>
+<li><a href="https://stackoverflow.com/questions/63775143/how-does-grid-row-1-1-actually-work-references-needed">How does grid-row: 1 / -1 actually work?</a></li>
+<li><a href="https://stackoverflow.com/questions/73559099/what-defines-an-explicit-grid">What defines an explicit grid?</a></li>
+</ul>
+</div>
+
+<footer class="efoot meta">Tagged <a href="topics.html#t-grid">grid</a>, <a href="topics.html#t-css">css</a></footer></article></main>
+<footer class="site"><p>Prototype for validation. Content from arpit.blog, rendered by a test script; some MDX features are not reproduced.</p></footer></body></html>

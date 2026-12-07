@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuel Matuzović · Arpit's Blog</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="mast"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="220" height="23"></a><p class="tagline">The online home of Arpit Agrawal, a web designer-developer from India.</p></div>
+<nav aria-label="Main"><ul><li><a href="index.html">Everything</a></li><li><a href="notes.html">Notes</a></li><li><a href="links.html">Links</a></li><li><a href="articles.html">Articles</a></li><li><a href="til.html">TIL</a></li><li><a href="people.html" aria-current="page">People</a></li></ul></nav></header>
+<main id="main" class=""><div class="logcol"><div class="intro"><p class="crumb"><a href="people.html">People</a></p><h1>Manuel Matuzović</h1>
+<p>5 entries: 5 mentioning them. Their site: <a href="https://matuzo.at/">matuzo.at</a>.</p></div>
+<section class="pgroup" aria-labelledby="g0"><h2 id="g0" class="sub">Where I mention them <span class="n">5</span></h2><div class="pentry"><p class="pdate"><a href="notes-tabindex-skip-link-targets.html"><time datetime="2026-05-21T15:01:00+05:30">Thursday, 21 May 2026</time></a></p><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-tabindex-skip-link-targets.html" aria-label="Permalink, Thursday, 21 May 2026 3:01 pm"><time datetime="2026-05-21T15:01:00+05:30">3:01 pm</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, adding tabindex=&quot;-1&quot; to skip link targets is likely no longer…</h3><div class="body"><p>Today I learned, adding <code>tabindex=&quot;-1&quot;</code> to skip link targets is likely no longer necessary in modern browsers.</p>
+<p>Manuel Matuzović <a href="https://www.matuzo.at/blog/2026/skip-links-tabindex">tested skip links without <code>tabindex=&quot;-1&quot;</code> on targets</a> across major browsers and screen readers on macOS, Windows and Android, concluding it is safe to remove in most setups, thanks to <a href="https://html.spec.whatwg.org/multipage/interaction.html#sequential-focus-navigation">sequential focus navigation starting point</a>.</p>
+<p>Furthermore, adding <code>tabindex=&quot;-1&quot;</code> to skip link targets also introduces a regression in usability. With <code>tabindex=&quot;-1&quot;</code> on <code>main</code>, clicking on any non-interactive area inside <code>main</code> makes <code>main</code> itself the focus starting point. So, the next tab press sends focus to the first focusable element in <code>main</code>, not the next one after where the user clicked. The gov.uk team <a href="https://github.com/alphagov/govuk_elements/pull/534">removed <code>tabindex</code> from <code>main</code></a> for this reason.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-accessibility.html">accessibility</a></p></div>
+</article></div><div class="pentry"><p class="pdate"><a href="notes-cascade.html"><time datetime="2026-03-29T17:36:00+05:30">Sunday, 29 March 2026</time></a></p><article class="entry k-made">
+<div class="gut"><span class="kind" title="Something I made">Made</span><a class="time" href="notes-cascade.html" aria-label="Permalink, Sunday, 29 March 2026 5:36 pm"><time datetime="2026-03-29T17:36:00+05:30">5:36 pm</time></a></div>
+<div class="txt"><h3 class="vh">Made: I built a visual explainer of the CSS Cascade, the algorithm that determines the…</h3><div class="body"><p>I built a <a href="https://cascade.arpit.codes/">visual explainer of the CSS Cascade</a>, the algorithm that determines the “winning value” from a list of competing declarations.</p>
+<p><a href="https://cascade.arpit.codes/"><img src="img/cascade-cascade.jpeg" alt="CSS cascade - visual explainer"></a></p>
+<p>After Web Day Out 2026, I was checking out <a href="https://fokus.dev/tools/uaplus/">Manuel Matuzović’s UA+ stylesheet</a>. Manuel mentioned that he wraps all rules in an anonymous layer to avoid specificity issues. I realised I didn’t actually understand how anonymous layers worked, so I went back and re-read <a href="https://css-tricks.com/css-cascade-layers/">Miriam Suzanne’s cascade layers guide on CSS-Tricks</a>. I really liked the way Miriam presented the cascade and specifically the order of precedence within each step.</p>
+<p>Recently, while learning <code>@scope</code>, I had come across a diagram of the cascade in <a href="https://www.bram.us/2023/08/22/a-quick-introduction-to-css-scope/">Bramus’ article on <code>@scope</code></a>. I had seen it before in his <a href="https://www.youtube.com/watch?v=zEPXyqj7pEA">CSS Day 2022 talk</a> as well but this time it stuck with me. The layout just made the cascade click visually.</p>
+<p>I wondered if I could combine Bramus’ cascade diagram layout with the order of precedence information from Miriam’s article. The early CodePen prototype turned out well enough that I decided to polish and publish it.</p>
+<p>There are still some things to be done. The website currently fails <a href="https://www.w3.org/WAI/WCAG21/Understanding/resize-text.html">WCAG Success Criterion 1.4.4: Resize Text (Level AA)</a> under certain conditions. I haven’t landed on a fix that works for the design yet. Hit me up if you have any ideas.</p>
+</div><p class="foot">part of <a href="collection-how-css-decides.html">How CSS decides</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-cascade.html">cascade</a></p></div>
+</article></div><div class="pentry"><p class="pdate"><a href="notes-web-day-out-2026.html"><time datetime="2026-03-18T11:36:00+05:30">Wednesday, 18 March 2026</time></a></p><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-web-day-out-2026.html" aria-label="Permalink, Wednesday, 18 March 2026 11:36 am"><time datetime="2026-03-18T11:36:00+05:30">11:36 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: I couldn&#39;t make it to Web Day Out 2026.</h3><div class="body"><p>I couldn’t make it to <a href="https://webdayout.com/">Web Day Out 2026</a>. Thankfully, <a href="https://adactio.com/journal/22465">Jeremy wrote about it</a> and linked to a bunch of online talk about it. Special shout out to Josh Tumath who live-blogged each talk.</p>
+<p>By all accounts, it was an excellent event. The regret at missing out <a href="https://adactio.com/journal/22353">(RAMO)</a> is real. I remotely attended <a href="https://2026.stateofthebrowser.com/">State of the Browser 2026</a> and I’d love it if more events offered a remote option.</p>
+<p>Many of the speakers were kind enough to share a link to their slides. I haven’t checked out all of them yet, but I liked <a href="https://noti.st/matuzo/K64nm3/slides">Manuel Matuzović’s talk ‘Breaking with habits’</a>. So much so that I feel the urge to redesign my portfolio based on the approach he showed. For now, I’ll dive deep into his <a href="https://fokus.dev/tools/uaplus/">UA+ stylesheet</a> and <a href="https://olicss.com/">oli.css</a> project to get a deeper understanding.</p>
+</div><p class="foot"><a class="tag" href="tag-conference.html">conference</a></p></div>
+</article></div><div class="pentry"><p class="pdate"><a href="notes-custom-prop-meta-theme-color.html"><time datetime="2025-08-13T10:33:00+05:30">Wednesday, 13 August 2025</time></a></p><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-custom-prop-meta-theme-color.html" aria-label="Permalink, Wednesday, 13 August 2025 10:33 am"><time datetime="2025-08-13T10:33:00+05:30">10:33 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: I was reading Manuel Matuzovic&#39;s article on meta theme color and came across this snippet:</h3><div class="body"><p>I was reading <a href="https://css-tricks.com/meta-theme-color-and-trickery/#aa-custom-properties">Manuel Matuzovic’s article on meta theme
+color</a>
+and came across this snippet:</p>
+<pre tabindex="0" data-lang="html" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	:root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">		--theme</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">blue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">meta</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"theme-color"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> content</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"var(--theme)"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /></span></span>
+<span class="line"></span></code></pre>
+<p>I wish it was possible to access custom properties outside the <code>&lt;style&gt;</code> tag in the <code>&lt;head&gt;</code>. It would keep things <i>DRY</i>.</p>
+</div><p class="foot"><a class="tag" href="tag-theme-color.html">theme-color</a> <a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-custom-properties.html">custom-properties</a></p></div>
+</article></div><div class="pentry"><p class="pdate"><a href="articles-why-is-grid-row-1--1-not-working.html"><time datetime="2025-02-05T05:30:00+05:30">Wednesday, 5 February 2025</time></a></p><article class="entry k-article">
+<div class="gut"><span class="kind" title="Article">Article</span><a class="time" href="articles-why-is-grid-row-1--1-not-working.html" aria-label="Permalink, Wednesday, 5 February 2025 5:30 am"><time datetime="2025-02-05T05:30:00+05:30">5:30 am</time></a><span class="len">360 words</span></div>
+<div class="txt"><h3 class="t"><a href="articles-why-is-grid-row-1--1-not-working.html">Why is `grid-row: 1/-1` not working?</a></h3><div class="body"><p>The <code>grid-row</code> grid-placement property is shorthand for <code>grid-row-start</code> and <code>grid-row-end</code>.</p>
+<pre tabindex="0" data-lang="css" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.grid-item</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">	grid-row</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">-1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">	/* is equivalent to */</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">	grid-row-start</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">	grid-row-end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">-1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+<p>In the above declaration, we use integers to position and size the grid item by line numbers.</p>
+<p>As per the <a href="https://www.w3.org/TR/css-grid-1/#:~:text=Numeric,-indexes%20in%20the">spec</a>:</p>
+<blockquote>
+<p>Numeric indexes in the grid-placement properties count from the edges of the explicit grid. Positive indexes count from the start side (starting from 1 for the start-most explicit line), while negative indexes count from the end side (starting from -1 for the end-most explicit line).</p>
+</blockquote>
+<p>The important bit is the explicit grid. This begs the question …</p>
+<h2>What is the explicit grid?</h2>
+<p>As per the <a href="https://www.w3.org/TR/css-grid-1/#explicit-grids">spec</a>:</p>
+<blockquote>
+<p>The three properties <code>grid-template-rows</code>, <code>grid-template-columns</code>, and <code>grid-template-areas</code> together define the explicit grid of a grid container by specifying its explicit grid tracks.</p>
+</blockquote>
+<p>Simply put, the explicit grid consists of manually defined rows and columns.</p>
+<blockquote>
+<p>The size of the explicit grid is determined by the larger of the number of rows/columns defined by <code>grid-template-areas</code> and the number of rows/columns sized by <code>grid-template-rows</code>/<code>grid-template-columns</code>. Any rows/columns defined by <code>grid-template-areas</code> but not sized by <code>grid-template-rows</code>/<code>grid-template-columns</code> take their size from the <code>grid-auto-rows</code>/<code>grid-auto-columns</code> properties. If these properties don’t define any explicit tracks the explicit grid still contains one grid line in each axis.</p>
+</blockquote>
+<p>That last bit is what leads to line -1 being the same line as 1 because the explicit grid still contains one grid line in each axis.</p>
+<h2>What is the implicit grid?</h2>
+<p>As <a href="https://css-tricks.com/difference-explicit-implicit-grids/#aa-implicit-grids">Manuel Matuzovic</a> puts it:</p>
+<blockquote>
+<p>If there are more grid items than cells in the grid or when a grid item is placed outside of the explicit grid, the grid container automatically generates grid tracks by adding grid lines to the grid. The explicit grid together with these additional implicit tracks and lines forms the so called implicit grid.</p>
+</blockquote>
+<h2>Conclusion</h2>
+<p>Paraphrasing <a href="https://x.com/jensimmons/status/1239587367046037504">Jen Simmons</a>:</p>
+<ul>
+<li>-1 is the last line of the <em>explicit</em> grid</li>
+<li>If you haven’t defined any explicit rows, then all your rows are implicit</li>
+<li>For implicit rows, -1 is the same line as 1</li>
+<li>Define explicit rows and <code>grid-row: 1/-1</code> will work as expected</li>
+</ul>
+<h2>Further Reading</h2>
+<ul>
+<li><a href="https://stackoverflow.com/questions/63775143/how-does-grid-row-1-1-actually-work-references-needed">How does grid-row: 1 / -1 actually work?</a></li>
+<li><a href="https://stackoverflow.com/questions/73559099/what-defines-an-explicit-grid">What defines an explicit grid?</a></li>
+</ul>
+</div><p class="foot"><a class="tag" href="tag-grid.html">grid</a> <a class="tag" href="tag-css.html">css</a></p></div>
+</article></div></section></div></main>
+<footer class="site"><p><a href="https://arpit.blog/search/">Search</a> · <a href="https://arpit.blog/archive/">Archive</a> · <a href="https://arpit.blog/tags/">Tags</a> · Feeds: <a href="https://arpit.blog/notes/rss.xml">notes feed</a>, <a href="https://arpit.blog/links/rss.xml">links feed</a>, <a href="https://arpit.blog/articles/rss.xml">articles feed</a> · <a href="mailto:hello@arpit.codes">hello@arpit.codes</a></p>
+<p class="proto">Direction B prototype. Content from arpit.blog, rendered by a test script in <code>explorations/direction-b</code>. Footer links go to the live site.</p></footer></body></html>

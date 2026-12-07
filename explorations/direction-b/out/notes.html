@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes · Arpit's Blog</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="mast"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="220" height="23"></a><p class="tagline">The online home of Arpit Agrawal, a web designer-developer from India.</p></div>
+<nav aria-label="Main"><ul><li><a href="index.html">Everything</a></li><li><a href="notes.html" aria-current="page">Notes</a></li><li><a href="links.html">Links</a></li><li><a href="articles.html">Articles</a></li><li><a href="til.html">TIL</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main" class=""><div class="logcol"><div class="intro"><h1>Notes</h1><p class="small">39 entries.</p></div><section class="day" aria-labelledby="d-notes-lazy-loading-images.html"><h2 id="d-notes-lazy-loading-images.html"><time datetime="2026-11-26">Thursday, 26 November 2026</time></h2><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-lazy-loading-images.html" aria-label="Permalink, Thursday, 26 November 2026 12:43 pm"><time datetime="2026-11-26T12:43:18+05:30">12:43 pm</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, via Calibre&#39;s article on Lazy Loading Images, there is a difference in…</h3><div class="body"><p>Today I learned, via <a href="https://calibreapp.com/blog/native-lazy-loading#how-far-ahead-each-browser-fetches-lazy-images">Calibre’s article on Lazy Loading Images</a>, there is a difference in how far ahead each browser fetches lazy images.</p>
+<blockquote>
+<table>
+<thead>
+<tr>
+<th>Browser</th>
+<th>Images</th>
+<th>Iframes</th>
+<th>Video and audio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome, 4G</td>
+<td>1,250px</td>
+<td>2,500px</td>
+<td>1,250px</td>
+</tr>
+<tr>
+<td>Chrome, 3G</td>
+<td>2,500px</td>
+<td>3,500px</td>
+<td>2,500px</td>
+</tr>
+<tr>
+<td>Chrome, 2G</td>
+<td>6,000px</td>
+<td>6,000px</td>
+<td>6,000px</td>
+</tr>
+<tr>
+<td>Firefox</td>
+<td>600px</td>
+<td>600px</td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td>Safari</td>
+<td>One viewport</td>
+<td>0px</td>
+<td>Not supported</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<p>Additionally, there is a difference in how horizontal lazy loading works in Chrome, Safari and Firefox. Via <a href="https://web.dev/articles/browser-level-image-lazy-loading#:~:text=Chrome%20121%20changed,Safari%20and%20Firefox.">web.dev’s article on Browser-level image lazy loading for the web</a>:</p>
+<blockquote>
+<p>Chrome 121 changed the behavior for horizontal-scrolling images like carousels. These now use the same thresholds as vertical scrolling. This means for the carousel use case, images will be loaded before they visible in the viewport. This means the image loading is less likely to be noticeable to the user, but at the cost of more downloads. Use the Horizontal Lazy Loading demo to compare behaviour in Chrome versus Safari and Firefox.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-images.html">images</a> <a class="tag" href="tag-web-performance.html">web-performance</a></p></div>
+</article><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-lazy-loading-js-enabled.html" aria-label="Permalink, Thursday, 26 November 2026 11:58 am"><time datetime="2026-11-26T11:58:17+05:30">11:58 am</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, lazy loading only works when JavaScript is enabled.</h3><div class="body"><p>Today I learned, lazy loading only works when JavaScript is enabled.</p>
+<p>As per the <a href="https://html.spec.whatwg.org/multipage/urls-and-fetching.html#lazy-loading-attributes">HTML spec</a>,</p>
+<blockquote>
+<p>This is an anti-tracking measure, because if a user agent supported lazy loading when scripting is disabled, it would still be possible for a site to track a user’s approximate scroll position throughout a session, by strategically placing images in a page’s markup such that a server can track how many images are requested and when.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-images.html">images</a> <a class="tag" href="tag-web-performance.html">web-performance</a></p></div>
+</article><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-positive-tabindex-value.html" aria-label="Permalink, Thursday, 26 November 2026 10:51 am"><time datetime="2026-11-26T10:51:48+05:30">10:51 am</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, elements with a positive tabindex value are focused first, from the…</h3><div class="body"><p>Today I learned, elements with a positive <code>tabindex</code> value are focused first, from the lowest value up, before <code>tabindex=“0”</code> in sequential keyboard navigation.</p>
+<p>I was completely unaware of this behaviour. I guess because I had only ever used <code>tabindex=“0”</code> (for scrollable overflow containers) and <code>tabindex=“-1”</code> (to remove an element from sequential keyboard navigation) until now.</p>
+<p>Also, via <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex">MDN’s reference page on <code>tabindex</code> HTML global attribute</a>:</p>
+<blockquote>
+<p>Some focusable HTML elements have a default tabindex value of 0 set under the hood by the user agent. These elements are an <code>&lt;a&gt;</code> or <code>&lt;area&gt;</code> with <code>href</code> attribute, <code>&lt;button&gt;</code>, <code>&lt;frame&gt;</code> , <code>&lt;iframe&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;object&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>, and SVG <code>&lt;a&gt;</code> element, or a <code>&lt;summary&gt;</code> element that provides summary for a <code>&lt;details&gt;</code> element.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-accessibility.html">accessibility</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-use-the-html-spec-to-write-better-html.html"><h2 id="d-notes-use-the-html-spec-to-write-better-html.html"><time datetime="2026-11-06">Friday, 6 November 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-use-the-html-spec-to-write-better-html.html" aria-label="Permalink, Friday, 6 November 2026 12:05 pm"><time datetime="2026-11-06T12:05:25+05:30">12:05 pm</time></a></div>
+<div class="txt"><h3 class="vh">Note: When in doubt, I’ve relied on Caninclude to check which HTML elements can be included…</h3><div class="body"><p>When in doubt, I’ve relied on <a href="https://caninclude.onrender.com">Caninclude</a> to check which HTML elements can be included inside each other, because navigating the HTML spec felt daunting. But today I stumbled upon Olivia Coumans’s article, <a href="https://oliviac.dev/blog/how-to-use-the-html-specification-to-write-better-html/">“How to use the HTML specification to write better HTML”</a>, and it does exactly what it says on the tin.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-semantic-html.html">semantic-html</a> <a class="tag" href="tag-web-platform.html">web-platform</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-just-javascript.html"><h2 id="d-notes-just-javascript.html"><time datetime="2026-10-23">Friday, 23 October 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-just-javascript.html" aria-label="Permalink, Friday, 23 October 2026 11:05 am"><time datetime="2026-10-23T11:05:39+05:30">11:05 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: What&#39;s the value of b after the following code runs?</h3><div class="body"><p>What’s the value of <code>b</code> after the following code runs?</p>
+<pre tabindex="0" data-lang="js" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> a </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 10</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> b </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> a;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">a </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span></code></pre>
+<p>It’s 10. Even though I had gotten it right, I couldn’t have explained why.</p>
+<p>Dan Abramov and Maggie Appleton’s course, <a href="https://justjavascript.com/learn">Just JavaScript</a>, helped me develop a better mental model of how it works and now it’s free to access for everyone.</p>
+</div><p class="foot"><a class="tag" href="tag-javascript.html">javascript</a> <a class="tag" href="tag-course.html">course</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-tabindex--1.html"><h2 id="d-notes-tabindex--1.html"><time datetime="2026-09-02">Wednesday, 2 September 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-tabindex--1.html" aria-label="Permalink, Wednesday, 2 September 2026 3:56 pm"><time datetime="2026-09-02T15:56:00+05:30">3:56 pm</time></a></div>
+<div class="txt"><h3 class="vh">Note: tabindex=&quot;-1&quot; (or any negative value) makes an element focusable if it isn&#39;t already,…</h3><div class="body"><p><code>tabindex=&quot;-1&quot;</code> (or any negative value) makes an element focusable if it isn’t already, and removes it from the tab order. It can still receive focus programmatically or by click, but not via the <kbd>Tab</kbd> key.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-accessibility.html">accessibility</a></p></div>
+</article><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-headings-in-modal-dialogs.html" aria-label="Permalink, Wednesday, 2 September 2026 10:44 am"><time datetime="2026-09-02T10:44:00+05:30">10:44 am</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned that modal s opened with showModal() can have their own .</h3><div class="body"><p>Today I learned that modal <code>&lt;dialog&gt;</code>s opened with <code>showModal()</code> can have their own <code>&lt;h1&gt;</code>.</p>
+<p>I discovered this while reading <a href="https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/html/html.md">Modern Web Guidance’s HTML guide</a>. I was skeptical at first because it’s bad practice to have multiple <code>&lt;h1&gt;</code>s on a single web page.</p>
+<p>But this exception for modal dialogs made sense when I learned what <code>showModal()</code> does. It makes the rest of the page <code>inert</code> and as mentioned on <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert">MDN</a>, <code>inert</code> HTML elements and their flat tree descendants <q>are hidden from assistive technologies as they are excluded from the accessibility tree</q>. So while the modal dialog is open there is no other <code>&lt;h1&gt;</code> to compete with.</p>
+<p>I’m not sure if there is consensus on this because I have seen many examples where an <code>&lt;h2&gt;</code> was used instead.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-accessibility.html">accessibility</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-curse-of-indiscipline.html"><h2 id="d-notes-curse-of-indiscipline.html"><time datetime="2026-08-30">Sunday, 30 August 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-curse-of-indiscipline.html" aria-label="Permalink, Sunday, 30 August 2026 10:18 am"><time datetime="2026-08-30T10:18:00+05:30">10:18 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: Hemant Mohapatra on X:</h3><div class="body"><p><a href="https://x.com/MohapatraHemant/status/2086255070585495862">Hemant Mohapatra on X</a>:</p>
+<blockquote>
+<p>The curse of discipline is that every day looks the same. The curse of indiscipline is that every year does.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-mindset.html">mindset</a> <a class="tag" href="tag-quote.html">quote</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-contextualism-talk.html"><h2 id="d-notes-contextualism-talk.html"><time datetime="2026-08-13">Thursday, 13 August 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-contextualism-talk.html" aria-label="Permalink, Thursday, 13 August 2026 5:23 pm"><time datetime="2026-08-13T17:23:00+05:30">5:23 pm</time></a></div>
+<div class="txt"><h3 class="vh">Note: Just watched Adam Argyle&#39;s CSS Day talk on Contextualism.</h3><div class="body"><p>Just watched <a href="https://conffab.com/presentation/contextualism/?gl=IKgpmf0z8RLu">Adam Argyle’s CSS Day talk on Contextualism</a>. Excellent as usual.</p>
+<p>Adam shared a mega list of things a component could and should respond to. He was so mad that most of our components (including his own) do almost none of it.</p>
+<p><a href="https://css-day-2026.netlify.app/">Slides</a></p>
+</div><p class="foot"><a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-conference.html">conference</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-specs-assitive-tech.html"><h2 id="d-notes-specs-assitive-tech.html"><time datetime="2026-08-10">Monday, 10 August 2026</time></h2><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-specs-assitive-tech.html" aria-label="Permalink, Monday, 10 August 2026 12:23 pm"><time datetime="2026-08-10T12:23:00+05:30">12:23 pm</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, through Sara Soueidan’s course, Practical Accessibility, that…</h3><div class="body"><p>Today I learned, through <a href="https://practical-accessibility.today/">Sara Soueidan’s course, Practical Accessibility</a>, that spectacles/eyeglasses are a form of assistive technology.</p>
+<p>I’ve worn glasses for most of my life, but I’ve never really thought of myself as someone who uses assistive technology.</p>
+<p>It made me realize how easily we can think of assistive technology as something that exists for “people with disabilities,” rather than something many of us may rely on ourselves.</p>
+</div><p class="foot"><a class="tag" href="tag-accessibility.html">accessibility</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-poetic-css.html"><h2 id="d-notes-poetic-css.html"><time datetime="2026-07-09">Thursday, 9 July 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-poetic-css.html" aria-label="Permalink, Thursday, 9 July 2026 3:46 am"><time datetime="2026-07-09T03:46:00+05:30">3:46 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: I&#39;ve put hours into learning CSS over the years and continue to do so happily.</h3><div class="body"><p>I’ve put hours into learning CSS over the years and continue to do so happily. Building things with HTML and CSS is the part of the work I enjoy the most.</p>
+<p>But it always felt like there were gaps in my knowledge. So I just enrolled in <a href="https://courses.oddbird.net/poetic-css/">Poetic CSS</a> to finally understand it from the inside out.</p>
+</div><p class="foot"><a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-course.html">course</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-text-decorations-propagate-to-descendants.html"><h2 id="d-notes-text-decorations-propagate-to-descendants.html"><time datetime="2026-05-25">Monday, 25 May 2026</time></h2><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-text-decorations-propagate-to-descendants.html" aria-label="Permalink, Monday, 25 May 2026 8:47 am"><time datetime="2026-05-25T08:47:00+05:30">8:47 am</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned via Paweł Grzybek&#39;s post on Mastodon, where Temani Afif pointed out…</h3><div class="body"><p>Today I learned via <a href="https://mastodon.social/@pawelgrzybek/116623309838307564">Paweł Grzybek’s post on Mastodon</a>, where <a href="https://front-end.social/@css/116623467529621115">Temani Afif pointed out</a> that text decorations propagate to their descendants, they aren’t inherited.</p>
+<p>The difference between propagation and inheritance is that the descendants don’t get their own <code>text-decoration</code> property. So, the line, color, style and thickness are all determined by the ancestor where <code>text-decoration</code> was declared.</p>
+<p>A descendant can still declare its own <code>text-decoration</code>, but that creates an additional decoration on top, it doesn’t modify or remove the ancestor’s.</p>
+</div><p class="foot">part of <a href="collection-how-css-decides.html">How CSS decides</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-text-decoration.html">text-decoration</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-tabindex-skip-link-targets.html"><h2 id="d-notes-tabindex-skip-link-targets.html"><time datetime="2026-05-21">Thursday, 21 May 2026</time></h2><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-tabindex-skip-link-targets.html" aria-label="Permalink, Thursday, 21 May 2026 3:01 pm"><time datetime="2026-05-21T15:01:00+05:30">3:01 pm</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, adding tabindex=&quot;-1&quot; to skip link targets is likely no longer…</h3><div class="body"><p>Today I learned, adding <code>tabindex=&quot;-1&quot;</code> to skip link targets is likely no longer necessary in modern browsers.</p>
+<p>Manuel Matuzović <a href="https://www.matuzo.at/blog/2026/skip-links-tabindex">tested skip links without <code>tabindex=&quot;-1&quot;</code> on targets</a> across major browsers and screen readers on macOS, Windows and Android, concluding it is safe to remove in most setups, thanks to <a href="https://html.spec.whatwg.org/multipage/interaction.html#sequential-focus-navigation">sequential focus navigation starting point</a>.</p>
+<p>Furthermore, adding <code>tabindex=&quot;-1&quot;</code> to skip link targets also introduces a regression in usability. With <code>tabindex=&quot;-1&quot;</code> on <code>main</code>, clicking on any non-interactive area inside <code>main</code> makes <code>main</code> itself the focus starting point. So, the next tab press sends focus to the first focusable element in <code>main</code>, not the next one after where the user clicked. The gov.uk team <a href="https://github.com/alphagov/govuk_elements/pull/534">removed <code>tabindex</code> from <code>main</code></a> for this reason.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-accessibility.html">accessibility</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-parity-in-maths.html"><h2 id="d-notes-parity-in-maths.html"><time datetime="2026-05-13">Wednesday, 13 May 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-parity-in-maths.html" aria-label="Permalink, Wednesday, 13 May 2026 5:36 pm"><time datetime="2026-05-13T17:36:00+05:30">5:36 pm</time></a></div>
+<div class="txt"><h3 class="vh">Note: Today, while working through an exercise in Eloquent JavaScript, I learned about the…</h3><div class="body"><p>Today, while working through an exercise in <a href="https://eloquentjavascript.net/">Eloquent JavaScript</a>, I learned about the concept of parity in maths.</p>
+<blockquote>
+<p>The parity of an integer is its attribute of being even or odd. Thus, it can be said that 6 and 14 have the same parity (since both are even), whereas 7 and 12 have opposite parity (since 7 is odd and 12 is even).</p>
+<p>– Weisstein, Eric W, <a href="https://mathworld.wolfram.com/Parity.html">Parity</a></p>
+</blockquote>
+<p>Initially, I had assumed “same parity” meant “same value”, which is roughly what it means in English. However, in maths it’s narrower. It just means both numbers are even or both are odd.</p>
+</div><p class="foot"><a class="tag" href="tag-maths.html">maths</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-inverted-themes-with-light-dark.html"><h2 id="d-notes-inverted-themes-with-light-dark.html"><time datetime="2026-04-18">Saturday, 18 April 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-inverted-themes-with-light-dark.html" aria-label="Permalink, Saturday, 18 April 2026 4:18 am"><time datetime="2026-04-18T04:18:00+05:30">4:18 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: I just read Dave Rupert&#39;s post on Inverted themes with light-dark().</h3><div class="body"><p>I just read Dave Rupert’s post on <a href="https://daverupert.com/2026/04/inverted-light-dark/">Inverted themes with <code>light-dark()</code></a>. It’s great.</p>
+<p>I wish <code>light-dark()</code> accepted any value and not just colors. I have a use case where I use lighter font weights in dark mode.</p>
+<p>Bramus wrote about a <a href="https://www.bram.us/2025/09/30/css-custom-light-dark/">custom <code>--light-dark()</code> function</a> using <code>@function</code>, <code>if()</code> and <code>color-scheme()</code> that would solve this in the future.</p>
+</div><p class="foot"><a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-dave-rupert.html">dave-rupert</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-whiskey-web-and-whatnot-ai-anxiety.html"><h2 id="d-notes-whiskey-web-and-whatnot-ai-anxiety.html"><time datetime="2026-04-10">Friday, 10 April 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-whiskey-web-and-whatnot-ai-anxiety.html" aria-label="Permalink, Friday, 10 April 2026 1:18 am"><time datetime="2026-04-10T01:18:00+05:30">1:18 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: Just watched the latest Whiskey Web and Whatnot episode with Chris Coyier and Dave Rupert.</h3><div class="body"><p>Just watched the <a href="https://www.youtube.com/watch?v=64PypG4gh6U">latest Whiskey Web and Whatnot episode</a> with Chris Coyier and Dave Rupert. No one would’ve guessed that I was watching a web dev podcast from how much I was laughing.</p>
+<p>At one point in the episode Adam mentions, “holy crap, my job is now leftover tokens in a burn window”. If Adam can feel like AI is making his work redundant then what hope do I have? 🙈</p>
+</div><p class="foot"><a class="tag" href="tag-ai.html">ai</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-css-cascade-site-update.html"><h2 id="d-notes-css-cascade-site-update.html"><time datetime="2026-04-04">Saturday, 4 April 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-css-cascade-site-update.html" aria-label="Permalink, Saturday, 4 April 2026 3:54 pm"><time datetime="2026-04-04T15:54:00+05:30">3:54 pm</time></a></div>
+<div class="txt"><h3 class="vh">Note: Last week, I built a visual explainer of the CSS Cascade.</h3><div class="body"><p>Last week, I built a <a href="https://cascade.arpit.codes/">visual explainer of the CSS Cascade</a>.</p>
+<p>I used anchor positioning with chained anchors to stack the cascade steps. It worked, but Safari 26.4 and earlier had a bug with chained anchors, so I had to exclude Safari entirely via an <code>@supports</code> hack.</p>
+<p>I wasn’t entirely happy with that, so I refactored the layout to use a subgrid based approach with <code>grid-template-areas</code>. Since <a href="https://web-platform-dx.github.io/web-features-explorer/features/subgrid/">subgrid became Baseline Widely Available</a> recently, the timing also worked out.</p>
+<p>While I was at it, I also restructured the HTML such that each cascade step is now a list item inside an ordered list, which gives better semantics.</p>
+</div><p class="foot">part of <a href="collection-how-css-decides.html">How CSS decides</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-grid.html">grid</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-cascade.html"><h2 id="d-notes-cascade.html"><time datetime="2026-03-29">Sunday, 29 March 2026</time></h2><article class="entry k-made">
+<div class="gut"><span class="kind" title="Something I made">Made</span><a class="time" href="notes-cascade.html" aria-label="Permalink, Sunday, 29 March 2026 5:36 pm"><time datetime="2026-03-29T17:36:00+05:30">5:36 pm</time></a></div>
+<div class="txt"><h3 class="vh">Made: I built a visual explainer of the CSS Cascade, the algorithm that determines the…</h3><div class="body"><p>I built a <a href="https://cascade.arpit.codes/">visual explainer of the CSS Cascade</a>, the algorithm that determines the “winning value” from a list of competing declarations.</p>
+<p><a href="https://cascade.arpit.codes/"><img src="img/cascade-cascade.jpeg" alt="CSS cascade - visual explainer"></a></p>
+<p>After Web Day Out 2026, I was checking out <a href="https://fokus.dev/tools/uaplus/">Manuel Matuzović’s UA+ stylesheet</a>. Manuel mentioned that he wraps all rules in an anonymous layer to avoid specificity issues. I realised I didn’t actually understand how anonymous layers worked, so I went back and re-read <a href="https://css-tricks.com/css-cascade-layers/">Miriam Suzanne’s cascade layers guide on CSS-Tricks</a>. I really liked the way Miriam presented the cascade and specifically the order of precedence within each step.</p>
+<p>Recently, while learning <code>@scope</code>, I had come across a diagram of the cascade in <a href="https://www.bram.us/2023/08/22/a-quick-introduction-to-css-scope/">Bramus’ article on <code>@scope</code></a>. I had seen it before in his <a href="https://www.youtube.com/watch?v=zEPXyqj7pEA">CSS Day 2022 talk</a> as well but this time it stuck with me. The layout just made the cascade click visually.</p>
+<p>I wondered if I could combine Bramus’ cascade diagram layout with the order of precedence information from Miriam’s article. The early CodePen prototype turned out well enough that I decided to polish and publish it.</p>
+<p>There are still some things to be done. The website currently fails <a href="https://www.w3.org/WAI/WCAG21/Understanding/resize-text.html">WCAG Success Criterion 1.4.4: Resize Text (Level AA)</a> under certain conditions. I haven’t landed on a fix that works for the design yet. Hit me up if you have any ideas.</p>
+</div><p class="foot">part of <a href="collection-how-css-decides.html">How CSS decides</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-cascade.html">cascade</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-web-day-out-2026.html"><h2 id="d-notes-web-day-out-2026.html"><time datetime="2026-03-18">Wednesday, 18 March 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-web-day-out-2026.html" aria-label="Permalink, Wednesday, 18 March 2026 11:36 am"><time datetime="2026-03-18T11:36:00+05:30">11:36 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: I couldn&#39;t make it to Web Day Out 2026.</h3><div class="body"><p>I couldn’t make it to <a href="https://webdayout.com/">Web Day Out 2026</a>. Thankfully, <a href="https://adactio.com/journal/22465">Jeremy wrote about it</a> and linked to a bunch of online talk about it. Special shout out to Josh Tumath who live-blogged each talk.</p>
+<p>By all accounts, it was an excellent event. The regret at missing out <a href="https://adactio.com/journal/22353">(RAMO)</a> is real. I remotely attended <a href="https://2026.stateofthebrowser.com/">State of the Browser 2026</a> and I’d love it if more events offered a remote option.</p>
+<p>Many of the speakers were kind enough to share a link to their slides. I haven’t checked out all of them yet, but I liked <a href="https://noti.st/matuzo/K64nm3/slides">Manuel Matuzović’s talk ‘Breaking with habits’</a>. So much so that I feel the urge to redesign my portfolio based on the approach he showed. For now, I’ll dive deep into his <a href="https://fokus.dev/tools/uaplus/">UA+ stylesheet</a> and <a href="https://olicss.com/">oli.css</a> project to get a deeper understanding.</p>
+</div><p class="foot"><a class="tag" href="tag-conference.html">conference</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-undefined-custom-property.html"><h2 id="d-notes-undefined-custom-property.html"><time datetime="2026-03-14">Saturday, 14 March 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-undefined-custom-property.html" aria-label="Permalink, Saturday, 14 March 2026 2:43 pm"><time datetime="2026-03-14T14:43:00+05:30">2:43 pm</time></a></div>
+<div class="txt"><h3 class="vh">Note: What happens when the var() CSS function references a custom property that is undefined…</h3><div class="body"><p>What happens when the <code>var()</code> CSS function references a custom property that is undefined or explicitly set to <code>initial</code>?</p>
+<p>In both cases the custom property’s value is the <a href="https://drafts.csswg.org/css-variables/#guaranteed-invalid-value"><i>guaranteed-invalid value</i></a>. That’s the initial value of every custom property as defined in the spec. When <code>var()</code> encounters this value during substitution, here’s what happens:</p>
+<ol>
+<li>If a fallback was provided, the fallback value is used.</li>
+<li>If no fallback was provided, the referencing property becomes <a href="https://www.w3.org/TR/css-variables-1/#invalid-at-computed-value-time"><i>invalid at computed-value time (IACVT)</i></a>. The property then behaves as if its value had been specified as the <code>unset</code> keyword.</li>
+</ol>
+</div><p class="foot">part of <a href="collection-how-css-decides.html">How CSS decides</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-custom-properties.html">custom-properties</a></p></div>
+</article></section><nav class="pager" aria-label="Pages"><span></span><span>Page 1 of 2</span><a href="notes-2.html" rel="next">Older →</a></nav></div></main>
+<footer class="site"><p><a href="https://arpit.blog/search/">Search</a> · <a href="https://arpit.blog/archive/">Archive</a> · <a href="https://arpit.blog/tags/">Tags</a> · Feeds: <a href="https://arpit.blog/notes/rss.xml">notes feed</a>, <a href="https://arpit.blog/links/rss.xml">links feed</a>, <a href="https://arpit.blog/articles/rss.xml">articles feed</a> · <a href="mailto:hello@arpit.codes">hello@arpit.codes</a></p>
+<p class="proto">Direction B prototype. Content from arpit.blog, rendered by a test script in <code>explorations/direction-b</code>. Footer links go to the live site.</p></footer></body></html>

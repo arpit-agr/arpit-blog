@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inherited properties leak through the donut scope · Arpit's Blog (prototype)</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="240" height="25"></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Writing</a></li><li><a href="topics.html">Topics</a></li><li><a href="library.html">Library</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main"><article class="entry has-margin">
+<header class="ehead"><h1>Inherited properties leak through the donut scope</h1><p class="meta"><time datetime="2026-03-14T16:20:00+05:30">Saturday, 14 March 2026</time></p></header>
+<div class="body flow"><p>Today I learned about a potential pitfall with <code>@scope</code>.</p>
+<p>Via <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope">MDN</a> [emphasis mine]:</p>
+<blockquote>
+<p>It is important to understand that, while <code>@scope</code> allows you to isolate the application of selectors to specific DOM subtrees, it does not completely isolate the applied styles to within those subtrees. This is most noticeable with inheritance — <strong>properties that are inherited by children (for example <code>color</code> or <code>font-family</code>) will still be inherited, beyond any set scope limit.</strong></p>
+</blockquote>
+<p>In other words, <code>@scope</code> isolates your selectors, not your styles. Here's what that looks like in practice.</p>
+<pre tabindex="0"><code class="language-html">&lt;article class=&quot;card&quot;&gt;
+	&lt;p&gt;In scope&lt;/p&gt;
+	&lt;div class=&quot;content&quot;&gt;
+		&lt;p&gt;Outside the scope limit&lt;/p&gt;
+	&lt;/div&gt;
+&lt;/article&gt;
+</code></pre>
+<pre tabindex="0"><code class="language-css">@scope (.card) to (.content) {
+	:scope {
+		color: red;
+		font-family: Georgia, serif;
+	}
+
+	p {
+		padding: 1lh;
+		outline: 1px solid;
+	}
+}
+</code></pre>
+<p>The second <code>&lt;p&gt;</code>, the one inside <code>.content</code>, won't get the <code>padding</code> or <code>outline</code> because those are non-inherited properties in the scope limit. That part works exactly as you'd expect.</p>
+<p>But it will still turn red and render in Georgia because <code>color</code> and <code>font-family</code> are inherited properties set on <code>.card</code> (via <code>:scope</code>). And as we just learned from MDN, inheritance flows through the DOM regardless of where <code>@scope</code> sets the scope limit.</p>
+<p>As Miriam mentioned in the <a href="https://www.youtube.com/watch?v=T-X641Qn-Rc&amp;t=1838s">Winging It episode on CSS Scope &amp; Mixins</a>, it has to work this way because if <code>@scope</code> blocked inheritance at the scope limit, every element beyond the scope limit would receive the initial value for each inherited property.</p>
+<p><a href="notes-rollback-css.html"><code>initial</code></a> applies the value as defined in the CSS spec. And that would be far more destructive than letting inheritance flow through.</p>
+<p>If you're coming from JavaScript, you might expect custom properties to work like scoped variables work in JavaScript. But in CSS, custom properties are inherited properties just like <code>color</code> or <code>font-family</code>.</p>
+<pre tabindex="0"><code class="language-css">@scope (.card) to (.content) {
+	:scope {
+		--text-color: red;
+		font-family: Georgia, serif;
+	}
+
+	p {
+		color: var(--text-color);
+		padding: 1lh;
+		outline: 1px solid;
+	}
+}
+
+/* This rule exists to show that the inherited value is available beyond the scope limit */
+.content p {
+	color: var(--text-color);
+}
+</code></pre>
+<p>With the same HTML, the second <code>&lt;p&gt;</code> again loses the <code>padding</code> and <code>outline</code>. But <code>--text-color</code> inherits down from <code>.card</code> into <code>.content p</code>. So the second <code>&lt;p&gt;</code> also turns red because its <code>color</code> property references <code>var(--text-color)</code> which resolves to <code>red</code>.</p>
+<p>For custom properties, if inheritance were blocked at the scope limit and no ancestor outside the scope had also defined it, any <code>var(--text-color)</code> beyond the scope limit would be undefined and that would just trigger the fallback in the <code>var()</code> function, or if there's no fallback, the property using it would behave as <a href="notes-rollback-css.html"><code>unset</code></a>.</p>
+<p>There's more to what happens when a custom property is undefined, involving the <i>guaranteed-invalid value</i> and <i>invalid at computed-value time (IACVT)</i>. I wrote a <a href="notes-undefined-custom-property.html">note on what happens when the CSS function <code>var()</code> references an undefined custom property</a>.</p>
+</div>
+<aside class="margin" aria-label="About this entry"><div class="thread"><p><span class="lbl">Topic</span> <a href="topic-cascade.html">How CSS decides</a>, 4 of 10</p><ul><li>Earlier: <a href="notes-undefined-custom-property.html">What happens when the var() CSS function references a custom property that is…</a></li><li>Later: <a href="notes-cascade.html">I built a visual explainer of the CSS Cascade, the algorithm that determines…</a></li></ul></div></aside>
+<footer class="efoot meta">Tagged <a href="topics.html#t-selectors">selectors</a>, <a href="topics.html#t-css">css</a>, <a href="topics.html#t-til">til</a>, <a href="topics.html#t-cascade">cascade</a></footer></article></main>
+<footer class="site"><p>Prototype for validation. Content from arpit.blog, rendered by a test script; some MDX features are not reproduced.</p></footer></body></html>

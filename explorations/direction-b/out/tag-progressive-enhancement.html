@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagged progressive-enhancement · Arpit's Blog</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="mast"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="220" height="23"></a><p class="tagline">The online home of Arpit Agrawal, a web designer-developer from India.</p></div>
+<nav aria-label="Main"><ul><li><a href="index.html">Everything</a></li><li><a href="notes.html">Notes</a></li><li><a href="links.html">Links</a></li><li><a href="articles.html">Articles</a></li><li><a href="til.html">TIL</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main" class=""><div class="logcol"><div class="intro"><h1>Tagged <em>progressive-enhancement</em></h1><p class="small">3 entries</p></div><section class="day" aria-labelledby="d-links-how-to-choose-your-baseline-target.html"><h2 id="d-links-how-to-choose-your-baseline-target.html"><time datetime="2026-01-05">Monday, 5 January 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-how-to-choose-your-baseline-target.html" aria-label="Permalink, Monday, 5 January 2026 1:52 pm"><time datetime="2026-01-05T13:52:00+05:30">1:52 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://web.dev/articles/how-to-choose-your-baseline-target">How to choose your Baseline target  |  Articles  |  web.dev</a> <span class="src">web.dev</span></h3><div class="body"><p>Jeremy Wagner and Rachel Andrew explain how to use analytics to select a Baseline target and what to do when you don’t have any real user data.</p>
+<p>In cases where there isn’t any real user data:</p>
+<blockquote>
+<p>[…] you can get a general idea of support for different Baseline targets through <a href="https://rumarchive.com/insights/#baseline">RUM Archive Insights</a>, even allowing you to filter down to the country level.</p>
+</blockquote>
+<p>They also address a practical follow-up question: <strong>what to do about features that don’t meet your chosen Baseline target.</strong></p>
+<p>Baseline doesn’t prescribe a specific path here, but the authors suggest a useful framework for categorizing features based on their “failure mode”:</p>
+<blockquote>
+<ul>
+<li><strong>Enhancement:</strong> If the feature is used in an unsupported browser, the experience is not broken. The experience could possibly be degraded, but may not likely be noticeable to the user. Example: <code>loading=&quot;lazy&quot;</code>.</li>
+<li><strong>Additive:</strong> The feature provides some additive benefits that may be noticeable—such as changes in page styling or some functionality. The difference may not be noticeable to users if the feature is unsupported, barring comparison in a browser that does support it. Example: Subgrid</li>
+<li><strong>Critical:</strong> If the feature is unsupported, the user will have a negative user experience—possibly even one that’s broken altogether. Example: File System Access API used as a central and necessary feature.</li>
+</ul>
+</blockquote>
+<p>They also highlight <a href="https://browsersupport.clearleft.com/">Clearleft’s browser support policy</a>, where they target Baseline Widely available while still evaluating whether newer features can be used as progressive enhancements before ruling them out entirely.</p>
+</div><p class="foot">via <a href="https://frontendmasters.com/blog/browserslist-baseline/">Frontend Masters Blog</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-browser-support.html">browser-support</a> <a class="tag" href="tag-progressive-enhancement.html">progressive-enhancement</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-browser-support-at-clearleft.html"><h2 id="d-links-browser-support-at-clearleft.html"><time datetime="2025-12-30">Tuesday, 30 December 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-browser-support-at-clearleft.html" aria-label="Permalink, Tuesday, 30 December 2025 3:27 pm"><time datetime="2025-12-30T15:27:00+05:30">3:27 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://browsersupport.clearleft.com/">Browser support at Clearleft</a> <span class="src">browsersupport.clearleft.com</span></h3><div class="body"><blockquote>
+<p>Underlying our browser support policy are two foundational principles:</p>
+<ol>
+<li>Website content and core functionality should be accessible to everyone.</li>
+<li>It’s okay for websites to look different in different browsers.</li>
+</ol>
+<p>If content is unreadable in some browsers, that’s a bug that we will fix.</p>
+<p>If content is displayed slightly differently in some browsers, we consider that to be a facet of the web, not a bug. This means that there will sometimes be subtle visual and functional differences from browser to browser. We deem this acceptable provided content and core functionality are unaffected.</p>
+</blockquote>
+</div><p class="foot">via <a href="https://web.dev/articles/how-to-choose-your-baseline-target?hl=en">web.dev</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-browser-support.html">browser-support</a> <a class="tag" href="tag-progressive-enhancement.html">progressive-enhancement</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-html-web-components.html"><h2 id="d-links-html-web-components.html"><time datetime="2024-06-25">Tuesday, 25 June 2024</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-html-web-components.html" aria-label="Permalink, Tuesday, 25 June 2024 5:30 am"><time datetime="2024-06-25T05:30:00+05:30">5:30 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://adactio.com/journal/20618">Adactio: Journal—HTML web components</a> <span class="src">adactio.com</span></h3><div class="body"><p>Jeremy Keith discusses what makes a custom element an HTML web component.</p>
+<blockquote>
+<p>If your custom element is empty, it’s not an HTML web component. But if you’re using a custom element to extend existing markup, that’s an HTML web component.</p>
+<p>React encouraged a mindset of replacement: “forgot <em>[sic]</em> what browsers can do; do everything in a React component instead, even if you’re reinventing the wheel.”</p>
+<p>HTML web components encourage a mindset of augmentation instead.</p>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-jeremy-keith.html">Jeremy Keith</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-web-components.html">web-components</a> <a class="tag" href="tag-progressive-enhancement.html">progressive-enhancement</a> <a class="tag" href="tag-jeremy-keith.html">jeremy-keith</a></p></div>
+</article></section></div></main>
+<footer class="site"><p><a href="https://arpit.blog/search/">Search</a> · <a href="https://arpit.blog/archive/">Archive</a> · <a href="https://arpit.blog/tags/">Tags</a> · Feeds: <a href="https://arpit.blog/notes/rss.xml">notes feed</a>, <a href="https://arpit.blog/links/rss.xml">links feed</a>, <a href="https://arpit.blog/articles/rss.xml">articles feed</a> · <a href="mailto:hello@arpit.codes">hello@arpit.codes</a></p>
+<p class="proto">Direction B prototype. Content from arpit.blog, rendered by a test script in <code>explorations/direction-b</code>. Footer links go to the live site.</p></footer></body></html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today I learned that modal &amp;lt;dialog&amp;gt;s opened with showModal() can have… · Arpit's Blog (prototype)</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="240" height="25"></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Writing</a></li><li><a href="topics.html">Topics</a></li><li><a href="library.html">Library</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main"><article class="entry">
+<header class="ehead"><h1 class="vh">Note, Wednesday, 2 September 2026</h1><p class="meta"><time datetime="2026-09-02T10:44:00+05:30">Wednesday, 2 September 2026</time></p></header>
+<div class="body flow"><p>Today I learned that modal <code>&lt;dialog&gt;</code>s opened with <code>showModal()</code> can have their own <code>&lt;h1&gt;</code>.</p>
+<p>I discovered this while reading <a href="https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/html/html.md">Modern Web Guidance's HTML guide</a>. I was skeptical at first because it's bad practice to have multiple <code>&lt;h1&gt;</code>s on a single web page.</p>
+<p>But this exception for modal dialogs made sense when I learned what <code>showModal()</code> does. It makes the rest of the page <code>inert</code> and as mentioned on <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert">MDN</a>, <code>inert</code> HTML elements and their flat tree descendants <q>are hidden from assistive technologies as they are excluded from the accessibility tree</q>. So while the modal dialog is open there is no other <code>&lt;h1&gt;</code> to compete with.</p>
+<p>I'm not sure if there is consensus on this because I have seen many examples where an <code>&lt;h2&gt;</code> was used instead.</p>
+</div>
+
+<footer class="efoot meta">Tagged <a href="topics.html#t-html">html</a>, <a href="topics.html#t-accessibility">accessibility</a>, <a href="topics.html#t-til">til</a></footer></article></main>
+<footer class="site"><p>Prototype for validation. Content from arpit.blog, rendered by a test script; some MDX features are not reproduced.</p></footer></body></html>

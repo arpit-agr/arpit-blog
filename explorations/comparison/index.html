@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live site and prototype, side by side</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  an inventory: every difference named, measured where possible, and sorted into one of three bins
+   IDEA   the screenshots are the evidence; the bins are the argument
+   COLOUR paper and ink; three bin colours, always paired with the bin's name
+   LAYOUT pairs at full column width; the inventory table scrolls inside its own box */
+:root{color-scheme:light dark;--bg:light-dark(#fefbf9,#1d1c1c);--ink:light-dark(#2c4b85,#f3efea);--soft:light-dark(#566a90,#bdb6af);--rule:color-mix(in oklab,var(--ink) 13%,var(--bg));--panel:color-mix(in oklab,var(--ink) 4%,var(--bg));--marigold:#ffb800;--mono:ui-monospace,Menlo,Consolas,monospace;
+--art:light-dark(#6b6f78,#b4b8c0);--prop:light-dark(#3d6b1f,#9fd17a);--exp:light-dark(#8a5a00,#ffcf5a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+a{color:inherit;text-decoration-thickness:.25rex;text-underline-offset:.25rex;text-decoration-color:light-dark(#a87500,#ffb800)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.15;text-wrap:balance;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.4vw,44px);margin:.2em 0 .4em}
+h2{font-size:clamp(23px,3vw,29px);margin:3.5rem 0 .8rem;padding-top:1.4rem;border-top:3px solid var(--marigold)}
+h3{font-size:19px;margin:2rem 0 .5rem}
+p,li{max-width:70ch}
+.col{max-width:84rem;margin:0 auto;padding:clamp(24px,4vw,48px) max(16px,4vw) 4rem}
+.toc{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule);overflow-x:auto}
+.toc ul{display:flex;gap:1.4rem;margin:0 auto;padding:12px max(16px,4vw);list-style:none;max-width:84rem;font-size:15px;font-weight:500;white-space:nowrap}
+.toc li{flex:none}.toc a{text-decoration-color:transparent}.toc a:hover{text-decoration-color:currentColor}
+.crumb,.small{font-size:14px;color:var(--soft)}
+.lede{font-size:20px;line-height:1.5;max-width:66ch}
+.verdict{background:var(--panel);border-inline-start:6px solid var(--marigold);padding:1.1rem 1.3rem;border-radius:0 6px 6px 0;max-width:74ch}
+.verdict p{margin:0 0 .6rem}.verdict p:last-child{margin:0}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin:1.2rem 0}
+.bin{border:2px solid;border-radius:8px;padding:.9rem 1.1rem}
+.bin h3{margin:0 0 .3rem;font-size:17px}.bin p{margin:0;font-size:15px}
+.bin b{font:700 26px var(--mono)}
+.bin.art{border-color:var(--art)}.bin.prop{border-color:var(--prop)}.bin.exp{border-color:var(--exp)}
+.tag{display:inline-block;font:600 12px/1 var(--mono);padding:.25rem .45rem;border-radius:3px;border:1.5px solid;white-space:nowrap;vertical-align:.1em}
+.tag.art{color:var(--art)}.tag.prop{color:var(--prop)}.tag.exp{color:var(--exp)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin:1rem 0 .6rem}
+.pair.m{grid-template-columns:repeat(2,minmax(0,195px));justify-content:start;gap:1.5rem}
+figure{margin:0}
+figcaption{font-size:14px;font-weight:600;margin-bottom:.35rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+figcaption a{font-weight:400}
+.shot{display:block;max-height:640px;overflow:auto;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.pair.m .shot{max-height:none}
+.diffs{list-style:none;padding:0;margin:.6rem 0 0;max-width:none}
+.diffs li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:.8rem;padding:.45rem 0;border-bottom:1px solid var(--rule);font-size:15px;max-width:none}
+.scroll{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:start;font-size:14px;color:var(--soft);padding-bottom:.4rem}
+th,td{text-align:start;vertical-align:top;padding:.6rem .9rem .6rem 0;border-bottom:1px solid var(--rule)}
+thead th{font-size:13px;color:var(--soft);font-weight:500}
+tbody th{font-weight:600;min-width:9rem}
+.ev{background:var(--panel);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0;font-size:15px;max-width:74ch}
+.ev p{margin:0 0 .45rem}.ev p:last-child{margin:0}
+@media (max-width:40rem){.pair{grid-template-columns:1fr}.diffs li{grid-template-columns:1fr;gap:.2rem}}
+@media (forced-colors:active){.bin,.tag{border-color:CanvasText}}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Sections"><ul>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#article">Article</a></li>
+<li><a href="#note">Note</a></li>
+<li><a href="#kept">Kept passage</a></li>
+<li><a href="#home">Home</a></li>
+<li><a href="#collection">Collection</a></li>
+<li><a href="#phone">Phone</a></li>
+<li><a href="#inventory">Full inventory</a></li>
+</ul></nav>
+<main class="col">
+<p class="crumb"><a href="../validation/report.html">Phase 4 validation</a> → Side-by-side comparison</p>
+<h1>The live site and the prototype, side by side</h1>
+<p class="lede">Five matched pages, each captured at 1280px and 390px wide on 7 December 2026. The left of each pair is arpit.blog as it is now. The right is the latest validation prototype, rebuilt with your own Figtree file so type rendering isn't one of the differences.</p>
+
+<section aria-labelledby="summary"><h2 id="summary">Summary</h2>
+<div class="verdict">
+<p><b>Most of what you see isn't a proposal.</b> The prototype was a test harness: a script that renders your posts so I could test content-model and layout questions. It has a deliberately minimal shell. That shell is responsible for nearly every visible difference: the small banner, no sidebar, no syntax highlighting, different dates, straight quotes.</p>
+<p>Nothing in the validation report recommends any of those changes. Put the proposed changes into the live site and it would look almost exactly as it does now, with a few extra lines under some posts.</p>
+</div>
+<div class="bins">
+<div class="bin art"><h3><span class="tag art">ARTIFACT</span> Prototype side effects</h3><p><b>24</b> differences. They exist because the harness doesn't reproduce the live site. Not proposed; would not ship.</p></div>
+<div class="bin prop"><h3><span class="tag prop">PROPOSED</span> Structural changes</h3><p><b>8</b> changes from the "Proceed" list. 5 are visible on some pages, 3 are invisible build or content fixes.</p></div>
+<div class="bin exp"><h3><span class="tag exp">EXPERIMENTAL</span> Held for testing</h3><p><b>11</b> differences that were in the prototype to be tested and are not recommended yet, or have been dropped.</p></div>
+</div>
+<p class="small">The counts are rows in the <a href="#inventory">full inventory</a>. Pixel values for the live site come from <code>src/css</code> (Utopia steps at their 18px maximum); prototype values come from <code>explorations/validation/site.css</code>.</p>
+<div class="ev">
+<p><b>Two corrections this comparison forced.</b></p>
+<p>1. The live site already has a <a href="https://arpit.blog/tags/cascade/">/tags/cascade/</a> page with 3 posts. The topic proposal extends a page you already have; it doesn't add a new kind of page. The validation report said 8 of 10 posts would need the tag added; the true number is 7, and I've corrected it.</p>
+<p>2. The report's layout results for the side margin (no overlap from 320 to 1440px, beside the text from 1024px) were measured in the prototype's shell. The live content column shares the row with a 16rem sidebar, so those numbers don't carry over. That's one more reason the proposal puts these lines below the text.</p>
+</div>
+</section>
+
+<section aria-labelledby="article"><h2 id="article">Long article with code</h2>
+<p class="small">Inherited properties leak through the donut scope</p>
+<div class="pair">
+<figure><figcaption>Live <a href="https://arpit.blog/articles/2026/03/inherited-properties-donut-scope/">open</a></figcaption><div class="shot" tabindex="0" aria-label="Live article screenshot, scrollable"><img src="shots/article-live-d.jpg" width="1280" height="1500" alt="Live article page: large script banner overlapping a framed box; nav Home, Notes, Articles, Links; date and time above a 26px title; syntax-highlighted code with html and css labels; sidebar with About, Search, Subscribe via RSS and Elsewhere on the web."></div></figure>
+<figure><figcaption>Prototype <a href="../validation/out/articles-inherited-properties-donut-scope.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Prototype article screenshot, scrollable"><img src="shots/article-proto-d.jpg" width="1280" height="1500" alt="Prototype article page: small banner and nav Writing, Topics, Library, People; 34px two-line title with long date beneath; uncoloured grey code blocks; a narrow right column reading Topic, How CSS decides, 4 of 10, with Earlier and Later links."></div></figure>
+</div>
+<ul class="diffs">
+<li><span class="tag prop">PROPOSED</span><span>"How CSS decides, 4 of 10" with Earlier and Later links. Proposed as lines below the text, not in a column.</span></li>
+<li><span class="tag exp">EXPERIMENTAL</span><span>Those lines in a sticky column beside the text. New information appears on only 15 of 114 pages.</span></li>
+<li><span class="tag art">ARTIFACT</span><span>Everything else: the shell, banner, sidebar, nav labels, title size (34px against 26px), body size (17px against 18px), date format and position, plain code blocks with no language labels, no inline-code background, straight apostrophes, thinner quote bar (3px against about 7px), no Share, Reply or Back.</span></li>
+</ul>
+</section>
+
+<section aria-labelledby="note"><h2 id="note">Short note</h2>
+<p class="small">What happens when var() references an undefined custom property</p>
+<div class="pair">
+<figure><figcaption>Live <a href="https://arpit.blog/notes/2026/03/undefined-custom-property/">open</a></figcaption><div class="shot" tabindex="0" aria-label="Live note screenshot, scrollable"><img src="shots/note-live-d.jpg" width="1280" height="1500" alt="Live note: date and time, two paragraphs and a numbered list, Tagged css and custom-properties, Share with Bluesky, Mastodon and Copy link, Reply by email, Back link; sidebar on the right."></div></figure>
+<figure><figcaption>Prototype <a href="../validation/out/notes-undefined-custom-property.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Prototype note screenshot, scrollable"><img src="shots/note-proto-d.jpg" width="1280" height="1500" alt="Prototype note: long date, the same text, and a right column with Topic How CSS decides 3 of 10, Earlier and Later links named by each note's first sentence, and Linked from: Inherited properties leak through the donut scope. Tagged css, custom-properties, cascade."></div></figure>
+</div>
+<ul class="diffs">
+<li><span class="tag prop">PROPOSED</span><span><b>Linked from</b>, computed from your own links. This note is one of only 3 posts that would get one today.</span></li>
+<li><span class="tag prop">PROPOSED</span><span>The topic line, with neighbouring notes named by their first sentence ("I keep forgetting how each of the following CSS values rolls back a…") rather than "Note, 25 February".</span></li>
+<li><span class="tag prop">PROPOSED</span><span>The extra <code>cascade</code> tag. This is a content edit, not a design change.</span></li>
+<li><span class="tag exp">EXPERIMENTAL</span><span>Placing these beside the text. Unresolved: Later and Linked from point to the same article here.</span></li>
+<li><span class="tag art">ARTIFACT</span><span>Shell, date format, missing Share, Reply and Back, prototype footer.</span></li>
+</ul>
+</section>
+
+<section aria-labelledby="kept"><h2 id="kept">Link with a kept passage</h2>
+<p class="small">Adactio: Journal—Magic</p>
+<div class="pair">
+<figure><figcaption>Live <a href="https://arpit.blog/links/2026/03/magic/">open</a></figcaption><div class="shot" tabindex="0" aria-label="Live link screenshot, scrollable"><img src="shots/kept-live-d.jpg" width="1280" height="1500" alt="Live link page: date and time, title with an external-link arrow, the quoted passage, Tagged frameworks, Share, Reply, Back."></div></figure>
+<figure><figcaption>Prototype <a href="../validation/out/links-magic.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Prototype link screenshot, scrollable"><img src="shots/kept-proto-d.jpg" width="1280" height="1500" alt="Prototype link page: title as heading followed by the domain adactio.com, long date, the quoted passage, Tagged frameworks."></div></figure>
+</div>
+<ul class="diffs">
+<li><span class="tag exp">EXPERIMENTAL</span><span>The source domain beside the title, in place of the ↗ arrow.</span></li>
+<li><span class="tag art">ARTIFACT</span><span>Title above the date rather than below it; the rest of the shell. The entry page for a kept passage is otherwise the same on both sides. The kept-passage idea only changes how these appear on the home page.</span></li>
+</ul>
+</section>
+
+<section aria-labelledby="home"><h2 id="home">Home page</h2>
+<div class="pair">
+<figure><figcaption>Live <a href="https://arpit.blog/">open</a></figcaption><div class="shot" tabindex="0" aria-label="Live home screenshot, scrollable"><img src="shots/home-live-d.jpg" width="1280" height="1500" alt="Live home: a feed of complete posts, newest first, each in full with its own date; sidebar adds Currently reading with three book covers."></div></figure>
+<figure><figcaption>Prototype <a href="../validation/out/index.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Prototype home screenshot, scrollable"><img src="shots/home-proto-d.jpg" width="1280" height="1500" alt="Prototype home titled Writing: posts grouped under month headings, each cut to two or three lines; kept passages shown as quotations followed by the source title; notes shown as their opening lines with a date link."></div></figure>
+</div>
+<ul class="diffs">
+<li><span class="tag exp">EXPERIMENTAL</span><span>This whole page. A list of excerpts grouped by month, kind shown by form, and kept passages leading their rows all depend on the usability study, which hasn't run. The live feed of complete posts stays until it does.</span></li>
+<li><span class="tag exp">EXPERIMENTAL</span><span>Nav labels Writing, Topics, Library, People. People and the book pages are dropped; Topics depends on whether more than one or two topics exist.</span></li>
+<li><span class="tag art">ARTIFACT</span><span>No sidebar, so no About, Search, RSS, Elsewhere or Currently reading. No pagination.</span></li>
+</ul>
+</section>
+
+<section aria-labelledby="collection"><h2 id="collection">Collection: the cascade</h2>
+<div class="pair">
+<figure><figcaption>Live /tags/cascade/ <a href="https://arpit.blog/tags/cascade/">open</a></figcaption><div class="shot" tabindex="0" aria-label="Live tag page screenshot, scrollable"><img src="shots/collection-live-d.jpg" width="1280" height="1500" alt="Live tag page headed Tagged: cascade, showing 3 complete posts newest first, beginning with the cascade explainer note and its diagram."></div></figure>
+<figure><figcaption>Prototype topic <a href="../validation/out/topic-cascade.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Prototype topic screenshot, scrollable"><img src="shots/collection-proto-d.jpg" width="1280" height="1500" alt="Prototype topic titled How CSS decides with a one-line description, 10 entries oldest first, a timeline of numbered markers, and a numbered list of excerpts."></div></figure>
+</div>
+<ul class="diffs">
+<li><span class="tag prop">PROPOSED</span><span>A title and one-line description on the existing tag page ("How CSS decides"), set in a small topics list.</span></li>
+<li><span class="tag prop">PROPOSED</span><span>10 entries instead of 3, after tagging 7 more posts. Order: oldest first, so the topic reads as it developed. This is the most debatable of the proposed changes and is easy to reverse.</span></li>
+<li><span class="tag exp">EXPERIMENTAL</span><span>The timeline. Markers 3, 4 and 5 collide at desktop width, a bug in the prototype. The numbering, and excerpts in place of complete posts.</span></li>
+<li><span class="tag art">ARTIFACT</span><span>The image in the cascade note doesn't render in the prototype; MDX components are skipped.</span></li>
+</ul>
+</section>
+
+<section aria-labelledby="phone"><h2 id="phone">At 390px</h2>
+<p>On a phone the prototype's extra lines already sit below the text, which is how they're proposed at every width. The remaining phone differences are the same artifacts as on desktop: banner size, title size, unhighlighted code.</p>
+<div class="pair m">
+<figure><figcaption>Live</figcaption><div class="shot"><img src="shots/article-live-m.jpg" width="390" height="1700" alt="Live article at 390px wide: banner cropped at the right edge, nav, date, title, text and highlighted code."></div></figure>
+<figure><figcaption>Prototype</figcaption><div class="shot"><img src="shots/article-proto-m.jpg" width="390" height="1700" alt="Prototype article at 390px wide: small banner, nav, larger title, text and grey code."></div></figure>
+</div>
+<div class="pair m">
+<figure><figcaption>Live</figcaption><div class="shot"><img src="shots/note-live-m.jpg" width="390" height="1700" alt="Live note at 390px: text, tags, share, reply, back, then the sidebar sections stacked below."></div></figure>
+<figure><figcaption>Prototype</figcaption><div class="shot"><img src="shots/note-proto-m.jpg" width="390" height="1700" alt="Prototype note at 390px: text, then the topic, Earlier, Later and Linked from lines below it, then tags."></div></figure>
+</div>
+</section>
+
+<section aria-labelledby="inventory"><h2 id="inventory">Full inventory</h2>
+<div class="scroll"><table>
+<caption>Every difference found across the five pairs. Bin decides what happens to it.</caption>
+<thead><tr><th scope="col">Element</th><th scope="col">Live</th><th scope="col">Prototype</th><th scope="col">Bin</th></tr></thead>
+<tbody>
+<tr><th scope="row">Linked from</th><td>None</td><td>Listed where another post of yours links here (3 posts today)</td><td><span class="tag prop">PROPOSED</span></td></tr>
+<tr><th scope="row">Topic position</th><td>None</td><td>"How CSS decides, 4 of 10", Earlier, Later</td><td><span class="tag prop">PROPOSED</span></td></tr>
+<tr><th scope="row">Names for notes in links</th><td>n/a (no such links exist yet)</td><td>First sentence, cut at 80 characters</td><td><span class="tag prop">PROPOSED</span></td></tr>
+<tr><th scope="row">Tag page heading and description</th><td>"Tagged: cascade"</td><td>"How CSS decides" plus one line</td><td><span class="tag prop">PROPOSED</span></td></tr>
+<tr><th scope="row">Tag page order and size</th><td>3 posts, newest first</td><td>10 posts, oldest first</td><td><span class="tag prop">PROPOSED</span></td></tr>
+<tr><th scope="row">Focus indicator</th><td>About 2.8px marigold, about 1.68:1 on paper; underline removed on focus</td><td>3px ink, 8.31:1; underline kept</td><td><span class="tag prop">PROPOSED</span></td></tr>
+<tr><th scope="row">Broken /blog/ link in transparent-borders</th><td>404</td><td>Reported by the build check</td><td><span class="tag prop">PROPOSED</span> (invisible)</td></tr>
+<tr><th scope="row">Internal-link and tag-typo check</th><td>None</td><td>Runs on every build</td><td><span class="tag prop">PROPOSED</span> (invisible)</td></tr>
+<tr><th scope="row">Placement of entry relations</th><td>n/a</td><td>Sticky column beside the text from 1024px</td><td><span class="tag exp">EXPERIMENTAL</span></td></tr>
+<tr><th scope="row">Found via</th><td>Inline "via" line</td><td>Moved into the column</td><td><span class="tag exp">EXPERIMENTAL</span></td></tr>
+<tr><th scope="row">Home page form</th><td>Complete posts, paginated</td><td>Excerpts by month, clamped to 2–3 lines</td><td><span class="tag exp">EXPERIMENTAL</span></td></tr>
+<tr><th scope="row">Kept passages on the home page</th><td>Title first, then the full quote</td><td>Quote first, title after</td><td><span class="tag exp">EXPERIMENTAL</span></td></tr>
+<tr><th scope="row">Primary nav</th><td>Home, Notes, Articles, Links</td><td>Writing, Topics, Library, People</td><td><span class="tag exp">EXPERIMENTAL</span></td></tr>
+<tr><th scope="row">Topic timeline and numbering</th><td>None</td><td>Marker strip (with a collision bug), numbered list</td><td><span class="tag exp">EXPERIMENTAL</span></td></tr>
+<tr><th scope="row">Made page (cascade explainer)</th><td>None</td><td>A page listing 3 posts about it</td><td><span class="tag exp">EXPERIMENTAL</span></td></tr>
+<tr><th scope="row">Book page, People page</th><td>None</td><td>Present</td><td><span class="tag exp">EXPERIMENTAL</span> (dropped)</td></tr>
+<tr><th scope="row">Revision date</th><td>"Updated on" date</td><td>Original date struck through, "Revised" date inserted</td><td><span class="tag exp">EXPERIMENTAL</span> (live already shows dates only)</td></tr>
+<tr><th scope="row">Link underline colour</th><td>Marigold mixed 75% with paper</td><td>Darker amber <code>#a87500</code>, 3.91:1</td><td><span class="tag exp">EXPERIMENTAL</span></td></tr>
+<tr><th scope="row">Link-post title marker</th><td>↗ arrow</td><td>Source domain in small text</td><td><span class="tag exp">EXPERIMENTAL</span></td></tr>
+<tr><th scope="row">Banner</th><td>Script wordmark about 1100px wide, overlapping the frame</td><td>240px</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Page frame</th><td>Bordered box, grain texture from 75rem</td><td>None</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Sidebar</th><td>About, Search, RSS, Elsewhere; Currently reading on home</td><td>None</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Skip links</th><td>Main content and sidebar</td><td>Content only</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Body text</th><td>18px / 1.6</td><td>17px / 1.6</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Entry title</th><td>About 26px, weight 600, line-height 1.4</td><td>Up to 34px, weight 600, line-height 1.2</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Link-post title</th><td>Body-size heading</td><td>1.35rem</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Text column</th><td>About 690px beside the sidebar</td><td>62ch, about 675px</td><td><span class="tag art">ARTIFACT</span> (close)</td></tr>
+<tr><th scope="row">Date format</th><td>"14 Mar 2026, 04:20 pm"</td><td>"Saturday, 14 March 2026"</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Date position</th><td>Above the title (entries); below the post (home)</td><td>Below the title</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Code highlighting</th><td>Shiki with css-variables theme</td><td>None</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Code language label</th><td>"html", "css" tab</td><td>None</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Code block frame</th><td>1.5px outline, no fill</td><td>Tinted fill, no outline</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Inline code</th><td>Tinted pill, 0.9em</td><td>No background, 0.88em</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Blockquote bar</th><td>About 6.75px</td><td>3px</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Apostrophes and quotes</th><td>Curly (’)</td><td>Straight (')</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Footnotes</th><td>Rendered, with back-links</td><td>Raw <code>[^1]</code></td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">MDX components and images</th><td>Rendered</td><td>Skipped</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Tags line</th><td>"Tagged: css and custom-properties", right-aligned</td><td>"Tagged css, custom-properties", left</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Share, Reply, Back</th><td>Present on every entry</td><td>None</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Archive, tag index, search, RSS feeds</th><td>Present</td><td>None</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Pagination</th><td>Home and feeds paginated</td><td>One long list</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">Footer</th><td>None beyond the sidebar</td><td>Prototype disclaimer</td><td><span class="tag art">ARTIFACT</span></td></tr>
+<tr><th scope="row">View transitions</th><td>Always on</td><td>Only without reduced-motion preference</td><td><span class="tag art">ARTIFACT</span> (worth a look separately)</td></tr>
+</tbody></table></div>
+<p class="small">Bin totals: 24 artifact, 8 proposed, 11 experimental. Some table rows group several small differences. Screenshots are in <code>explorations/comparison/shots/</code>.</p>
+</section>
+</main>
+</body>
+</html>

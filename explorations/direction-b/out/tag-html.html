@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagged html · Arpit's Blog</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="mast"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="220" height="23"></a><p class="tagline">The online home of Arpit Agrawal, a web designer-developer from India.</p></div>
+<nav aria-label="Main"><ul><li><a href="index.html">Everything</a></li><li><a href="notes.html">Notes</a></li><li><a href="links.html">Links</a></li><li><a href="articles.html">Articles</a></li><li><a href="til.html">TIL</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main" class=""><div class="logcol"><div class="intro"><h1>Tagged <em>html</em></h1><p class="small">19 entries</p></div><section class="day" aria-labelledby="d-notes-lazy-loading-images.html"><h2 id="d-notes-lazy-loading-images.html"><time datetime="2026-11-26">Thursday, 26 November 2026</time></h2><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-lazy-loading-images.html" aria-label="Permalink, Thursday, 26 November 2026 12:43 pm"><time datetime="2026-11-26T12:43:18+05:30">12:43 pm</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, via Calibre&#39;s article on Lazy Loading Images, there is a difference in…</h3><div class="body"><p>Today I learned, via <a href="https://calibreapp.com/blog/native-lazy-loading#how-far-ahead-each-browser-fetches-lazy-images">Calibre’s article on Lazy Loading Images</a>, there is a difference in how far ahead each browser fetches lazy images.</p>
+<blockquote>
+<table>
+<thead>
+<tr>
+<th>Browser</th>
+<th>Images</th>
+<th>Iframes</th>
+<th>Video and audio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome, 4G</td>
+<td>1,250px</td>
+<td>2,500px</td>
+<td>1,250px</td>
+</tr>
+<tr>
+<td>Chrome, 3G</td>
+<td>2,500px</td>
+<td>3,500px</td>
+<td>2,500px</td>
+</tr>
+<tr>
+<td>Chrome, 2G</td>
+<td>6,000px</td>
+<td>6,000px</td>
+<td>6,000px</td>
+</tr>
+<tr>
+<td>Firefox</td>
+<td>600px</td>
+<td>600px</td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td>Safari</td>
+<td>One viewport</td>
+<td>0px</td>
+<td>Not supported</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<p>Additionally, there is a difference in how horizontal lazy loading works in Chrome, Safari and Firefox. Via <a href="https://web.dev/articles/browser-level-image-lazy-loading#:~:text=Chrome%20121%20changed,Safari%20and%20Firefox.">web.dev’s article on Browser-level image lazy loading for the web</a>:</p>
+<blockquote>
+<p>Chrome 121 changed the behavior for horizontal-scrolling images like carousels. These now use the same thresholds as vertical scrolling. This means for the carousel use case, images will be loaded before they visible in the viewport. This means the image loading is less likely to be noticeable to the user, but at the cost of more downloads. Use the Horizontal Lazy Loading demo to compare behaviour in Chrome versus Safari and Firefox.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-images.html">images</a> <a class="tag" href="tag-web-performance.html">web-performance</a></p></div>
+</article><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-lazy-loading-js-enabled.html" aria-label="Permalink, Thursday, 26 November 2026 11:58 am"><time datetime="2026-11-26T11:58:17+05:30">11:58 am</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, lazy loading only works when JavaScript is enabled.</h3><div class="body"><p>Today I learned, lazy loading only works when JavaScript is enabled.</p>
+<p>As per the <a href="https://html.spec.whatwg.org/multipage/urls-and-fetching.html#lazy-loading-attributes">HTML spec</a>,</p>
+<blockquote>
+<p>This is an anti-tracking measure, because if a user agent supported lazy loading when scripting is disabled, it would still be possible for a site to track a user’s approximate scroll position throughout a session, by strategically placing images in a page’s markup such that a server can track how many images are requested and when.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-images.html">images</a> <a class="tag" href="tag-web-performance.html">web-performance</a></p></div>
+</article><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-positive-tabindex-value.html" aria-label="Permalink, Thursday, 26 November 2026 10:51 am"><time datetime="2026-11-26T10:51:48+05:30">10:51 am</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, elements with a positive tabindex value are focused first, from the…</h3><div class="body"><p>Today I learned, elements with a positive <code>tabindex</code> value are focused first, from the lowest value up, before <code>tabindex=“0”</code> in sequential keyboard navigation.</p>
+<p>I was completely unaware of this behaviour. I guess because I had only ever used <code>tabindex=“0”</code> (for scrollable overflow containers) and <code>tabindex=“-1”</code> (to remove an element from sequential keyboard navigation) until now.</p>
+<p>Also, via <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex">MDN’s reference page on <code>tabindex</code> HTML global attribute</a>:</p>
+<blockquote>
+<p>Some focusable HTML elements have a default tabindex value of 0 set under the hood by the user agent. These elements are an <code>&lt;a&gt;</code> or <code>&lt;area&gt;</code> with <code>href</code> attribute, <code>&lt;button&gt;</code>, <code>&lt;frame&gt;</code> , <code>&lt;iframe&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;object&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>, and SVG <code>&lt;a&gt;</code> element, or a <code>&lt;summary&gt;</code> element that provides summary for a <code>&lt;details&gt;</code> element.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-accessibility.html">accessibility</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-use-the-html-spec-to-write-better-html.html"><h2 id="d-notes-use-the-html-spec-to-write-better-html.html"><time datetime="2026-11-06">Friday, 6 November 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-use-the-html-spec-to-write-better-html.html" aria-label="Permalink, Friday, 6 November 2026 12:05 pm"><time datetime="2026-11-06T12:05:25+05:30">12:05 pm</time></a></div>
+<div class="txt"><h3 class="vh">Note: When in doubt, I’ve relied on Caninclude to check which HTML elements can be included…</h3><div class="body"><p>When in doubt, I’ve relied on <a href="https://caninclude.onrender.com">Caninclude</a> to check which HTML elements can be included inside each other, because navigating the HTML spec felt daunting. But today I stumbled upon Olivia Coumans’s article, <a href="https://oliviac.dev/blog/how-to-use-the-html-specification-to-write-better-html/">“How to use the HTML specification to write better HTML”</a>, and it does exactly what it says on the tin.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-semantic-html.html">semantic-html</a> <a class="tag" href="tag-web-platform.html">web-platform</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-tabindex--1.html"><h2 id="d-notes-tabindex--1.html"><time datetime="2026-09-02">Wednesday, 2 September 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-tabindex--1.html" aria-label="Permalink, Wednesday, 2 September 2026 3:56 pm"><time datetime="2026-09-02T15:56:00+05:30">3:56 pm</time></a></div>
+<div class="txt"><h3 class="vh">Note: tabindex=&quot;-1&quot; (or any negative value) makes an element focusable if it isn&#39;t already,…</h3><div class="body"><p><code>tabindex=&quot;-1&quot;</code> (or any negative value) makes an element focusable if it isn’t already, and removes it from the tab order. It can still receive focus programmatically or by click, but not via the <kbd>Tab</kbd> key.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-accessibility.html">accessibility</a></p></div>
+</article><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-headings-in-modal-dialogs.html" aria-label="Permalink, Wednesday, 2 September 2026 10:44 am"><time datetime="2026-09-02T10:44:00+05:30">10:44 am</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned that modal s opened with showModal() can have their own .</h3><div class="body"><p>Today I learned that modal <code>&lt;dialog&gt;</code>s opened with <code>showModal()</code> can have their own <code>&lt;h1&gt;</code>.</p>
+<p>I discovered this while reading <a href="https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/html/html.md">Modern Web Guidance’s HTML guide</a>. I was skeptical at first because it’s bad practice to have multiple <code>&lt;h1&gt;</code>s on a single web page.</p>
+<p>But this exception for modal dialogs made sense when I learned what <code>showModal()</code> does. It makes the rest of the page <code>inert</code> and as mentioned on <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert">MDN</a>, <code>inert</code> HTML elements and their flat tree descendants <q>are hidden from assistive technologies as they are excluded from the accessibility tree</q>. So while the modal dialog is open there is no other <code>&lt;h1&gt;</code> to compete with.</p>
+<p>I’m not sure if there is consensus on this because I have seen many examples where an <code>&lt;h2&gt;</code> was used instead.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-accessibility.html">accessibility</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-emoji-as-favicon.html"><h2 id="d-links-emoji-as-favicon.html"><time datetime="2026-08-18">Tuesday, 18 August 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-emoji-as-favicon.html" aria-label="Permalink, Tuesday, 18 August 2026 10:11 am"><time datetime="2026-08-18T10:11:00+05:30">10:11 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://css-tricks.com/emoji-as-a-favicon/">How To Use an Emoji as a Favicon Easily | CSS-Tricks</a> <span class="src">css-tricks.com</span></h3><div class="body"><p>Here’s the one-liner Chris Coyier uses:</p>
+<pre tabindex="0" data-lang="html" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">link</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	rel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"icon"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	href</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"data:image/svg+xml,</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&#x3C;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22></span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&#x3C;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">text y=%22.9em%22 font-size=%2290%22>🎯</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&#x3C;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/text></span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&#x3C;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/svg>"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/></span></span>
+<span class="line"></span></code></pre>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-tabindex-skip-link-targets.html"><h2 id="d-notes-tabindex-skip-link-targets.html"><time datetime="2026-05-21">Thursday, 21 May 2026</time></h2><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-tabindex-skip-link-targets.html" aria-label="Permalink, Thursday, 21 May 2026 3:01 pm"><time datetime="2026-05-21T15:01:00+05:30">3:01 pm</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned, adding tabindex=&quot;-1&quot; to skip link targets is likely no longer…</h3><div class="body"><p>Today I learned, adding <code>tabindex=&quot;-1&quot;</code> to skip link targets is likely no longer necessary in modern browsers.</p>
+<p>Manuel Matuzović <a href="https://www.matuzo.at/blog/2026/skip-links-tabindex">tested skip links without <code>tabindex=&quot;-1&quot;</code> on targets</a> across major browsers and screen readers on macOS, Windows and Android, concluding it is safe to remove in most setups, thanks to <a href="https://html.spec.whatwg.org/multipage/interaction.html#sequential-focus-navigation">sequential focus navigation starting point</a>.</p>
+<p>Furthermore, adding <code>tabindex=&quot;-1&quot;</code> to skip link targets also introduces a regression in usability. With <code>tabindex=&quot;-1&quot;</code> on <code>main</code>, clicking on any non-interactive area inside <code>main</code> makes <code>main</code> itself the focus starting point. So, the next tab press sends focus to the first focusable element in <code>main</code>, not the next one after where the user clicked. The gov.uk team <a href="https://github.com/alphagov/govuk_elements/pull/534">removed <code>tabindex</code> from <code>main</code></a> for this reason.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-accessibility.html">accessibility</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-small-html-pages.html"><h2 id="d-links-small-html-pages.html"><time datetime="2026-05-18">Monday, 18 May 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-small-html-pages.html" aria-label="Permalink, Monday, 18 May 2026 11:00 am"><time datetime="2026-05-18T11:00:00+05:30">11:00 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://blog.jim-nielsen.com/2026/small-html-pages/">Reminder: You Can Stitch Together Lots of Little HTML Pages With Navigations For Interactions - Jim Nielsen’s Blog</a> <span class="src">blog.jim-nielsen.com</span></h3><div class="body"><blockquote>
+<p>Turns out, if you have a website and you think of the browser as a way to navigate documents — rather than a runtime to execute arbitrary code and fetch, compile, and present them — things can be a lot simpler than our tools often prime us to make them.</p>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-jim-nielsen.html">Jim Nielsen</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-jim-nielsen.html">jim-nielsen</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-reset-button.html"><h2 id="d-notes-reset-button.html"><time datetime="2026-02-09">Monday, 9 February 2026</time></h2><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-reset-button.html" aria-label="Permalink, Monday, 9 February 2026 3:25 pm"><time datetime="2026-02-09T15:25:00+05:30">3:25 pm</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned that setting type=&quot;reset&quot; on a element in HTML creates a reset button…</h3><div class="body"><p>Today I learned that setting <code>type=&quot;reset&quot;</code> on a <code>&lt;button&gt;</code> element in HTML creates a reset button that, when activated, immediately clears all form data, resetting it to its initial state.</p>
+<p>This could have been useful in the context of a search form. But <code>&lt;input type=&quot;search&quot;&gt;</code> already provides a native clear button for that single field.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-html-and-typescript.html"><h2 id="d-links-html-and-typescript.html"><time datetime="2025-11-20">Thursday, 20 November 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-html-and-typescript.html" aria-label="Permalink, Thursday, 20 November 2025 11:22 am"><time datetime="2025-11-20T11:22:00+05:30">11:22 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://medium.com/@mandy.michael/understanding-why-semantic-html-is-important-as-told-by-typescript-bd71ad41e6c4">HTML and Typescript.</a> <span class="src">medium.com</span></h3><div class="body"><p>Mandy Michael uses a brilliant analogy to explain why developers must get to know the HTML elements available to them and use the appropriate one for their content.</p>
+<blockquote>
+<p>In TypeScript, we have the concept of an <code>any</code> type. When you assign a type of <code>any</code> it means the content can be anything. […] But if everything is typed as <code>any</code> then you lose the benefits of the language.</p>
+<p>This is the same with HTML. If you use the <code>&lt;div&gt;</code> everywhere, you aren’t making the most of language. Because of this it’s important that you actively choose what the right element is and don’t just use the default <code>&lt;div&gt;</code>.</p>
+</blockquote>
+<p>This reminded me of the following quote by <a href="https://www.linkedin.com/learning/html-essential-training-4/the-syntax-of-html-elements">Jen Simmons from their HTML course</a>:</p>
+<blockquote>
+<p>HTML syntax itself is fairly simple. The trickier part is knowing which tags to use when.</p>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-mandy-michael.html">Mandy Michael</a> <span aria-hidden="true">·</span> via <a class="person" href="person-jeremy-keith.html">Jeremy Keith</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-typescript.html">typescript</a> <a class="tag" href="tag-semantic-html.html">semantic-html</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-using-responsive-images-in-html.html"><h2 id="d-links-using-responsive-images-in-html.html"><time datetime="2025-11-17">Monday, 17 November 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-using-responsive-images-in-html.html" aria-label="Permalink, Monday, 17 November 2025 2:34 pm"><time datetime="2025-11-17T14:34:00+05:30">2:34 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images">Using responsive images in HTML - HTML | MDN</a> <span class="src">developer.mozilla.org</span></h3><div class="body"><p><a href="https://css-tricks.com/images-are-hard/">Images on the web are hard</a>. After trying and failing so many times before, now I finally understand how to configure <code>srcset</code> and <code>sizes</code> attributes to serve differently sized images for different viewports.</p>
+<p>Also worth checking out: <a href="https://12daysofweb.dev/2021/image-display-elements/">Image Display Elements</a> by Stephanie Eckles.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-images.html">images</a> <a class="tag" href="tag-resource.html">resource</a></p></div>
+</article></section><section class="day" aria-labelledby="d-articles-safari-drops-support-theme-color.html"><h2 id="d-articles-safari-drops-support-theme-color.html"><time datetime="2025-11-09">Sunday, 9 November 2025</time></h2><article class="entry k-article">
+<div class="gut"><span class="kind" title="Article">Article</span><a class="time" href="articles-safari-drops-support-theme-color.html" aria-label="Permalink, Sunday, 9 November 2025 4:30 pm"><time datetime="2025-11-09T16:30:00+05:30">4:30 pm</time></a><span class="len">165 words</span></div>
+<div class="txt"><h3 class="t"><a href="articles-safari-drops-support-theme-color.html">Safari drops support for the theme-color meta tag</a></h3><div class="body"><p>The <code>&lt;meta name=&quot;theme-color&quot;&gt;</code> tag is no longer supported in Safari 26 on macOS and iOS.</p>
+<p>If a fixed or sticky element touches the top or bottom edge of the window, then and only then, Safari extends that element’s background color into the corresponding top or bottom bar. Otherwise, on iOS, the bars remain translucent and have no solid color background.</p>
+<p>As <a href="https://bugs.webkit.org/show_bug.cgi?id=301756#c2">Wenson Hseih explained on WebKit Bugzilla</a>:</p>
+<blockquote>
+<p>A solid background color extension (“top bar tint”) is only needed in cases where there’s a viewport-constrained (fixed or sticky) element near one of the edges of the viewport that borders an obscured content inset (such as the top toolbar on macOS, or compact tab bar on iOS), in order to avoid a gap above or below fixed elements in the page that would otherwise appear when scrolling. This color extension behaviour is more critical on iPhone, where there’s a much “softer” blur effect underneath the browser UI (and so more of the page underneath is otherwise directly visible).</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-theme-color.html">theme-color</a> <a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-safari.html">safari</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-html-meta-tag-automatically-refresh-page.html"><h2 id="d-links-html-meta-tag-automatically-refresh-page.html"><time datetime="2025-10-27">Monday, 27 October 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-html-meta-tag-automatically-refresh-page.html" aria-label="Permalink, Monday, 27 October 2025 7:30 pm"><time datetime="2025-10-27T19:30:00+05:30">7:30 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://www.youtube.com/watch?v=RRqnRCXBpzY">How I used 11ty to power a world-class museum&#39;s digital infrastructure with Nic Chan | 11ty Meetup - YouTube</a> <span class="src">youtube.com</span></h3><div class="body"><p>Nic Chan on how they overcame the hurdle of getting the signs to refresh on a page in a signage browser with no JavaScript. The solution was using a <code>&lt;meta&gt;</code> tag that tells the browser to refresh the page after the given number of seconds.</p>
+<pre tabindex="0" data-lang="html" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">meta</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> http-equiv</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"refresh"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> content</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"3600"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /></span></span>
+<span class="line"></span></code></pre>
+</div><p class="foot">by <a class="person" href="person-nic-chan.html">Nic Chan</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-javascript.html">javascript</a> <a class="tag" href="tag-nic-chan.html">nic-chan</a> <a class="tag" href="tag-video.html">video</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-alt-decision-tree.html"><h2 id="d-links-alt-decision-tree.html"><time datetime="2025-10-13">Monday, 13 October 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-alt-decision-tree.html" aria-label="Permalink, Monday, 13 October 2025 7:57 pm"><time datetime="2025-10-13T19:57:00+05:30">7:57 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://www.w3.org/WAI/tutorials/images/decision-tree/">An alt Decision Tree | Web Accessibility Initiative (WAI) | W3C</a> <span class="src">w3.org</span></h3><div class="body"><p>A great resource to understand how to use the <code>alt</code> attribute in various situations.</p>
+</div><p class="foot"><a class="tag" href="tag-alt.html">alt</a> <a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-resource.html">resource</a></p></div>
+</article><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-img-alt-attribute.html" aria-label="Permalink, Monday, 13 October 2025 10:32 am"><time datetime="2025-10-13T10:32:00+05:30">10:32 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: I keep forgetting, but the alt attribute of the element is not just useful for users…</h3><div class="body"><p>I keep forgetting, but the <code>alt</code> attribute of the <code>&lt;img&gt;</code> element is not just useful for users who are visually impaired. It is also useful when the image is not displayed in the browser for whatever reason. For example: the <code>src</code> attribute does not contain a valid path to an image.</p>
+</div><p class="foot"><a class="tag" href="tag-alt.html">alt</a> <a class="tag" href="tag-accessibility.html">accessibility</a> <a class="tag" href="tag-html.html">html</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-heydon-html-article-element.html"><h2 id="d-notes-heydon-html-article-element.html"><time datetime="2025-08-14">Thursday, 14 August 2025</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-heydon-html-article-element.html" aria-label="Permalink, Thursday, 14 August 2025 8:12 am"><time datetime="2025-08-14T08:12:00+05:30">8:12 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: I re-read Heydon Pickering&#39;s post on the HTML article element in the middle of writing…</h3><div class="body"><p>I re-read <a href="https://heydonworks.com/article/the-article-element/">Heydon Pickering’s post on the HTML article element</a> in the middle of writing the markup for a new website.</p>
+<p>Heydon’s writing is so sharp and funny. Unmistakably theirs. No one else writes quite like them, and I’m here for it.</p>
+</div><p class="foot"><a class="tag" href="tag-heydon-pickering.html">heydon-pickering</a> <a class="tag" href="tag-html.html">html</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-custom-prop-meta-theme-color.html"><h2 id="d-notes-custom-prop-meta-theme-color.html"><time datetime="2025-08-13">Wednesday, 13 August 2025</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-custom-prop-meta-theme-color.html" aria-label="Permalink, Wednesday, 13 August 2025 10:33 am"><time datetime="2025-08-13T10:33:00+05:30">10:33 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: I was reading Manuel Matuzovic&#39;s article on meta theme color and came across this snippet:</h3><div class="body"><p>I was reading <a href="https://css-tricks.com/meta-theme-color-and-trickery/#aa-custom-properties">Manuel Matuzovic’s article on meta theme
+color</a>
+and came across this snippet:</p>
+<pre tabindex="0" data-lang="html" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	:root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">		--theme</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">blue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">meta</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"theme-color"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> content</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"var(--theme)"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /></span></span>
+<span class="line"></span></code></pre>
+<p>I wish it was possible to access custom properties outside the <code>&lt;style&gt;</code> tag in the <code>&lt;head&gt;</code>. It would keep things <i>DRY</i>.</p>
+</div><p class="foot"><a class="tag" href="tag-theme-color.html">theme-color</a> <a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-custom-properties.html">custom-properties</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-testing-html-with-modern-css.html"><h2 id="d-links-testing-html-with-modern-css.html"><time datetime="2024-07-20">Saturday, 20 July 2024</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-testing-html-with-modern-css.html" aria-label="Permalink, Saturday, 20 July 2024 5:30 am"><time datetime="2024-07-20T05:30:00+05:30">5:30 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://heydonworks.com/article/testing-html-with-modern-css/">Testing HTML With Modern CSS</a> <span class="src">heydonworks.com</span></h3><div class="body"><p>Wow! Who knew you could use modern CSS to test HTML? Well, Heydon certainly did!</p>
+</div><p class="foot">by <a class="person" href="person-heydon-pickering.html">Heydon Pickering</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-testing.html">testing</a> <a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-heydon-pickering.html">heydon-pickering</a></p></div>
+</article></section></div></main>
+<footer class="site"><p><a href="https://arpit.blog/search/">Search</a> · <a href="https://arpit.blog/archive/">Archive</a> · <a href="https://arpit.blog/tags/">Tags</a> · Feeds: <a href="https://arpit.blog/notes/rss.xml">notes feed</a>, <a href="https://arpit.blog/links/rss.xml">links feed</a>, <a href="https://arpit.blog/articles/rss.xml">articles feed</a> · <a href="mailto:hello@arpit.codes">hello@arpit.codes</a></p>
+<p class="proto">Direction B prototype. Content from arpit.blog, rendered by a test script in <code>explorations/direction-b</code>. Footer links go to the live site.</p></footer></body></html>

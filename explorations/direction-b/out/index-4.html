@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arpit&#39;s Blog</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="mast"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="220" height="23"></a><p class="tagline">The online home of Arpit Agrawal, a web designer-developer from India.</p></div>
+<nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">Everything</a></li><li><a href="notes.html">Notes</a></li><li><a href="links.html">Links</a></li><li><a href="articles.html">Articles</a></li><li><a href="til.html">TIL</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main" class=""><div class="logcol"><h1 class="vh">Everything, newest first, page 4</h1><section class="day" aria-labelledby="d-links-easy-vs-simple.html"><h2 id="d-links-easy-vs-simple.html"><time datetime="2026-01-22">Thursday, 22 January 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-easy-vs-simple.html" aria-label="Permalink, Thursday, 22 January 2026 4:42 pm"><time datetime="2026-01-22T16:42:00+05:30">4:42 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://blog.jim-nielsen.com/2026/easy-vs-simple/">Easy Measures Doing, Simple Measures Understanding - Jim Nielsen’s Blog</a> <span class="src">blog.jim-nielsen.com</span></h3><div class="body"><p>Excellent framing from Jim Nielsen, building on <a href="https://www.youtube.com/watch?v=eIoohUmYpGI">Jake Nations’ talk about shipping code we don’t fully understand</a>.</p>
+<blockquote>
+<p>Easy means you can do with little effort.</p>
+<p>Simple means you can understand what you do with little effort.</p>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-jim-nielsen.html">Jim Nielsen</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-jim-nielsen.html">jim-nielsen</a> <a class="tag" href="tag-software-engineering.html">software-engineering</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-reckoning-frontends-lost-decade-alex-russell.html"><h2 id="d-links-reckoning-frontends-lost-decade-alex-russell.html"><time datetime="2026-01-09">Friday, 9 January 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-reckoning-frontends-lost-decade-alex-russell.html" aria-label="Permalink, Friday, 9 January 2026 6:49 pm"><time datetime="2026-01-09T18:49:00+05:30">6:49 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://www.youtube.com/watch?v=0XwWVjQOmyg">Reckoning: Frontend&#39;s Lost Decade | Alex Russell | performance.now() 2024 - YouTube</a> <span class="src">youtube.com</span></h3><div class="body"><p>In this excellent, data-driven talk, Alex Russell explains:</p>
+<ul>
+<li>What “winning” means for the web and why it’s a vital cause</li>
+<li>How the web is losing the competition today on mobile, despite its success on desktop</li>
+<li>The path forward: Getting things out of frameworks and using the web platform</li>
+</ul>
+</div><p class="foot">by <a class="person" href="person-alex-russell.html">Alex Russell</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-web-platform.html">web-platform</a> <a class="tag" href="tag-frameworks.html">frameworks</a> <a class="tag" href="tag-video.html">video</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-how-to-choose-your-baseline-target.html"><h2 id="d-links-how-to-choose-your-baseline-target.html"><time datetime="2026-01-05">Monday, 5 January 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-how-to-choose-your-baseline-target.html" aria-label="Permalink, Monday, 5 January 2026 1:52 pm"><time datetime="2026-01-05T13:52:00+05:30">1:52 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://web.dev/articles/how-to-choose-your-baseline-target">How to choose your Baseline target  |  Articles  |  web.dev</a> <span class="src">web.dev</span></h3><div class="body"><p>Jeremy Wagner and Rachel Andrew explain how to use analytics to select a Baseline target and what to do when you don’t have any real user data.</p>
+<p>In cases where there isn’t any real user data:</p>
+<blockquote>
+<p>[…] you can get a general idea of support for different Baseline targets through <a href="https://rumarchive.com/insights/#baseline">RUM Archive Insights</a>, even allowing you to filter down to the country level.</p>
+</blockquote>
+<p>They also address a practical follow-up question: <strong>what to do about features that don’t meet your chosen Baseline target.</strong></p>
+<p>Baseline doesn’t prescribe a specific path here, but the authors suggest a useful framework for categorizing features based on their “failure mode”:</p>
+<blockquote>
+<ul>
+<li><strong>Enhancement:</strong> If the feature is used in an unsupported browser, the experience is not broken. The experience could possibly be degraded, but may not likely be noticeable to the user. Example: <code>loading=&quot;lazy&quot;</code>.</li>
+<li><strong>Additive:</strong> The feature provides some additive benefits that may be noticeable—such as changes in page styling or some functionality. The difference may not be noticeable to users if the feature is unsupported, barring comparison in a browser that does support it. Example: Subgrid</li>
+<li><strong>Critical:</strong> If the feature is unsupported, the user will have a negative user experience—possibly even one that’s broken altogether. Example: File System Access API used as a central and necessary feature.</li>
+</ul>
+</blockquote>
+<p>They also highlight <a href="https://browsersupport.clearleft.com/">Clearleft’s browser support policy</a>, where they target Baseline Widely available while still evaluating whether newer features can be used as progressive enhancements before ruling them out entirely.</p>
+</div><p class="foot">via <a href="https://frontendmasters.com/blog/browserslist-baseline/">Frontend Masters Blog</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-browser-support.html">browser-support</a> <a class="tag" href="tag-progressive-enhancement.html">progressive-enhancement</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-jason-pamental-the-life-of-p.html"><h2 id="d-links-jason-pamental-the-life-of-p.html"><time datetime="2026-01-01">Thursday, 1 January 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-jason-pamental-the-life-of-p.html" aria-label="Permalink, Thursday, 1 January 2026 10:03 pm"><time datetime="2026-01-01T22:03:00+05:30">10:03 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://www.youtube.com/watch?v=4ggOmfBtWRM">Jason Pamental - The Life of p - YouTube</a> <span class="src">youtube.com</span></h3><div class="body"><p>I just saw Jason Pamental’s excellent talk on ‘The Life of <code>&lt;p&gt;</code>’. In this talk, Jason traces the evolution of paragraph design in print and shows how those typographic ideas can be applied using CSS.</p>
+<p>There’s one moment during the Q&amp;A where Jason mentions:</p>
+<blockquote>
+<p>[…] you see the page gets small, but they don’t change the scale of the headers. So you end up with like an <code>&lt;h1&gt;</code> with one word per line. It’s a really awkward break. So I think proportion with varying screen size is probably the most overlooked thing right now that I’d want to see people think about more.</p>
+</blockquote>
+<p>I wasn’t a web developer 10 years ago when Jason gave this talk, but with over five years of experience now, it’s striking that I only became aware of proportional type scaling as an idea in the last couple of years. Nowadays, I use <a href="https://utopia.fyi/">utopia.fyi</a> to create fluid type (and space) scales across viewport ranges, which helps address the problem Jason mentioned.</p>
+</div><p class="foot">by <a class="person" href="person-jason-pamental.html">Jason Pamental</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-fonts.html">fonts</a> <a class="tag" href="tag-design.html">design</a> <a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-video.html">video</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-browser-support-at-clearleft.html"><h2 id="d-links-browser-support-at-clearleft.html"><time datetime="2025-12-30">Tuesday, 30 December 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-browser-support-at-clearleft.html" aria-label="Permalink, Tuesday, 30 December 2025 3:27 pm"><time datetime="2025-12-30T15:27:00+05:30">3:27 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://browsersupport.clearleft.com/">Browser support at Clearleft</a> <span class="src">browsersupport.clearleft.com</span></h3><div class="body"><blockquote>
+<p>Underlying our browser support policy are two foundational principles:</p>
+<ol>
+<li>Website content and core functionality should be accessible to everyone.</li>
+<li>It’s okay for websites to look different in different browsers.</li>
+</ol>
+<p>If content is unreadable in some browsers, that’s a bug that we will fix.</p>
+<p>If content is displayed slightly differently in some browsers, we consider that to be a facet of the web, not a bug. This means that there will sometimes be subtle visual and functional differences from browser to browser. We deem this acceptable provided content and core functionality are unaffected.</p>
+</blockquote>
+</div><p class="foot">via <a href="https://web.dev/articles/how-to-choose-your-baseline-target?hl=en">web.dev</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-browser-support.html">browser-support</a> <a class="tag" href="tag-progressive-enhancement.html">progressive-enhancement</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-use-the-product.html"><h2 id="d-notes-use-the-product.html"><time datetime="2025-12-29">Monday, 29 December 2025</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-use-the-product.html" aria-label="Permalink, Monday, 29 December 2025 9:52 am"><time datetime="2025-12-29T09:52:00+05:30">9:52 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: Earlier this month, I noted down Jason&#39;s advice on how to get hired as a developer.</h3><div class="body"><p>Earlier this month, I noted down <a href="links-developer-job-jason-lengstorf.html">Jason’s advice on how to get hired as a developer</a>. I’d also like to add the following point from <a href="https://x.com/burcs/status/2002013464387105231">@brandon</a>:</p>
+<blockquote>
+<p><strong>use the product</strong></p>
+<p>this is one of the first questions i ask in the interview anyways, ship and share something you’ve built on top of cloudflare. this alone will set you apart from most of the candidates, and it will show you are genuinely interested.</p>
+</blockquote>
+<p>This complements Jason’s advice well, because it turns “show your work” into something concrete and product-specific.</p>
+</div><p class="foot"><a class="tag" href="tag-hiring.html">hiring</a> <a class="tag" href="tag-career.html">career</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-software-design-can-learn-from-games.html"><h2 id="d-links-software-design-can-learn-from-games.html"><time datetime="2025-12-22">Monday, 22 December 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-software-design-can-learn-from-games.html" aria-label="Permalink, Monday, 22 December 2025 10:03 pm"><time datetime="2025-12-22T22:03:00+05:30">10:03 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://www.youtube.com/watch?v=wBnIyD5I8mM">Config 2024: Serious play (Andy Allen, Software Designer, !Boring) | Figma - YouTube</a> <span class="src">youtube.com</span></h3><div class="body"><p>Great talk by Andy Allen on how software designers can learn from game designers.</p>
+<p>It reminded me of <a href="https://chrome.dev/carousel/vertical/wheel/">the Wheel by Adam Argyle</a>, inspired by the arcade game Black Emperor. The game feel is so strong that I find myself scrolling up and down again and again just to play with it and experience that delightful bounce effect.</p>
+</div><p class="foot">by <a class="person" href="person-andy-allen.html">Andy Allen</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-design.html">design</a> <a class="tag" href="tag-video.html">video</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-developer-job-jason-lengstorf.html"><h2 id="d-links-developer-job-jason-lengstorf.html"><time datetime="2025-12-19">Friday, 19 December 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-developer-job-jason-lengstorf.html" aria-label="Permalink, Friday, 19 December 2025 4:28 pm"><time datetime="2025-12-19T16:28:00+05:30">4:28 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://www.youtube.com/watch?v=T0deG6OpadM">do THIS to get a developer job in 2024 - YouTube</a> <span class="src">youtube.com</span></h3><div class="body"><p>Jason Lengstorf on how to get hired as a developer:</p>
+<ul>
+<li><strong>Document what you learn publicly</strong> — consistency matters more than polish.</li>
+<li><strong>Show your work</strong> — CodePen demos, personal projects or tutorials all count.</li>
+<li><strong>Participate in communities</strong> — Bluesky, Mastodon, Discord.</li>
+</ul>
+</div><p class="foot">by <a class="person" href="person-jason-lengstorf.html">Jason Lengstorf</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-hiring.html">hiring</a> <a class="tag" href="tag-career.html">career</a> <a class="tag" href="tag-video.html">video</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-mac-os-scroll-bars-mouse.html"><h2 id="d-notes-mac-os-scroll-bars-mouse.html"><time datetime="2025-12-18">Thursday, 18 December 2025</time></h2><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-mac-os-scroll-bars-mouse.html" aria-label="Permalink, Thursday, 18 December 2025 9:07 pm"><time datetime="2025-12-18T21:07:00+05:30">9:07 pm</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned that on macOS, with the default scrollbar setting enabled, classic…</h3><div class="body"><p>Today I learned that on macOS, with the default scrollbar setting enabled, classic scrollbars are shown automatically when a mouse is connected. I used to believe that, mouse or not, users needed to explicitly change the scrollbar appearance to get the classic scrollbars.</p>
+<p>This is relevant for everyone who builds websites because when classic scrollbars are shown, the value of <code>100vw</code> includes the scrollbar width. This can cause an unexpected horizontal overflow if the layout relies on <code>100vw</code> for full-width elements. Additionally, they affect media queries, which assume scrollbars don’t exist when evaluating viewport width.</p>
+<p>Having said that, these aren’t new issues. Classic scrollbars are shown by default on Windows, where the same behaviours apply.</p>
+<p>Further reading:</p>
+<ul>
+<li><a href="https://web.dev/blog/viewport-units">The large, small, and dynamic viewport units | Blog | web.dev</a></li>
+<li><a href="https://www.smashingmagazine.com/2023/12/new-css-viewport-units-not-solve-classic-scrollbar-problem/">New CSS Viewport Units Do Not Solve The Classic Scrollbar Problem — Smashing Magazine</a></li>
+<li><a href="https://css-tip.com/width-scrollbar/">Get the scrollbar width using only CSS</a></li>
+<li><a href="https://frontendmasters.com/blog/full-bleed-layout-with-modern-css/">Full-Bleed Layout with Modern CSS – Frontend Masters Blog</a></li>
+</ul>
+</div><p class="foot"><a class="tag" href="tag-css.html">css</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-the-fuck-off-contact-page.html"><h2 id="d-links-the-fuck-off-contact-page.html"><time datetime="2025-12-08">Monday, 8 December 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-the-fuck-off-contact-page.html" aria-label="Permalink, Monday, 8 December 2025 4:21 pm"><time datetime="2025-12-08T16:21:00+05:30">4:21 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://www.nicchan.me/blog/the-f-off-contact-page/">The f*** off contact page - Nic Chan</a> <span class="src">nicchan.me</span></h3><div class="body"><blockquote>
+<p>Instead of seeing us as people who brought valuable knowledge and expertise to the project, they saw us as the hands that would execute their vision.</p>
+</blockquote>
+<p>The above bit from Nic captures a dynamic I want to address upfront with clients, so they never treat me as just a pair of hands.</p>
+<p>Then there’s the this bit, which really resonated with me (because I’ve been there too and it sucks):</p>
+<blockquote>
+<p>While I personally believe in the value of good design, I also believe there are a lot of smoke-and-mirrors in the industry, and I hated the thought that I might have inadvertently contributed to it. Even if the client is happy, it didn’t meet my internal bar for a quality product worth sticking my name on, and I feel like I’ve let down both the client and the end-users.</p>
+</blockquote>
+<p>Nic mentions how they hope to avoid similar situations in the future by blogging:</p>
+<blockquote>
+<p>By blogging, I’m putting a body of work out there that communicates my values and ethos. While much of the details of my client work has to remain private, these posts can be public, and hopefully they can help me find people who resonate with what I have to offer. Or you know, just be bold enough to communicate ‘Fuck off’ to those who don’t!</p>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-nic-chan.html">Nic Chan</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-design.html">design</a> <a class="tag" href="tag-blogging.html">blogging</a> <a class="tag" href="tag-nic-chan.html">nic-chan</a></p></div>
+</article><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-conditional-jsx-in-astro.html" aria-label="Permalink, Monday, 8 December 2025 12:51 pm"><time datetime="2025-12-08T12:51:00+05:30">12:51 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://blog.kizu.dev/conditional-jsx-in-astro/">Conditional JSX in Astro — Roma’s Unpolished Posts</a> <span class="src">blog.kizu.dev</span></h3><div class="body"><p>Roman Komarov on how they use an <a href="https://developer.mozilla.org/en-US/docs/Glossary/IIFE">IIFE (Immediately Invoked Function Expression)</a> to handle complex conditional rendering in <code>.astro</code> components.</p>
+<pre tabindex="0" data-lang="astro" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">---</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">linkText</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">isDiv</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Astro.props;</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">---</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">		const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> someContent</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> href</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"#hello"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>{linkText}&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">		return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">			&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"wrapper"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">				{isDiv </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">					&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"inner"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>{someContent}&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">				) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">					&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"inner"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>{someContent}&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">				)}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">			&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">		);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	})()</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+</div><p class="foot">by <a class="person" href="person-roman-komarov.html">Roman Komarov</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-astro.html">astro</a> <a class="tag" href="tag-javascript.html">javascript</a></p></div>
+</article></section><section class="day" aria-labelledby="d-articles-selector-scoping-element-query-selector.html"><h2 id="d-articles-selector-scoping-element-query-selector.html"><time datetime="2025-12-02">Tuesday, 2 December 2025</time></h2><article class="entry k-article">
+<div class="gut"><span class="kind" title="Article">Article</span><a class="time" href="articles-selector-scoping-element-query-selector.html" aria-label="Permalink, Tuesday, 2 December 2025 2:57 pm"><time datetime="2025-12-02T14:57:00+05:30">2:57 pm</time></a><span class="len">206 words</span></div>
+<div class="txt"><h3 class="t"><a href="articles-selector-scoping-element-query-selector.html">Selector scoping in element.querySelector() and element.querySelectorAll()</a></h3><div class="body"><p>I was reading the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelector">MDN docs for <code>element.querySelector()</code></a> and learnt something totally unexpected about selector scope when this method is called on an element.</p>
+<p>Let’s say I have the following HTML:</p>
+<pre tabindex="0" data-lang="html" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>This is a paragraph and it has a &#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>span inside&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">> it.&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">script</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">	const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> baseElement</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> document.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">querySelector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'p'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">	// Note: We are querying relative to the &#x3C;p> element, not the document</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">	const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> matchedSpan</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> baseElement.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">querySelector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'div span'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(matchedSpan);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">script</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"></span></code></pre>
+<p>Once the above JavaScript is executed, what do you expect to happen?</p>
+<p>I expected it to log <code>null</code> to the console. My reasoning was simple: I am calling the method on <code>baseElement</code> (the <code>&lt;p&gt;</code> tag), and that paragraph clearly does not contain a <code>&lt;div&gt;</code> inside it.</p>
+<p>But here’s what actually gets logged to the console:</p>
+<pre tabindex="0" data-lang="console" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">&#x3C;span>span inside&#x3C;/span></span></span>
+<span class="line"></span></code></pre>
+<p>This surprisingly returns the <code>&lt;span&gt;</code> from <em>inside</em> the <code>&lt;p&gt;</code>.</p>
+<p>Why does this happen? MDN explains it like this:</p>
+<blockquote>
+<p>[…] <code>selectors</code> is first applied to the whole document, not the <code>baseElement</code>, to generate an initial list of potential elements. The resulting elements are then examined to see if they are descendants of <code>baseElement</code>.</p>
+</blockquote>
+<p>Note: <code>element.querySelectorAll()</code> also applies selector scoping in the same manner.</p>
+<p>If we want to restrict the selector to the element on which it is called then we should use the <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:scope"><code>:scope</code> pseudo-class</a>.</p>
+<pre tabindex="0" data-lang="js" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> scopedQuery</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> baseElement.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">querySelector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':scope div span'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(scopedQuery); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Returns null, as expected</span></span>
+<span class="line"></span></code></pre>
+<p>As mentioned in the <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:scope">MDN docs for <code>:scope</code></a>, this works because:</p>
+<blockquote>
+<p>When used within a DOM API call — such as <code>querySelector()</code>, <code>querySelectorAll()</code>, <code>matches()</code>, or <code>Element.closest()</code> — <code>:scope</code> matches the element on which the method was called.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-javascript.html">javascript</a> <a class="tag" href="tag-selectors.html">selectors</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-mindful-design-course.html"><h2 id="d-notes-mindful-design-course.html"><time datetime="2025-11-28">Friday, 28 November 2025</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-mindful-design-course.html" aria-label="Permalink, Friday, 28 November 2025 10:14 am"><time datetime="2025-11-28T10:14:00+05:30">10:14 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: I’m a web designer-developer who has mostly designed and built marketing websites for…</h3><div class="body"><p>I’m a web designer-developer who has mostly designed <em>and</em> built marketing websites for small to medium-sized businesses. I started designing because my clients didn’t have a designer and expected me to handle everything. But I’ve always felt like an imposter. It’s not a nice feeling.</p>
+<p>I’m really determined to change that, which is why I just bought <a href="https://piccalil.li/mindful-design">Scott Riley’s course, Mindful Design</a>. <a href="https://piccalil.li/">Piccalilli</a> is running a Black Friday sale on all their courses, including Mindful Design, and I can wholeheartedly recommend them.</p>
+</div><p class="foot"><a class="tag" href="tag-design.html">design</a> <a class="tag" href="tag-course.html">course</a> <a class="tag" href="tag-piccalilli.html">piccalilli</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-html-and-typescript.html"><h2 id="d-links-html-and-typescript.html"><time datetime="2025-11-20">Thursday, 20 November 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-html-and-typescript.html" aria-label="Permalink, Thursday, 20 November 2025 11:22 am"><time datetime="2025-11-20T11:22:00+05:30">11:22 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://medium.com/@mandy.michael/understanding-why-semantic-html-is-important-as-told-by-typescript-bd71ad41e6c4">HTML and Typescript.</a> <span class="src">medium.com</span></h3><div class="body"><p>Mandy Michael uses a brilliant analogy to explain why developers must get to know the HTML elements available to them and use the appropriate one for their content.</p>
+<blockquote>
+<p>In TypeScript, we have the concept of an <code>any</code> type. When you assign a type of <code>any</code> it means the content can be anything. […] But if everything is typed as <code>any</code> then you lose the benefits of the language.</p>
+<p>This is the same with HTML. If you use the <code>&lt;div&gt;</code> everywhere, you aren’t making the most of language. Because of this it’s important that you actively choose what the right element is and don’t just use the default <code>&lt;div&gt;</code>.</p>
+</blockquote>
+<p>This reminded me of the following quote by <a href="https://www.linkedin.com/learning/html-essential-training-4/the-syntax-of-html-elements">Jen Simmons from their HTML course</a>:</p>
+<blockquote>
+<p>HTML syntax itself is fairly simple. The trickier part is knowing which tags to use when.</p>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-mandy-michael.html">Mandy Michael</a> <span aria-hidden="true">·</span> via <a class="person" href="person-jeremy-keith.html">Jeremy Keith</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-typescript.html">typescript</a> <a class="tag" href="tag-semantic-html.html">semantic-html</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-using-responsive-images-in-html.html"><h2 id="d-links-using-responsive-images-in-html.html"><time datetime="2025-11-17">Monday, 17 November 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-using-responsive-images-in-html.html" aria-label="Permalink, Monday, 17 November 2025 2:34 pm"><time datetime="2025-11-17T14:34:00+05:30">2:34 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images">Using responsive images in HTML - HTML | MDN</a> <span class="src">developer.mozilla.org</span></h3><div class="body"><p><a href="https://css-tricks.com/images-are-hard/">Images on the web are hard</a>. After trying and failing so many times before, now I finally understand how to configure <code>srcset</code> and <code>sizes</code> attributes to serve differently sized images for different viewports.</p>
+<p>Also worth checking out: <a href="https://12daysofweb.dev/2021/image-display-elements/">Image Display Elements</a> by Stephanie Eckles.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-images.html">images</a> <a class="tag" href="tag-resource.html">resource</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-difference-between-ts-ignore-and-ts-expect-error.html"><h2 id="d-links-difference-between-ts-ignore-and-ts-expect-error.html"><time datetime="2025-11-14">Friday, 14 November 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-difference-between-ts-ignore-and-ts-expect-error.html" aria-label="Permalink, Friday, 14 November 2025 6:18 pm"><time datetime="2025-11-14T18:18:00+05:30">6:18 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://www.stefanjudis.com/today-i-learned/the-difference-ts-ignore-and-ts-expect-error/">The difference between @ts-ignore and @ts-expect-error | Stefan Judis Web Development</a> <span class="src">stefanjudis.com</span></h3><div class="body"><blockquote>
+<p><code>@ts-expect-error</code> will let you know when there’s no TypeScript error to silence and when it has become useless. <code>@ts-ignore</code> will stay put and sit silently wherever you placed it.</p>
+</blockquote>
+<p>Not only did I not know the difference between <code>@ts-ignore</code> and <code>@ts-expect-error</code>, I was totally unaware there was such a directive as <code>@ts-expect-error</code>.</p>
+</div><p class="foot">by <a class="person" href="person-stefan-judis.html">Stefan Judis</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-typescript.html">typescript</a></p></div>
+</article></section><section class="day" aria-labelledby="d-articles-safari-drops-support-theme-color.html"><h2 id="d-articles-safari-drops-support-theme-color.html"><time datetime="2025-11-09">Sunday, 9 November 2025</time></h2><article class="entry k-article">
+<div class="gut"><span class="kind" title="Article">Article</span><a class="time" href="articles-safari-drops-support-theme-color.html" aria-label="Permalink, Sunday, 9 November 2025 4:30 pm"><time datetime="2025-11-09T16:30:00+05:30">4:30 pm</time></a><span class="len">165 words</span></div>
+<div class="txt"><h3 class="t"><a href="articles-safari-drops-support-theme-color.html">Safari drops support for the theme-color meta tag</a></h3><div class="body"><p>The <code>&lt;meta name=&quot;theme-color&quot;&gt;</code> tag is no longer supported in Safari 26 on macOS and iOS.</p>
+<p>If a fixed or sticky element touches the top or bottom edge of the window, then and only then, Safari extends that element’s background color into the corresponding top or bottom bar. Otherwise, on iOS, the bars remain translucent and have no solid color background.</p>
+<p>As <a href="https://bugs.webkit.org/show_bug.cgi?id=301756#c2">Wenson Hseih explained on WebKit Bugzilla</a>:</p>
+<blockquote>
+<p>A solid background color extension (“top bar tint”) is only needed in cases where there’s a viewport-constrained (fixed or sticky) element near one of the edges of the viewport that borders an obscured content inset (such as the top toolbar on macOS, or compact tab bar on iOS), in order to avoid a gap above or below fixed elements in the page that would otherwise appear when scrolling. This color extension behaviour is more critical on iPhone, where there’s a much “softer” blur effect underneath the browser UI (and so more of the page underneath is otherwise directly visible).</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-theme-color.html">theme-color</a> <a class="tag" href="tag-html.html">html</a> <a class="tag" href="tag-safari.html">safari</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-why-linking-matters.html"><h2 id="d-links-why-linking-matters.html"><time datetime="2025-11-07">Friday, 7 November 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-why-linking-matters.html" aria-label="Permalink, Friday, 7 November 2025 6:35 pm"><time datetime="2025-11-07T18:35:00+05:30">6:35 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://thoughts.melonking.net/thoughts/every-site-needs-a-links-page-why-linking-matters">Every site needs a Links Page / Why linking matters | Melon&#39;s Thoughts</a> <span class="src">thoughts.melonking.net</span></h3><div class="body"><blockquote>
+<p>The goal of linking is about building community and creating networks that truly exist to support you and those around you; those networks will persist when social media lets you down.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-blogging.html">blogging</a> <a class="tag" href="tag-community.html">community</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-ai-art-the-oatmeal.html"><h2 id="d-links-ai-art-the-oatmeal.html"><time datetime="2025-11-04">Tuesday, 4 November 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-ai-art-the-oatmeal.html" aria-label="Permalink, Tuesday, 4 November 2025 10:04 pm"><time datetime="2025-11-04T22:04:00+05:30">10:04 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://theoatmeal.com/comics/ai_art">A cartoonist&#39;s review of AI art - The Oatmeal</a> <span class="src">theoatmeal.com</span></h3><div class="body"><blockquote>
+<p>When I consume AI art, it also evokes a feeling. Good, bad, neutral—whatever. Until I find out that it’s AI art. Then I feel deflated, grossed out, and maybe a little bit bored.</p>
+</blockquote>
+</div><p class="foot"><a class="tag" href="tag-ai.html">ai</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-view-transitions-handling-aspect-ratio-changes.html"><h2 id="d-links-view-transitions-handling-aspect-ratio-changes.html"><time datetime="2025-10-30">Thursday, 30 October 2025</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-view-transitions-handling-aspect-ratio-changes.html" aria-label="Permalink, Thursday, 30 October 2025 9:20 am"><time datetime="2025-10-30T09:20:00+05:30">9:20 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://jakearchibald.com/2024/view-transitions-handling-aspect-ratio-changes/">View transitions: Handling aspect ratio changes</a> <span class="src">jakearchibald.com</span></h3><div class="body"><p>To be honest, I had a tough time understanding this article completely. But that is a me problem because I think I don’t have the right mental model for view transitions yet. Nevertheless, I’m sure this article will be super helpful someday in the future.</p>
+</div><p class="foot">by <a class="person" href="person-jake-archibald.html">Jake Archibald</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-animations.html">animations</a> <a class="tag" href="tag-css.html">css</a></p></div>
+</article></section><nav class="pager" aria-label="Pages"><a href="index-3.html" rel="prev">← Newer</a><span>Page 4 of 6</span><a href="index-5.html" rel="next">Older →</a></nav></div></main>
+<footer class="site"><p><a href="https://arpit.blog/search/">Search</a> · <a href="https://arpit.blog/archive/">Archive</a> · <a href="https://arpit.blog/tags/">Tags</a> · Feeds: <a href="https://arpit.blog/notes/rss.xml">notes feed</a>, <a href="https://arpit.blog/links/rss.xml">links feed</a>, <a href="https://arpit.blog/articles/rss.xml">articles feed</a> · <a href="mailto:hello@arpit.codes">hello@arpit.codes</a></p>
+<p class="proto">Direction B prototype. Content from arpit.blog, rendered by a test script in <code>explorations/direction-b</code>. Footer links go to the live site.</p></footer></body></html>

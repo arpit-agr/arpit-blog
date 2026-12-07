@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B, second iteration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a critical evaluation of the second iteration: each claim sits next to the evidence that could have broken it
+   IDEA   the prototype is the argument; this page is the measurement around it
+   COLOUR paper and ink, marigold rules; verdict colours always carry a word
+   LAYOUT 70ch column; screenshot triptychs at full width */
+:root{color-scheme:light dark;--bg:light-dark(#fefbf9,#1d1c1c);--ink:light-dark(#2c4b85,#f3efea);--soft:light-dark(#566a90,#bdb6af);--rule:color-mix(in oklab,var(--ink) 13%,var(--bg));--panel:color-mix(in oklab,var(--ink) 4%,var(--bg));--marigold:#ffb800;--mono:ui-monospace,Menlo,Consolas,monospace;--ok:light-dark(#3d6b1f,#9fd17a);--mid:light-dark(#8a5a00,#ffcf5a);--no:light-dark(#b44a3a,#f09a8a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+a{color:inherit;text-decoration-thickness:.25rex;text-underline-offset:.25rex;text-decoration-color:light-dark(#a87500,#ffb800)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.15;text-wrap:balance;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.4vw,44px);margin:.2em 0 .4em}
+h2{font-size:clamp(23px,3vw,29px);margin:3.5rem 0 .8rem;padding-top:1.4rem;border-top:3px solid var(--marigold)}
+h3{font-size:19px;margin:2rem 0 .5rem}
+p,li{max-width:70ch}
+.col{max-width:84rem;margin:0 auto;padding:clamp(24px,4vw,48px) max(16px,4vw) 4rem}
+.toc{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule);overflow-x:auto}
+.toc ul{display:flex;gap:1.3rem;margin:0 auto;padding:12px max(16px,4vw);list-style:none;max-width:84rem;font-size:15px;font-weight:500;white-space:nowrap}
+.toc li{flex:none}.toc a{text-decoration-color:transparent}.toc a:hover{text-decoration-color:currentColor}
+.crumb,.small{font-size:14px;color:var(--soft)}
+.lede{font-size:20px;line-height:1.5;max-width:66ch}
+.verdict{background:var(--panel);border-inline-start:6px solid var(--marigold);padding:1.1rem 1.3rem;border-radius:0 6px 6px 0;max-width:76ch}
+.verdict p{margin:0 0 .6rem}.verdict p:last-child{margin:0}.verdict ul{margin:.3rem 0 .7rem;padding-inline-start:1.2rem}
+.go{display:flex;flex-wrap:wrap;gap:.5rem .8rem;margin:1.2rem 0;padding:0;list-style:none}
+.go a{display:inline-block;border:1.5px solid var(--rule);border-radius:6px;padding:.45rem .8rem;font-size:15px;font-weight:500;text-decoration:none}
+.go a:hover{border-color:var(--ink)}
+.ev{background:var(--panel);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0;font-size:15px;max-width:76ch}
+.ev p{margin:0 0 .45rem}.ev p:last-child{margin:0}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0 .4rem}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0 .4rem}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,200px));gap:1.2rem;margin:1rem 0}
+figure{margin:0}
+figcaption{font-size:14px;font-weight:600;margin-bottom:.35rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+figcaption a{font-weight:400}
+.shot{display:block;max-height:560px;overflow:auto;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.phones .shot{max-height:none}
+.scroll{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:start;font-size:14px;color:var(--soft);padding-bottom:.4rem}
+th,td{text-align:start;vertical-align:top;padding:.6rem .9rem .6rem 0;border-bottom:1px solid var(--rule)}
+thead th{font-size:13px;color:var(--soft);font-weight:500}
+tbody th{font-weight:600;min-width:9rem}
+.ok,.mid,.no{font-weight:700}.ok{color:var(--ok)}.mid{color:var(--mid)}.no{color:var(--no)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem 2.5rem}
+.two ul,.plain{padding-inline-start:1.1rem;margin:.4rem 0}.two li,.plain li{margin:.4rem 0}
+.card{border:1px solid var(--rule);border-radius:8px;padding:1rem 1.2rem}.card h3{margin-top:0}
+.card.keep{border:2px solid var(--ok)}.card.test{border:2px solid var(--mid)}.card.drop{border:2px solid var(--no)}
+pre{background:var(--panel);border-radius:6px;padding:.9rem 1rem;overflow-x:auto;font:14px/1.5 var(--mono);max-width:76ch}
+@media (max-width:52rem){.tri,.duo{grid-template-columns:1fr}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (forced-colors:active){.card.keep,.card.test,.card.drop{border-color:CanvasText}}
+</style>
+
+</head>
+<body>
+<nav class="toc" aria-label="Sections"><ul>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#ledger">Your suggestions</a></li>
+<li><a href="#compare">Live · B · B2</a></li>
+<li><a href="#sources">Sources</a></li>
+<li><a href="#ia">Information architecture</a></li>
+<li><a href="#upkeep">Maintenance</a></li>
+<li><a href="#library">Library</a></li>
+<li><a href="#identity">Visual identity</a></li>
+<li><a href="#next">Next</a></li>
+</ul></nav>
+<main class="col">
+<p class="crumb"><a href="../creative-direction/index.html">Phases 1–3</a> → <a href="../validation/report.html">Validation of A</a> → <a href="../direction-b/index.html">Direction B</a> → Second iteration</p>
+<h1>Direction B, second iteration</h1>
+<p class="lede">A rebuilt prototype from all 114 published posts. It has an inline banner, four navigation items followed by search, one left edge, metadata in entry footers, and link titles without the site name, with the source in brackets. It adds a Sources index that keeps people and publications separate, a sidebar for discovery, and the cascade collection as an index. Nothing in <code>src/</code> changed, and nothing was committed.</p>
+<ul class="go" aria-label="Open the prototype">
+<li><a href="out/index.html">Home</a></li>
+<li><a href="out/notes-undefined-custom-property.html">A note</a></li>
+<li><a href="out/links-styling-tables-the-modern-css-way.html">A link</a></li>
+<li><a href="out/articles-inherited-properties-donut-scope.html">An article</a></li>
+<li><a href="out/sources.html">Sources</a></li>
+<li><a href="out/source-jim-nielsen.html">Jim Nielsen</a></li>
+<li><a href="out/source-mdn.html">MDN</a></li>
+<li><a href="out/collection-how-css-decides.html">Cascade collection</a></li>
+<li><a href="out/topics.html">Topics</a></li>
+</ul>
+
+<section aria-labelledby="summary"><h2 id="summary">Summary</h2>
+<div class="verdict">
+<p><b>This iteration reads better than the first.</b> Content comes first; the time, credits and tags follow it. Link titles are clean. The collection is a page you can scan in seconds.</p>
+<p><b>The structural cost is in Sources, not in the design.</b> 8 of your last 10 links point to a site you hadn't linked before. A hand-kept sources file would need a new line for almost every link you publish, or the bracket falls back to the domain. I recommend a simpler model: an optional <code>by</code> field on link posts, and pages only for sources that recur. See <a href="#upkeep">Maintenance</a>.</p>
+<p><b>Identity:</b> it no longer looks like Adactio, but it is now a fairly conventional two-column blog. What makes it yours is the banner lettering, marigold used as a system, the credits to sources and the stage-ordered collection, not the layout. That's honest, but it isn't a strong visual voice yet.</p>
+</div>
+</section>
+
+<section aria-labelledby="ledger"><h2 id="ledger">Your suggestions: implemented, modified, rejected</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Suggestion</th><th scope="col">Outcome</th><th scope="col">What I did and why</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Inline banner, no clipped descenders, always stacked over the tagline</td><td><span class="ok">Implemented</span></td><td>The cause: the file's <code>viewBox="0 15 958 60"</code> covers y 15–75, but the glyphs run from y 0 to 131. The live site hides this with <code>overflow: visible</code> on the inline SVG. An <code>&lt;img&gt;</code> can't overflow, which is why the first B clipped "Blog". The prototype inlines the SVG with <code>viewBox="0 0 958 131"</code>, so nothing depends on overflow and the focus ring wraps the whole lettering. In production, check whether the live banner's deliberate overlap with the page (it uses <code>mix-blend-mode</code>) relies on the short box before changing the file.</td></tr>
+<tr><th scope="row">2</th><td>Drop People and TIL from navigation; search after it</td><td><span class="ok">Implemented</span></td><td>Navigation is Home, Notes, Links, Articles, the same four items as the live site. A search form follows it in the DOM and sits on the same row on wide screens. It submits to the live <code>/search/</code>. Sources is reachable from every bracketed source, the sidebar and the footer. TIL is a topic page, "Today I learned".</td></tr>
+<tr><th scope="row">3</th><td>Content flush with its natural left edge</td><td><span class="ok">Implemented</span></td><td>The gutter is gone. Banner, tagline, navigation, day headings, text and footers share one left edge. The text column is 38rem, about 68 characters per line.</td></tr>
+<tr><th scope="row">4</th><td>Metadata in footers, not before entries, on post pages too</td><td><span class="mid">Modified for articles</span></td><td>Notes and links: the kind label and the leading time are gone, and the footer reads <i>time / by, via / collection / tags</i>, close to Simon Willison's "# time / tags". On post pages the footer carries the full date. Articles keep a quiet date line under the title, because a reader of a technical article should know its age before trusting the code. Remove it if you disagree; the footer still has the credits and tags.</td></tr>
+<tr><th scope="row">4b</th><td>A subtle TIL identifier?</td><td><span class="no">Recommend rejecting</span></td><td>15 of the 16 entries tagged <code>til</code> already begin "Today I learned". Your own opening is the identifier, and a badge would say it twice. The one exception is <code>notes/text-underline-offset</code>. The tag stays in the footer and links to a "Today I learned" page.</td></tr>
+<tr><th scope="row">5</th><td>No site names in link titles; source in brackets</td><td><span class="mid">Implemented, with a different production route</span></td><td>56 of 67 titles had a site or channel name, often as a pasted page title like "… - Jim Nielsen’s Blog" or "… | Web Accessibility Initiative (WAI) | W3C". The prototype strips only names it can match to known sources, the domain or "YouTube", and puts the source in brackets, linked to its page. For personal sites the bracket names the person; "by" appears only when the author differs from the site (9 links, for example Dave Rupert on Frontend Masters). In production I'd fix the 56 titles once in frontmatter rather than keep cleaning rules. Rules are invisible, and they will eventually strip something real.</td></tr>
+<tr><th scope="row">6</th><td>No word count on articles</td><td><span class="ok">Implemented</span></td><td>Gone everywhere. Published and updated dates stay.</td></tr>
+<tr><th scope="row">7</th><td>Sources: people and publications, kept separate</td><td><span class="ok">Implemented</span>; <span class="mid">model needs simplifying</span></td><td>48 people and 24 publications and organisations, on one index in two sections. Publications are grouped as publications, organisations and projects, or video channels and events. People keep the three relationships; publications get "linked", "sent me there" and "cited or mentioned". MDN appears in 12 entries, but only 2 are links; the other 10 are citations inside your notes. See <a href="#sources">Sources</a> and <a href="#upkeep">Maintenance</a>.</td></tr>
+<tr><th scope="row">8</th><td>Collection as an index, not full posts</td><td><span class="ok">Implemented</span></td><td>A short introduction, Start here, then four stages with linked titles and "Note · 29 Mar 2026" or "Link · OddBird · 26 Nov 2026". Formatting and Constraining have no posts, so they're left out. The introduction is my draft, opening with a sentence from your article; it needs your words.</td></tr>
+<tr><th scope="row">9</th><td>Library: path or subdomain</td><td>Recommendation</td><td>Keep <code>/library/</code>. See <a href="#library">Library</a>.</td></tr>
+<tr><th scope="row">10</th><td>Sidebar for discovery</td><td><span class="ok">Implemented</span>; <span class="mid">too long on post pages</span></td><td>About, Topics (8 of 55 tags), Collection, Sources, Currently reading, Subscribe, Elsewhere. On phones it follows the content after a marigold rule, in two columns where they fit. On a short note it's far taller than the note on desktop and adds a long scroll on phones. I'd trim it on post pages; see <a href="#ia">Information architecture</a>.</td></tr>
+<tr><th scope="row">11</th><td>A more coherent, more personal visual language</td><td><span class="mid">Partly</span></td><td>See <a href="#identity">Visual identity</a>.</td></tr>
+</tbody></table></div>
+</section>
+
+<section aria-labelledby="compare"><h2 id="compare">Live site, first B, second iteration</h2>
+<p class="small">All shots are 1280px wide. The live and first-B shots were taken earlier today. Each frame scrolls.</p>
+<h3>Home</h3><div class="tri"><figure><figcaption>Live <a href="https://arpit.blog/">open</a></figcaption><div class="shot" tabindex="0" aria-label="Live screenshot, scrollable"><img src="shots/home-live-d.jpg" width="1280" height="1500" alt="Live home: framed column of complete posts and sidebar." loading="lazy"></div></figure><figure><figcaption>Direction B, first <a href="../direction-b/out/index.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Direction B, first screenshot, scrollable"><img src="shots/home-b1-d.jpg" width="1280" height="1500" alt="First B home: gutter labels and times, People rail." loading="lazy"></div></figure><figure><figcaption>Second iteration <a href="out/index.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Second iteration screenshot, scrollable"><img src="shots/home-b2-d.jpg" width="1280" height="1500" alt="Second iteration home: banner over tagline, four-item navigation with search, entries flush left with footers, sidebar of About, Topics, Collection, Sources, Reading, Subscribe and Elsewhere." loading="lazy"></div></figure></div>
+<h3>Note</h3><div class="tri"><figure><figcaption>Live <a href="https://arpit.blog/notes/2026/03/undefined-custom-property/">open</a></figcaption><div class="shot" tabindex="0" aria-label="Live screenshot, scrollable"><img src="shots/note-live-d.jpg" width="1280" height="1500" alt="Live note page." loading="lazy"></div></figure><figure><figcaption>Direction B, first <a href="../direction-b/out/notes-undefined-custom-property.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Direction B, first screenshot, scrollable"><img src="shots/note-b1-d.jpg" width="1280" height="1500" alt="First B note: NOTE label in gutter, date above, collection box." loading="lazy"></div></figure><figure><figcaption>Second iteration <a href="out/notes-undefined-custom-property.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Second iteration screenshot, scrollable"><img src="shots/note-b2-d.jpg" width="1280" height="1500" alt="Second iteration note: the note first, then a footer with date, cites and tags, then the collection line and Linked from." loading="lazy"></div></figure></div>
+<h3>Link (a kept passage)</h3><div class="tri"><figure><figcaption>Live <a href="https://arpit.blog/links/2026/03/magic/">open</a></figcaption><div class="shot" tabindex="0" aria-label="Live screenshot, scrollable"><img src="shots/kept-live-d.jpg" width="1280" height="1500" alt="Live link page." loading="lazy"></div></figure><figure><figcaption>Direction B, first <a href="../direction-b/out/links-magic.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Direction B, first screenshot, scrollable"><img src="shots/kept-b1-d.jpg" width="1280" height="1500" alt="First B link: title "Adactio: Journal—Magic" with adactio.com." loading="lazy"></div></figure><figure><figcaption>Second iteration <a href="out/links-magic.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Second iteration screenshot, scrollable"><img src="shots/kept-b2-d.jpg" width="1280" height="1500" alt="Second iteration link: "Magic (Jeremy Keith)", the quotation, then the date and tag." loading="lazy"></div></figure></div>
+<h3>Article</h3><div class="tri"><figure><figcaption>Live <a href="https://arpit.blog/articles/2026/03/inherited-properties-donut-scope/">open</a></figcaption><div class="shot" tabindex="0" aria-label="Live screenshot, scrollable"><img src="shots/article-live-d.jpg" width="1280" height="1500" alt="Live article page." loading="lazy"></div></figure><figure><figcaption>Direction B, first <a href="../direction-b/out/articles-inherited-properties-donut-scope.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Direction B, first screenshot, scrollable"><img src="shots/article-b1-d.jpg" width="1280" height="1500" alt="First B article with gutter label and word count." loading="lazy"></div></figure><figure><figcaption>Second iteration <a href="out/articles-inherited-properties-donut-scope.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Second iteration screenshot, scrollable"><img src="shots/article-b2-d.jpg" width="1280" height="1500" alt="Second iteration article: large title, a quiet date line, then the article." loading="lazy"></div></figure></div>
+<h3>Collection</h3><div class="tri"><figure><figcaption>Live <a href="https://arpit.blog/tags/cascade/">open</a></figcaption><div class="shot" tabindex="0" aria-label="Live screenshot, scrollable"><img src="shots/collection-live-d.jpg" width="1280" height="1500" alt="Live cascade tag page with complete posts." loading="lazy"></div></figure><figure><figcaption>Direction B, first <a href="../direction-b/out/collection-how-css-decides.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Direction B, first screenshot, scrollable"><img src="shots/collection-b1-d.jpg" width="1280" height="1500" alt="First B collection: every piece in full." loading="lazy"></div></figure><figure><figcaption>Second iteration <a href="out/collection-how-css-decides.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Second iteration screenshot, scrollable"><img src="shots/collection-b2-d.jpg" width="1280" height="1500" alt="Second iteration collection: introduction, Start here, numbered stages with linked titles, kind, source and date." loading="lazy"></div></figure></div>
+<h3>People, then Sources</h3>
+<div class="duo"><figure><figcaption>First B: People <a href="../direction-b/out/people.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="First B: People screenshot, scrollable"><img src="shots/sources-b1-d.jpg" width="1280" height="1500" alt="First B People index." loading="lazy"></div></figure><figure><figcaption>Second iteration: Sources <a href="out/sources.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Second iteration: Sources screenshot, scrollable"><img src="shots/sources-b2-d.jpg" width="1280" height="1500" alt="Sources index: People with three-part bars, a once-each list, then publications and organisations." loading="lazy"></div></figure></div>
+<div class="duo"><figure><figcaption>Second iteration: Jim Nielsen <a href="out/source-jim-nielsen.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Second iteration: Jim Nielsen screenshot, scrollable"><img src="shots/source-b2-d.jpg" width="1280" height="1500" alt="Jim Nielsen source page: entries grouped by relationship, each in full with its date." loading="lazy"></div></figure><figure><figcaption>Second iteration: MDN <a href="out/source-mdn.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Second iteration: MDN screenshot, scrollable"><img src="shots/pub-b2-d.jpg" width="1280" height="1500" alt="MDN source page: 2 linked, 10 cited, each entry in full." loading="lazy"></div></figure></div>
+<h3>Credit when the author isn't the site</h3>
+<div class="duo"><figure><figcaption>Styling Tables the Modern CSS Way (Piccalilli) <a href="out/links-styling-tables-the-modern-css-way.html">open</a></figcaption><div class="shot" tabindex="0" aria-label="Styling Tables the Modern CSS Way (Piccalilli) screenshot, scrollable"><img src="shots/credit-b2-d.jpg" width="1280" height="1500" alt="Link page: title, Piccalilli in brackets, your sentence naming Michelle Barker, footer with by Michelle Barker." loading="lazy"></div></figure><div><p>Your own sentence already says "This article by Michelle Barker for Piccalilli". The footer says "by Michelle Barker" again. When your prose already credits the author, the generated credit repeats it. That's harmless, but it shows that automatic attribution can't see what you've already written.</p></div></div>
+<h3>At 390px</h3>
+<div class="phones"><figure><figcaption>Live home</figcaption><div class="shot"><img src="shots/home-live-m.jpg" width="390" height="1700" alt="Live home on a phone." loading="lazy"></div></figure><figure><figcaption>First B home</figcaption><div class="shot"><img src="shots/home-b1-m.jpg" width="390" height="1700" alt="First B home on a phone." loading="lazy"></div></figure><figure><figcaption>Second iteration home</figcaption><div class="shot"><img src="shots/home-b2-m.jpg" width="390" height="1700" alt="Second iteration home on a phone: banner, tagline, navigation on one line, full-width search." loading="lazy"></div></figure><figure><figcaption>Second iteration note: sidebar after content</figcaption><div class="shot"><img src="shots/note-b2-m.jpg" width="390" height="1700" alt="Second iteration note on a phone: the note, its footer, collection and Linked from, then the sidebar after a marigold rule." loading="lazy"></div></figure><figure><figcaption>Second iteration collection</figcaption><div class="shot"><img src="shots/collection-b2-m.jpg" width="390" height="1700" alt="Collection on a phone." loading="lazy"></div></figure><figure><figcaption>Second iteration Sources</figcaption><div class="shot"><img src="shots/sources-b2-m.jpg" width="390" height="1700" alt="Sources on a phone." loading="lazy"></div></figure></div>
+</section>
+
+<section aria-labelledby="sources"><h2 id="sources">Sources: what can be generated reliably</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Signal</th><th scope="col">Reliable?</th><th scope="col">Evidence</th></tr></thead>
+<tbody>
+<tr><th scope="row">Link domain → source</th><td><span class="ok">Yes, if the domain is listed</span></td><td>64 of 67 links resolve to a person or publication. The other three: two YouTube videos from unknown channels, and medium.com. Platforms like Medium, YouTube and GitHub never identify a source by domain alone.</td></tr>
+<tr><th scope="row"><code>via</code> label → source</th><td><span class="ok">Yes</span></td><td>19 links; 18 match. "Vale" is left unconfirmed.</td></tr>
+<tr><th scope="row">Author named in your first line</th><td><span class="mid">Mostly</span></td><td>Finds authors on someone else's site ("This article by Michelle Barker for Piccalilli"). Only full names are matched, to avoid false hits.</td></tr>
+<tr><th scope="row">Publication cited in a body link</th><td><span class="ok">Yes</span></td><td>MDN 10, W3C 7, CSS-Tricks 4, WHATWG 3. This is new information: what you rely on, not just what you link to.</td></tr>
+<tr><th scope="row">Site names in titles</th><td><span class="mid">Only with a list</span></td><td>Cleaning needs each site's own name ("Eric’s Archived Thoughts", "Roma’s Unpolished Posts"). Nothing in the content tells you these.</td></tr>
+<tr><th scope="row">Person or publication?</th><td><span class="no">Needs your judgement</span></td><td>The Oatmeal, Terrible Software and Melon's Thoughts are one-person sites whose authors your posts don't name, so they're listed as publications rather than credited to a guessed person.</td></tr>
+</tbody></table></div>
+<p><b>Distribution:</b> 17 of 48 people and 11 of 24 publications appear more than once. 44 of the 72 source pages hold a single entry.</p>
+</section>
+
+<section aria-labelledby="ia"><h2 id="ia">Information architecture, critically</h2>
+<ul class="plain">
+<li><b>Four ways to group the same posts.</b> Topics (55 tags), Sources (72 pages), the collection (1) and the kind feeds (3). Each answers a different question (what about, from whom, in what order, what form), so I'd keep them all. But seven tags now duplicate source pages: <code>jim-nielsen</code>, <code>dave-rupert</code>, <code>simon-willison</code>, <code>jeremy-keith</code>, <code>heydon-pickering</code>, <code>nic-chan</code> and <code>piccalilli</code>, used 24 times. Once Sources exist, retire those tags or redirect them to the source pages. Otherwise there are two "Jim Nielsen" pages with different counts (8 and 11).</li>
+<li><b>Sources isn't in the navigation, and doesn't need to be.</b> The main route in is the bracket after every link title: 64 links on the site, about 12 on each page of 20. The sidebar and footer cover the rest. If nobody reaches Sources that way, that's an answer too.</li>
+<li><b>Thin pages.</b> 44 source pages have one entry. They're generated, so they cost nothing to maintain, and they keep every bracket clickable. But they are thin. The alternative is in Maintenance below.</li>
+<li><b>The sidebar on every page repeats the footer.</b> Topics, Sources, Library, RSS and email appear in both. On post pages I'd keep only About, Topics, Subscribe and Elsewhere, and leave Collection, Sources and Reading to the home and listing pages.</li>
+<li><b>TIL as a tag works.</b> It costs nothing, phone publishing is unchanged, and the "Today I learned" page still exists for anyone who wants only those.</li>
+<li><b>Search belongs to the live site.</b> The form posts to <code>arpit.blog/search/</code>, so it can't be tested against the prototype.</li>
+</ul>
+</section>
+
+<section aria-labelledby="upkeep"><h2 id="upkeep">Maintenance burden</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">When you…</th><th scope="col">Prototype as built</th><th scope="col">Recommended</th></tr></thead>
+<tbody>
+<tr><th scope="row">Publish a note</th><td>Nothing new</td><td>Nothing new</td></tr>
+<tr><th scope="row">Publish a link</th><td>If the site is new (8 of your last 10 links were), add a line to <code>people.json</code> or <code>publications.json</code> with its domain and site name. Otherwise the bracket shows the domain and the build lists it as unidentified.</td><td>Paste a clean title. Optionally add <code>by: Name</code> in frontmatter, which you can do from a phone. Only someone who recurs gets a line in the data file and a page.</td></tr>
+<tr><th scope="row">Title tidying</th><td>Automatic, by rules</td><td>One-time edit of 56 titles; a build warning when a title contains its source's name</td></tr>
+<tr><th scope="row">Publish a cascade post</th><td>Add it to a stage in <code>collections.json</code>, at a desk</td><td>The same, plus a build warning for <code>cascade</code>-tagged posts not yet placed</td></tr>
+<tr><th scope="row">Topics</th><td>Edit <code>topics.json</code> when your subjects change</td><td>The same; or derive it (5 or more uses, used this year, not a person or format)</td></tr>
+<tr><th scope="row">Files</th><td>people 48 lines, publications 24, collections 1, topics 8</td><td>About 28 recurring sources, plus an optional field</td></tr>
+</tbody></table></div>
+<p>The optional <code>by</code> field is the one content-model change I'd consider. It's free text, so it doesn't make the content model more complicated. It covers the case automation can't: a talk on YouTube or a post on Medium.</p>
+</section>
+
+<section aria-labelledby="library"><h2 id="library">Library: <code>/library/</code> or <code>library.arpit.blog</code></h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col"><code>arpit.blog/library/</code></th><th scope="col"><code>library.arpit.blog</code></th></tr></thead>
+<tbody>
+<tr><th scope="row">Discoverability</th><td>Shares the blog's search, sitemap and incoming links</td><td>Treated as a separate site by search engines and in browser history; starts with no incoming links</td></tr>
+<tr><th scope="row">Navigation</th><td>Relative links. "Currently reading" in the sidebar, and person pages can show "On my shelf" (Jeremy Keith and Manuel Matuzović already do in the prototype).</td><td>Absolute links both ways; the blog's sidebar and person pages point off-site</td></tr>
+<tr><th scope="row">Shared identity</th><td>Automatic: same layout, fonts and banner</td><td>Has to be kept in step, or allowed to diverge</td></tr>
+<tr><th scope="row">Maintenance</th><td>One <code>books.json</code>, one build, one Netlify site</td><td>A second Netlify site or a domain alias with host rules; covers and shared components need sharing across builds</td></tr>
+<tr><th scope="row">Technical</th><td>Already works</td><td>DNS, a second deploy, redirects from the old paths</td></tr>
+<tr><th scope="row">When it would win</th><td></td><td>If the library becomes its own thing: reviews, a reading log with its own feed, a different design or stack</td></tr>
+</tbody></table></div>
+<p><b>Recommendation: keep it under <code>/library/</code>.</b> Its real value is the connection to the blog: books by people you also link to and quote. A subdomain would cut exactly that. If you want it to feel separate, give <code>/library/</code> its own visual treatment within the site.</p>
+</section>
+
+<section aria-labelledby="identity"><h2 id="identity">Visual identity</h2>
+<div class="two">
+<div><h3>Kept from Specimens 1 and 2</h3><ul>
+<li>White paper, link-blue hypertext, visited links in marigold-brown</li>
+<li>Small bold day headings over a plain log</li>
+<li>The source in brackets after the link</li>
+<li>Specimen 2's footer line: time, credit, tags</li>
+<li>The three-part source bars</li>
+</ul></div>
+<div><h3>New in this iteration</h3><ul>
+<li>One left edge for everything: no frame, no centred column, no gutter</li>
+<li>Marigold as a system: banner, the current page, a square tick on each day, collection step numbers, source bars and the rule under the masthead</li>
+<li>Heavier, tighter article titles; footers one step quieter than the text</li>
+<li>No boxes except the code</li>
+</ul></div>
+</div>
+<p><b>Honest assessment:</b> it's coherent, readable and no longer Adactio's layout. But its devices are borrowed:</p>
+<ul class="plain">
+<li>bracketed sources and time-first footers come from Simon Willison and old weblogs;</li>
+<li>day headings come from Adactio and Simon;</li>
+<li>the uppercase sidebar labels are common.</li>
+</ul>
+<p>What's yours is the lettering, the marigold, and what the site knows about its sources and the cascade. If you want the look itself to be more personal, I'd explore the banner's hand-drawn quality next, for example in the day headings or the source brackets, rather than reach for another layout.</p>
+</section>
+
+<section aria-labelledby="next"><h2 id="next">Keep, change, test</h2>
+<div class="two">
+<div class="card keep"><h3>Keep</h3><ul>
+<li>Inline banner with a corrected viewBox</li>
+<li>Four-item navigation, search after it</li>
+<li>Content first, metadata in the footer</li>
+<li>Source in brackets; "by" only when it differs from the site</li>
+<li>Sources index with people and publications apart</li>
+<li>Collection as an index on your six steps</li>
+<li><code>/library/</code> where it is</li>
+</ul></div>
+<div class="card test"><h3>Change before production</h3><ul>
+<li>Clean the 56 link titles in frontmatter</li>
+<li>Optional <code>by</code> field; data lines only for recurring sources</li>
+<li>Retire the seven person and publication tags</li>
+<li>Shorter sidebar on post pages</li>
+<li>Write the collection's introduction</li>
+</ul></div>
+<div class="card drop"><h3>Recommend rejecting</h3><ul>
+<li>A TIL badge</li>
+<li>Sources in the main navigation, for now</li>
+<li>Rule-based title cleaning as a permanent mechanism</li>
+<li>A library subdomain</li>
+</ul></div>
+</div>
+<div class="ev"><p><b>Checked:</b> 257 pages, each with one h1, no skipped heading levels, no duplicate ids, no images without alt text and no empty links. No horizontal overflow at 375px on the nine heaviest pages. The keyboard order is skip link, banner, tagline link, navigation, search, then content. Permalink names now include the entry ("5:30 am, … permalink to …"), and tag links carry a hidden "Topic:", so they no longer collide with source links of the same name.</p><p><b>Not checked:</b> a screen reader pass, Windows High Contrast, real phones, and the live search, which the prototype can't reach. Whether the brackets lead people to Sources is a question for readers.</p></div>
+</section>
+</main>
+</body>
+</html>

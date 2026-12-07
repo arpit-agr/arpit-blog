@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arpit&#39;s Blog</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="mast"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="220" height="23"></a><p class="tagline">The online home of Arpit Agrawal, a web designer-developer from India.</p></div>
+<nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">Everything</a></li><li><a href="notes.html">Notes</a></li><li><a href="links.html">Links</a></li><li><a href="articles.html">Articles</a></li><li><a href="til.html">TIL</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main" class=""><div class="logcol"><h1 class="vh">Everything, newest first, page 3</h1><section class="day" aria-labelledby="d-notes-cascade.html"><h2 id="d-notes-cascade.html"><time datetime="2026-03-29">Sunday, 29 March 2026</time></h2><article class="entry k-made">
+<div class="gut"><span class="kind" title="Something I made">Made</span><a class="time" href="notes-cascade.html" aria-label="Permalink, Sunday, 29 March 2026 5:36 pm"><time datetime="2026-03-29T17:36:00+05:30">5:36 pm</time></a></div>
+<div class="txt"><h3 class="vh">Made: I built a visual explainer of the CSS Cascade, the algorithm that determines the…</h3><div class="body"><p>I built a <a href="https://cascade.arpit.codes/">visual explainer of the CSS Cascade</a>, the algorithm that determines the “winning value” from a list of competing declarations.</p>
+<p><a href="https://cascade.arpit.codes/"><img src="img/cascade-cascade.jpeg" alt="CSS cascade - visual explainer"></a></p>
+<p>After Web Day Out 2026, I was checking out <a href="https://fokus.dev/tools/uaplus/">Manuel Matuzović’s UA+ stylesheet</a>. Manuel mentioned that he wraps all rules in an anonymous layer to avoid specificity issues. I realised I didn’t actually understand how anonymous layers worked, so I went back and re-read <a href="https://css-tricks.com/css-cascade-layers/">Miriam Suzanne’s cascade layers guide on CSS-Tricks</a>. I really liked the way Miriam presented the cascade and specifically the order of precedence within each step.</p>
+<p>Recently, while learning <code>@scope</code>, I had come across a diagram of the cascade in <a href="https://www.bram.us/2023/08/22/a-quick-introduction-to-css-scope/">Bramus’ article on <code>@scope</code></a>. I had seen it before in his <a href="https://www.youtube.com/watch?v=zEPXyqj7pEA">CSS Day 2022 talk</a> as well but this time it stuck with me. The layout just made the cascade click visually.</p>
+<p>I wondered if I could combine Bramus’ cascade diagram layout with the order of precedence information from Miriam’s article. The early CodePen prototype turned out well enough that I decided to polish and publish it.</p>
+<p>There are still some things to be done. The website currently fails <a href="https://www.w3.org/WAI/WCAG21/Understanding/resize-text.html">WCAG Success Criterion 1.4.4: Resize Text (Level AA)</a> under certain conditions. I haven’t landed on a fix that works for the design yet. Hit me up if you have any ideas.</p>
+</div><p class="foot">part of <a href="collection-how-css-decides.html">How CSS decides</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-cascade.html">cascade</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-writing-code-is-cheap-now.html"><h2 id="d-links-writing-code-is-cheap-now.html"><time datetime="2026-03-24">Tuesday, 24 March 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-writing-code-is-cheap-now.html" aria-label="Permalink, Tuesday, 24 March 2026 10:05 am"><time datetime="2026-03-24T10:05:00+05:30">10:05 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://simonwillison.net/guides/agentic-engineering-patterns/code-is-cheap/">Writing code is cheap now - Agentic Engineering Patterns - Simon Willison&#39;s Weblog</a> <span class="src">simonwillison.net</span></h3><div class="body"><p>Simon Willison on what they mean by “good code”:</p>
+<blockquote>
+<ul>
+<li>The code works. It does what it’s meant to do, without bugs.</li>
+<li>We <em>know the code works</em>. We’ve taken steps to confirm to ourselves and to others that the code is fit for purpose.</li>
+<li>It solves the right problem.</li>
+<li>It handles error cases gracefully and predictably: it doesn’t just consider the happy path. Errors should provide enough information to help future maintainers understand what went wrong.</li>
+<li>It’s simple and minimal - it does only what’s needed, in a way that both humans and machines can understand now and maintain in the future.</li>
+<li>It’s protected by tests. The tests show that it works now and act as a regression suite to avoid it quietly breaking in the future.</li>
+<li>It’s documented at an appropriate level, and that documentation reflects the current state of the system - if the code changes an existing behavior the existing documentation needs to be updated to match.</li>
+<li>The design affords future changes. It’s important to maintain <a href="https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it">YAGNI</a> - code with added complexity to anticipate future changes that may never come is often bad code - but it’s also important not to write code that makes future changes much harder than they should be.</li>
+<li>All of the other relevant “ilities” - accessibility, testability, reliability, security, maintainability, observability, scalability, usability - the non-functional quality measures that are appropriate for the particular class of software being developed.</li>
+</ul>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-simon-willison.html">Simon Willison</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-agentic-engineering.html">agentic-engineering</a> <a class="tag" href="tag-simon-willison.html">simon-willison</a></p></div>
+</article><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-magic.html" aria-label="Permalink, Tuesday, 24 March 2026 9:56 am"><time datetime="2026-03-24T09:56:00+05:30">9:56 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://adactio.com/journal/22399">Adactio: Journal—Magic</a> <span class="src">adactio.com</span></h3><div class="body"><blockquote>
+<p>Libraries are bits of other people’s code that I call from my code. Frameworks are other people’s code that call bits of my code.</p>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-jeremy-keith.html">Jeremy Keith</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-frameworks.html">frameworks</a></p></div>
+</article><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-what-is-agentic-engineering.html" aria-label="Permalink, Tuesday, 24 March 2026 9:47 am"><time datetime="2026-03-24T09:47:00+05:30">9:47 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://simonwillison.net/guides/agentic-engineering-patterns/what-is-agentic-engineering/">What is agentic engineering? - Agentic Engineering Patterns - Simon Willison&#39;s Weblog</a> <span class="src">simonwillison.net</span></h3><div class="body"><blockquote>
+<p>Writing code has never been the sole activity of a software engineer. The craft has always been figuring out what code to write. Any given software problem has dozens of potential solutions, each with their own tradeoffs. Our job is to navigate those options and find the ones that are the best fit for our unique set of circumstances and requirements.</p>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-simon-willison.html">Simon Willison</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-agentic-engineering.html">agentic-engineering</a> <a class="tag" href="tag-software-engineering.html">software-engineering</a> <a class="tag" href="tag-simon-willison.html">simon-willison</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-you-might-debate-it-if-you-could-see-it.html"><h2 id="d-links-you-might-debate-it-if-you-could-see-it.html"><time datetime="2026-03-23">Monday, 23 March 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-you-might-debate-it-if-you-could-see-it.html" aria-label="Permalink, Monday, 23 March 2026 8:56 am"><time datetime="2026-03-23T08:56:00+05:30">8:56 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://blog.jim-nielsen.com/2026/opacity-of-generative-tools/">You Might Debate It — If You Could See It - Jim Nielsen’s Blog</a> <span class="src">blog.jim-nielsen.com</span></h3><div class="body"><blockquote>
+<p>When you offload your thinking, you might be on-loading someone else’s you’d never agree to — personally or collectively.</p>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-jim-nielsen.html">Jim Nielsen</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-ai.html">ai</a> <a class="tag" href="tag-jim-nielsen.html">jim-nielsen</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-web-day-out-2026.html"><h2 id="d-notes-web-day-out-2026.html"><time datetime="2026-03-18">Wednesday, 18 March 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-web-day-out-2026.html" aria-label="Permalink, Wednesday, 18 March 2026 11:36 am"><time datetime="2026-03-18T11:36:00+05:30">11:36 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: I couldn&#39;t make it to Web Day Out 2026.</h3><div class="body"><p>I couldn’t make it to <a href="https://webdayout.com/">Web Day Out 2026</a>. Thankfully, <a href="https://adactio.com/journal/22465">Jeremy wrote about it</a> and linked to a bunch of online talk about it. Special shout out to Josh Tumath who live-blogged each talk.</p>
+<p>By all accounts, it was an excellent event. The regret at missing out <a href="https://adactio.com/journal/22353">(RAMO)</a> is real. I remotely attended <a href="https://2026.stateofthebrowser.com/">State of the Browser 2026</a> and I’d love it if more events offered a remote option.</p>
+<p>Many of the speakers were kind enough to share a link to their slides. I haven’t checked out all of them yet, but I liked <a href="https://noti.st/matuzo/K64nm3/slides">Manuel Matuzović’s talk ‘Breaking with habits’</a>. So much so that I feel the urge to redesign my portfolio based on the approach he showed. For now, I’ll dive deep into his <a href="https://fokus.dev/tools/uaplus/">UA+ stylesheet</a> and <a href="https://olicss.com/">oli.css</a> project to get a deeper understanding.</p>
+</div><p class="foot"><a class="tag" href="tag-conference.html">conference</a></p></div>
+</article></section><section class="day" aria-labelledby="d-articles-inherited-properties-donut-scope.html"><h2 id="d-articles-inherited-properties-donut-scope.html"><time datetime="2026-03-14">Saturday, 14 March 2026</time></h2><article class="entry k-article">
+<div class="gut"><span class="kind" title="Article">Article</span><a class="time" href="articles-inherited-properties-donut-scope.html" aria-label="Permalink, Saturday, 14 March 2026 4:20 pm"><time datetime="2026-03-14T16:20:00+05:30">4:20 pm</time></a><span class="len">387 words</span></div>
+<div class="txt"><h3 class="t"><a href="articles-inherited-properties-donut-scope.html">Inherited properties leak through the donut scope</a></h3><div class="body"><p>Today I learned about a potential pitfall with <code>@scope</code>.</p>
+<p>Via <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope">MDN</a> [emphasis mine]:</p>
+<blockquote>
+<p>It is important to understand that, while <code>@scope</code> allows you to isolate the application of selectors to specific DOM subtrees, it does not completely isolate the applied styles to within those subtrees. This is most noticeable with inheritance — <strong>properties that are inherited by children (for example <code>color</code> or <code>font-family</code>) will still be inherited, beyond any set scope limit.</strong></p>
+</blockquote>
+<p>In other words, <code>@scope</code> isolates your selectors, not your styles. Here’s what that looks like in practice.</p>
+<pre tabindex="0" data-lang="html" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">article</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"card"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>In scope&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"content"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">		&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>Outside the scope limit&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">article</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"></span></code></pre>
+<pre tabindex="0" data-lang="css" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@scope</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (.card) to (.content) {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	:scope</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">		color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">red</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">		font-family</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">Georgia</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">serif</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">	p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">		padding</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">lh;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">		outline</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> solid</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+<p>The second <code>&lt;p&gt;</code>, the one inside <code>.content</code>, won’t get the <code>padding</code> or <code>outline</code> because those are non-inherited properties in the scope limit. That part works exactly as you’d expect.</p>
+<p>But it will still turn red and render in Georgia because <code>color</code> and <code>font-family</code> are inherited properties set on <code>.card</code> (via <code>:scope</code>). And as we just learned from MDN, inheritance flows through the DOM regardless of where <code>@scope</code> sets the scope limit.</p>
+<p>As Miriam mentioned in the <a href="https://www.youtube.com/watch?v=T-X641Qn-Rc&amp;t=1838s">Winging It episode on CSS Scope &amp; Mixins</a>, it has to work this way because if <code>@scope</code> blocked inheritance at the scope limit, every element beyond the scope limit would receive the initial value for each inherited property.</p>
+<p><a href="notes-rollback-css.html"><code>initial</code></a> applies the value as defined in the CSS spec. And that would be far more destructive than letting inheritance flow through.</p>
+<p>If you’re coming from JavaScript, you might expect custom properties to work like scoped variables work in JavaScript. But in CSS, custom properties are inherited properties just like <code>color</code> or <code>font-family</code>.</p>
+<pre tabindex="0" data-lang="css" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@scope</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (.card) to (.content) {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	:scope</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">		--text-color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">red</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">		font-family</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">Georgia</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">serif</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">	p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">		color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">var</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">--text-color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">		padding</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">lh;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">		outline</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> solid</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">	}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* This rule exists to show that the inherited value is available beyond the scope limit */</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.content</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D"> p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">	color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">var</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">--text-color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+<p>With the same HTML, the second <code>&lt;p&gt;</code> again loses the <code>padding</code> and <code>outline</code>. But <code>--text-color</code> inherits down from <code>.card</code> into <code>.content p</code>. So the second <code>&lt;p&gt;</code> also turns red because its <code>color</code> property references <code>var(--text-color)</code> which resolves to <code>red</code>.</p>
+<p>For custom properties, if inheritance were blocked at the scope limit and no ancestor outside the scope had also defined it, any <code>var(--text-color)</code> beyond the scope limit would be undefined and that would just trigger the fallback in the <code>var()</code> function, or if there’s no fallback, the property using it would behave as <a href="notes-rollback-css.html"><code>unset</code></a>.</p>
+<p>There’s more to what happens when a custom property is undefined, involving the <i>guaranteed-invalid value</i> and <i>invalid at computed-value time (IACVT)</i>. I wrote a <a href="notes-undefined-custom-property.html">note on what happens when the CSS function <code>var()</code> references an undefined custom property</a>.</p>
+</div><p class="foot">part of <a href="collection-how-css-decides.html">How CSS decides</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-selectors.html">selectors</a> <a class="tag" href="tag-css.html">css</a></p></div>
+</article><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-undefined-custom-property.html" aria-label="Permalink, Saturday, 14 March 2026 2:43 pm"><time datetime="2026-03-14T14:43:00+05:30">2:43 pm</time></a></div>
+<div class="txt"><h3 class="vh">Note: What happens when the var() CSS function references a custom property that is undefined…</h3><div class="body"><p>What happens when the <code>var()</code> CSS function references a custom property that is undefined or explicitly set to <code>initial</code>?</p>
+<p>In both cases the custom property’s value is the <a href="https://drafts.csswg.org/css-variables/#guaranteed-invalid-value"><i>guaranteed-invalid value</i></a>. That’s the initial value of every custom property as defined in the spec. When <code>var()</code> encounters this value during substitution, here’s what happens:</p>
+<ol>
+<li>If a fallback was provided, the fallback value is used.</li>
+<li>If no fallback was provided, the referencing property becomes <a href="https://www.w3.org/TR/css-variables-1/#invalid-at-computed-value-time"><i>invalid at computed-value time (IACVT)</i></a>. The property then behaves as if its value had been specified as the <code>unset</code> keyword.</li>
+</ol>
+</div><p class="foot">part of <a href="collection-how-css-decides.html">How CSS decides</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-custom-properties.html">custom-properties</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-anchor-positioning-gotchas.html"><h2 id="d-notes-anchor-positioning-gotchas.html"><time datetime="2026-03-11">Wednesday, 11 March 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-anchor-positioning-gotchas.html" aria-label="Permalink, Wednesday, 11 March 2026 6:52 pm"><time datetime="2026-03-11T18:52:00+05:30">6:52 pm</time></a></div>
+<div class="txt"><h3 class="vh">Note: I just read the latest issue of Chris&#39; Corner on CodePen.</h3><div class="body"><p>I just read the latest issue of <a href="https://blog.codepen.io/2026/03/09/chris-corner-anchors/">Chris’ Corner on CodePen</a>. I then read the following articles, all of which Chris links to:</p>
+<ul>
+<li>Chris’ article on <a href="https://frontendmasters.com/blog/the-big-gotcha-of-anchor-positioning/">The Big Gotcha of Anchor Positioning</a></li>
+<li>Temani Afif’s article on <a href="https://css-tip.com/anchor-issues/">Why is Anchor Positioning not working?</a></li>
+<li>James Stuckey Weber’s article on <a href="https://www.oddbird.net/2025/01/29/anchor-position-validity/">CSS Anchor Positioning in Practice</a></li>
+</ul>
+<p>Oh boy! My mind is completely fried. I had no idea anchor positioning was this complicated. I would be afraid to touch CSS anchor positioning if not for this recommendation from James to make it work reliably.</p>
+<blockquote>
+<ol>
+<li>Make the anchor and the positioned element siblings.</li>
+<li>Put the anchor first in the DOM.</li>
+</ol>
+</blockquote>
+<p>I also saw the Winging It episode on <a href="https://www.youtube.com/watch?v=3vwruYb9du4">‘Debugging CSS Anchor Positioning‘</a>. It really helped me develop a mental model of how anchor positioning works and why the gotchas exist.</p>
+<p>Also, I totally agree with <a href="https://bsky.app/profile/tabatkins.com">Tab Atkins-Bittner</a> that dev tools really need a way to show the containing block for elements, especially absPos/fixedPos elements.</p>
+</div><p class="foot"><a class="tag" href="tag-anchor-positioning.html">anchor-positioning</a> <a class="tag" href="tag-css.html">css</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-slide-in-nav-scroll-triggered-animations.html"><h2 id="d-notes-slide-in-nav-scroll-triggered-animations.html"><time datetime="2026-03-09">Monday, 9 March 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-slide-in-nav-scroll-triggered-animations.html" aria-label="Permalink, Monday, 9 March 2026 9:34 pm"><time datetime="2026-03-09T21:34:00+05:30">9:34 pm</time></a></div>
+<div class="txt"><h3 class="vh">Note: I liked Kevin Powell&#39;s video on the slide-in nav.</h3><div class="body"><p>I liked <a href="https://www.youtube.com/watch?v=6LJuWf4ySCI">Kevin Powell’s video on the slide-in nav</a>. In the video, Kevin demonstrates how to create a sticky header that initially scrolls away (when the user scrolls the page), then slides back into view as a sticky top bar once the user has scrolled past a certain threshold.</p>
+<p>He achieves the slide-in effect using scroll state queries and a negative <code>inset-block-start</code> on the sticky positioned element.</p>
+<p>He also recreates the effect using scroll driven animations. But it’s not an ideal solution, since as he puts it speaking about the header, “if I stop at the wrong spot, it’s like halfway there”. That is definitely a usability issue.</p>
+<p>I remembered Bramus sharing his post <a href="https://developer.chrome.com/blog/scroll-triggered-animations">on scroll <em>triggered</em> animations</a>. As Bramus mentions, scroll triggered animations “trigger when crossing a specific scroll offset”. This is exactly what’s required to avoid the problem Kevin mentioned above.</p>
+<p>Here’s my <a href="https://codepen.io/editor/arpit-codes/pen/019cd1ee-29b1-717f-8a27-9a37ba5f2c26">CodePen demo</a> achieving the slide-in effect using scroll triggered animations.</p>
+<p>I tested it on Chrome Canary v147. No other browser seems to support it yet, not even Chrome v145 even though Bramus’ article says it ships with v145. On browsers that don’t support scroll triggered animations, there is no slide-in effect but the header remains sticky.</p>
+</div><p class="foot"><a class="tag" href="tag-animations.html">animations</a> <a class="tag" href="tag-css.html">css</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-text-underline-position.html"><h2 id="d-links-text-underline-position.html"><time datetime="2026-02-25">Wednesday, 25 February 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-text-underline-position.html" aria-label="Permalink, Wednesday, 25 February 2026 5:15 pm"><time datetime="2026-02-25T17:15:00+05:30">5:15 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://www.alwaystwisted.com/articles/underlining-links-with-css">Underlining Links With CSS | Always Twisted</a> <span class="src">alwaystwisted.com</span></h3><div class="body"><p>Today I learned about the CSS property <code>text-underline-position</code>. As Stuart mentions, <q>the <code>under</code> value forces the underline to sit below all the descenders, giving you a consistent baseline.</q></p>
+<pre tabindex="0" data-lang="css" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">	text-underline-position</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">under</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+</div><p class="foot">by <a class="person" href="person-stuart-robson.html">Stuart Robson</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-text-decoration.html">text-decoration</a> <a class="tag" href="tag-css.html">css</a></p></div>
+</article><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-future-of-software-chris-lattner.html" aria-label="Permalink, Wednesday, 25 February 2026 1:59 pm"><time datetime="2026-02-25T13:59:00+05:30">1:59 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://www.modular.com/blog/the-claude-c-compiler-what-it-reveals-about-the-future-of-software">Modular: The Claude C Compiler: What It Reveals About the Future of Software</a> <span class="src">modular.com</span></h3><div class="body"><blockquote>
+<ul>
+<li>Good software depends on judgment, communication, and clear abstraction. AI has amplified this.</li>
+<li>AI coding is automation of implementation, so design and stewardship become more important.</li>
+</ul>
+</blockquote>
+</div><p class="foot">via <a class="person" href="person-simon-willison.html">Simon Willison</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-ai.html">ai</a> <a class="tag" href="tag-software-engineering.html">software-engineering</a></p></div>
+</article><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-rollback-css.html" aria-label="Permalink, Wednesday, 25 February 2026 10:10 am"><time datetime="2026-02-25T10:10:00+05:30">10:10 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: I keep forgetting how each of the following CSS values rolls back a declaration to a…</h3><div class="body"><p>I keep forgetting how each of the following CSS values rolls back a declaration to a different point in the cascade. It was about time I jotted it down for my future self before it slips my mind again for the 1000th time.</p>
+<dl class="flow">
+	<div>
+		<dt>
+			<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/initial">
+				<code>initial</code>
+			</a>
+		</dt>
+		<dd>Applies the initial value as defined in the CSS spec</dd>
+	</div>
+	<div>
+		<dt>
+			<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/unset">
+				<code>unset</code>
+			</a>
+		</dt>
+		<dd>Inherits or falls back to the initial value</dd>
+	</div>
+	<div>
+		<dt>
+			<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/revert">
+				<code>revert</code>
+			</a>
+		</dt>
+		<dd>Reverts to the user agent's default value</dd>
+	</div>
+	<div>
+		<dt>
+			<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/revert-layer">
+				<code>revert-layer</code>
+			</a>
+		</dt>
+		<dd>Rolls back to the value in a previous cascade layer</dd>
+	</div>
+</dl>
+</div><p class="foot">part of <a href="collection-how-css-decides.html">How CSS decides</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-cascade.html">cascade</a> <a class="tag" href="tag-css.html">css</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-sotb-2026.html"><h2 id="d-notes-sotb-2026.html"><time datetime="2026-02-23">Monday, 23 February 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-sotb-2026.html" aria-label="Permalink, Monday, 23 February 2026 11:22 am"><time datetime="2026-02-23T11:22:00+05:30">11:22 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: I&#39;ll be attending State of the Browser for the first time, remotely!</h3><div class="body"><p>I’ll be attending <a href="https://2026.stateofthebrowser.com/">State of the Browser</a> for the first time, remotely! 💃🏻</p>
+<p>Really looking forward to Bramus’ talk on CSS Anchor Positioning and Zach’s talk on reducing the JS footprint.</p>
+</div><p class="foot"><a class="tag" href="tag-conference.html">conference</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-frontend-architecture-longevity-framework-churn.html"><h2 id="d-links-frontend-architecture-longevity-framework-churn.html"><time datetime="2026-02-11">Wednesday, 11 February 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-frontend-architecture-longevity-framework-churn.html" aria-label="Permalink, Wednesday, 11 February 2026 4:03 am"><time datetime="2026-02-11T04:03:00+05:30">4:03 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://www.zachleat.com/twitter/982251377010270210/">zachleat’s Twitter Archive—№ 20,184</a> <span class="src">zachleat.com</span></h3><div class="body"><p>Zach Leatherman on frontend architecture and building for longevity amid framework churn:</p>
+<blockquote>
+<ol>
+<li>👏 Hire someone that’s good at HTML and CSS to build components independent of JS frameworks 👏</li>
+<li>Plug components into a JS framework and layer on behavior later</li>
+<li>Pay HTML/CSS devs what they deserve for giving part of your codebase longer shelf life than unpasteurized milk</li>
+</ol>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-zach-leatherman.html">Zach Leatherman</a> <span aria-hidden="true">·</span> via <a href="https://bsky.app/profile/vale.rocks/post/3meifzsskgc2l">Vale</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-frameworks.html">frameworks</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-reset-button.html"><h2 id="d-notes-reset-button.html"><time datetime="2026-02-09">Monday, 9 February 2026</time></h2><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span><a class="time" href="notes-reset-button.html" aria-label="Permalink, Monday, 9 February 2026 3:25 pm"><time datetime="2026-02-09T15:25:00+05:30">3:25 pm</time></a></div>
+<div class="txt"><h3 class="vh">TIL: Today I learned that setting type=&quot;reset&quot; on a element in HTML creates a reset button…</h3><div class="body"><p>Today I learned that setting <code>type=&quot;reset&quot;</code> on a <code>&lt;button&gt;</code> element in HTML creates a reset button that, when activated, immediately clears all form data, resetting it to its initial state.</p>
+<p>This could have been useful in the context of a search form. But <code>&lt;input type=&quot;search&quot;&gt;</code> already provides a native clear button for that single field.</p>
+</div><p class="foot"><a class="tag" href="tag-html.html">html</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-saying-no.html"><h2 id="d-links-saying-no.html"><time datetime="2026-02-04">Wednesday, 4 February 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-saying-no.html" aria-label="Permalink, Wednesday, 4 February 2026 10:35 am"><time datetime="2026-02-04T10:35:00+05:30">10:35 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://blog.jim-nielsen.com/2026/saying-no/">Saying “No” In an Age of Abundance - Jim Nielsen’s Blog</a> <span class="src">blog.jim-nielsen.com</span></h3><div class="body"><blockquote>
+<p>It’s never been a good idea to ship everything you think of. Every addition accretes complexity and comes with a cognitive cost.</p>
+<p>Maybe we need to reframe the concept of scarcity from <em>us</em>, the makers of software, to <em>them</em>, the users of software. Their resources are what matter most:</p>
+<ul>
+<li>Attention (too many features and they can’t all be used, or even tried)</li>
+<li>Stability (too much frequent change is an impediment to learning a product)</li>
+<li>Clarity (too many options creates confusion and paralysis)</li>
+<li>Coherence (too many plots and subplots cannot tell a unified story)</li>
+</ul>
+</blockquote>
+</div><p class="foot">by <a class="person" href="person-jim-nielsen.html">Jim Nielsen</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-design.html">design</a> <a class="tag" href="tag-software-engineering.html">software-engineering</a> <a class="tag" href="tag-jim-nielsen.html">jim-nielsen</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-pedagogy-recommendations.html"><h2 id="d-links-pedagogy-recommendations.html"><time datetime="2026-01-30">Friday, 30 January 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-pedagogy-recommendations.html" aria-label="Permalink, Friday, 30 January 2026 10:53 am"><time datetime="2026-01-30T10:53:00+05:30">10:53 am</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://parentheticallyspeaking.org/articles/pedagogy-recommendations/">Pedagogy Recommendations</a> <span class="src">parentheticallyspeaking.org</span></h3><div class="body"><blockquote>
+<p>Every time you are inclined to use the word “teach”, replace it with “learn”. That is, instead of saying, “I teach”, say “They learn”. It’s very easy to determine what you teach; you can just fill slides with text and claim to have taught. Shift your focus to determining how you know whether they learned what you claim to have taught (or indeed anything at all!). That is much harder, but that is also the real objective of any educator.</p>
+</blockquote>
+</div><p class="foot">via <a class="person" href="person-simon-willison.html">Simon Willison</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-learning.html">learning</a></p></div>
+</article></section><section class="day" aria-labelledby="d-links-disable-pointer-events-on-link-images.html"><h2 id="d-links-disable-pointer-events-on-link-images.html"><time datetime="2026-01-29">Thursday, 29 January 2026</time></h2><article class="entry k-link">
+<div class="gut"><span class="kind" title="Link">Link</span><a class="time" href="links-disable-pointer-events-on-link-images.html" aria-label="Permalink, Thursday, 29 January 2026 7:24 pm"><time datetime="2026-01-29T19:24:00+05:30">7:24 pm</time></a></div>
+<div class="txt"><h3 class="t"><a href="https://lapcatsoftware.com/articles/2025/11/2.html">Web development tip: disable pointer events on link images</a> <span class="src">lapcatsoftware.com</span></h3><div class="body"><blockquote>
+<p>The problem is that Live Text, “Select text in images to copy or take action,” is enabled by default on iOS devices (Settings → General → Language &amp; Region), which can interfere with the contextual menu in Safari. Pressing down on the above link may select the text inside the image instead of selecting the link URL.</p>
+</blockquote>
+</div><p class="foot">via <a class="person" href="person-jeremy-keith.html">Jeremy Keith</a> <span aria-hidden="true">·</span> <a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-images.html">images</a> <a class="tag" href="tag-safari.html">safari</a></p></div>
+</article></section><section class="day" aria-labelledby="d-notes-okpalette-color-extraction.html"><h2 id="d-notes-okpalette-color-extraction.html"><time datetime="2026-01-23">Friday, 23 January 2026</time></h2><article class="entry k-note">
+<div class="gut"><span class="kind" title="Note">Note</span><a class="time" href="notes-okpalette-color-extraction.html" aria-label="Permalink, Friday, 23 January 2026 9:16 am"><time datetime="2026-01-23T09:16:00+05:30">9:16 am</time></a></div>
+<div class="txt"><h3 class="vh">Note: Just spent some time playing with OKpalette, a color extraction tool by David Aerne,…</h3><div class="body"><p>Just spent some time playing with <a href="https://okpalette.color.pizza/">OKpalette</a>, a color extraction tool by <a href="https://elastiq.ch/">David Aerne</a>, and I’m in awe.</p>
+<p>The 3D spinning text pulled me in immediately. I assumed it was done using JavaScript because it reminded me of the <a href="https://spacetypegenerator.com/">Space Type Generator</a>. Finding out it’s done using CSS genuinely blew my mind. David was kind enough to share a <a href="https://codepen.io/meodai/pen/ZYOyqBo?editors=0010">CodePen demo</a>.</p>
+<p>I loved the animations and the subtle use of audio while interacting with the UI. Then I watched <a href="https://www.youtube.com/watch?v=qkZlgJLGKI4">David’s walkthrough / demo</a> and realized the functionality is just as beautiful as the visuals, if not more.</p>
+</div><p class="foot"><a class="tag" href="tag-color.html">color</a> <a class="tag" href="tag-design.html">design</a> <a class="tag" href="tag-css.html">css</a> <a class="tag" href="tag-resource.html">resource</a></p></div>
+</article></section><nav class="pager" aria-label="Pages"><a href="index-2.html" rel="prev">← Newer</a><span>Page 3 of 6</span><a href="index-4.html" rel="next">Older →</a></nav></div></main>
+<footer class="site"><p><a href="https://arpit.blog/search/">Search</a> · <a href="https://arpit.blog/archive/">Archive</a> · <a href="https://arpit.blog/tags/">Tags</a> · Feeds: <a href="https://arpit.blog/notes/rss.xml">notes feed</a>, <a href="https://arpit.blog/links/rss.xml">links feed</a>, <a href="https://arpit.blog/articles/rss.xml">articles feed</a> · <a href="mailto:hello@arpit.codes">hello@arpit.codes</a></p>
+<p class="proto">Direction B prototype. Content from arpit.blog, rendered by a test script in <code>explorations/direction-b</code>. Footer links go to the live site.</p></footer></body></html>

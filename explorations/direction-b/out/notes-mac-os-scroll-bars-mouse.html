@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIL: Today I learned that on macOS, with the default scrollbar setting enabled, classic… · Arpit's Blog</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="mast"><a class="brand" href="index.html"><img src="banner.svg" alt="Arpit's Blog" width="220" height="23"></a><p class="tagline">The online home of Arpit Agrawal, a web designer-developer from India.</p></div>
+<nav aria-label="Main"><ul><li><a href="index.html">Everything</a></li><li><a href="notes.html" aria-current="page">Notes</a></li><li><a href="links.html">Links</a></li><li><a href="articles.html">Articles</a></li><li><a href="til.html">TIL</a></li><li><a href="people.html">People</a></li></ul></nav></header>
+<main id="main" class=""><div class="single"><p class="when"><time datetime="2025-12-18T21:07:00+05:30">Thursday, 18 December 2025, 9:07 pm</time></p><article class="entry k-til">
+<div class="gut"><span class="kind" title="Today I learned">TIL</span></div>
+<div class="txt"><h1 class="vh">TIL: Today I learned that on macOS, with the default scrollbar setting enabled, classic…</h1><div class="body"><p>Today I learned that on macOS, with the default scrollbar setting enabled, classic scrollbars are shown automatically when a mouse is connected. I used to believe that, mouse or not, users needed to explicitly change the scrollbar appearance to get the classic scrollbars.</p>
+<p>This is relevant for everyone who builds websites because when classic scrollbars are shown, the value of <code>100vw</code> includes the scrollbar width. This can cause an unexpected horizontal overflow if the layout relies on <code>100vw</code> for full-width elements. Additionally, they affect media queries, which assume scrollbars don’t exist when evaluating viewport width.</p>
+<p>Having said that, these aren’t new issues. Classic scrollbars are shown by default on Windows, where the same behaviours apply.</p>
+<p>Further reading:</p>
+<ul>
+<li><a href="https://web.dev/blog/viewport-units">The large, small, and dynamic viewport units | Blog | web.dev</a></li>
+<li><a href="https://www.smashingmagazine.com/2023/12/new-css-viewport-units-not-solve-classic-scrollbar-problem/">New CSS Viewport Units Do Not Solve The Classic Scrollbar Problem — Smashing Magazine</a></li>
+<li><a href="https://css-tip.com/width-scrollbar/">Get the scrollbar width using only CSS</a></li>
+<li><a href="https://frontendmasters.com/blog/full-bleed-layout-with-modern-css/">Full-Bleed Layout with Modern CSS – Frontend Masters Blog</a></li>
+</ul>
+</div><p class="foot">mentions <a class="person" href="person-temani-afif.html">Temani Afif</a></p></div>
+</article><p class="tags">Tagged <a class="tag" href="tag-css.html">css</a> <a class="tag" href="til.html">til</a></p></div></main>
+<footer class="site"><p><a href="https://arpit.blog/search/">Search</a> · <a href="https://arpit.blog/archive/">Archive</a> · <a href="https://arpit.blog/tags/">Tags</a> · Feeds: <a href="https://arpit.blog/notes/rss.xml">notes feed</a>, <a href="https://arpit.blog/links/rss.xml">links feed</a>, <a href="https://arpit.blog/articles/rss.xml">articles feed</a> · <a href="mailto:hello@arpit.codes">hello@arpit.codes</a></p>
+<p class="proto">Direction B prototype. Content from arpit.blog, rendered by a test script in <code>explorations/direction-b</code>. Footer links go to the live site.</p></footer></body></html>

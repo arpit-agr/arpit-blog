@@ -1,0 +1,3 @@
+{ "_comment": "Copied from src/components/Socials.astro and Subscribe.astro for the prototype.",
+  "elsewhere": [["Bluesky", "https://bsky.app/profile/arpit.codes"], ["Mastodon", "https://indieweb.social/@arpit"], ["GitHub", "https://github.com/arpit-agr"], ["CodePen", "https://codepen.io/arpit-codes"], ["LinkedIn", "https://www.linkedin.com/in/arpit-codes/"]],
+  "feeds": [["Everything", "https://arpit.blog/rss.xml"], ["Notes", "https://arpit.blog/notes/rss.xml"], ["Articles", "https://arpit.blog/articles/rss.xml"], ["Links", "https://arpit.blog/links/rss.xml"]] }
