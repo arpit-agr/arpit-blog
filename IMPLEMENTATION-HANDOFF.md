@@ -332,10 +332,10 @@ Simulated values are in `explorations/direction-b2-sources/data/frontmatter-edit
 
 | Migration | Count | Status |
 |---|---|---|
-| Add `by:` to links | 47 links | Settled in principle; values need review. Some authors are named in prose but have no `by` yet (e.g. Carson Gross on `links/vendoring.md`). |
+| Add `by:` to links | 51 links | **Done** on `redesign`: the 47 proposed values, plus Steve Bagley (`links/crowdstruck-windows-outage-computerphile.md`), Carson Gross (`links/vendoring.md`), Jeremy Wagner and Rachel Andrew (`links/how-to-choose-your-baseline-target.md`) and Chris Coyier (`links/emoji-as-favicon.md`). The schema doesn't declare `by` yet, so it's stripped until M1. |
 | Normalise `via.label` "Jim's Blog", "Jim Nielsen's Notes" and "Jim Nielsen’s Notes" to "Jim Nielsen" | 3 links | Settled |
 | Add `mentions:` | 11 simulated (Temani Afif, Adam Argyle, Miriam Suzanne, Kevin Powell, Jen Simmons, Olivia Coumans, Paweł Grzybek, Josh Comeau, Steve Bagley, Ahmad Shadeed, Brad Frost) | **Open.** The field is optional; Arpit decides which, if any, to add. Without them these 11 people drop out of Sources. |
-| Remove site names from link titles | 55 titles | **Done** in the working tree, 7 Dec 2026 (not yet committed); `STYLEGUIDE.md` updated |
+| Remove site names from link titles | 55 titles | **Done** on `redesign` (`c9ac4a5`), 7 Dec 2026; `STYLEGUIDE.md` updated |
 | New data files: collections and featured topics | 2 small JSON files (suggested in `src/data/`) | Settled |
 
 ---
@@ -490,7 +490,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 1. Add optional `by` (links) and `mentions` (all collections) to `src/content.config.ts`.
 2. Port `linkSources()` into a utility (e.g. `src/utils/sources.ts`), including the counting assertion.
 3. Port the first-sentence note naming.
-4. After Arpit reviews the values, apply the `by` and `via.label` migrations (these are content commits).
+4. Apply the `via.label` migration after review (`by` is already applied on `redesign`; these are content commits).
 5. Confirm all output paths and RSS are unchanged, apart from intended title changes.
 
 **M2 — Layout shell and tokens.** Can start alongside M1.
@@ -543,7 +543,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 
 ### Questions for Arpit (don't decide silently)
 
-1. ~~Link titles vs the style guide.~~ **Decided 7 Dec 2026:** the 55 titles were edited once in `src/data/links/` (not yet committed), and `STYLEGUIDE.md` now says to remove site names when copying a title. RSS and search titles change with them.
+1. ~~Link titles vs the style guide.~~ **Decided 7 Dec 2026:** the 55 titles were edited once in `src/data/links/` (committed on `redesign`), and `STYLEGUIDE.md` now says to remove site names when copying a title. RSS and search titles change with them.
 2. **Entry actions.** Share (Bluesky, Mastodon, copy link), Reply by email and Back exist on every live entry page but in no prototype. Keep them, restyle them, or drop them?
 3. **Navigation order.** B2 puts Links before Articles; the live site has Articles first.
 4. **`mentions` migration.** Which, if any, of the 11 simulated `mentions` to apply? Temani Afif and Miriam Suzanne would also need one each (on `notes/mac-os-scroll-bars-mouse.md` and `articles/inherited-properties-donut-scope.md`) to match their earlier counts.

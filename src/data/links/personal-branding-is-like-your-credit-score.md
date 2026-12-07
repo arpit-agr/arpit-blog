@@ -1,6 +1,7 @@
 ---
 title: Personal branding is like your credit score
 link: https://beastoftraal.com/2024/07/03/personal-branding-is-like-your-credit-score/
+by: 'Karthik Srinivasan'
 pubDate: '2024-08-20T05:30:00+05:30'
 tags:
   - 'personal-branding'

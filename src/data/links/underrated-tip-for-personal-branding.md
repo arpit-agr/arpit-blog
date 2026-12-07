@@ -1,6 +1,7 @@
 ---
 title: 'An underrated tip for personal branding'
 link: https://beastoftraal.com/2023/10/05/an-underrated-tip-for-personal-branding/
+by: 'Karthik Srinivasan'
 pubDate: '2024-08-26T05:30:00+05:30'
 tags:
   - 'personal-branding'

@@ -2,6 +2,7 @@
 title: 'Make It Work vs. Make It Good'
 pubDate: '2026-08-19T22:46:00+05:30'
 link: 'https://blog.jim-nielsen.com/2026/make-it-work-make-it-good/'
+by: 'Jim Nielsen'
 tags:
   - 'jim-nielsen'
 ---

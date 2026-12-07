@@ -2,6 +2,7 @@
 title: 'What is agentic engineering?'
 pubDate: '2026-03-24T09:47:00+05:30'
 link: 'https://simonwillison.net/guides/agentic-engineering-patterns/what-is-agentic-engineering/'
+by: 'Simon Willison'
 tags:
   - 'agentic-engineering'
   - 'software-engineering'

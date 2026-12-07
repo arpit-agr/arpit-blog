@@ -1,6 +1,7 @@
 ---
 title: HTML and Typescript.
 link: https://medium.com/@mandy.michael/understanding-why-semantic-html-is-important-as-told-by-typescript-bd71ad41e6c4
+by: 'Mandy Michael'
 via:
   url: https://adactio.com/links/14246
   label: Jeremy Keith

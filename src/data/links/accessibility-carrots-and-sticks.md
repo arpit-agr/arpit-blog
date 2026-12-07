@@ -2,6 +2,7 @@
 title: 'Getting Developers to Care about Accessibility: Carrots and Sticks'
 pubDate: '2026-05-06T09:38:00+05:30'
 link: 'https://www.sheribyrnehaber.com/getting-developers-to-care-about-accessibility-carrots-and-sticks/'
+by: 'Sheri Byrne-Haber'
 tags:
   - 'accessibility'
 via:

@@ -1,6 +1,7 @@
 ---
 title: 'The difference between @ts-ignore and @ts-expect-error'
 link: https://www.stefanjudis.com/today-i-learned/the-difference-ts-ignore-and-ts-expect-error/
+by: 'Stefan Judis'
 pubDate: '2025-11-14T18:18:00+05:30'
 tags:
   - 'typescript'

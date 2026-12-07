@@ -2,6 +2,7 @@
 title: 'Inline rendering with document.currentScript'
 pubDate: '2026-10-19T11:15:48+05:30'
 link: 'https://leanrada.com/notes/inline-rendering-currentscript/'
+by: 'Lean Rada'
 tags:
   - 'javascript'
   - 'til'

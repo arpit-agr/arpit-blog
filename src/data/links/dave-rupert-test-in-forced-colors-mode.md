@@ -1,6 +1,7 @@
 ---
 title: 'You Want border-color: transparent, Not border: none'
 link: https://frontendmasters.com/blog/you-want-border-color-transparent-not-border-none/
+by: 'Dave Rupert'
 pubDate: '2024-05-21T05:30:00+05:30'
 tags:
   - 'high-contrast-mode'
