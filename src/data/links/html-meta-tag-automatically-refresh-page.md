@@ -6,7 +6,6 @@ by: 'Nic Chan'
 tags:
   - 'html'
   - 'javascript'
-  - 'nic-chan'
   - 'video'
 ---
 

@@ -110,7 +110,7 @@ The screenshots in `explorations/direction-b2-sources/shots/` were rendered in *
 - **Footer order**: time (permalink) / `by …` / `via …` / `mentions …` / `in <collection>` / topic tags. On single-entry pages the time becomes the full date and time, plus "updated <date>" where applicable.
 - **Permalink accessible name** includes the entry: "5:30 am, Tuesday, 21 May 2024, permalink to <title or first sentence>".
 - **Topic tag links** carry a visually hidden "Topic:" prefix, so they don't collide with Sources links that have the same name.
-- **Person tags** (see [§3](#3-content-model)) are not listed among topic tags. They appear as "mentions <Name>".
+- People are never tags (see [§3](#3-content-model)); they appear in credits from `by`, `via` and `mentions`.
 - **Credits** link to the person's Sources page if it exists, otherwise to the `via` URL, otherwise plain text. "mentions" lists only people who have a Sources page.
 - **"Linked from"** (backlinks from Arpit's own posts) on entry pages: automatic, and only where links exist (validated as reliable).
 - **Link title text**: site names are removed from link titles in frontmatter, once (done 7 Dec 2026). New links follow the updated `STYLEGUIDE.md` rule. There is no automatic cleaning.
@@ -167,7 +167,7 @@ Authoritative: `explorations/direction-b2-sources/out/sources.html` and `source-
 
 **Source pages**
 
-- Generated only for sources with **2 or more entries**, or a person with an existing person tag. At present that's 16 people and 14 publications.
+- Generated only for sources with **2 or more entries**, (the earlier "or a tagged person" rule went with the person tags). Recount people and publications at M1.
 - Layout: breadcrumb "Sources / Person" or "Sources / Publication", the name, a bar scaled to that source's total, the breakdown, their own site (if it can be determined), and "On my shelf" (books by them in `books.json`).
 - Three groups, each headed by its legend mark and a one-line explanation:
   - People: "Their work I linked to" and "Things they sent me to" (full entries); "Where I mention them" (a compact list with the **sentence that names them**, or "tagged x" / "links to example.com").
@@ -290,7 +290,7 @@ A person's "Their site" line shows only domains with 2 or more of their links, o
 |---|---|---|
 | **linked** | The link's `by` | The link's domain (if not someone's own site) |
 | **sent me** (`via`) | `via` naming a person | `via` naming a publication |
-| **mentioned / cited** | Any of: their full name in Arpit's **own words** (accent-insensitive); a link to their own site; an existing person tag; `mentions` | A link to the domain inside a post, other than the post's own `link` |
+| **mentioned / cited** | Any of: their full name in Arpit's **own words** (accent-insensitive); a link to their own site; `mentions` | A link to the domain inside a post, other than the post's own `link` |
 
 How mentions are matched:
 
@@ -311,17 +311,10 @@ How mentions are matched:
 
 **Topics** answer "what have I written about?" They are tags shown on `/tags/`. **Sources** answer "whose work have I encountered, cited or shared?" They are derived as above. They may share infrastructure, but the visitor-facing indexes stay separate.
 
-**Person tags** are a tag whose slug equals a known person's slug. Today there are six:
+**Person tags were removed — Decided 7 Dec 2026.** Tags are topics only; people are recorded with `by`, `via` and `mentions`. The six former person tags (`jim-nielsen`, `simon-willison`, `jeremy-keith`, `dave-rupert`, `heydon-pickering`, `nic-chan`) were taken off 20 posts on `redesign`. 17 of those posts already credited the person with `by` or `via`; the other 3 (Dave Rupert) got `mentions`. Sources shows the same people as before.
 
-- `jim-nielsen`, `simon-willison`, `jeremy-keith`, `dave-rupert`, `heydon-pickering`, `nic-chan`.
-
-How they behave:
-
-- They are **kept**, not retired: they record "this post is about them", which `by` and `via` can't.
-- They feed Sources as *mentioned*.
-- They are hidden from Topics and from footer topic lists.
-- `/tags/<person>/` must redirect to `/sources/<person>/`.
-- A tag and a `by` are not interchangeable. `dave-rupert` mostly marks posts *about* Dave (3 of 4); `jim-nielsen` marks posts *by* Jim.
+- `/tags/<person>/` must still redirect: to `/sources/<person>/` where that page exists, otherwise to `/sources/`. Heydon Pickering now has one entry, so his page isn't generated and his old tag URL goes to `/sources/`.
+- Two links had only `jim-nielsen` as a tag; Arpit gave them topic tags: `links/just-build-websites.md` (`frameworks`, `career`) and `links/make-it-work-vs-make-it-good.md` (`software-engineering`).
 
 `piccalilli` is a topic (a publication and a course), not a person tag. It stays a topic, and `piccalil.li` gets its own Sources page.
 
@@ -355,7 +348,7 @@ The site is `https://arpit.blog` with `trailingSlash: 'always'` (`astro.config.m
 | `/`, `/2/` … | `src/pages/[...page].astro` | All entries, 20 per page |
 | `/notes/`, `/notes/2/`, `/notes/YYYY/MM/<id>/` | `src/pages/notes/[...page].astro`, `[...slug].astro` | The same pattern for `/links/` and `/articles/` |
 | `/archive/`, `/archive/YYYY/MM/` | `src/pages/archive.astro`, `archive/[year]/[month].astro` | Must be kept; linked from the new footer |
-| `/tags/`, `/tags/<tag>/` | `src/pages/tags/index.astro`, `[tag].astro` | Becomes Topics. Person tags redirect to Sources. |
+| `/tags/`, `/tags/<tag>/` | `src/pages/tags/index.astro`, `[tag].astro` | Becomes Topics. Former person tags redirect to Sources. |
 | `/search/` | `src/pages/search/index.astro` | Shows "Search is disabled in Dev mode." under `astro dev` |
 | `/library/`, `/antilibrary/` | `src/pages/library/index.astro`, `antilibrary/index.astro`, `src/layouts/BookGallery.astro` | Filter radios enhanced by `book-filters.js` |
 | `/rss.xml`, `/notes/rss.xml`, `/articles/rss.xml`, `/links/rss.xml` | `src/pages/**/rss.xml.js`, `src/utils/rss.ts` | See RSS below |
@@ -472,7 +465,7 @@ Production changes found by the prototype (`explorations/direction-b2-ia/build.m
 - **Date logic** goes through `src/utils/date.ts` (Temporal, pinned to Asia/Kolkata). Reuse it for day headings and labels.
 - **Build** is `npm run build` = `astro check && astro build`. Type errors fail the build.
 - **New checks**: start new content checks (unplaced cascade posts, broken internal links, count assertions) as **warnings**. Fail only on internal invariants. A phone-published post must never fail the build because of optional metadata.
-- **Netlify**: `netlify.toml` deliberately has no `[build]` section; build settings live in the Netlify UI. Redirects (person tags) should go in `public/_redirects` or `[[redirects]]`. Mind the file's caching comments.
+- **Netlify**: `netlify.toml` deliberately has no `[build]` section; build settings live in the Netlify UI. Redirects (former person tags) should go in `public/_redirects` or `[[redirects]]`. Mind the file's caching comments.
 - **Pages**: the existing `.page` / sidebar composition and the `container-type-inline` sidebar may be replaced, but keep the CSS layer order.
 
 ---
@@ -514,7 +507,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 
 **M4 — Topics and Sources.** Needs M1 and M3.
 
-- `/tags/` as Topics, with person tags excluded.
+- `/tags/` as Topics.
 - `/tags/til/` titled "Today I learned".
 - `/sources/` index and source pages.
 - Person-tag redirects.
@@ -550,7 +543,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 3. ~~Navigation order.~~ **Decided 7 Dec 2026:** Links before Articles, as in B2.
 4. ~~`mentions` migration.~~ **Decided 7 Dec 2026:** applied to 17 posts on `redesign` (see the migrations table): the 10 remaining simulated mentions (Steve Bagley is now covered by `by:`), Temani Afif and Miriam Suzanne on one more post each, five people found by a sweep for linked names, and Scott Riley (added by Arpit). Jan Miksovsky got `via:` instead.
 5. **Collection.** URL **decided 7 Dec 2026:** `/collections/how-css-decides/`. Still open: the intro text (Claude's draft) and the stage placements; Arpit and Claude review both together at M5.
-6. ~~Sources URL scheme.~~ **Decided 7 Dec 2026:** `/sources/<slug>/` for both people and domains; existing person tags redirect there.
+6. ~~Sources URL scheme.~~ **Decided 7 Dec 2026:** `/sources/<slug>/` for both people and domains; the six former person-tag URLs redirect there.
 7. ~~Currently reading on `/library/`.~~ **Decided 7 Dec 2026:** add the section.
 8. ~~Home page `h1`.~~ **Decided 7 Dec 2026:** visually hidden heading, as in B2.
 
@@ -563,8 +556,8 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
   - a new library author whose surname appears in a cited domain could claim it.
 
   Keep the rules in one module, with the stats output (people, publications, multi-relation entries) available for inspection at build time.
-- **URL stability.** Person tags move to Sources and need redirects. Don't rename tags; retitle instead, because renaming means editing every member file.
-- **Thin pages and thresholds.** Pages appear at 2 or more entries or for a tagged person. Bars are scaled to the largest total (currently developer.mozilla.org, 12), so a new very large source compresses every bar.
+- **URL stability.** The six former person-tag URLs need redirects (see [§3](#3-content-model)). Don't rename tags; retitle instead, because renaming means editing every member file.
+- **Thin pages and thresholds.** Pages appear at 2 or more entries. Bars are scaled to the largest total (currently developer.mozilla.org, 12), so a new very large source compresses every bar.
 - **Search titles change.** Notes will be titled by their first sentence instead of "Note - date", in search, `<title>` and Sources. The live `search.js` has a "Note - date" special case to update.
 - **Phone publishing.** YAML mistakes in `by` or `mentions` (e.g. an unquoted name containing a colon) fail schema validation. Keep both fields as simple strings or lists, and say so in `STYLEGUIDE.md`.
 - **Heading levels in feeds.** See the unverified heading-demotion note in [§4](#4-existing-functionality-to-preserve).

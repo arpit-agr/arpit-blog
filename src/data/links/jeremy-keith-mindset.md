@@ -5,7 +5,6 @@ by: 'Jeremy Keith'
 pubDate: '2025-10-01T14:51:00+05:30'
 tags:
   - 'mindset'
-  - 'jeremy-keith'
 ---
 
 Ah! Good old Jeremy Keith, insightful and funny.

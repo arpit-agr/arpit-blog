@@ -5,11 +5,11 @@ link: 'https://gruhn.me/blog/2026-08-03/'
 by: 'Niklas Gruhn'
 tags:
   - 'ai'
-  - 'simon-willison'
-  - 'dave-rupert'
 via:
   url: 'https://simonwillison.net/2026/Aug/3/dont-be-a-meat-proxy/'
   label: 'Simon Willison'
+mentions:
+  - 'Dave Rupert'
 ---
 
 Niklas Gruhn, on relaying AI output verbatim:

@@ -6,7 +6,6 @@ by: 'Nic Chan'
 tags:
   - 'design'
   - 'blogging'
-  - 'nic-chan'
 ---
 
 > Instead of seeing us as people who brought valuable knowledge and expertise to the project, they saw us as the hands that would execute their vision.

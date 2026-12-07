@@ -4,7 +4,8 @@ link: https://blog.jim-nielsen.com/2024/just-build-websites/
 by: 'Jim Nielsen'
 pubDate: '2024-08-20T05:30:00+05:30'
 tags:
-  - 'jim-nielsen'
+  - 'frameworks'
+  - 'career'
 ---
 
 Jim Nielsen uses his experience with golf as a metaphor to explain that the key to success in web development comes from actual practice — building websites — rather than obsessing over what tools, frameworks and technologies others are using.

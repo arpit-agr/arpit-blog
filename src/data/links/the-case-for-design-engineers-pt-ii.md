@@ -5,7 +5,6 @@ by: 'Jim Nielsen'
 pubDate: '2024-04-02T05:30:00+05:30'
 tags:
   - 'design'
-  - 'jim-nielsen'
 ---
 
 Jim Nielsen makes the case for design engineers as professionals who do design work with code. He also emphasizes the limitations of traditional design tools, which often produce static images that don’t fully capture the dynamic nature of web interactions, and advocates for designing in the browser instead.

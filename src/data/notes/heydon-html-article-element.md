@@ -1,8 +1,9 @@
 ---
 pubDate: '2025-08-14T08:12:00+05:30'
 tags:
-  - 'heydon-pickering'
   - 'html'
+mentions:
+  - 'Heydon Pickering'
 ---
 
 I re-read [Heydon Pickering's post on the HTML article element](https://heydonworks.com/article/the-article-element/) in the middle of writing the markup for a new website.

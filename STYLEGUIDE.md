@@ -2,6 +2,7 @@
 
 - Add a period to the end of a bullet point if it contains a sentence
 - All tags in quotes in lowercase with no spaces and with words separated by hyphens
+- Tags are topics only. Don't tag people: credit them with `by` (who made a linked piece), `via` (who sent me to it) or `mentions` (who I name in the post).
 - Grab the title for each link entry from the head, then remove the site's name and everything that only identifies the site: separators and suffixes such as " - Jim Nielsen’s Blog", " | MDN", " - YouTube", and prefixes such as "Adactio: Journal—". Keep the piece's own wording and capitalisation, including anything that belongs to its title (for example "with Nic Chan" in a talk title). The link's domain still identifies the site, and the exact title still lets someone search for the piece if the link breaks.
 - Apostrophe’s should be trimmed from file names. (for eg. input: "apostrophe’s should be trimmed", output: "apostrophes-should-be-trimmed")
 

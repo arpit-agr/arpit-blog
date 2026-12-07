@@ -7,7 +7,8 @@ tags:
   - 'high-contrast-mode'
   - 'testing'
   - 'accessibility'
-  - 'dave-rupert'
+mentions:
+  - 'Dave Rupert'
 ---
 
 In this article, Dave Rupert explains how testing in forced colors mode improves accessibility for users and reveals design flaws, such as excessive reliance on color cues.

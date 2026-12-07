@@ -6,7 +6,6 @@ pubDate: '2025-02-18T05:30:00+05:30'
 tags:
   - 'blogging'
   - 'ai'
-  - 'jim-nielsen'
 ---
 
 Jim Nielsen on the personal connections formed on the internet.

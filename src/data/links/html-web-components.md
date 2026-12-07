@@ -6,7 +6,6 @@ pubDate: '2024-06-25T05:30:00+05:30'
 tags:
   - 'web-components'
   - 'progressive-enhancement'
-  - 'jeremy-keith'
 ---
 
 Jeremy Keith discusses what makes a custom element an HTML web component.

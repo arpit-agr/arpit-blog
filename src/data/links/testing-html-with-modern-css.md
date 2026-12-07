@@ -7,7 +7,6 @@ tags:
   - 'testing'
   - 'html'
   - 'css'
-  - 'heydon-pickering'
 ---
 
 Wow! Who knew you could use modern CSS to test HTML? Well, Heydon certainly did!

@@ -2,7 +2,8 @@
 pubDate: '2026-04-18T04:18:00+05:30'
 tags:
   - 'css'
-  - 'dave-rupert'
+mentions:
+  - 'Dave Rupert'
 ---
 
 I just read Dave Rupert's post on [Inverted themes with `light-dark()`](https://daverupert.com/2026/04/inverted-light-dark/). It's great.
