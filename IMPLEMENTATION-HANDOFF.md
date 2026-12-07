@@ -313,7 +313,7 @@ How mentions are matched:
 
 **Person tags were removed — Decided 7 Dec 2026.** Tags are topics only; people are recorded with `by`, `via` and `mentions`. The six former person tags (`jim-nielsen`, `simon-willison`, `jeremy-keith`, `dave-rupert`, `heydon-pickering`, `nic-chan`) were taken off 20 posts on `redesign`. 17 of those posts already credited the person with `by` or `via`; the other 3 (Dave Rupert) got `mentions`. Sources shows the same people as before.
 
-- `/tags/<person>/` must still redirect: to `/sources/<person>/` where that page exists, otherwise to `/sources/`. Heydon Pickering now has one entry, so his page isn't generated and his old tag URL goes to `/sources/`.
+- **No redirects (decided 7 Dec 2026).** The six `/tags/<person>/` URLs are retired and simply stop existing after release; don't redirect them to Sources. Heydon Pickering now has one entry, so he gets no Sources page.
 - Two links had only `jim-nielsen` as a tag; Arpit gave them topic tags: `links/just-build-websites.md` (`frameworks`, `career`) and `links/make-it-work-vs-make-it-good.md` (`software-engineering`).
 
 `piccalilli` is a topic (a publication and a course), not a person tag. It stays a topic, and `piccalil.li` gets its own Sources page.
@@ -348,7 +348,7 @@ The site is `https://arpit.blog` with `trailingSlash: 'always'` (`astro.config.m
 | `/`, `/2/` … | `src/pages/[...page].astro` | All entries, 20 per page |
 | `/notes/`, `/notes/2/`, `/notes/YYYY/MM/<id>/` | `src/pages/notes/[...page].astro`, `[...slug].astro` | The same pattern for `/links/` and `/articles/` |
 | `/archive/`, `/archive/YYYY/MM/` | `src/pages/archive.astro`, `archive/[year]/[month].astro` | Must be kept; linked from the new footer |
-| `/tags/`, `/tags/<tag>/` | `src/pages/tags/index.astro`, `[tag].astro` | Becomes Topics. Former person tags redirect to Sources. |
+| `/tags/`, `/tags/<tag>/` | `src/pages/tags/index.astro`, `[tag].astro` | Becomes Topics. The six former person-tag pages are not generated and not redirected. |
 | `/search/` | `src/pages/search/index.astro` | Shows "Search is disabled in Dev mode." under `astro dev` |
 | `/library/`, `/antilibrary/` | `src/pages/library/index.astro`, `antilibrary/index.astro`, `src/layouts/BookGallery.astro` | Filter radios enhanced by `book-filters.js` |
 | `/rss.xml`, `/notes/rss.xml`, `/articles/rss.xml`, `/links/rss.xml` | `src/pages/**/rss.xml.js`, `src/utils/rss.ts` | See RSS below |
@@ -465,7 +465,7 @@ Production changes found by the prototype (`explorations/direction-b2-ia/build.m
 - **Date logic** goes through `src/utils/date.ts` (Temporal, pinned to Asia/Kolkata). Reuse it for day headings and labels.
 - **Build** is `npm run build` = `astro check && astro build`. Type errors fail the build.
 - **New checks**: start new content checks (unplaced cascade posts, broken internal links, count assertions) as **warnings**. Fail only on internal invariants. A phone-published post must never fail the build because of optional metadata.
-- **Netlify**: `netlify.toml` deliberately has no `[build]` section; build settings live in the Netlify UI. Redirects (former person tags) should go in `public/_redirects` or `[[redirects]]`. Mind the file's caching comments.
+- **Netlify**: `netlify.toml` deliberately has no `[build]` section; build settings live in the Netlify UI. The redesign adds no redirects. Mind the file's caching comments.
 - **Pages**: the existing `.page` / sidebar composition and the `container-type-inline` sidebar may be replaced, but keep the CSS layer order.
 
 ---
@@ -510,7 +510,6 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 - `/tags/` as Topics.
 - `/tags/til/` titled "Today I learned".
 - `/sources/` index and source pages.
-- Person-tag redirects.
 - Bracket and credit links.
 
 **M5 — Collection.** Needs M3.
@@ -543,7 +542,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 3. ~~Navigation order.~~ **Decided 7 Dec 2026:** Links before Articles, as in B2.
 4. ~~`mentions` migration.~~ **Decided 7 Dec 2026:** applied to 17 posts on `redesign` (see the migrations table): the 10 remaining simulated mentions (Steve Bagley is now covered by `by:`), Temani Afif and Miriam Suzanne on one more post each, five people found by a sweep for linked names, and Scott Riley (added by Arpit). Jan Miksovsky got `via:` instead.
 5. **Collection.** URL **decided 7 Dec 2026:** `/collections/how-css-decides/`. Still open: the intro text (Claude's draft) and the stage placements; Arpit and Claude review both together at M5.
-6. ~~Sources URL scheme.~~ **Decided 7 Dec 2026:** `/sources/<slug>/` for both people and domains; the six former person-tag URLs redirect there.
+6. ~~Sources URL scheme.~~ **Decided 7 Dec 2026:** `/sources/<slug>/` for both people and domains; the six former person-tag URLs are not redirected.
 7. ~~Currently reading on `/library/`.~~ **Decided 7 Dec 2026:** add the section.
 8. ~~Home page `h1`.~~ **Decided 7 Dec 2026:** visually hidden heading, as in B2.
 
@@ -556,7 +555,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
   - a new library author whose surname appears in a cited domain could claim it.
 
   Keep the rules in one module, with the stats output (people, publications, multi-relation entries) available for inspection at build time.
-- **URL stability.** The six former person-tag URLs need redirects (see [§3](#3-content-model)). Don't rename tags; retitle instead, because renaming means editing every member file.
+- **URL stability.** The six former person-tag URLs will 404 after release, by decision (see [§3](#3-content-model)); every other URL must survive. Don't rename tags; retitle instead, because renaming means editing every member file.
 - **Thin pages and thresholds.** Pages appear at 2 or more entries. Bars are scaled to the largest total (currently developer.mozilla.org, 12), so a new very large source compresses every bar.
 - **Search titles change.** Notes will be titled by their first sentence instead of "Note - date", in search, `<title>` and Sources. The live `search.js` has a "Note - date" special case to update.
 - **Phone publishing.** YAML mistakes in `by` or `mentions` (e.g. an unquoted name containing a colon) fail schema validation. Keep both fields as simple strings or lists, and say so in `STYLEGUIDE.md`.
