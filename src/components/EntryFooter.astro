@@ -1,0 +1,74 @@
+---
+import type { AnyEntry } from '@appTypes/entries';
+import { slug } from 'github-slugger';
+import { entryName } from '@utils/entryName';
+import { formatDay, formatTime, toISO } from '@utils/date';
+import { getMentionedPeople } from '@utils/loadSources';
+
+// An entry's footer in a feed: time (the permalink) / by / via / mentions /
+// topics. Credits are text for now; M4 links them to Sources pages.
+
+interface Props {
+	entry: AnyEntry;
+}
+
+const { entry } = Astro.props;
+const { pubDate, tags } = entry.data;
+
+const list = (names: readonly string[]) =>
+	new Intl.ListFormat('en', { type: 'conjunction' }).format(names);
+
+const by = entry.collection === 'links' ? (entry.data.by ?? []) : [];
+const via = entry.collection === 'links' ? entry.data.via : undefined;
+const mentions = await getMentionedPeople(entry);
+---
+
+<footer class="entry-footer">
+	<p>
+		<a class="entry-permalink" href={entry.absoluteURL} rel="bookmark"
+			><time datetime={toISO(pubDate)}>{formatTime(pubDate)}</time><span
+				class="visually-hidden"
+				>, {formatDay(pubDate)}, permalink to {entryName(entry)}</span
+			></a
+		>
+		{
+			by.length > 0 && (
+				<>
+					<span class="entry-footer-sep" aria-hidden="true">/</span> by{' '}
+					{list(by)}
+				</>
+			)
+		}
+		{
+			via && (
+				<>
+					<span class="entry-footer-sep" aria-hidden="true">/</span> via{' '}
+					<a href={via.url}>{list(via.label)}</a>
+				</>
+			)
+		}
+		{
+			mentions.length > 0 && (
+				<>
+					<span class="entry-footer-sep" aria-hidden="true">/</span> mentions{' '}
+					{list(mentions)}
+				</>
+			)
+		}
+		{
+			tags.length > 0 && (
+				<>
+					<span class="entry-footer-sep" aria-hidden="true">/</span>{' '}
+					{tags.map((tag, i) => (
+						<>
+							<a href={`/tags/${slug(tag)}/`} rel="tag">
+								<span class="visually-hidden">Topic: </span>{tag}
+							</a>
+							{i < tags.length - 1 && ', '}
+						</>
+					))}
+				</>
+			)
+		}
+	</p>
+</footer>

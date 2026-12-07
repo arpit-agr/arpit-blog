@@ -26,3 +26,28 @@ export function getSources(): Promise<Sources<SiteSourceEntry>> {
 	);
 	return cached;
 }
+
+let mentionsCache: Promise<Map<string, string[]>> | undefined;
+
+// Entries are rebuilt on each load, so match them by key, not identity.
+const entryKey = (entry: AnyEntry) => `${entry.collection}/${entry.id}`;
+
+/**
+ * The people an entry mentions who have a Sources page, for its footer.
+ * People it links to or was sent by are credited as "by" and "via" instead.
+ */
+export async function getMentionedPeople(entry: AnyEntry): Promise<string[]> {
+	mentionsCache ??= getSources().then((sources) => {
+		const map = new Map<string, string[]>();
+		for (const person of sources.people) {
+			if (!person.url) continue;
+			for (const ref of person.entries) {
+				if (ref.relationship !== 'mentioned') continue;
+				const key = entryKey(ref.entry.source);
+				map.set(key, [...(map.get(key) ?? []), person.name]);
+			}
+		}
+		return map;
+	});
+	return (await mentionsCache).get(entryKey(entry)) ?? [];
+}

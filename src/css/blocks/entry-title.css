@@ -1,0 +1,28 @@
+/* Link and article titles. A link's title goes to the linked page and is
+   followed by its site in brackets; articles are heavier and tighter. */
+.entry-title {
+	font-size: var(--text-body);
+	font-weight: var(--font-bold);
+	line-height: var(--leading-snug);
+	letter-spacing: normal;
+	text-wrap: pretty;
+
+	&[data-kind='article'] {
+		font-size: var(--text-title);
+		font-weight: var(--font-heavy);
+		letter-spacing: -0.012em;
+	}
+}
+
+.entry-title-source {
+	font-size: var(--text-meta);
+	font-weight: var(--font-regular);
+	color: var(--color-soft);
+}
+
+/* Under an article's title on its own page, so readers know how old the
+   code is. Dates only: revisions aren't shown as diffs. */
+.entry-dateline {
+	font-size: var(--text-meta);
+	color: var(--color-soft);
+}

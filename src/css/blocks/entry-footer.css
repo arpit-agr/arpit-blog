@@ -1,0 +1,28 @@
+/* Time (the permalink) / credits / topics, one step below body text. */
+.entry-footer {
+	font-size: var(--text-meta);
+	color: var(--color-soft);
+
+	a {
+		color: inherit;
+		text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+
+		&:hover {
+			color: var(--color-link);
+		}
+	}
+}
+
+.entry-permalink {
+	font-weight: var(--font-medium);
+
+	&:not(:hover) {
+		color: var(--color-ink);
+		text-decoration-color: transparent;
+	}
+}
+
+.entry-footer-sep {
+	margin-inline: var(--space-3xs);
+	color: var(--color-rule);
+}

@@ -1,37 +1,44 @@
 ---
 import type { AnyEntry } from '@appTypes/entries';
-import PubDate from '@components/PubDate.astro';
+import { firstSentence } from '@utils/entryName';
+import { host } from '@utils/sources';
 
 interface Props {
-	as?: 'h1' | 'h2';
+	as?: 'h1' | 'h2' | 'h3';
 	entry: AnyEntry;
 	linkedTitle?: boolean;
 }
 
 const { as: Tag = 'h1', entry, linkedTitle = false } = Astro.props as Props;
+
+// The site a link points to, shown in brackets after its title.
+const linkHost = (url: string) => {
+	const h = host(url);
+	return h === 'youtube.com' ? 'YouTube' : h;
+};
 ---
 
 {
 	entry.collection === 'notes' && (
-		<Tag class="visually-hidden">
-			Note - <PubDate as="span" date={entry.data.pubDate} />
+		<Tag class="visually-hidden">{firstSentence(entry.body ?? '')}</Tag>
+	)
+}
+{
+	entry.collection === 'articles' && (
+		<Tag class="entry-title" data-kind="article">
+			{linkedTitle ? (
+				<a href={entry.absoluteURL}>{entry.data.title}</a>
+			) : (
+				entry.data.title
+			)}
 		</Tag>
 	)
 }
 {
-	entry.collection === 'articles' &&
-		(linkedTitle ? (
-			<Tag>
-				<a href={entry.absoluteURL}>{entry.data.title}</a>
-			</Tag>
-		) : (
-			<Tag>{entry.data.title}</Tag>
-		))
-}
-{
 	entry.collection === 'links' && (
-		<Tag class="link-entry-title heading-3">
-			<a href={entry.data.link}>{entry.data.title}</a>
+		<Tag class="entry-title">
+			<a href={entry.data.link}>{entry.data.title}</a>{' '}
+			<span class="entry-title-source">({linkHost(entry.data.link)})</span>
 		</Tag>
 	)
 }

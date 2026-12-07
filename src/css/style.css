@@ -32,11 +32,12 @@
 @import url(/src/css/blocks/site-sidebar.css) layer(blocks);
 @import url(/src/css/blocks/site-footer.css) layer(blocks);
 @import url(/src/css/blocks/feed-header.css) layer(blocks);
-@import url(/src/css/blocks/entry-item.css) layer(blocks);
+@import url(/src/css/blocks/entry-log.css) layer(blocks);
+@import url(/src/css/blocks/entry-title.css) layer(blocks);
+@import url(/src/css/blocks/entry-footer.css) layer(blocks);
 @import url(/src/css/blocks/entry-content.css) layer(blocks);
 @import url(/src/css/blocks/entry-actions.css) layer(blocks);
 @import url(/src/css/blocks/pagination-control.css) layer(blocks);
-@import url(/src/css/blocks/link-entry-title.css) layer(blocks);
 @import url(/src/css/blocks/mastodon-share.css) layer(blocks);
 @import url(/src/css/blocks/copy-to-clipboard.css) layer(blocks);
 @import url(/src/css/blocks/back-link.css) layer(blocks);

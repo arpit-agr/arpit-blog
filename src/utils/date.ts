@@ -72,3 +72,32 @@ export function newestFirst(a: Date, b: Date): number {
 export function toISO(date: Date): string {
 	return toInstant(date).toString();
 }
+
+const dayFormatter = new Intl.DateTimeFormat('en-IN', {
+	weekday: 'long',
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+	timeZone: SITE_TIME_ZONE,
+});
+
+const timeFormatter = new Intl.DateTimeFormat('en-IN', {
+	hour: 'numeric',
+	minute: '2-digit',
+	timeZone: SITE_TIME_ZONE,
+});
+
+/** The day as seen in India, e.g. "2024-05-21": for grouping and `<time datetime>`. */
+export function toDayISO(date: Date): string {
+	return toSiteDateTime(date).toPlainDate().toString();
+}
+
+/** A day heading, e.g. "Tuesday, 21 May 2024". */
+export function formatDay(date: Date): string {
+	return dayFormatter.format(date);
+}
+
+/** The time of day, e.g. "5:30 am". */
+export function formatTime(date: Date): string {
+	return timeFormatter.format(date);
+}

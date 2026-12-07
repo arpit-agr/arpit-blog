@@ -6,7 +6,8 @@ interface Props {
 
 const { level, id, ...rest } = Astro.props;
 
-const adjustedLevel = Math.min(level + 1, 6);
+// Feeds list entries as h3 under a day's h2, so an entry's own h2 becomes h4.
+const adjustedLevel = Math.min(level + 2, 6);
 const Tag = `h${adjustedLevel}` as keyof HTMLElementTagNameMap;
 ---
 

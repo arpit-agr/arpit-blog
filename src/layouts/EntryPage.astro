@@ -1,6 +1,6 @@
 ---
 import type { AnyEntry } from '@appTypes/entries';
-import { formatDate, toISO } from '@utils/date';
+import { formatDate, formatDay, formatTime, toISO } from '@utils/date';
 
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
@@ -8,7 +8,6 @@ import SiteFooter from '@components/SiteFooter.astro';
 import EntryHeading from '@components/EntryHeading.astro';
 import BackLink from '@components/BackLink.astro';
 import PubDate from '@components/PubDate.astro';
-import UpdatedDate from '@components/UpdatedDate.astro';
 import LinkVia from '@components/LinkVia.astro';
 import TagList from '@components/TagList.astro';
 import EntryActions from '@components/EntryActions.astro';
@@ -49,6 +48,23 @@ const pageTitle = collectionTitles[entry.collection];
 					<main id="main" class="pb-space-l">
 						<article class="stack">
 							<EntryHeading entry={entry} />
+							{
+								entry.collection === 'articles' && (
+									<p class="entry-dateline">
+										<time datetime={toISO(entry.data.pubDate)}>
+											{formatDay(entry.data.pubDate)}, {formatTime(entry.data.pubDate)}
+										</time>
+										{entry.data.updatedDate && (
+											<>
+												{' · updated '}
+												<time datetime={toISO(entry.data.updatedDate)}>
+													{formatDay(entry.data.updatedDate)}
+												</time>
+											</>
+										)}
+									</p>
+								)
+							}
 							<div
 								class="entry-content flow"
 								data-pagefind-body
@@ -59,25 +75,12 @@ const pageTitle = collectionTitles[entry.collection];
 							</div>
 							<footer class="cluster gap-2xs text-step--1">
 								<!--
-									entry.data is a union type (different collection schemas).
-									Not all collections include `updatedDate` or `via`.
-
-									Using `'key' in entry.data` acts as a type guard:
-									- narrows the type for TypeScript
-									- makes it safe to access the property without errors
+									Articles show their dates in the dateline under the title.
+									Only articles have `updatedDate`, and only links have `via`;
+									`'via' in entry.data` narrows the union type.
 								-->
 								{
-									'updatedDate' in entry.data && entry.data.updatedDate ? (
-										<Fragment>
-											<del>
-												<PubDate as="span" date={entry.data.pubDate} />
-											</del>
-											<span aria-hidden="true">•</span>
-											<ins>
-												<UpdatedDate date={entry.data.updatedDate} />
-											</ins>
-										</Fragment>
-									) : (
+									entry.collection !== 'articles' && (
 										<PubDate date={entry.data.pubDate} />
 									)
 								}

@@ -1,19 +1,13 @@
+/* ← Newer   Page n of N   Older → */
 .pagination-control {
-	border-block-start: var(--border-thickness-separator) solid
-		var(--color-border);
+	--repel-gap: var(--space-s);
+	/* Margin, not padding, so the rule lines up with the day headings'. */
+	margin: var(--space-xl) var(--edge) 0;
+	padding-block: var(--space-s) var(--space-l);
+	border-block-start: var(--border-thickness-s) solid var(--color-rule);
+	font-size: var(--text-meta);
 
-	a {
-		position: relative;
-
-		&::after {
-			content: '';
-			position: absolute;
-			inset: calc(-1 * var(--space-m)) 0;
-			z-index: 2;
-		}
-	}
-
-	[rel='next'] {
-		margin-inline-start: auto;
+	p {
+		color: var(--color-soft);
 	}
 }

@@ -1,12 +1,13 @@
 ---
 import type { AnyEntry } from '@appTypes/entries';
 import EntryHeading from '@components/EntryHeading.astro';
-import PubDate from '@components/PubDate.astro';
+import EntryFooter from '@components/EntryFooter.astro';
 import H2 from '@components/H2.astro';
 import H3 from '@components/H3.astro';
 import H4 from '@components/H4.astro';
 import H5 from '@components/H5.astro';
 import H6 from '@components/H6.astro';
+import { formatDay, toDayISO } from '@utils/date';
 
 interface Props {
 	entries: AnyEntry[];
@@ -14,7 +15,14 @@ interface Props {
 
 const { entries } = Astro.props;
 
-// Custom heading components for offset
+// A log grouped by day (India time): the day is the h2, each entry an h3.
+const days = new Map<string, AnyEntry[]>();
+for (const entry of entries) {
+	const day = toDayISO(entry.data.pubDate);
+	days.set(day, [...(days.get(day) ?? []), entry]);
+}
+
+// Headings inside entries start below the entry's h3 (see Heading.astro).
 const headingComponents = {
 	h2: H2,
 	h3: H3,
@@ -24,30 +32,27 @@ const headingComponents = {
 };
 ---
 
-<ul role="list">
+<div class="entry-log pi-space-l">
 	{
-		entries.map((entry) => {
-			return (
-				<li class="entry-item">
-					<div class="center p-space-l">
-						<article class="stack align-self-stretch">
-							<EntryHeading as="h2" entry={entry} linkedTitle />
-							<div class="entry-content flow">
-								<entry.Content components={headingComponents} />
-							</div>
-							<footer class="cluster text-step--1">
-								<a
-									class="text-box-trim"
-									href={entry.absoluteURL}
-									rel="bookmark"
-								>
-									<PubDate as="span" date={entry.data.pubDate} />
-								</a>
-							</footer>
-						</article>
-					</div>
-				</li>
-			);
-		})
+		[...days].map(([day, dayEntries]) => (
+			<section class="entry-day" aria-labelledby={`day-${day}`}>
+				<h2 id={`day-${day}`} class="cluster">
+					<time datetime={day}>{formatDay(dayEntries[0].data.pubDate)}</time>
+				</h2>
+				<ul class="flow" role="list">
+					{dayEntries.map((entry) => (
+						<li class="entry-item">
+							<article class="flow">
+								<EntryHeading as="h3" entry={entry} linkedTitle />
+								<div class="entry-content flow">
+									<entry.Content components={headingComponents} />
+								</div>
+								<EntryFooter entry={entry} />
+							</article>
+						</li>
+					))}
+				</ul>
+			</section>
+		))
 	}
-</ul>
+</div>
