@@ -10,7 +10,7 @@ tags:
   - 'progressive-enhancement'
 via:
   url: 'https://frontendmasters.com/blog/browserslist-baseline/'
-  label: 'Frontend Masters Blog'
+  label: 'Chris Coyier'
 ---
 
 Jeremy Wagner and Rachel Andrew explain how to use analytics to select a Baseline target and what to do when you don't have any real user data.

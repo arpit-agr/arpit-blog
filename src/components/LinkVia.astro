@@ -1,12 +1,14 @@
 ---
 interface Props {
 	url: string;
-	label: string;
+	label: readonly string[];
 }
 
 const { url, label } = Astro.props;
+// "Jim Nielsen", or "Jeremy Wagner and Rachel Andrew"
+const text = new Intl.ListFormat('en', { type: 'conjunction' }).format(label);
 ---
 
 <p class="text-balance text-box-trim">
-	• <span class="visually-hidden">Discovered</span>via <a href={url}>{label}</a>
+	• <span class="visually-hidden">Discovered</span>via <a href={url}>{text}</a>
 </p>

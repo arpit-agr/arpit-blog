@@ -140,7 +140,7 @@ Authoritative: `explorations/direction-b2-sources/out/sources.html` and `source-
 
 **Index**
 
-- An introduction explaining what Sources are, plus coverage ("105 of 114 entries involve at least one").
+- An introduction explaining what Sources are, plus coverage ("104 of 114 entries involve at least one").
 - The counting rule: each entry counts once per source, under its closest relationship.
 - A cross-link to Topics.
 - A **visible legend** (`<ul>`, labelled "Key") that defines the words used in every row: *linked*, *sent me*, *mentioned/cited*.
@@ -155,7 +155,7 @@ Authoritative: `explorations/direction-b2-sources/out/sources.html` and `source-
 
 - Rows for domains with 2 or more entries.
 - "Once each" lists only links with no named author, under "I linked to it" or "It sent me there".
-- Domains cited once in passing (31 at present: specs, tools, demos) are **not listed**. A sentence gives their count.
+- Domains cited once in passing (41 at present: specs, tools, demos) are **not listed**. A sentence gives their count.
 
 **Bars**
 
@@ -167,10 +167,10 @@ Authoritative: `explorations/direction-b2-sources/out/sources.html` and `source-
 
 **Source pages**
 
-- Generated only for sources with **2 or more entries**, (the earlier "or a tagged person" rule went with the person tags). Recount people and publications at M1.
-- Layout: breadcrumb "Sources / Person" or "Sources / Publication", the name, a bar scaled to that source's total, the breakdown, their own site (if it can be determined), and "On my shelf" (books by them in `books.json`).
+- Generated only for sources with **2 or more entries**, (the earlier "or a tagged person" rule went with the person tags). At M1 that's 33 pages: 17 people and 16 publications.
+- Layout: breadcrumb "Sources / Person" or "Sources / Publication", the name, a bar scaled to that source's total, the breakdown, and "On my shelf" (books in `books.json` whose author matches their name; a lookup on the page, not part of `deriveSources()`). The "their own site" line is dropped: nothing states it.
 - Three groups, each headed by its legend mark and a one-line explanation:
-  - People: "Their work I linked to" and "Things they sent me to" (full entries); "Where I mention them" (a compact list with the **sentence that names them**, or "tagged x" / "links to example.com").
+  - People: "Their work I linked to" and "Things they sent me to" (full entries); "Where I mention them" (a compact list of the entries).
   - Publications: "What I linked to" and "Things it sent me to" (full entries); "Where I cite it" (a compact list with the link text used).
 
 **Navigation**: no primary-navigation link. Routes in are the sidebar, entry credits, link brackets and the Topics cross-link.
@@ -253,59 +253,43 @@ via:
 
 ```yaml
 by: Dave Rupert              # links only; a name or a list of names. Who made the linked thing.
-mentions: [Adam Argyle]      # any collection; optional. Use only when Arpit explicitly wants the association.
+mentions: [Adam Argyle]      # any collection; optional. The only way a person is credited for being named in a post.
 ```
 
 - Neither field is ever required. A missing value is not a warning.
-- `mentions` exists because some people are only ever named in prose, and a name can't be told apart from other capitalised words without being declared once. Once a name is known from any source, other mentions are found automatically.
+- `mentions` is the only way a post names a person for Sources. Names in the text are **not** matched (decided 7 Dec 2026), so every credit traces to a line Arpit wrote on purpose.
 - `via` is unchanged: links only (decided 7 Dec 2026). A hat tip in a note or article is credited with `mentions`.
+- `via.label` takes a name or a list of names, like `by` (decided 7 Dec 2026): whoever wrote the piece that sent Arpit there, even on a publication's site. A label that is a domain (`web.dev`) names a publication; use it only when the piece has no byline. The credit joins names as "via Jeremy Wagner and Rachel Andrew" (`Intl.ListFormat`, in `LinkVia.astro`).
 
-### How people and publications are identified
+### How people and publications are identified — Decided 7 Dec 2026
 
-There are **no hand-kept lists**. The logic is `linkSources()` in `explorations/direction-b2-sources/build.mjs`.
+Sources come from what the posts state; nothing is guessed. There are **no hand-kept lists**. The logic is `deriveSources()` in `src/utils/sources.ts`. This replaces the prototype's `linkSources()`, which also matched names in the text, seeded names from the library's authors, decided whose personal site a domain was, and guessed whether a `via` was a person from its label. Those rules were dropped as over-engineered.
 
-**Known people**
-
-- every name in `by`, in `via.label` (when the label is a person; see below) and in `mentions`;
-- plus the authors in `books.json`, split on commas, with "(Tr. …)" removed. This is how Manuel Matuzović and Jeremy Keith are recognised.
-
-**Is a `via` a person or a publication?** It's a publication if the label contains a dot or the word "Blog": `web.dev`, `kottke.org`, "Frontend Masters Blog". Otherwise it's a person, and that publication is identified by the via URL's domain.
+**People** come from frontmatter only: `by`, `mentions`, and the names in a `via` label.
 
 **Publications** are domains, with `www.` stripped. These never count as sources:
 
 - **Platforms**, held in a code constant, not content data: youtube.com, github.com, x.com, twitter.com, mastodon.social, bsky.app, codepen.io, medium.com, en.wikipedia.org, front-end.social, linkedin.com, stackoverflow.com, example.com.
 - **Arpit's own domains**: anything matching `arpit.blog` or `arpit.codes`.
 
-**Whose site is a domain?** It belongs to a person (and is credited to them rather than counted as a publication) when:
-
-- all its links are `by` one person, **and** there are 2 or more of those links; or
-- the domain carries that person's name (daverupert.com, bram.us, nicchan.me, matuzo.at); or
-- it's a single link by a single named author, and nothing else on the site refers to that domain.
-
-A person's "Their site" line shows only domains with 2 or more of their links, or domains that carry their name.
+A personal site is treated like any other domain. A link with `by` credits the person, not the domain; a link to bram.us inside a post cites bram.us.
 
 ### Relationships
 
 | | People | Publications |
 |---|---|---|
-| **linked** | The link's `by` | The link's domain (if not someone's own site) |
-| **sent me** (`via`) | `via` naming a person | `via` naming a publication |
-| **mentioned / cited** | Any of: their full name in Arpit's **own words** (accent-insensitive); a link to their own site; `mentions` | A link to the domain inside a post, other than the post's own `link` |
-
-How mentions are matched:
-
-- **Quoted passages are skipped.** Markdown `>` lines and `<blockquote>` are removed before matching. This is how the false match "Vale" in "the Vale of Shadows", inside a quote of Eric Meyer, was fixed.
-- **Only full names match.** First names alone ("Miriam") are not matched.
+| **linked** | The link's `by` | The link's domain, when the link has no `by` |
+| **sent me** (`via`) | Each name in the `via` label | A `via` label that is a domain |
+| **mentioned / cited** | `mentions` | A link to the domain inside a post, other than the post's own `link` |
 
 ### Counting without double-counting — Settled
 
 - Each entry counts **once per source**, under its closest relationship: linked, then sent me, then mentioned (people) or cited (publications).
-- The total equals the sum of the segments. The prototype throws if it doesn't; keep that as a build assertion.
-- At present **36 entries have two relationships with the same source**, mostly a link both `by` Jim Nielsen and tagged `jim-nielsen`. A naive sum would give Jim 19 instead of 11.
-- Current figures, from `explorations/direction-b2-sources/stats.json`:
-  - 49 people, of whom 16 have pages and 33 appear once;
-  - 53 publication domains: 14 recurring, 8 linked once, 31 cited once and unlisted;
-  - 105 of 114 published entries involve a source.
+- The total equals the sum of the segments. Each entry gets exactly one closest relationship, so this holds by construction and needs no assertion.
+- Current figures (7 Dec 2026, from `deriveSources()`):
+  - 58 people, of whom 17 have pages;
+  - 64 publication domains: 16 with pages, 7 linked or sent-me once, 41 cited once and unlisted;
+  - 104 of 114 published entries involve a source.
 
 ### Topics and Sources are different — Settled
 
@@ -482,7 +466,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 **M1 — Content model and derivation (no visual change).** Needs M0.
 
 1. ~~Add optional `by` (links) and `mentions` (all collections) to `src/content.config.ts`; `via` stays links-only.~~ **Done 7 Dec 2026.** `by` and `mentions` accept a name or a list and always come out as a list. Output paths match the M0 baseline apart from the six person tags; RSS differs only in the 55 link titles and the removed person-tag categories.
-2. Port `linkSources()` into a utility (e.g. `src/utils/sources.ts`), including the counting assertion.
+2. ~~Port `linkSources()` into a utility, including the counting assertion.~~ **Done 7 Dec 2026, then simplified.** `deriveSources()` in `src/utils/sources.ts` is pure (no Astro imports) and typed; `getSources()` in `src/utils/loadSources.ts` feeds it the published entries once per build. Pages are `/sources/<slug>/` at 2+ entries, and the build throws if a person and a publication would share a URL. A first port matched the prototype exactly; after review it was cut to frontmatter plus cited links (see [§3](#how-people-and-publications-are-identified--decided-7-dec-2026)). Compared with the prototype: Adam Argyle and Jen Simmons lose their pages, Bramus and Manuel Matuzović drop to 2, and bram.us and daverupert.com become cited publications. 13 credits the prototype found by reading the text are gone; add `mentions` where Arpit wants them.
 3. Port the first-sentence note naming.
 4. The `by` and `via.label` migrations are already applied on `redesign`; nothing to do here.
 5. Confirm all output paths and RSS are unchanged, apart from intended title changes.

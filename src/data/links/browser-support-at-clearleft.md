@@ -7,7 +7,9 @@ tags:
   - 'progressive-enhancement'
 via:
   url: 'https://web.dev/articles/how-to-choose-your-baseline-target?hl=en'
-  label: 'web.dev'
+  label:
+    - 'Jeremy Wagner'
+    - 'Rachel Andrew'
 ---
 
 > Underlying our browser support policy are two foundational principles:
