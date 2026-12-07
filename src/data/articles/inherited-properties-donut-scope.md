@@ -5,6 +5,8 @@ tags:
   - 'selectors'
   - 'css'
   - 'til'
+mentions:
+  - 'Miriam Suzanne'
 ---
 
 Today I learned about a potential pitfall with `@scope`.

@@ -3,6 +3,8 @@ pubDate: '2026-03-09T21:34:00+05:30'
 tags:
   - 'animations'
   - 'css'
+mentions:
+  - 'Kevin Powell'
 ---
 
 I liked [Kevin Powell's video on the slide-in nav](https://www.youtube.com/watch?v=6LJuWf4ySCI). In the video, Kevin demonstrates how to create a sticky header that initially scrolls away (when the user scrolls the page), then slides back into view as a sticky top bar once the user has scrolled past a certain threshold.

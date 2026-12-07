@@ -4,6 +4,8 @@ tags:
   - 'design'
   - 'course'
   - 'piccalilli'
+mentions:
+  - 'Scott Riley'
 ---
 
 I’m a web designer-developer who has mostly designed _and_ built marketing websites for small to medium-sized businesses. I started designing because my clients didn’t have a designer and expected me to handle everything. But I’ve always felt like an imposter. It’s not a nice feeling.

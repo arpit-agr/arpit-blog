@@ -3,6 +3,8 @@ pubDate: '2026-08-13T17:23:00+05:30'
 tags:
   - 'css'
   - 'conference'
+mentions:
+  - 'Adam Argyle'
 ---
 
 Just watched [Adam Argyle's CSS Day talk on Contextualism](https://conffab.com/presentation/contextualism/?gl=IKgpmf0z8RLu). Excellent as usual.

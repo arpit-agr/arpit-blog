@@ -5,6 +5,8 @@ tags:
   - 'design'
   - 'css'
   - 'resource'
+mentions:
+  - 'David Aerne'
 ---
 
 Just spent some time playing with [OKpalette](https://okpalette.color.pizza/), a color extraction tool by [David Aerne](https://elastiq.ch/), and I'm in awe.

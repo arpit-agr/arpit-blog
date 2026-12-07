@@ -4,6 +4,8 @@ tags:
   - 'animations'
   - 'course'
   - 'fonts'
+mentions:
+  - 'Josh Comeau'
 ---
 
 I just purchased [Josh Comeau's new course, Whimsical Animations](https://whimsy.joshwcomeau.com/). The course page itself has some delightful animations.

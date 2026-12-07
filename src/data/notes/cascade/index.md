@@ -3,6 +3,10 @@ pubDate: '2026-03-29T17:36:00+05:30'
 tags:
   - 'css'
   - 'cascade'
+mentions:
+  - 'Miriam Suzanne'
+  - 'Manuel Matuzović'
+  - 'Bramus'
 ---
 
 I built a [visual explainer of the CSS Cascade](https://cascade.arpit.codes/), the algorithm that determines the "winning value" from a list of competing declarations.

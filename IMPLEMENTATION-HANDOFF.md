@@ -84,11 +84,11 @@ The screenshots in `explorations/direction-b2-sources/shots/` were rendered in *
 - Inline the SVG from `src/images/banner.svg` with `viewBox="0 0 958 131"`. The file currently declares `0 15 958 60`, but the glyphs run from y 0 to 131. The live site hides the clipping with `overflow: visible`. The full viewBox makes the focus ring wrap the whole lettering.
 - The banner is always **stacked above** the tagline, at every width. The tagline is "The online home of [Arpit Agrawal](https://arpit.codes/), a web designer-developer from India." (`SITE_DESCRIPTION` in `src/consts.ts`).
 - The live banner overlaps the page using `mix-blend-mode` (`src/css/blocks/banner-text.css`, `.banner-text:has(+ .page)`). B2 has no overlap: the banner sits above, with a marigold rule under the masthead. Remove the overlap rules deliberately, and check the focus and hover states afterwards.
-- Home page `h1`: the live site uses the banner as the home `h1` (`<SiteBanner as="h1" />` in `src/pages/[...page].astro`). B2 uses a visually hidden `h1`, "Latest notes, links and articles", and keeps the banner as a link labelled "Arpit's Blog, home". Follow B2 unless Arpit objects (minor; listed in [§7](#7-known-risks-and-unresolved-questions)).
+- Home page `h1`: the live site uses the banner as the home `h1` (`<SiteBanner as="h1" />` in `src/pages/[...page].astro`). B2 uses a visually hidden `h1`, "Latest notes, links and articles", and keeps the banner as a link labelled "Arpit's Blog, home". **Decided 7 Dec 2026:** follow B2.
 
 ### Navigation and search — Settled
 
-- Main navigation: **Home, Notes, Links, Articles**. B2 orders it this way; the live order is Home, Notes, Articles, Links (see [§7](#7-known-risks-and-unresolved-questions)).
+- Main navigation: **Home, Notes, Links, Articles**. B2 orders it this way; the live order is Home, Notes, Articles, Links. Arpit chose the B2 order on 7 Dec 2026.
 - Keep the live `aria-current` logic from `src/components/SiteNav.astro`: `"page"` on the root page and `"true"` on its paginated and entry pages.
 - No People, Sources or TIL items in the navigation.
 - A search form follows the navigation in the header (same row on wide screens). It submits `GET /search/?q=…`. It is hidden on `/search/` itself. The sidebar search (`src/components/SidebarSearch.astro`) goes away.
@@ -194,8 +194,9 @@ Authoritative: `explorations/direction-b2-sources/out/sources.html` and `source-
 **Open**
 
 - The intro text is a **Claude draft**, flagged as such in the JSON. Arpit must write it.
-- The stage placements are Claude's suggestions.
-- The collection's URL.
+- The stage placements are Claude's suggestions. Arpit and Claude review the intro and placements together at M5.
+
+**Decided 7 Dec 2026**: the URL is `/collections/how-css-decides/`.
 
 ### Library and antilibrary
 
@@ -204,7 +205,7 @@ Authoritative: `explorations/direction-b2-sources/out/sources.html` and `source-
 **Recommendation**
 
 - Keep their existing data, components and filter behaviour (`src/layouts/BookGallery.astro`, `src/scripts/book-filters.js`) and restyle them within the new layout.
-- Add a "Currently reading" section to `/library/` for `status: reading` books.
+- Add a "Currently reading" section to `/library/` for `status: reading` books (**decided 7 Dec 2026**).
 - No other redesign of the gallery is specified.
 
 ### Responsive behaviour — Settled
@@ -257,7 +258,7 @@ mentions: [Adam Argyle]      # any collection; optional. Use only when Arpit exp
 
 - Neither field is ever required. A missing value is not a warning.
 - `mentions` exists because some people are only ever named in prose, and a name can't be told apart from other capitalised words without being declared once. Once a name is known from any source, other mentions are found automatically.
-- `via` is unchanged.
+- `via` keeps its shape (`url`, `label`) but is no longer links-only: one article already uses it, so M1 allows it on notes and articles too.
 
 ### How people and publications are identified
 
@@ -334,7 +335,8 @@ Simulated values are in `explorations/direction-b2-sources/data/frontmatter-edit
 |---|---|---|
 | Add `by:` to links | 51 links | **Done** on `redesign`: the 47 proposed values, plus Steve Bagley (`links/crowdstruck-windows-outage-computerphile.md`), Carson Gross (`links/vendoring.md`), Jeremy Wagner and Rachel Andrew (`links/how-to-choose-your-baseline-target.md`) and Chris Coyier (`links/emoji-as-favicon.md`). The schema doesn't declare `by` yet, so it's stripped until M1. |
 | Normalise `via.label` "Jim's Blog", "Jim Nielsen's Notes" and "Jim Nielsen’s Notes" to "Jim Nielsen" | 3 links | **Done** on `redesign`, 7 Dec 2026 |
-| Add `mentions:` | 11 simulated (Temani Afif, Adam Argyle, Miriam Suzanne, Kevin Powell, Jen Simmons, Olivia Coumans, Paweł Grzybek, Josh Comeau, Steve Bagley, Ahmad Shadeed, Brad Frost) | **Open.** The field is optional; Arpit decides which, if any, to add. Without them these 11 people drop out of Sources. |
+| Add `mentions:` | 16 posts | **Done** on `redesign`, 7 Dec 2026: Temani Afif ×2, Miriam Suzanne ×2, Kevin Powell ×2, Adam Argyle, Jen Simmons, Olivia Coumans, Paweł Grzybek, Josh Comeau, Ahmad Shadeed, Brad Frost, Kilian Valkhof, Manuel Matuzović ×2, Bramus (matching his existing `by: 'Bramus'`), Tab Atkins-Bittner, David Aerne. A sweep found only names written as links; unlinked first-name mentions may still be missing. |
+| Add `via:` to an article | 1 post | **Done** on `redesign`, 7 Dec 2026: Jan Miksovsky on `articles/sorting-strings-that-contain-numbers-in-javascript.mdx` (a hat tip). The schema allows `via` on links only, so M1 must add it to articles (and notes, for consistency). |
 | Remove site names from link titles | 55 titles | **Done** on `redesign` (`c9ac4a5`), 7 Dec 2026; `STYLEGUIDE.md` updated |
 | New data files: collections and featured topics | 2 small JSON files (suggested in `src/data/`) | Settled |
 
@@ -418,7 +420,7 @@ Production changes found by the prototype (`explorations/direction-b2-ia/build.m
   - favicons in production only, and an emoji favicon in dev;
   - `rel="me"` links (Mastodon, email) and `fediverse:creator`;
   - four RSS `alternate` links.
-- **Entry actions** (`src/components/EntryActions.astro`): share to Bluesky, share to Mastodon (`mastodon-share.js`), copy link (`copy-to-clipboard.js`), and reply by email with a prefilled subject. There is also a Back link (`<back-link>` custom element, `back-link.js`). **None of these appear in the prototypes** ([§7](#7-known-risks-and-unresolved-questions)).
+- **Entry actions** (`src/components/EntryActions.astro`): share to Bluesky, share to Mastodon (`mastodon-share.js`), copy link (`copy-to-clipboard.js`), and reply by email with a prefilled subject. There is also a Back link (`<back-link>` custom element, `back-link.js`). **None of these appear in the prototypes**; keep all of them, restyled (decided 7 Dec 2026).
 - **Updated articles**: the live site shows the original date in `<del>` and the updated date in `<ins>`. B2 shows dates only ("· updated <date>"); both avoid showing diffs.
 - **View transitions**: `@view-transition { navigation: auto; }` (`src/css/global.css`, line 1).
 - **HTML minifier**: `astro-html-minifier-next` with `caseSensitive: true` and `continueOnMinifyError: false`. Inline SVG and attribute casing must survive it.
@@ -487,7 +489,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 
 **M1 — Content model and derivation (no visual change).** Needs M0.
 
-1. Add optional `by` (links) and `mentions` (all collections) to `src/content.config.ts`.
+1. Add optional `by` (links), `mentions` (all collections) and `via` (notes and articles; links already have it) to `src/content.config.ts`.
 2. Port `linkSources()` into a utility (e.g. `src/utils/sources.ts`), including the counting assertion.
 3. Port the first-sentence note naming.
 4. The `by` and `via.label` migrations are already applied on `redesign`; nothing to do here.
@@ -505,7 +507,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 **M3 — Feeds and entries.** Needs M2; credits need M1.
 
 - Day headings, entry footers, permalink names, link title and bracket, article dateline, pagination text.
-- Single-entry pages, including entry actions (once [§7](#7-known-risks-and-unresolved-questions) is answered).
+- Single-entry pages, including the restyled entry actions.
 - "Linked from" backlinks.
 - Pagefind attribute changes; search page and header form.
 - Check feeds, RSS, the archive and search.
@@ -544,13 +546,13 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 ### Questions for Arpit (don't decide silently)
 
 1. ~~Link titles vs the style guide.~~ **Decided 7 Dec 2026:** the 55 titles were edited once in `src/data/links/` (committed on `redesign`), and `STYLEGUIDE.md` now says to remove site names when copying a title. RSS and search titles change with them.
-2. **Entry actions.** Share (Bluesky, Mastodon, copy link), Reply by email and Back exist on every live entry page but in no prototype. Keep them, restyle them, or drop them?
-3. **Navigation order.** B2 puts Links before Articles; the live site has Articles first.
-4. **`mentions` migration.** Which, if any, of the 11 simulated `mentions` to apply? Temani Afif and Miriam Suzanne would also need one each (on `notes/mac-os-scroll-bars-mouse.md` and `articles/inherited-properties-donut-scope.md`) to match their earlier counts.
-5. **Collection**: the intro text (the current one is Claude's draft), the stage placements, and the URL (e.g. `/collections/how-css-decides/`).
-6. **Sources URL scheme**: `/sources/<slug>/` for both people and domains (proposed).
-7. **Currently reading on `/library/`**: confirm the new section. It is the only place `status: reading` books would appear.
-8. **Home page `h1`**: the banner (live) or a hidden heading (B2).
+2. ~~Entry actions.~~ **Decided 7 Dec 2026:** keep Share (Bluesky, Mastodon, copy link), Reply by email and Back on entry pages, restyled to the new design.
+3. ~~Navigation order.~~ **Decided 7 Dec 2026:** Links before Articles, as in B2.
+4. ~~`mentions` migration.~~ **Decided 7 Dec 2026:** applied to 16 posts on `redesign` (see the migrations table): the 10 remaining simulated mentions (Steve Bagley is now covered by `by:`), Temani Afif and Miriam Suzanne on one more post each, and five people found by a sweep for linked names. Jan Miksovsky got `via:` instead.
+5. **Collection.** URL **decided 7 Dec 2026:** `/collections/how-css-decides/`. Still open: the intro text (Claude's draft) and the stage placements; Arpit and Claude review both together at M5.
+6. ~~Sources URL scheme.~~ **Decided 7 Dec 2026:** `/sources/<slug>/` for both people and domains; existing person tags redirect there.
+7. ~~Currently reading on `/library/`.~~ **Decided 7 Dec 2026:** add the section.
+8. ~~Home page `h1`.~~ **Decided 7 Dec 2026:** visually hidden heading, as in B2.
 
 ### Risks for the implementer
 
