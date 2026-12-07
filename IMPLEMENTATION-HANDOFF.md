@@ -512,7 +512,7 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 
 **M7 — QA and release.**
 
-- Diff output paths and RSS against M0.
+- ~~Diff output paths and RSS against M0.~~ **Done 8 Dec 2026** against `baseline/m0/`, on a production build after M6 (`f0d0e82`). **Paths:** every M0 path is still there except the six person-tag pages (expected). The 35 new pages are all from later milestones: `/sources/` and its 33 source pages, and `/collections/how-css-decides/`; nothing else is new apart from `_astro/` and `pagefind/`. **RSS:** the four feeds have the same items (114, 39, 67, 8), links, dates, `content` and channel. Differences, all expected and the same as at the M3 check: 55 link titles without site names; 2 note descriptions (the new opening sentences); categories on 21 items, which only lose person tags (jim-nielsen 8, dave-rupert 4, simon-willison 3, heydon-pickering 2, jeremy-keith 2, nic-chan 2) or gain topic tags (`software-engineering`; `frameworks`, `career`; `til`).
 - Re-run the heading, id, alt and overflow audit at 320–1440px.
 - Keyboard pass.
 - Arpit's manual tests: screen reader, forced colours, real phone, search on the deploy preview.
