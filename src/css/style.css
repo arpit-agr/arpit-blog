@@ -58,5 +58,4 @@
 @import url(/src/css/utilities/layout.css) layer(utilities);
 @import url(/src/css/utilities/typography.css) layer(utilities);
 @import url(/src/css/utilities/flex-grid.css) layer(utilities);
-@import url(/src/css/exceptions/feed-page.css) layer(exceptions);
 @import url(/src/css/exceptions/archive-page.css) layer(exceptions);

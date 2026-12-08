@@ -1,3 +1,9 @@
 .flow > * + * {
 	margin-block-start: var(--flow-space, 1em);
 }
+
+/* What follows something that takes no space (visually hidden, or hidden)
+   starts the flow: a note's content, after its hidden heading. */
+.flow > :is(.visually-hidden, [hidden]) + * {
+	margin-block-start: 0;
+}

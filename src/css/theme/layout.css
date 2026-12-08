@@ -14,5 +14,16 @@
 	);
 }
 
+/* A day heading sticks to the top of the window (entry-log.css). Its height is
+   fixed, and pages that have one scroll-pad by it, so keyboard focus and
+   in-page links never end up underneath it. */
+:root {
+	--day-heading-size: 3rem;
+}
+
+:root:has(.entry-day) {
+	scroll-padding-block-start: var(--day-heading-size);
+}
+
 /* Sources rows stack their breakdown below this. */
 @custom-media --narrow (width < 36rem);

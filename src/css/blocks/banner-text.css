@@ -1,13 +1,13 @@
 .banner-text {
 	inline-size: clamp(15rem, 40vw, 23rem);
 
-	&:focus-within:not(:has(a:active), :has(a:hover)) {
-		outline: var(--border-thickness-focus) solid var(--color-focus);
-		outline-offset: var(--space-3xs);
-	}
-
 	a {
 		display: block;
+
+		/* The link carries the one focus ring (global.css), spaced off the art. */
+		&:focus-visible {
+			outline-offset: var(--space-3xs);
+		}
 	}
 
 	svg {

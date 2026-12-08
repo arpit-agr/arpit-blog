@@ -34,7 +34,7 @@ body {
 	max-inline-size: var(--wrapper-max-width);
 	margin-inline: auto;
 	color: var(--color-ink);
-	accent-color: var(--color-accent);
+	accent-color: var(--color-link);
 	font-family: var(--font-sans-serif);
 	font-size: var(--step-0);
 	line-height: var(--leading-normal);
@@ -123,15 +123,15 @@ input {
 
 button,
 .btn {
-	background: var(--color-bg-button);
+	background: color-mix(in oklab, var(--color-ink) 8%, var(--color-paper));
 
 	&:hover {
-		background: var(--color-bg-button-hover);
+		background: var(--color-rule);
 		outline-color: var(--color-focus);
 	}
 
 	&:focus-visible {
-		background: var(--color-bg-button-hover);
+		background: var(--color-rule);
 	}
 }
 
@@ -199,11 +199,11 @@ pre {
 	border-radius: var(--code-border-radius);
 	background: var(--color-tint);
 	line-height: var(--leading-normal);
-	scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+	scrollbar-color: var(--color-rule) var(--color-paper);
 
 	&:hover {
-		scrollbar-color: var(--color-scrollbar-thumb-hover)
-			var(--color-scrollbar-track);
+		scrollbar-color: color-mix(in oklab, var(--color-ink) 18%, var(--color-paper))
+			var(--color-paper);
 	}
 }
 
@@ -215,8 +215,8 @@ pre {
 
 mark,
 ::selection {
-	background: var(--color-bg-highlight);
-	color: var(--color-text-highlight);
+	background: color-mix(in oklab, var(--color-marigold) 40%, transparent);
+	color: var(--color-ink);
 }
 
 dt,
@@ -236,6 +236,3 @@ dd {
 	outline: var(--border-thickness-focus) solid var(--color-focus);
 }
 
-:target {
-	scroll-margin-block-start: calc((2 * var(--site-nav-padding-block)) + 1ex);
-}

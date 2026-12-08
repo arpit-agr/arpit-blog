@@ -12,7 +12,7 @@
 
 			& + section {
 				border-block-start: var(--border-thickness-separator) solid
-					var(--color-border);
+					var(--color-rule);
 			}
 
 			&::before {

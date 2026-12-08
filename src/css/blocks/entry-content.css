@@ -45,12 +45,6 @@
 		&::after {
 			content: ']' / '';
 		}
-
-		&:target {
-			scroll-margin-block-start: calc(
-				(2 * var(--site-nav-padding-block)) + 1lh
-			);
-		}
 	}
 
 	*:has(> table) {
@@ -64,7 +58,7 @@
 
 	thead {
 		border-block-end: var(--border-thickness-separator) solid
-			var(--color-border);
+			var(--color-rule);
 	}
 
 	th,

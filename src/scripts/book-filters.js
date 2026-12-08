@@ -27,9 +27,14 @@ inputs.forEach((input) => {
 			return;
 		}
 
-		document.startViewTransition(() => {
+		// A quick second change skips the first transition: that is fine, the
+		// filter still applied, so swallow the rejections the skip raises.
+		const transition = document.startViewTransition(() => {
 			applyFilter(value);
 			updateCounts();
 		});
+		transition.ready.catch(() => {});
+		transition.finished.catch(() => {});
+		transition.updateCallbackDone.catch(() => {});
 	});
 });
