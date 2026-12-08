@@ -50,6 +50,7 @@
 @import url(/src/css/blocks/book-filters.css) layer(blocks);
 @import url(/src/css/blocks/currently-reading.css) layer(blocks);
 @import url(/src/css/blocks/astro-code.css) layer(blocks);
+@import url(/src/css/blocks/archive-index.css) layer(blocks);
 @import url(/src/css/utilities/region.css) layer(utilities);
 @import url(/src/css/utilities/visually-hidden.css) layer(utilities);
 @import url(/src/css/utilities/focus.css) layer(utilities);
@@ -59,4 +60,3 @@
 @import url(/src/css/utilities/layout.css) layer(utilities);
 @import url(/src/css/utilities/typography.css) layer(utilities);
 @import url(/src/css/utilities/flex-grid.css) layer(utilities);
-@import url(/src/css/exceptions/archive-page.css) layer(exceptions);

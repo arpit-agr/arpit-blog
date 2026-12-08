@@ -11,63 +11,61 @@ import { ARCHIVE_TITLE, ARCHIVE_DESCRIPTION } from '@consts';
 // Load all entries (already sorted newest → oldest)
 const allEntries = await loadAllEntries();
 
-// Group by year → month
-const archive = new Map();
+// Count entries by year → month
+const archive = new Map<number, Map<string, number>>();
 
 for (const entry of allEntries) {
-	const { year, month: monthKey } = getYearMonth(entry.data.pubDate);
-
-	if (!archive.has(year)) archive.set(year, new Set());
-	archive.get(year).add(monthKey);
+	const { year, month } = getYearMonth(entry.data.pubDate);
+	const months = archive.get(year) ?? new Map<string, number>();
+	months.set(month, (months.get(month) ?? 0) + 1);
+	archive.set(year, months);
 }
 
-// Convert to sorted structure
-const years = Array.from(archive.keys()).sort((a, b) => b - a);
-
-const archiveByYear = years.map((year) => {
-	const monthsForYear = Array.from(archive.get(year));
-	const sortedMonths = monthsForYear.toSorted((a, b) => Number(a) - Number(b));
-	const monthsWithLabels = sortedMonths.map((month) => {
-		const label = formatMonthName(year, Number(month));
-		return { month, label };
-	});
-	return { year, months: monthsWithLabels };
-});
+// Years newest first, months in calendar order
+const archiveByYear = Array.from(archive.keys())
+	.toSorted((a, b) => b - a)
+	.map((year) => ({
+		year,
+		months: Array.from(archive.get(year)!)
+			.toSorted(([a], [b]) => Number(a) - Number(b))
+			.map(([month, count]) => ({
+				month,
+				count,
+				label: formatMonthName(year, Number(month)),
+			})),
+	}));
 ---
 
-<BaseLayout
-	bodyClass="archive-page"
-	pageTitle={ARCHIVE_TITLE}
-	pageDesc={ARCHIVE_DESCRIPTION}
->
+<BaseLayout pageTitle={ARCHIVE_TITLE} pageDesc={ARCHIVE_DESCRIPTION}>
 	<SiteMasthead />
 	<div class="page wrapper">
 		<div>
-			<main id="main" class="flow">
+			<main id="main">
 				<FeedHeader
 					sectionTitle="Archive"
 					sectionDesc="Browse all entries grouped by year and month."
 				/>
-				<div class="center pi-space-l">
-					<div class="archive-list align-self-stretch">
-						{
-							archiveByYear.map(({ year, months }) => (
-								<section class="align-self-stretch">
-									<h2>{year}</h2>
-									<ul role="list">
-										{months.map(({ month, label }) => (
-											<li>
-												<a href={`/archive/${year}/${month}/`}>
-													<span>{label}</span>
-													<span class="visually-hidden">{year}</span>
-												</a>
-											</li>
-										))}
-									</ul>
-								</section>
-							))
-						}
-					</div>
+				<div class="archive-index flow pi-space-l">
+					{
+						archiveByYear.map(({ year, months }) => (
+							<section class="flow" aria-labelledby={`archive-${year}`}>
+								<h2 id={`archive-${year}`} class="cluster">
+									{year}
+								</h2>
+								<ul class="archive-months cluster" role="list">
+									{months.map(({ month, label, count }) => (
+										<li>
+											<a href={`/archive/${year}/${month}/`}>
+												{label}
+												<span class="visually-hidden"> {year}</span>
+											</a>{' '}
+											<span class="archive-count">{count}</span>
+										</li>
+									))}
+								</ul>
+							</section>
+						))
+					}
 				</div>
 			</main>
 		</div>

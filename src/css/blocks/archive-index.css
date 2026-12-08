@@ -1,0 +1,46 @@
+/* /archive/: a section per year, newest first, each listing its months
+   with how many entries they have. Spacing follows Topics and Sources;
+   the year heading takes the day headings' marigold tick and hairline. */
+.archive-index {
+	--flow-space: var(--space-xl);
+	padding-block: var(--space-l) var(--space-2xl);
+
+	/* On the children: on the section it would also shrink the gap above it. */
+	section > * {
+		--flow-space: var(--space-s);
+	}
+
+	h2 {
+		--cluster-gap: var(--space-2xs);
+		padding-block-end: var(--space-3xs);
+		border-block-end: var(--border-thickness-s) solid var(--color-rule);
+		font-size: var(--text-section);
+		font-weight: var(--font-heavy);
+		letter-spacing: normal;
+
+		&::before {
+			content: '';
+			flex: none;
+			inline-size: 0.4em;
+			block-size: 0.4em;
+			background: var(--color-marigold);
+		}
+
+		@media (forced-colors: active) {
+			&::before {
+				background: CanvasText;
+				forced-color-adjust: none;
+			}
+		}
+	}
+}
+
+.archive-months {
+	--cluster-gap: var(--space-2xs) var(--space-m);
+}
+
+.archive-count {
+	font-family: var(--font-mono);
+	font-size: var(--text-fine);
+	color: var(--color-soft);
+}
