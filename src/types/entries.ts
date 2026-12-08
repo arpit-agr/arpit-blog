@@ -19,6 +19,4 @@ export type EnhancedEntry<T extends 'notes' | 'articles' | 'links'> =
 
 // 3. Define the Union for your feed/list components
 export type AnyEntry =
-	| EnhancedEntry<'notes'>
-	| EnhancedEntry<'articles'>
-	| EnhancedEntry<'links'>;
+	EnhancedEntry<'notes'> | EnhancedEntry<'articles'> | EnhancedEntry<'links'>;

@@ -1,6 +1,6 @@
 ---
 pubDate: '2025-10-27T19:30:00+05:30'
-title: 'How I used 11ty to power a world-class museum''s digital infrastructure with Nic Chan'
+title: "How I used 11ty to power a world-class museum's digital infrastructure with Nic Chan"
 link: https://www.youtube.com/watch?v=RRqnRCXBpzY
 by: 'Nic Chan'
 tags:

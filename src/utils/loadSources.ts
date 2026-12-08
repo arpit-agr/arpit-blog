@@ -83,9 +83,8 @@ export async function getCredits(entry: AnyEntry): Promise<EntryCredits> {
 		via: (via?.label ?? []).map((name) => ({
 			name,
 			href:
-				(isDomain(name)
-					? publicationPage(host(via!.url))
-					: personPage(name)) ?? via!.url,
+				(isDomain(name) ? publicationPage(host(via!.url)) : personPage(name)) ??
+				via!.url,
 		})),
 		mentions,
 		site: {

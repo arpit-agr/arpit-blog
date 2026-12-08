@@ -13,9 +13,7 @@
 				{
 					"name": "Filtering",
 					"gloss": "Collect all declarations that apply to a given element",
-					"entries": [
-						"articles/pseudo-elements-not-valid-inside-is.mdx"
-					]
+					"entries": ["articles/pseudo-elements-not-valid-inside-is.mdx"]
 				},
 				{
 					"name": "Cascading",
@@ -39,9 +37,7 @@
 				{
 					"name": "Resolving",
 					"gloss": "Absolutise the specified values as far as possible without layout",
-					"entries": [
-						"notes/undefined-custom-property.md"
-					]
+					"entries": ["notes/undefined-custom-property.md"]
 				},
 				{
 					"name": "Formatting",

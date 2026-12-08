@@ -41,11 +41,15 @@ let cached: Promise<Collection[]> | undefined;
 export function getCollections(): Promise<Collection[]> {
 	cached ??= loadAllEntries().then((entries) => {
 		const byPath = new Map(
-			entries.map((entry) => [entry.filePath?.replace(/^src\/data\//, ''), entry]),
+			entries.map((entry) => [
+				entry.filePath?.replace(/^src\/data\//, ''),
+				entry,
+			]),
 		);
 		const find = (path: string) => {
 			const entry = byPath.get(path);
-			if (!entry) throw new Error(`Collections: no published entry at src/data/${path}`);
+			if (!entry)
+				throw new Error(`Collections: no published entry at src/data/${path}`);
 			return entry;
 		};
 
@@ -85,7 +89,9 @@ export function getCollections(): Promise<Collection[]> {
 }
 
 /** Where an entry sits in a collection, if it's in one. */
-export async function getPlacement(entry: AnyEntry): Promise<Placement | undefined> {
+export async function getPlacement(
+	entry: AnyEntry,
+): Promise<Placement | undefined> {
 	for (const collection of await getCollections()) {
 		const i = collection.sequence.findIndex((e) => key(e) === key(entry));
 		if (i === -1) continue;
@@ -94,7 +100,9 @@ export async function getPlacement(entry: AnyEntry): Promise<Placement | undefin
 			stage:
 				i === 0
 					? 'Start here'
-					: collection.stages.find((s) => s.entries.some((e) => key(e) === key(entry)))!.name,
+					: collection.stages.find((s) =>
+							s.entries.some((e) => key(e) === key(entry)),
+						)!.name,
 			position: i + 1,
 			previous: collection.sequence[i - 1],
 			next: collection.sequence[i + 1],

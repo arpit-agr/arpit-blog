@@ -202,7 +202,11 @@ pre {
 	scrollbar-color: var(--color-rule) var(--color-paper);
 
 	&:hover {
-		scrollbar-color: color-mix(in oklab, var(--color-ink) 18%, var(--color-paper))
+		scrollbar-color: color-mix(
+				in oklab,
+				var(--color-ink) 18%,
+				var(--color-paper)
+			)
 			var(--color-paper);
 	}
 }
@@ -235,4 +239,3 @@ dd {
 :focus-visible {
 	outline: var(--border-thickness-focus) solid var(--color-focus);
 }
-
