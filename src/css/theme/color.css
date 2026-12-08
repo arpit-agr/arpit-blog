@@ -12,4 +12,7 @@
 	/* The link colour: marigold on paper is about 1.7:1, under the 3:1
 	   that focus indicators need. */
 	--color-focus: var(--color-link);
+	/* A focused link or button: dark text on marigold, in both schemes. */
+	--color-focus-bg: var(--color-marigold);
+	--color-focus-text: #1b2130;
 }

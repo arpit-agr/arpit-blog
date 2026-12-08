@@ -52,6 +52,7 @@
 @import url(/src/css/blocks/astro-code.css) layer(blocks);
 @import url(/src/css/utilities/region.css) layer(utilities);
 @import url(/src/css/utilities/visually-hidden.css) layer(utilities);
+@import url(/src/css/utilities/focus.css) layer(utilities);
 /*@import url(/src/css/utilities/text-fit.css) layer(utilities);*/
 @import url(/src/css/utilities/spacing.css) layer(utilities);
 @import url(/src/css/utilities/sizing.css) layer(utilities);

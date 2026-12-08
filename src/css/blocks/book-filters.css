@@ -33,9 +33,15 @@
 			font-weight: var(--font-medium);
 		}
 
+		/* Focus looks as it does on links and buttons (utilities/focus.css):
+		   dark text on marigold with a bar under it, checked or not. The
+		   outline stays, transparent, for forced colours. */
 		&:has(:focus-visible) {
-			outline: var(--border-thickness-focus) solid var(--color-focus);
-			outline-offset: 2px;
+			outline: var(--border-thickness-focus) solid transparent;
+			border-color: var(--color-focus-text);
+			background: var(--color-focus-bg);
+			color: var(--color-focus-text);
+			box-shadow: 0 var(--border-thickness-focus) 0 var(--color-focus-text);
 		}
 	}
 
