@@ -1,16 +1,6 @@
----
-const path = Astro.url.pathname;
-const isLibraryPage = path.includes('/library/');
-const isAntiLibraryPage = path.includes('/antilibrary/');
----
-
 <a href="#main" class="skip-link heading-3 text-box-trim visually-hidden">
 	<span>Jump to main content</span>
 </a>
-{
-	!(isLibraryPage || isAntiLibraryPage) && (
-		<a href="#aside" class="skip-link heading-3 text-box-trim visually-hidden">
-			<span>Jump to sidebar</span>
-		</a>
-	)
-}
+<a href="#aside" class="skip-link heading-3 text-box-trim visually-hidden">
+	<span>Jump to sidebar</span>
+</a>

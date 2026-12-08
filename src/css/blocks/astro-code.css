@@ -33,12 +33,16 @@
 	}
 }
 
+/* The pre scrolls (see the reset), not the code: Shiki makes the pre
+   focusable, and the arrow keys only scroll the focused element. The code
+   grows to its longest line so its padding stays at the end of it. */
 .astro-code {
 	padding: unset;
 
 	> code {
 		display: block;
+		inline-size: max-content;
+		min-inline-size: 100%;
 		padding: var(--code-padding-block) var(--code-padding-inline);
-		overflow-x: auto;
 	}
 }

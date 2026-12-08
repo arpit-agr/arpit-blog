@@ -1,10 +1,17 @@
+/* As in B2, a focused skip link sits over the top corner of the page, on
+   paper, without moving anything: the first at the start, the second at the
+   end, each --edge in so its focus ring stays inside the window. */
 .skip-link {
-	display: block;
-	padding-block: var(--site-nav-padding-block);
+	position: absolute;
+	z-index: 1;
+	inset-block-start: var(--space-s);
+	inset-inline-start: var(--edge);
+	padding: var(--space-3xs) var(--space-2xs);
+	background: var(--color-paper);
 	outline: none;
 
 	&:nth-of-type(2) {
-		text-align: end;
+		inset-inline: auto var(--edge);
 	}
 
 	&:focus-visible span {
