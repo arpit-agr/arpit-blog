@@ -492,6 +492,7 @@ button,
 
 	&:hover {
 		background: var(--btn-color-bg-hover, oklch(from ButtonFace 0.75 c h));
+		color: var(--btn-color-text-hover, ButtonText);
 	}
 
 	&:active {

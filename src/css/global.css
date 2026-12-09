@@ -13,6 +13,8 @@
 	--btn-radius: var(--border-radius);
 	--btn-color-bg: var(--color-ink);
 	--btn-color-text: var(--color-paper);
+	--btn-color-bg-hover: var(--color-marigold);
+	--btn-color-text-hover: var(--color-ink);
 	--btn-focus-ring-width: var(--border-thickness-s);
 
 	--fc-border-width: var(--border-thickness-s);
