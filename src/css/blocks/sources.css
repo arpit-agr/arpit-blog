@@ -1,4 +1,5 @@
-/* Sources: the index's rows and key, and each source's page. */
+/* Sources: the index's rows and key, and each person's page. The index's
+   wrapper is .sources-page; the rest are pieces both pages use. */
 .sources-page {
 	h3 {
 		/*font-size: var(--text-meta);*/
@@ -169,8 +170,7 @@
 
 /* A source's page. */
 .source-header {
-	--flow-space: var(--space-2xs);
-	padding-block-start: var(--space-l);
+	--stack-gap: var(--space-xs);
 }
 
 .source-crumb {
@@ -192,10 +192,8 @@
 }
 
 .source-entries {
-	--flow-space: var(--space-xl);
-
 	> li > * + * {
-		margin-block-start: var(--space-3xs);
+		margin-block-start: var(--space-xs);
 	}
 
 	article {
@@ -207,8 +205,4 @@
 	font-size: var(--text-meta);
 	font-weight: var(--font-bold);
 	color: var(--color-soft);
-}
-
-.source-mentions {
-	--flow-space: var(--space-s);
 }

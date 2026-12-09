@@ -65,9 +65,9 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 >
 	<SiteMasthead />
 	<div class="page wrapper" data-wrapper-type="no-padding">
-		<div>
-			<main id="main">
-				<div class="source-header flow pi-space-gutter">
+		<div class="p-space-gutter">
+			<main class="flow" id="main">
+				<div class="source-header stack">
 					<p class="source-crumb">
 						<a href="/sources/">Sources</a> / Person
 					</p>
@@ -78,6 +78,8 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 							{person.total} entries: {breakdown(person.counts)}
 						</span>
 					</p>
+				</div>
+				<div class="flow flow-space-xl">
 					{
 						shelf.length > 0 && (
 							<p class="source-shelf">
@@ -94,8 +96,6 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 							</p>
 						)
 					}
-				</div>
-				<div class="sources-page flow pi-space-gutter">
 					{
 						groups.map(({ relationship, heading, gloss, compact, refs }) => (
 							<section
@@ -108,7 +108,7 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 								</h2>
 								<p class="source-gloss">{gloss}</p>
 								{compact ? (
-									<ul class="source-mentions flow" role="list">
+									<ul class="source-mentions flow flow-space-s" role="list">
 										{refs.map(({ entry }) => (
 											<li>
 												<a href={entry.source.absoluteURL}>
@@ -124,9 +124,9 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 										))}
 									</ul>
 								) : (
-									<ul class="source-entries flow" role="list">
+									<ul class="source-entries flow flow-space-gutter" role="list">
 										{refs.map(({ entry }) => (
-											<li class="entry-item">
+											<li class="entry-item flow-space-gutter">
 												<p class="source-date">
 													<time datetime={toISO(entry.date)}>
 														{formatDay(entry.date)}
