@@ -28,22 +28,12 @@ const shortDate = new Intl.DateTimeFormat('en-IN', {
 	year: 'numeric',
 	timeZone: 'Asia/Kolkata',
 });
-const monthYear = new Intl.DateTimeFormat('en-IN', {
-	month: 'long',
-	year: 'numeric',
-	timeZone: 'Asia/Kolkata',
-});
 
 const meta = (entry: AnyEntry) =>
 	[
 		KINDS[entry.collection],
 		entry.collection === 'links' ? host(entry.data.link) : undefined,
 	].filter(Boolean);
-
-const dates = collection.sequence
-	.map((entry) => entry.data.pubDate)
-	.toSorted((a, b) => a.getTime() - b.getTime());
-const span = `${monthYear.format(dates[0])} to ${monthYear.format(dates.at(-1)!)}`;
 ---
 
 <BaseLayout
@@ -58,10 +48,6 @@ const span = `${monthYear.format(dates[0])} to ${monthYear.format(dates.at(-1)!)
 					<p class="collection-label">Collection</p>
 					<h1>{collection.title}</h1>
 					<p class="collection-intro">{collection.intro}</p>
-					<p class="collection-note">
-						{collection.sequence.length} pieces, {span}. Steps I haven't written
-						about yet are left out.
-					</p>
 				</div>
 				<ol class="collection-stages" role="list">
 					{
