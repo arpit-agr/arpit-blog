@@ -23,7 +23,7 @@ Legend used below: **Settled** = decided by Arpit, or proposed and accepted with
 | Part of the design | Authoritative reference | Notes |
 |---|---|---|
 | Overall look: palette, type, spacing, one left edge, masthead, feeds, day headings, entry presentation, article/note/link pages, collection page | `explorations/direction-b2/site.css`, `explorations/direction-b2/build.mjs`, output in `explorations/direction-b2/out/` (`index.html`, `notes-*.html`, `links-*.html`, `articles-*.html`, `collection-how-css-decides.html`) | The B2 *Sources* pages and sidebar in this folder are **superseded** (see next rows). |
-| Sources index and individual source pages, entry credits (`by` / `via` / `mentions`), sidebar contents and order, Topics page, person-tag handling | `explorations/direction-b2-sources/` (`build.mjs`, `site.css`, `out/sources.html`, `out/source-*.html`, `out/topics.html`, `data/frontmatter-edits.json`) | Latest and authoritative for everything Sources-related. Same visual language as B2. |
+| Sources index and individual source pages, entry credits (`byline` / `via` / `mentions`), sidebar contents and order, Topics page, person-tag handling | `explorations/direction-b2-sources/` (`build.mjs`, `site.css`, `out/sources.html`, `out/source-*.html`, `out/topics.html`, `data/frontmatter-edits.json`) | Latest and authoritative for everything Sources-related. Same visual language as B2. |
 | Search page and header search form | `explorations/direction-b2-ia/search.js` and the search section of `explorations/direction-b2-ia/build.mjs` (also copied into `direction-b2-sources/`) | Adapted from live `src/scripts/search.js`; tested against a real Pagefind index. |
 | Decision records (read these, don't reimplement them) | `explorations/direction-b2/index.html` (B2 evaluation), `explorations/direction-b2-ia/index.html` (IA decisions: sources model, tag reconciliation, sidebar, search), `explorations/direction-b2-sources/index.html` (Sources comparison and counts), `explorations/validation/report.html` (earlier validation: accessibility checks, the case against automatic title cleaning) | |
 | **Not references** | `explorations/creative-direction/`, `explorations/direction-b/` (first B), `explorations/comparison/`, `explorations/validation/` prototype visuals, `explorations/direction-b2/data/people.json` and `publications.json` | Kept for history. The hand-kept people/publications lists were rejected. |
@@ -74,6 +74,7 @@ The screenshots in `explorations/direction-b2-sources/shots/` were rendered in *
 | A library subdomain | It would cut the link between books and the people Arpit cites. |
 | A Sources link in the footer | Decided 7 Dec 2026. |
 | A manual publication-name mapping (e.g. "MDN") | Decided 7 Dec 2026: domains are acceptable. |
+| `by` as the author field's name | Renamed `byline` (9 Dec 2026), the word for a piece's author credit. Earlier notes below that say `by` mean this field. |
 | Publications and organisations as sources | Decided 9 Dec 2026: people write for publications, so Sources is about people only. Links without a named author credit no one. |
 
 ---
@@ -111,7 +112,7 @@ The screenshots in `explorations/direction-b2-sources/shots/` were rendered in *
 - **Footer order**: time (permalink) / `by …` / `via …` / `mentions …` / `in <collection>` / topic tags. On single-entry pages the time becomes the full date and time, plus "updated <date>" where applicable.
 - **Permalink accessible name** includes the entry: "5:30 am, Tuesday, 21 May 2024, permalink to <title or first sentence>".
 - **Topic tag links** carry a visually hidden "Topic:" prefix, so they don't collide with Sources links that have the same name.
-- People are never tags (see [§3](#3-content-model)); they appear in credits from `by`, `via` and `mentions`.
+- People are never tags (see [§3](#3-content-model)); they appear in credits from `byline`, `via` and `mentions`.
 - **Credits** link to the person's Sources page if it exists, otherwise to the `via` URL, otherwise plain text. "mentions" lists only people who have a Sources page.
 - **"Linked from"** (backlinks from Arpit's own posts) on entry pages: automatic, and only where links exist (validated as reliable).
 - **Link title text**: site names are removed from link titles in frontmatter, once (done 7 Dec 2026). New links follow the updated `STYLEGUIDE.md` rule. There is no automatic cleaning.
@@ -246,28 +247,28 @@ via:
 ### New optional fields — Settled
 
 ```yaml
-by: Dave Rupert              # links only; a name or a list of names. Who made the linked thing.
+byline: Dave Rupert          # links only; a name or a list of names. Who made the linked thing.
 mentions: [Adam Argyle]      # any collection; optional. The only way a person is credited for being named in a post.
 ```
 
 - Neither field is ever required. A missing value is not a warning.
 - `mentions` is the only way a post names a person for Sources. Names in the text are **not** matched (decided 7 Dec 2026), so every credit traces to a line Arpit wrote on purpose.
 - `via` is unchanged: links only (decided 7 Dec 2026). A hat tip in a note or article is credited with `mentions`.
-- `via.label` takes a name or a list of names, like `by` (decided 7 Dec 2026): whoever wrote the piece that sent Arpit there, even on a publication's site. It is never a domain (decided 9 Dec 2026): with no named author, leave `via` out. The credit joins names as "via Jeremy Wagner and Rachel Andrew" (`Intl.ListFormat`, in `LinkVia.astro`).
+- `via.label` takes a name or a list of names, like `byline` (decided 7 Dec 2026): whoever wrote the piece that sent Arpit there, even on a publication's site. It is never a domain (decided 9 Dec 2026): with no named author, leave `via` out. The credit joins names as "via Jeremy Wagner and Rachel Andrew" (`Intl.ListFormat`, in `LinkVia.astro`).
 
 ### How people are identified — Decided 7 Dec 2026, narrowed 9 Dec 2026
 
 Sources come from what the posts state; nothing is guessed. There are **no hand-kept lists**. The logic is `deriveSources()` in `src/utils/sources.ts`. This replaces the prototype's `linkSources()`, which also matched names in the text, seeded names from the library's authors, decided whose personal site a domain was, and guessed whether a `via` was a person from its label. Those rules were dropped as over-engineered.
 
-**People** come from frontmatter only: `by`, `mentions`, and the names in a `via` label.
+**People** come from frontmatter only: `byline`, `mentions`, and the names in a `via` label.
 
-**Publications and organisations are not sources (decided 9 Dec 2026).** People write for publications, so a link credits its author with `by`, and a link whose author isn't named credits no one. Domains no longer count: not a link's own domain, not a `via` that names a domain, and not links inside a post's text ("cited"). The platform list and own-domain rule went with them. The domain still shows in brackets after a link's title, as plain text.
+**Publications and organisations are not sources (decided 9 Dec 2026).** People write for publications, so a link credits its author with `byline`, and a link whose author isn't named credits no one. Domains no longer count: not a link's own domain, not a `via` that names a domain, and not links inside a post's text ("cited"). The platform list and own-domain rule went with them. The domain still shows in brackets after a link's title, as plain text.
 
 ### Relationships
 
 | | People |
 |---|---|
-| **linked** | The link's `by` |
+| **linked** | The link's `byline` |
 | **sent me** (`via`) | Each name in the `via` label |
 | **mentioned** | `mentions` |
 
@@ -281,12 +282,12 @@ Sources come from what the posts state; nothing is guessed. There are **no hand-
 
 **Topics** answer "what have I written about?" They are tags shown on `/tags/`. **Sources** answer "whose work have I encountered, mentioned or shared?" They are derived as above. They may share infrastructure, but the visitor-facing indexes stay separate.
 
-**Person tags were removed — Decided 7 Dec 2026.** Tags are topics only; people are recorded with `by`, `via` and `mentions`. The six former person tags (`jim-nielsen`, `simon-willison`, `jeremy-keith`, `dave-rupert`, `heydon-pickering`, `nic-chan`) were taken off 20 posts on `redesign` (21 tags: one link had two). 17 of those posts already credited the person with `by` or `via`; the other 4 got `mentions` (Dave Rupert ×3, Heydon Pickering ×1). Sources shows the same people as before.
+**Person tags were removed — Decided 7 Dec 2026.** Tags are topics only; people are recorded with `byline`, `via` and `mentions`. The six former person tags (`jim-nielsen`, `simon-willison`, `jeremy-keith`, `dave-rupert`, `heydon-pickering`, `nic-chan`) were taken off 20 posts on `redesign` (21 tags: one link had two). 17 of those posts already credited the person with `by` or `via`; the other 4 got `mentions` (Dave Rupert ×3, Heydon Pickering ×1). Sources shows the same people as before.
 
 - **No redirects (decided 7 Dec 2026).** The six `/tags/<person>/` URLs are retired and simply stop existing after release; don't redirect them to Sources.
 - Two links had only `jim-nielsen` as a tag; Arpit gave them topic tags: `links/just-build-websites.md` (`frameworks`, `career`) and `links/make-it-work-vs-make-it-good.md` (`software-engineering`).
 
-`piccalilli` is a topic (a publication and a course), not a person tag. It stays a topic; Andy Bell, who writes there, is credited with `by`.
+`piccalilli` is a topic (a publication and a course), not a person tag. It stays a topic; Andy Bell, who writes there, is credited with `byline`.
 
 Per-person reconciliation tables are in `explorations/direction-b2-ia/index.html#tags`.
 
@@ -546,5 +547,5 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 - **URL stability.** The six former person-tag URLs will 404 after release, by decision (see [§3](#3-content-model)); every other URL must survive. Don't rename tags; retitle instead, because renaming means editing every member file.
 - **Thin pages and thresholds.** Pages appear at 2 or more entries. Bars are scaled to the largest total, so a new very large source compresses every bar.
 - **Search titles change.** Notes will be titled by their first sentence instead of "Note - date", in search, `<title>` and Sources. The live `search.js` has a "Note - date" special case to update.
-- **Phone publishing.** YAML mistakes in `by` or `mentions` (e.g. an unquoted name containing a colon) fail schema validation. Keep both fields as simple strings or lists, and say so in `STYLEGUIDE.md`.
+- **Phone publishing.** YAML mistakes in `byline` or `mentions` (e.g. an unquoted name containing a colon) fail schema validation. Keep both fields as simple strings or lists, and say so in `STYLEGUIDE.md`.
 - **Heading levels in feeds.** See the unverified heading-demotion note in [§4](#4-existing-functionality-to-preserve).

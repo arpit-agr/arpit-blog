@@ -2,7 +2,7 @@
 title: 'Nobody Gets Promoted for Simplicity'
 pubDate: '2026-05-18T10:15:00+05:30'
 link: 'https://terriblesoftware.org/2026/03/03/nobody-gets-promoted-for-simplicity/'
-by: 'Matheus Lima'
+byline: 'Matheus Lima'
 tags:
   - 'software-engineering'
   - 'career'

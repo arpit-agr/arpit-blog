@@ -2,7 +2,7 @@
 title: 'How to choose your Baseline target'
 pubDate: '2026-01-05T13:52:00+05:30'
 link: 'https://web.dev/articles/how-to-choose-your-baseline-target'
-by:
+byline:
   - 'Jeremy Wagner'
   - 'Rachel Andrew'
 tags:

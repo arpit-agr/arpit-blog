@@ -23,7 +23,7 @@ export function getSources(): Promise<Sources<SiteSourceEntry>> {
 				return {
 					source: entry,
 					date: entry.data.pubDate,
-					by: link?.by ?? [],
+					byline: link?.byline ?? [],
 					via: link?.via?.label ?? [],
 					mentions: entry.data.mentions ?? [],
 				};
@@ -56,10 +56,10 @@ export async function getCredits(entry: AnyEntry): Promise<EntryCredits> {
 		sources.personBySlug.get(personSlug(name))?.url ?? undefined;
 
 	// Mentions in the order the frontmatter gives them, except anyone the
-	// entry already credits as by or via: they're counted there.
+	// entry already credits in its byline or via: they're counted there.
 	const credited = new Set(
 		entry.collection === 'links'
-			? [...(entry.data.by ?? []), ...(entry.data.via?.label ?? [])].map(
+			? [...(entry.data.byline ?? []), ...(entry.data.via?.label ?? [])].map(
 					personSlug,
 				)
 			: [],
@@ -69,9 +69,9 @@ export async function getCredits(entry: AnyEntry): Promise<EntryCredits> {
 		.map((name) => ({ name, href: personPage(name) }));
 	if (entry.collection !== 'links') return { by: [], via: [], mentions };
 
-	const { by = [], via } = entry.data;
+	const { byline = [], via } = entry.data;
 	return {
-		by: by.map((name) => ({ name, href: personPage(name) })),
+		by: byline.map((name) => ({ name, href: personPage(name) })),
 		via: (via?.label ?? []).map((name) => ({
 			name,
 			href: personPage(name) ?? via!.url,

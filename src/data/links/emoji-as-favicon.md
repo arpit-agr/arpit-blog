@@ -2,7 +2,7 @@
 title: 'How To Use an Emoji as a Favicon Easily'
 pubDate: '2026-08-18T10:11:00+05:30'
 link: 'https://css-tricks.com/emoji-as-a-favicon/'
-by: 'Chris Coyier'
+byline: 'Chris Coyier'
 tags:
   - 'html'
 ---

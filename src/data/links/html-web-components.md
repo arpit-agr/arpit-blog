@@ -1,7 +1,7 @@
 ---
 title: 'HTML web components'
 link: https://adactio.com/journal/20618
-by: 'Jeremy Keith'
+byline: 'Jeremy Keith'
 pubDate: '2024-06-25T05:30:00+05:30'
 tags:
   - 'web-components'

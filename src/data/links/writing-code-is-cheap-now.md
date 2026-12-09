@@ -2,7 +2,7 @@
 title: 'Writing code is cheap now'
 pubDate: '2026-03-24T10:05:00+05:30'
 link: 'https://simonwillison.net/guides/agentic-engineering-patterns/code-is-cheap/'
-by: 'Simon Willison'
+byline: 'Simon Willison'
 tags:
   - 'agentic-engineering'
 ---

@@ -2,7 +2,7 @@
 title: 'Foundations: animations and flashing content'
 pubDate: '2026-12-02T10:25:26+05:30'
 link: 'https://tetralogical.com/blog/2022/01/10/animations-and-flashing-content/'
-by: 'Patrick H. Lauke'
+byline: 'Patrick H. Lauke'
 tags:
   - 'accessibility'
   - 'animations'

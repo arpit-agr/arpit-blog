@@ -7,9 +7,9 @@
  *
  * Rules (see IMPLEMENTATION-HANDOFF.md §3):
  * - People come from frontmatter only:
- *   `by` (linked), the names in a `via` (sent me) and `mentions` (mentioned).
+ *   `byline` (linked), the names in a `via` (sent me) and `mentions` (mentioned).
  * - Publications and organisations aren't sources: people write for them.
- *   A link with no named author has no `by` and credits no one.
+ *   A link with no named author has no `byline` and credits no one.
  * - Each entry counts once per person, under its closest relationship:
  *   linked, then sent me, then mentioned.
  * - A person gets their own page at two or more entries.
@@ -33,7 +33,7 @@ export const RELATIONSHIP_LABEL: Record<Relationship, string> = {
 /** What the derivation needs from an entry. */
 export interface SourceEntry {
 	date: Date;
-	by: readonly string[];
+	byline: readonly string[];
 	mentions: readonly string[];
 	via: readonly string[];
 }
@@ -97,7 +97,7 @@ export function deriveSources<E extends SourceEntry>(
 	};
 
 	for (const e of entries) {
-		for (const n of e.by) add(n, e, 'linked');
+		for (const n of e.byline) add(n, e, 'linked');
 		for (const n of e.via) add(n, e, 'via');
 		for (const n of e.mentions) add(n, e, 'mentioned');
 	}

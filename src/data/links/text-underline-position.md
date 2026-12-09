@@ -2,7 +2,7 @@
 title: 'Underlining Links With CSS'
 pubDate: '2026-02-25T17:15:00+05:30'
 link: 'https://www.alwaystwisted.com/articles/underlining-links-with-css'
-by: 'Stuart Robson'
+byline: 'Stuart Robson'
 tags:
   - 'text-decoration'
   - 'css'

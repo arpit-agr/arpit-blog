@@ -2,7 +2,7 @@
 title: "Don't Inherit the Box Model"
 pubDate: '2026-11-26T11:08:01+05:30'
 link: 'https://www.oddbird.net/2025/09/04/box-model/'
-by: 'Miriam Suzanne'
+byline: 'Miriam Suzanne'
 tags:
   - 'css'
 ---

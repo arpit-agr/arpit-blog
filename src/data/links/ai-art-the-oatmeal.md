@@ -1,7 +1,7 @@
 ---
 title: "A cartoonist's review of AI art"
 link: https://theoatmeal.com/comics/ai_art
-by: 'Matthew Inman'
+byline: 'Matthew Inman'
 pubDate: '2025-11-04T22:04:00+05:30'
 tags:
   - 'ai'

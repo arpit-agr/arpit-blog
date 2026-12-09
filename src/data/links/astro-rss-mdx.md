@@ -1,7 +1,7 @@
 ---
 title: Astro RSS MDX
 link: https://blog.damato.design/posts/astro-rss-mdx/
-by: 'Donnie D’Amato'
+byline: 'Donnie D’Amato'
 pubDate: '2025-10-15T09:48:00+05:30'
 tags:
   - 'astro'

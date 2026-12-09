@@ -60,7 +60,7 @@ const links = defineCollection({
 			title: z.string(),
 			link: z.string(),
 			// Who made the linked piece. Feeds Sources as "linked".
-			by: names.optional(),
+			byline: names.optional(),
 			// Who sent me to the linked piece. Feeds Sources as "sent me".
 			// label: the name or names of whoever wrote what sent me.
 			via: z.object({ url: z.url(), label: names }).optional(),

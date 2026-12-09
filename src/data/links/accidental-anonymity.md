@@ -2,7 +2,7 @@
 title: 'Accidental anonymity'
 pubDate: '2026-08-15T20:31:00+05:30'
 link: 'https://macwright.com/2026/06/24/accidental-anonymity'
-by: 'Tom MacWright'
+byline: 'Tom MacWright'
 tags:
   - 'career'
   - 'ai'
