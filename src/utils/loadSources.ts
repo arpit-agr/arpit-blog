@@ -34,9 +34,6 @@ export function getSources(): Promise<Sources<SiteSourceEntry>> {
 	return cached;
 }
 
-// Entries are rebuilt on each load, so match them by key, not identity.
-const entryKey = (entry: AnyEntry) => `${entry.collection}/${entry.id}`;
-
 /** A name in an entry's credits, and where it links: its Sources page if it has one. */
 export interface Credit {
 	name: string;
@@ -46,7 +43,7 @@ export interface Credit {
 export interface EntryCredits {
 	by: Credit[];
 	via: Credit[];
-	/** People with a Sources page whom the entry mentions (not linked or sent me). */
+	/** People the entry mentions (not linked or sent me), in frontmatter order. */
 	mentions: Credit[];
 	/** A link's site, shown in brackets after its title. */
 	site?: Credit;
@@ -64,16 +61,18 @@ export async function getCredits(entry: AnyEntry): Promise<EntryCredits> {
 	const publicationPage = (h: string) =>
 		sources.publicationByHost.get(h)?.url ?? undefined;
 
-	const mentions = sources.people.flatMap((person) =>
-		person.url &&
-		person.entries.some(
-			(ref) =>
-				ref.relationship === 'mentioned' &&
-				entryKey(ref.entry.source) === entryKey(entry),
-		)
-			? [{ name: person.name, href: person.url }]
+	// Mentions in the order the frontmatter gives them, except anyone the
+	// entry already credits as by or via: they're counted there.
+	const credited = new Set(
+		entry.collection === 'links'
+			? [...(entry.data.by ?? []), ...(entry.data.via?.label ?? [])].map(
+					personSlug,
+				)
 			: [],
 	);
+	const mentions = (entry.data.mentions ?? [])
+		.filter((name) => !credited.has(personSlug(name)))
+		.map((name) => ({ name, href: personPage(name) }));
 	if (entry.collection !== 'links') return { by: [], via: [], mentions };
 
 	const { by = [], via, link } = entry.data;
