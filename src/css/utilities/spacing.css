@@ -193,3 +193,11 @@
 .flow-space-m {
 	--flow-space: var(--space-m);
 }
+
+.flow-space-l {
+	--flow-space: var(--space-l);
+}
+
+.flow-space-gutter {
+	--flow-space: var(--gutter);
+}

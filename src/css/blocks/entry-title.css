@@ -33,9 +33,6 @@
 
 /* An entry's own page: the title is the page's h1. */
 .entry-single {
-	--flow-space: var(--space-m);
-	padding-block-start: var(--space-m);
-
 	> h1.entry-title {
 		font-size: var(--text-title);
 
@@ -58,4 +55,3 @@
 		--flow-space: var(--space-l);
 	}
 }
-

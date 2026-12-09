@@ -21,7 +21,7 @@ for (const entry of entries) {
 	{
 		[...days].map(([day, dayEntries]) => (
 			<section
-				class="entry-day flow flow-space-m"
+				class="entry-day flow flow-space-2xs"
 				aria-labelledby={`day-${day}`}
 			>
 				<div class="pi-space-gutter">
@@ -31,7 +31,7 @@ for (const entry of entries) {
 				</div>
 				<ul class="flow pi-space-gutter" role="list">
 					{dayEntries.map((entry) => (
-						<li class="entry-item flow-space-m">
+						<li class="entry-item flow-space-gutter">
 							<EntryItem entry={entry} />
 						</li>
 					))}

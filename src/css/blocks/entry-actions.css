@@ -1,9 +1,7 @@
 /* Share and reply, after the entry's footer. The buttons (copy link,
    edit Mastodon instance) read as links, like the rest of the row. */
 .entry-actions {
-	--flow-space: var(--space-2xs);
 	--cluster-gap: var(--space-3xs) var(--space-s);
-	margin-block-start: var(--space-l);
 	font-size: var(--text-meta);
 }
 

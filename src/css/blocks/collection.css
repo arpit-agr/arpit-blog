@@ -78,12 +78,7 @@
 
 /* "Part of How CSS decides, Cascading, 3 of 10" on an entry's page. */
 .collection-nav {
-	margin-block-start: var(--space-l);
 	padding-inline-start: var(--space-s);
 	border-inline-start: var(--border-thickness-xl) solid var(--color-marigold);
 	font-size: var(--text-meta);
-
-	ul {
-		margin-block-start: var(--space-3xs);
-	}
 }

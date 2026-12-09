@@ -36,10 +36,6 @@
 	}
 }
 
-.entry-day > ul {
-	--flow-space: var(--space-2xs);
-}
-
 .entry-item {
 	/* Skip rendering off-screen entries until they near the viewport.
 	   `auto` remembers each entry's real height once rendered. */

@@ -14,14 +14,14 @@ const placement = await getPlacement(Astro.props.entry);
 
 {
 	placement && (
-		<nav class="collection-nav" aria-label={placement.collection.title}>
+		<nav class="collection-nav flow" aria-label={placement.collection.title}>
 			<p>
 				Part of{' '}
 				<a href={placement.collection.url}>{placement.collection.title}</a>,{' '}
 				{placement.stage}, {placement.position} of{' '}
 				{placement.collection.sequence.length}
 			</p>
-			<ul role="list">
+			<ul class="flow-space-2xs" role="list">
 				{placement.previous && (
 					<li>
 						Before:{' '}
