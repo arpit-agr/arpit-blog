@@ -142,9 +142,7 @@ Authoritative: `explorations/direction-b2-sources/out/sources.html` and `source-
 
 **Index**
 
-- An introduction explaining what Sources are, plus coverage ("104 of 114 entries involve at least one").
-- The counting rule: each entry counts once per person, under its closest relationship.
-- A cross-link to Topics.
+- An introduction explaining what Sources are, ending with a cross-link to Topics. The coverage count and the counting rule were dropped (9 Dec 2026).
 - A **visible legend** (`<ul>`, labelled "Key") that defines the words used in every row: *linked*, *sent me*, *mentioned*.
 
 **People**

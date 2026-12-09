@@ -5,7 +5,6 @@ import SiteFooter from '@components/SiteFooter.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import FeedHeader from '@components/FeedHeader.astro';
 import SourceBar from '@components/SourceBar.astro';
-import { loadAllEntries } from '@utils/loadAllEntries';
 import { getSources } from '@utils/loadSources';
 import { entryName } from '@utils/entryName';
 import { breakdown, type Relationship } from '@utils/sources';
@@ -16,15 +15,7 @@ import { SOURCES_TITLE, SOURCES_DESCRIPTION } from '@consts';
 // and a page; the rest are listed once each, by how I came to them.
 
 const { people } = await getSources();
-const entryCount = (await loadAllEntries()).length;
 
-const involved = new Set(
-	people.flatMap((person) =>
-		person.entries.map(
-			(ref) => `${ref.entry.source.collection}/${ref.entry.source.id}`,
-		),
-	),
-).size;
 const scale = Math.max(...people.map((person) => person.total));
 
 const rows = people.filter((person) => person.url);
@@ -52,15 +43,12 @@ const once = Object.entries(onceLabels)
 			<main id="main">
 				<FeedHeader sectionTitle="Sources">
 					The people behind the things I link to, the people who sent me there,
-					and the ones I mention in my own writing. {involved} of {entryCount}
-					entries involve at least one.
+					and the ones I mention in my own writing. For what I write <em
+						>about</em
+					>, see <a href="/tags/">Topics</a>.
 				</FeedHeader>
 				<div class="sources-page flow pi-space-gutter">
 					<div class="sources-intro flow">
-						<p>
-							Each entry counts once per person, under its closest relationship.
-							For what I write <em>about</em>, see <a href="/tags/">Topics</a>.
-						</p>
 						<ul class="source-key cluster" aria-label="Key" role="list">
 							<li>
 								<i data-relationship="linked" aria-hidden="true"></i><b
