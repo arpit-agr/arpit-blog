@@ -24,7 +24,6 @@
 @import url(/src/css/composition/wrapper.css) layer(composition);
 @import url(/src/css/blocks/skip-link.css) layer(blocks);
 @import url(/src/css/blocks/page.css) layer(blocks);
-@import url(/src/css/blocks/banner-text.css) layer(blocks);
 @import url(/src/css/blocks/masthead.css) layer(blocks);
 @import url(/src/css/blocks/site-nav.css) layer(blocks);
 @import url(/src/css/blocks/site-search.css) layer(blocks);
