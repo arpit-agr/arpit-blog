@@ -2,11 +2,13 @@
    columns when the sidebar follows the text, under a marigold rule. */
 .site-sidebar {
 	container-type: inline-size;
-	padding: var(--space-s) var(--edge) var(--space-xl);
-	font-size: var(--text-meta);
+
+	> * {
+		font-size: var(--text-meta);
+		padding-block: var(--gutter);
+	}
 
 	h2 {
-		margin-block-end: var(--space-2xs);
 		font-size: var(--text-fine);
 		font-weight: var(--font-heavy);
 		letter-spacing: var(--tracking-widest);
@@ -14,12 +16,7 @@
 	}
 
 	ul {
-		--cluster-gap: var(--space-3xs) var(--space-s);
-	}
-
-	p + p,
-	ul + p {
-		margin-block-start: var(--space-3xs);
+		--cluster-gap: var(--space-4xs) var(--space-xs);
 	}
 }
 
@@ -37,14 +34,13 @@
 }
 
 .site-sidebar-count {
-	font-family: var(--font-mono);
 	font-size: var(--text-fine);
 	color: var(--color-soft);
 }
 
-.site-sidebar-more {
+/*.site-sidebar-more {
 	font-size: var(--text-fine);
-}
+}*/
 
 .site-sidebar-me {
 	--cluster-gap: var(--space-xs);
@@ -52,8 +48,8 @@
 	--cluster-vertical-alignment: flex-start;
 
 	img {
-		inline-size: 3.5rem;
-		block-size: 3.5rem;
-		border-radius: 50%;
+		float: inline-end;
+		inline-size: 3lh;
+		block-size: 3lh;
 	}
 }

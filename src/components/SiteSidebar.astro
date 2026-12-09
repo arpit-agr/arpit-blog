@@ -41,107 +41,123 @@ const feeds = [
 ];
 ---
 
-<aside class="site-sidebar sidebar" id="aside" aria-label="Explore">
-	<div class="site-sidebar-sections grid">
-		<section aria-labelledby="sidebar-topics">
-			<h2 id="sidebar-topics">Topics</h2>
-			<ul class="cluster" role="list">
-				{
-					featuredTopics.map(({ tag, count }) => (
-						<li>
-							<a href={`/tags/${tag}/`}>{tag}</a>{' '}
-							<span class="site-sidebar-count">{count}</span>
-						</li>
-					))
-				}
-			</ul>
-			<p class="site-sidebar-more"><a href="/tags/">All topics</a></p>
-		</section>
+<div class="site-sidebar sidebar">
+	<aside class="pi-space-gutter" id="aside" aria-label="Explore">
+		<div class="site-sidebar-sections grid">
+			<!-- About -->
+			<section class="flow flow-space-2xs" aria-labelledby="sidebar-about">
+				<h2 id="sidebar-about">About</h2>
+				<div class="site-sidebar-me flow flow-space-2xs">
+					<Image
+						src={myImage}
+						alt=""
+						widths={[56, 112, 168]}
+						sizes="56px"
+						width={56}
+						height={56}
+					/>
+					<p class="masthead-tagline">
+						The online home of <a href="https://arpit.codes/">Arpit Agrawal</a>,
+						a web designer-developer from India.
+					</p>
+					<p>
+						<a href="mailto:hello@arpit.codes">hello@arpit.codes</a>
+					</p>
+				</div>
+			</section>
 
-		<section aria-labelledby="sidebar-sources">
-			<h2 id="sidebar-sources">Sources</h2>
-			<p>
-				Whose work I read, share and cite: most often{' '}
-				{
-					topPeople.map((person, i) => (
-						<>
-							<a href={person.url}>{person.name}</a>
-							{i < topPeople.length - 1 ? ', ' : '.'}
-						</>
-					))
-				}
-			</p>
-			<p class="site-sidebar-more">
-				<a href="/sources/">
-					All {sources.people.length} people and {listedPublications.length}{' '}
-					publications
-				</a>
-			</p>
-		</section>
+			<!-- Topics -->
+			<section class="flow flow-space-2xs" aria-labelledby="sidebar-topics">
+				<h2 id="sidebar-topics">Topics</h2>
+				<ul class="cluster" role="list">
+					{
+						featuredTopics.map(({ tag, count }) => (
+							<li>
+								<a href={`/tags/${tag}/`}>{tag}</a>{' '}
+								<span class="site-sidebar-count">({count})</span>
+							</li>
+						))
+					}
+				</ul>
+				<p class="site-sidebar-more"><a href="/tags/">All topics</a></p>
+			</section>
 
-		<section aria-labelledby="sidebar-collections">
-			<h2 id="sidebar-collections">Collections</h2>
-			<ul role="list">
-				{
-					collections.map((collection) => (
-						<li>
-							<a href={collection.url}>{collection.title}</a>{' '}
-							<span class="site-sidebar-count">
-								{collection.sequence.length}
-							</span>
-						</li>
-					))
-				}
-			</ul>
-		</section>
+			<!-- Collections -->
+			<section
+				class="flow flow-space-2xs"
+				aria-labelledby="sidebar-collections"
+			>
+				<h2 id="sidebar-collections">Collections</h2>
+				<ul role="list">
+					{
+						collections.map((collection) => (
+							<li>
+								<a href={collection.url}>{collection.title}</a>{' '}
+								<span class="site-sidebar-count">
+									({collection.sequence.length})
+								</span>
+							</li>
+						))
+					}
+				</ul>
+			</section>
 
-		<section aria-labelledby="sidebar-about">
-			<h2 id="sidebar-about">About</h2>
-			<div class="site-sidebar-me cluster">
-				<Image
-					src={myImage}
-					alt=""
-					widths={[56, 112, 168]}
-					sizes="56px"
-					width={56}
-					height={56}
-				/>
+			<!-- Sources -->
+			<section class="flow flow-space-2xs" aria-labelledby="sidebar-sources">
+				<h2 id="sidebar-sources">Sources</h2>
 				<p>
-					<a href="https://arpit.codes/">Arpit Agrawal</a><br />
-					<a href="mailto:hello@arpit.codes">hello@arpit.codes</a>
+					Whose work I read, share and cite: most often{' '}
+					{
+						topPeople.map((person, i) => (
+							<>
+								<a href={person.url}>{person.name}</a>
+								{i < topPeople.length - 1 ? ', ' : '.'}
+							</>
+						))
+					}
 				</p>
-			</div>
-		</section>
+				<p class="site-sidebar-more">
+					<a href="/sources/">
+						All {sources.people.length} people and {listedPublications.length}{
+							' '
+						}
+						publications
+					</a>
+				</p>
+			</section>
 
-		<section aria-labelledby="sidebar-elsewhere">
-			<h2 id="sidebar-elsewhere">Elsewhere</h2>
-			<ul class="cluster" role="list">
-				{
-					elsewhere.map(({ label, href }) => (
-						<li>
-							<a href={href} rel="me">
-								{label}
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</section>
+			<!-- Elsewhere -->
+			<section class="flow flow-space-2xs" aria-labelledby="sidebar-elsewhere">
+				<h2 id="sidebar-elsewhere">Elsewhere</h2>
+				<ul class="cluster" role="list">
+					{
+						elsewhere.map(({ label, href }) => (
+							<li>
+								<a href={href} rel="me">
+									{label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
 
-		<section aria-labelledby="sidebar-subscribe">
-			<h2 id="sidebar-subscribe">Subscribe</h2>
-			<ul class="cluster" role="list">
-				{
-					feeds.map(({ label, href }) => (
-						<li>
-							<a href={href} type="application/rss+xml">
-								{label}
-								<span class="visually-hidden"> RSS feed</span>
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</section>
-	</div>
-</aside>
+			<!-- Subscribe -->
+			<section class="flow flow-space-2xs" aria-labelledby="sidebar-subscribe">
+				<h2 id="sidebar-subscribe">Subscribe via RSS</h2>
+				<ul class="cluster" role="list">
+					{
+						feeds.map(({ label, href }) => (
+							<li>
+								<a href={href} type="application/rss+xml">
+									{label}
+									<span class="visually-hidden"> RSS feed</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+		</div>
+	</aside>
+</div>
