@@ -1,12 +1,12 @@
 ---
 import { RELATIONSHIPS, type Relationship } from '@utils/sources';
 
-// A source's entries as a bar: linked, sent me, then mentioned or cited.
+// A person's entries as a bar: linked, sent me, then mentioned.
 // Decorative: the written breakdown beside it carries the meaning.
 
 interface Props {
 	counts: Record<Relationship, number>;
-	/** The total that fills the bar: the largest on the page, or the source's own. */
+	/** The total that fills the bar: the largest on the page, or the person's own. */
 	scale: number;
 }
 

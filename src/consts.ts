@@ -27,7 +27,7 @@ export const SEARCH_DESCRIPTION =
 
 export const SOURCES_TITLE = "Sources | Arpit's Blog";
 export const SOURCES_DESCRIPTION =
-	'The people and publications whose work Arpit Agrawal links to, was sent to, and mentions or cites.';
+	'The people whose work Arpit Agrawal links to, who sent him there, and whom he mentions.';
 
 export const TAGS_TITLE = "Topics | Arpit's Blog";
 export const TAGS_DESCRIPTION =

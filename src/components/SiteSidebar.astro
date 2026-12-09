@@ -38,11 +38,6 @@ const topicItems: (Topic | string)[] = [
 
 const sources = await getSources();
 const topPeople = sources.people.filter((person) => person.url).slice(0, 3);
-// Publications cited once in passing aren't listed on the Sources index.
-const listedPublications = sources.publications.filter(
-	(publication) =>
-		publication.url || publication.entries[0].relationship !== 'cited',
-);
 
 const collections = await getCollections();
 
@@ -136,7 +131,7 @@ const feeds = [
 					<section class="flow flow-space-2xs" aria-labelledby="sidebar-sources">
 						<h2 id="sidebar-sources">Sources</h2>
 						<p>
-							Whose work I read, share and cite: most often{' '}
+							Whose work I read, share and mention: most often{' '}
 							{
 								listParts(topPeople).map((part) =>
 									'literal' in part ? (
@@ -148,12 +143,7 @@ const feeds = [
 							}.
 						</p>
 						<p class="site-sidebar-more">
-							<a href="/sources/">
-								All {sources.people.length} people and {listedPublications.length}{
-									' '
-								}
-								publications
-							</a>
+							<a href="/sources/">All {sources.people.length} people</a>
 						</p>
 					</section>
 					</>

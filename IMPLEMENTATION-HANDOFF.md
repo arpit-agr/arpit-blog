@@ -74,6 +74,7 @@ The screenshots in `explorations/direction-b2-sources/shots/` were rendered in *
 | A library subdomain | It would cut the link between books and the people Arpit cites. |
 | A Sources link in the footer | Decided 7 Dec 2026. |
 | A manual publication-name mapping (e.g. "MDN") | Decided 7 Dec 2026: domains are acceptable. |
+| Publications and organisations as sources | Decided 9 Dec 2026: people write for publications, so Sources is about people only. Links without a named author credit no one. |
 
 ---
 
@@ -101,7 +102,7 @@ The screenshots in `explorations/direction-b2-sources/shots/` were rendered in *
 - Pagination reads "← Newer · Page n of N · Older →". The live site shows only "Newer entries / Older entries". Keep `rel="prev"` / `rel="next"` and `aria-label="Pagination"` (or "Pages").
 - No kind labels and no leading time before entries; metadata goes in the footer.
 - **Notes**: no visible title. Wherever a note must be named (lists, "Linked from", Sources, collection, `<title>`, search title), use its **first sentence**, cut at about 80–90 characters. This replaces the live "Note - date", which doesn't say where a link goes. The hidden heading also uses the first sentence.
-- **Links**: the title links to the external URL, followed by `(domain)` in brackets. The bracket links to the publication's Sources page when one exists, and is plain text otherwise. The body is rendered as written.
+- **Links**: the title links to the external URL, followed by `(domain)` in brackets, as plain text. The body is rendered as written.
 - **Articles**: title (`h1` on the article page), with a quiet date line under it on the article page only, so readers know how old the code is. The updated date is shown as a date only, never a diff (Arpit prunes when he revises). No word count.
 - **TILs**: no badge. `til` remains an ordinary tag; its page is titled "Today I learned" (`/tags/til/`).
 
@@ -120,7 +121,7 @@ The screenshots in `explorations/direction-b2-sources/shots/` were rendered in *
 The sidebar is for exploring and is the same on every page. Its order (from `direction-b2-sources/build.mjs`, `sidebar()`):
 
 1. **Topics**: 8 featured topics with counts, then "All topics".
-2. **Sources**: "Whose work I read, share and cite: most often <top 3 people>." and "All N people and M publications".
+2. **Sources**: "Whose work I read, share and mention: most often <top 3 people>." and "All N people".
 3. **Collections**: How CSS decides, with a count.
 4. **About**: photo, name linked to arpit.codes, email.
 5. **Elsewhere**: Bluesky, Mastodon, GitHub, CodePen, LinkedIn (same targets as `src/components/Socials.astro`).
@@ -141,41 +142,33 @@ Authoritative: `explorations/direction-b2-sources/out/sources.html` and `source-
 **Index**
 
 - An introduction explaining what Sources are, plus coverage ("104 of 114 entries involve at least one").
-- The counting rule: each entry counts once per source, under its closest relationship.
+- The counting rule: each entry counts once per person, under its closest relationship.
 - A cross-link to Topics.
-- A **visible legend** (`<ul>`, labelled "Key") that defines the words used in every row: *linked*, *sent me*, *mentioned/cited*.
-- A jump nav: People · Publications and organisations.
+- A **visible legend** (`<ul>`, labelled "Key") that defines the words used in every row: *linked*, *sent me*, *mentioned*.
 
 **People**
 
 - One row each for people with 2 or more entries: name, bar, total, breakdown text ("linked 8 · sent me 3").
 - **Once each**: a description list grouped by relationship ("I linked to their work", "They sent me there", "I mention them"). Each name links **directly to the entry**, with a hidden ", in <entry name>".
 
-**Publications and organisations**
-
-- Rows for domains with 2 or more entries.
-- "Once each" lists only links with no named author, under "I linked to it" or "It sent me there".
-- Domains cited once in passing (41 at present: specs, tools, demos) are **not listed**. A sentence gives their count.
-
 **Bars**
 
-- Segments are in a fixed order: linked, then sent me, then mentioned/cited.
+- Segments are in a fixed order: linked, then sent me, then mentioned.
 - Widths are count divided by the largest total on the page, so all rows share one scale.
-- Treatments: **solid** marigold (linked), **hatched** blue (sent me), **outline** (mentioned/cited). A 2px gap is drawn inside each segment's width so the proportions hold.
+- Treatments: **solid** marigold (linked), **hatched** blue (sent me), **outline** (mentioned). A 2px gap is drawn inside each segment's width so the proportions hold.
 - Bars are `aria-hidden`. The written breakdown carries the meaning.
 - In forced colours: solid, striped and outlined CanvasText.
 
 **Source pages**
 
-- Generated only for sources with **2 or more entries**, (the earlier "or a tagged person" rule went with the person tags). At M1 that's 33 pages: 17 people and 16 publications.
-- Layout: breadcrumb "Sources / Person" or "Sources / Publication", the name, a bar scaled to that source's total, the breakdown, and "On my shelf" (books in `books.json` whose author matches their name; a lookup on the page, not part of `deriveSources()`). The "their own site" line is dropped: nothing states it.
+- Generated only for people with **2 or more entries** (the earlier "or a tagged person" rule went with the person tags).
+- Layout: breadcrumb "Sources / Person", the name, a bar scaled to that person's total, the breakdown, and "On my shelf" (books in `books.json` whose author matches their name; a lookup on the page, not part of `deriveSources()`). The "their own site" line is dropped: nothing states it.
 - Three groups, each headed by its legend mark and a one-line explanation:
-  - People: "Their work I linked to" and "Things they sent me to" (full entries); "Where I mention them" (a compact list of the entries).
-  - Publications: "What I linked to" and "Things it sent me to" (full entries); "Where I cite it" (a compact list with the link text used).
+  - "Their work I linked to" and "Things they sent me to" (full entries); "Where I mention them" (a compact list of the entries).
 
-**Navigation**: no primary-navigation link. Routes in are the sidebar, entry credits, link brackets and the Topics cross-link.
+**Navigation**: no primary-navigation link. Routes in are the sidebar, entry credits and the Topics cross-link.
 
-**URLs** (Recommendation; not yet confirmed): `/sources/`, `/sources/<person-slug>/` and `/sources/<domain-slug>/` (e.g. `/sources/developer-mozilla-org/`).
+**URLs** (Recommendation; not yet confirmed): `/sources/` and `/sources/<person-slug>/`.
 
 ### Collections — the CSS cascade collection
 
@@ -260,48 +253,40 @@ mentions: [Adam Argyle]      # any collection; optional. The only way a person i
 - Neither field is ever required. A missing value is not a warning.
 - `mentions` is the only way a post names a person for Sources. Names in the text are **not** matched (decided 7 Dec 2026), so every credit traces to a line Arpit wrote on purpose.
 - `via` is unchanged: links only (decided 7 Dec 2026). A hat tip in a note or article is credited with `mentions`.
-- `via.label` takes a name or a list of names, like `by` (decided 7 Dec 2026): whoever wrote the piece that sent Arpit there, even on a publication's site. A label that is a domain (`web.dev`) names a publication; use it only when the piece has no byline. The credit joins names as "via Jeremy Wagner and Rachel Andrew" (`Intl.ListFormat`, in `LinkVia.astro`).
+- `via.label` takes a name or a list of names, like `by` (decided 7 Dec 2026): whoever wrote the piece that sent Arpit there, even on a publication's site. It is never a domain (decided 9 Dec 2026): with no named author, leave `via` out. The credit joins names as "via Jeremy Wagner and Rachel Andrew" (`Intl.ListFormat`, in `LinkVia.astro`).
 
-### How people and publications are identified — Decided 7 Dec 2026
+### How people are identified — Decided 7 Dec 2026, narrowed 9 Dec 2026
 
 Sources come from what the posts state; nothing is guessed. There are **no hand-kept lists**. The logic is `deriveSources()` in `src/utils/sources.ts`. This replaces the prototype's `linkSources()`, which also matched names in the text, seeded names from the library's authors, decided whose personal site a domain was, and guessed whether a `via` was a person from its label. Those rules were dropped as over-engineered.
 
 **People** come from frontmatter only: `by`, `mentions`, and the names in a `via` label.
 
-**Publications** are domains, with `www.` stripped. These never count as sources:
-
-- **Platforms**, held in a code constant, not content data: youtube.com, github.com, x.com, twitter.com, mastodon.social, bsky.app, codepen.io, medium.com, en.wikipedia.org, front-end.social, linkedin.com, stackoverflow.com, example.com.
-- **Arpit's own domains**: anything matching `arpit.blog` or `arpit.codes`.
-
-A personal site is treated like any other domain. A link with `by` credits the person, not the domain; a link to bram.us inside a post cites bram.us.
+**Publications and organisations are not sources (decided 9 Dec 2026).** People write for publications, so a link credits its author with `by`, and a link whose author isn't named credits no one. Domains no longer count: not a link's own domain, not a `via` that names a domain, and not links inside a post's text ("cited"). The platform list and own-domain rule went with them. The domain still shows in brackets after a link's title, as plain text.
 
 ### Relationships
 
-| | People | Publications |
-|---|---|---|
-| **linked** | The link's `by` | The link's domain, when the link has no `by` |
-| **sent me** (`via`) | Each name in the `via` label | A `via` label that is a domain |
-| **mentioned / cited** | `mentions` | A link to the domain inside a post, other than the post's own `link` |
+| | People |
+|---|---|
+| **linked** | The link's `by` |
+| **sent me** (`via`) | Each name in the `via` label |
+| **mentioned** | `mentions` |
 
 ### Counting without double-counting — Settled
 
-- Each entry counts **once per source**, under its closest relationship: linked, then sent me, then mentioned (people) or cited (publications).
+- Each entry counts **once per person**, under its closest relationship: linked, then sent me, then mentioned.
 - The total equals the sum of the segments. Each entry gets exactly one closest relationship, so this holds by construction and needs no assertion.
-- Current figures (7 Dec 2026, from `deriveSources()`):
-  - 58 people, of whom 17 have pages;
-  - 64 publication domains: 16 with pages, 7 linked or sent-me once, 41 cited once and unlisted;
-  - 104 of 114 published entries involve a source.
+- Current figures (9 Dec 2026, from `deriveSources()`): 66 people, of whom 20 have pages; 85 of 114 published entries involve one.
 
 ### Topics and Sources are different — Settled
 
-**Topics** answer "what have I written about?" They are tags shown on `/tags/`. **Sources** answer "whose work have I encountered, cited or shared?" They are derived as above. They may share infrastructure, but the visitor-facing indexes stay separate.
+**Topics** answer "what have I written about?" They are tags shown on `/tags/`. **Sources** answer "whose work have I encountered, mentioned or shared?" They are derived as above. They may share infrastructure, but the visitor-facing indexes stay separate.
 
 **Person tags were removed — Decided 7 Dec 2026.** Tags are topics only; people are recorded with `by`, `via` and `mentions`. The six former person tags (`jim-nielsen`, `simon-willison`, `jeremy-keith`, `dave-rupert`, `heydon-pickering`, `nic-chan`) were taken off 20 posts on `redesign` (21 tags: one link had two). 17 of those posts already credited the person with `by` or `via`; the other 4 got `mentions` (Dave Rupert ×3, Heydon Pickering ×1). Sources shows the same people as before.
 
 - **No redirects (decided 7 Dec 2026).** The six `/tags/<person>/` URLs are retired and simply stop existing after release; don't redirect them to Sources.
 - Two links had only `jim-nielsen` as a tag; Arpit gave them topic tags: `links/just-build-websites.md` (`frameworks`, `career`) and `links/make-it-work-vs-make-it-good.md` (`software-engineering`).
 
-`piccalilli` is a topic (a publication and a course), not a person tag. It stays a topic, and `piccalil.li` gets its own Sources page.
+`piccalilli` is a topic (a publication and a course), not a person tag. It stays a topic; Andy Bell, who writes there, is credited with `by`.
 
 Per-person reconciliation tables are in `explorations/direction-b2-ia/index.html#tags`.
 
@@ -557,15 +542,9 @@ Each milestone ends in a reviewable deploy preview. Dependencies are noted.
 
 ### Risks for the implementer
 
-- **Heuristics can misattribute.** Domain ownership, via-label classification ("contains a dot or 'Blog'") and full-name matching are rules, not knowledge. Known limits:
-  - css-tip.com (Temani Afif's site) counts as a publication;
-  - first names alone aren't matched;
-  - subdomains aren't merged (`courses.oddbird.net` and `oddbird.net`);
-  - a new library author whose surname appears in a cited domain could claim it.
-
-  Keep the rules in one module, with the stats output (people, publications, multi-relation entries) available for inspection at build time.
+- **Names must match.** A person is their name, slugged: "Manuel Matuzović" and "Manuel Matuzovic" are the same page, but a nickname or a first name alone is someone else. Keep the rules in one module (`src/utils/sources.ts`).
 - **URL stability.** The six former person-tag URLs will 404 after release, by decision (see [§3](#3-content-model)); every other URL must survive. Don't rename tags; retitle instead, because renaming means editing every member file.
-- **Thin pages and thresholds.** Pages appear at 2 or more entries. Bars are scaled to the largest total (currently developer.mozilla.org, 12), so a new very large source compresses every bar.
+- **Thin pages and thresholds.** Pages appear at 2 or more entries. Bars are scaled to the largest total, so a new very large source compresses every bar.
 - **Search titles change.** Notes will be titled by their first sentence instead of "Note - date", in search, `<title>` and Sources. The live `search.js` has a "Note - date" special case to update.
 - **Phone publishing.** YAML mistakes in `by` or `mentions` (e.g. an unquoted name containing a colon) fail schema validation. Keep both fields as simple strings or lists, and say so in `STYLEGUIDE.md`.
 - **Heading levels in feeds.** See the unverified heading-demotion note in [§4](#4-existing-functionality-to-preserve).

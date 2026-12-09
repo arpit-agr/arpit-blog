@@ -54,7 +54,7 @@
 	}
 }
 
-/* Linked solid marigold, sent me hatched blue, mentioned or cited
+/* Linked solid marigold, sent me hatched blue, mentioned
    outlined: three marks that hold up in greyscale. */
 :is(.source-bar > span, .source-key i, .sources-heading i, .source-once i) {
 	&[data-relationship='linked'] {
@@ -71,7 +71,7 @@
 		box-shadow: inset 0 0 0 1px var(--hatch);
 	}
 
-	&:is([data-relationship='mentioned'], [data-relationship='cited']) {
+	&[data-relationship='mentioned'] {
 		box-shadow: inset 0 0 0 1.5px var(--color-soft);
 	}
 
@@ -90,7 +90,7 @@
 			);
 		}
 
-		&:is([data-relationship='mentioned'], [data-relationship='cited']) {
+		&[data-relationship='mentioned'] {
 			box-shadow: inset 0 0 0 1.5px CanvasText;
 		}
 	}
@@ -156,7 +156,6 @@
 	grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
 	gap: var(--space-xs);
 	padding-block: var(--space-2xs);
-	border-block-end: 1px dotted var(--color-rule);
 
 	@media (--narrow) {
 		grid-template-columns: 1fr;

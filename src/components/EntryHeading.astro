@@ -1,7 +1,7 @@
 ---
 import type { AnyEntry } from '@appTypes/entries';
 import { firstSentence } from '@utils/entryName';
-import { getCredits } from '@utils/loadSources';
+import { host } from '@utils/sources';
 
 interface Props {
 	as?: 'h1' | 'h2' | 'h3';
@@ -16,9 +16,9 @@ const { as: Tag = 'h1', entry, linkedTitle = false } = Astro.props as Props;
 // through an attribute: indexing the heading as well would repeat the
 // title at the start of each excerpt.
 
-// A link's site, in brackets after its title: linked to the publication's
-// Sources page when it has one.
-const { site } = await getCredits(entry);
+// A link's site, in brackets after its title.
+const linkHost = entry.collection === 'links' ? host(entry.data.link) : '';
+const site = linkHost === 'youtube.com' ? 'YouTube' : linkHost;
 ---
 
 {
@@ -53,10 +53,10 @@ const { site } = await getCredits(entry);
 	entry.collection === 'links' && (
 		<>
 			<span hidden data-pagefind-meta="title[data-title]" data-title={entry.data.title} />
-			<span hidden data-pagefind-meta="site[data-site]" data-site={site?.name ?? ''} />
+			<span hidden data-pagefind-meta="site[data-site]" data-site={site} />
 			<Tag class="entry-title" data-pagefind-ignore>
 				<a href={entry.data.link}>{entry.data.title}</a>{' '}
-				<span class="entry-title-source">({site?.href ? <a href={site.href}>{site.name}</a> : site?.name})</span>
+				<span class="entry-title-source">({site})</span>
 			</Tag>
 		</>
 	)

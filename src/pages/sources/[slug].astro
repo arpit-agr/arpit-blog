@@ -13,26 +13,23 @@ import { formatDay, toISO } from '@utils/date';
 import { breakdown, RELATIONSHIPS, type Relationship } from '@utils/sources';
 import { booksBy } from '@utils/shelf';
 
-// One person's or publication's entries, grouped by relationship: the
-// links in full, the mentions and citations as a compact list.
+// One person's entries, grouped by relationship: the links in full, the
+// mentions as a compact list.
 
 export const getStaticPaths = (async () => {
-	const { people, publications } = await getSources();
-	return [...people, ...publications]
-		.filter((source) => source.url)
-		.map((source) => ({ params: { slug: source.slug }, props: { source } }));
+	const { people } = await getSources();
+	return people
+		.filter((person) => person.url)
+		.map((person) => ({ params: { slug: person.slug }, props: { person } }));
 }) satisfies GetStaticPaths;
 
-const { source } = Astro.props;
-const isPerson = source.type === 'person';
+const { person } = Astro.props;
 
 // Books by this person in the library, linked to the page that shows them.
-const shelf = isPerson
-	? booksBy(
-			source.name,
-			(await getCollection('books')).map((book) => book.data),
-		)
-	: [];
+const shelf = booksBy(
+	person.name,
+	(await getCollection('books')).map((book) => book.data),
+);
 const SHELF_STATUS = {
 	reading: ['reading now', '/library/'],
 	read: ['read', '/library/'],
@@ -41,43 +38,30 @@ const SHELF_STATUS = {
 
 const KINDS = { notes: 'Note', links: 'Link', articles: 'Article' };
 
-const GROUPS: Record<
-	'person' | 'publication',
-	Partial<Record<Relationship, [string, string]>>
-> = {
-	person: {
-		linked: ['Their work I linked to', 'Links to things they wrote or made.'],
-		via: [
-			'Things they sent me to',
-			'Links I found through them. Someone else made these.',
-		],
-		mentioned: [
-			'Where I mention them',
-			'My own notes and articles, and my comments on other links, that name them.',
-		],
-	},
-	publication: {
-		linked: ['What I linked to', 'Links to pieces published here.'],
-		via: ['Things it sent me to', 'Links I found through it.'],
-		cited: [
-			'Where I cite it',
-			'My own writing that links to it along the way.',
-		],
-	},
+const GROUPS: Record<Relationship, [string, string]> = {
+	linked: ['Their work I linked to', 'Links to things they wrote or made.'],
+	via: [
+		'Things they sent me to',
+		'Links I found through them. Someone else made these.',
+	],
+	mentioned: [
+		'Where I mention them',
+		'My own notes and articles, and my comments on other links, that name them.',
+	],
 };
 
-const groups = RELATIONSHIPS.filter((r) => source.counts[r] > 0).map((r) => ({
+const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 	relationship: r,
-	heading: GROUPS[source.type][r]![0],
-	gloss: GROUPS[source.type][r]![1],
-	compact: r === 'mentioned' || r === 'cited',
-	refs: source.entries.filter((ref) => ref.relationship === r),
+	heading: GROUPS[r][0],
+	gloss: GROUPS[r][1],
+	compact: r === 'mentioned',
+	refs: person.entries.filter((ref) => ref.relationship === r),
 }));
 ---
 
 <BaseLayout
-	pageTitle={`${source.name} - Sources | Arpit's Blog`}
-	pageDesc={`${source.name} on Arpit's Blog: ${source.total} entries, ${breakdown(source.counts)}.`}
+	pageTitle={`${person.name} - Sources | Arpit's Blog`}
+	pageDesc={`${person.name} on Arpit's Blog: ${person.total} entries, ${breakdown(person.counts)}.`}
 >
 	<SiteMasthead />
 	<div class="page wrapper" data-wrapper-type="no-padding">
@@ -85,24 +69,15 @@ const groups = RELATIONSHIPS.filter((r) => source.counts[r] > 0).map((r) => ({
 			<main id="main">
 				<div class="source-header flow pi-space-gutter">
 					<p class="source-crumb">
-						<a href="/sources/">Sources</a> / {
-							isPerson ? 'Person' : 'Publication'
-						}
+						<a href="/sources/">Sources</a> / Person
 					</p>
-					<h1>{source.name}</h1>
+					<h1>{person.name}</h1>
 					<p class="source-summary cluster">
-						<SourceBar counts={source.counts} scale={source.total} />
+						<SourceBar counts={person.counts} scale={person.total} />
 						<span>
-							{source.total} entries: {breakdown(source.counts)}
+							{person.total} entries: {breakdown(person.counts)}
 						</span>
 					</p>
-					{
-						source.type === 'publication' && (
-							<p>
-								<a href={`https://${source.host}/`}>{source.host}</a>
-							</p>
-						)
-					}
 					{
 						shelf.length > 0 && (
 							<p class="source-shelf">
@@ -134,7 +109,7 @@ const groups = RELATIONSHIPS.filter((r) => source.counts[r] > 0).map((r) => ({
 								<p class="source-gloss">{gloss}</p>
 								{compact ? (
 									<ul class="source-mentions flow" role="list">
-										{refs.map(({ entry, linkText }) => (
+										{refs.map(({ entry }) => (
 											<li>
 												<a href={entry.source.absoluteURL}>
 													{entryName(entry.source)}
@@ -145,9 +120,6 @@ const groups = RELATIONSHIPS.filter((r) => source.counts[r] > 0).map((r) => ({
 														{formatDay(entry.date)}
 													</time>
 												</span>
-												{linkText && (
-													<p class="source-meta">links to it as “{linkText}”</p>
-												)}
 											</li>
 										))}
 									</ul>

@@ -2,8 +2,6 @@ import type { AnyEntry } from '@appTypes/entries';
 import { loadAllEntries } from '@utils/loadAllEntries';
 import {
 	deriveSources,
-	host,
-	isDomain,
 	personSlug,
 	type SourceEntry,
 	type Sources,
@@ -20,15 +18,16 @@ let cached: Promise<Sources<SiteSourceEntry>> | undefined;
 export function getSources(): Promise<Sources<SiteSourceEntry>> {
 	cached ??= loadAllEntries().then((entries) =>
 		deriveSources(
-			entries.map((entry): SiteSourceEntry => ({
-				source: entry,
-				date: entry.data.pubDate,
-				body: entry.body ?? '',
-				by: entry.collection === 'links' ? (entry.data.by ?? []) : [],
-				mentions: entry.data.mentions ?? [],
-				via: entry.collection === 'links' ? entry.data.via : undefined,
-				link: entry.collection === 'links' ? entry.data.link : undefined,
-			})),
+			entries.map((entry): SiteSourceEntry => {
+				const link = entry.collection === 'links' ? entry.data : undefined;
+				return {
+					source: entry,
+					date: entry.data.pubDate,
+					by: link?.by ?? [],
+					via: link?.via?.label ?? [],
+					mentions: entry.data.mentions ?? [],
+				};
+			}),
 		),
 	);
 	return cached;
@@ -45,21 +44,16 @@ export interface EntryCredits {
 	via: Credit[];
 	/** People the entry mentions (not linked or sent me), in frontmatter order. */
 	mentions: Credit[];
-	/** A link's site, shown in brackets after its title. */
-	site?: Credit;
 }
 
 /**
  * An entry's credits, linked to Sources pages where they exist: a person's
- * page, otherwise the `via` URL, otherwise plain text. The bracket links to
- * the publication's page when it has one.
+ * page, otherwise the `via` URL, otherwise plain text.
  */
 export async function getCredits(entry: AnyEntry): Promise<EntryCredits> {
 	const sources = await getSources();
 	const personPage = (name: string) =>
 		sources.personBySlug.get(personSlug(name))?.url ?? undefined;
-	const publicationPage = (h: string) =>
-		sources.publicationByHost.get(h)?.url ?? undefined;
 
 	// Mentions in the order the frontmatter gives them, except anyone the
 	// entry already credits as by or via: they're counted there.
@@ -75,20 +69,13 @@ export async function getCredits(entry: AnyEntry): Promise<EntryCredits> {
 		.map((name) => ({ name, href: personPage(name) }));
 	if (entry.collection !== 'links') return { by: [], via: [], mentions };
 
-	const { by = [], via, link } = entry.data;
-	const linkHost = host(link);
+	const { by = [], via } = entry.data;
 	return {
 		by: by.map((name) => ({ name, href: personPage(name) })),
 		via: (via?.label ?? []).map((name) => ({
 			name,
-			href:
-				(isDomain(name) ? publicationPage(host(via!.url)) : personPage(name)) ??
-				via!.url,
+			href: personPage(name) ?? via!.url,
 		})),
 		mentions,
-		site: {
-			name: linkHost === 'youtube.com' ? 'YouTube' : linkHost,
-			href: publicationPage(linkHost),
-		},
 	};
 }
