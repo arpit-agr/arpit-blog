@@ -7,8 +7,20 @@ import { getSources } from '@utils/loadSources';
 import { countTopics } from '@utils/topics';
 import { getCollections } from '@utils/loadCollections';
 
-// The sidebar is for exploring and is the same on every page. No link here
-// is repeated in the navigation or the footer.
+// The sidebar is for exploring. No link here is repeated in the navigation
+// or the footer.
+//
+// variant="entry", on an entry's own page, keeps only About, Elsewhere and
+// Subscribe: a short introduction for readers who land on the entry, and
+// ways to follow along. The entry's footer already links its own topics,
+// collection and sources, which beat the site-wide ones here.
+
+type Props = {
+	variant?: 'default' | 'entry';
+};
+
+const { variant = 'default' } = Astro.props;
+const explore = variant !== 'entry';
 
 const allTopics = countTopics(await loadAllEntries());
 const featuredTopics = topics.featured.map(
@@ -42,7 +54,7 @@ const feeds = [
 ---
 
 <div class="site-sidebar sidebar">
-	<aside class="pi-space-gutter" id="aside" aria-label="Explore">
+	<aside class="pi-space-gutter" id="aside" aria-label={explore ? 'Explore' : 'About this site'}>
 		<div class="site-sidebar-sections grid">
 			<!-- About -->
 			<section class="flow flow-space-2xs" aria-labelledby="sidebar-about">
@@ -66,65 +78,71 @@ const feeds = [
 				</div>
 			</section>
 
-			<!-- Topics -->
-			<section class="flow flow-space-2xs" aria-labelledby="sidebar-topics">
-				<h2 id="sidebar-topics">Topics</h2>
-				<ul class="cluster" role="list">
-					{
-						featuredTopics.map(({ tag, count }) => (
-							<li>
-								<a href={`/tags/${tag}/`}>{tag}</a>{' '}
-								<span class="site-sidebar-count">({count})</span>
-							</li>
-						))
-					}
-				</ul>
-				<p class="site-sidebar-more"><a href="/tags/">All topics</a></p>
-			</section>
+			{
+				explore && (
+					<>
+					<!-- Topics -->
+					<section class="flow flow-space-2xs" aria-labelledby="sidebar-topics">
+						<h2 id="sidebar-topics">Topics</h2>
+						<ul class="cluster" role="list">
+							{
+								featuredTopics.map(({ tag, count }) => (
+									<li>
+										<a href={`/tags/${tag}/`}>{tag}</a>{' '}
+										<span class="site-sidebar-count">({count})</span>
+									</li>
+								))
+							}
+						</ul>
+						<p class="site-sidebar-more"><a href="/tags/">All topics</a></p>
+					</section>
 
-			<!-- Collections -->
-			<section
-				class="flow flow-space-2xs"
-				aria-labelledby="sidebar-collections"
-			>
-				<h2 id="sidebar-collections">Collections</h2>
-				<ul role="list">
-					{
-						collections.map((collection) => (
-							<li>
-								<a href={collection.url}>{collection.title}</a>{' '}
-								<span class="site-sidebar-count">
-									({collection.sequence.length})
-								</span>
-							</li>
-						))
-					}
-				</ul>
-			</section>
+					<!-- Collections -->
+					<section
+						class="flow flow-space-2xs"
+						aria-labelledby="sidebar-collections"
+					>
+						<h2 id="sidebar-collections">Collections</h2>
+						<ul role="list">
+							{
+								collections.map((collection) => (
+									<li>
+										<a href={collection.url}>{collection.title}</a>{' '}
+										<span class="site-sidebar-count">
+											({collection.sequence.length})
+										</span>
+									</li>
+								))
+							}
+						</ul>
+					</section>
 
-			<!-- Sources -->
-			<section class="flow flow-space-2xs" aria-labelledby="sidebar-sources">
-				<h2 id="sidebar-sources">Sources</h2>
-				<p>
-					Whose work I read, share and cite: most often{' '}
-					{
-						topPeople.map((person, i) => (
-							<>
-								<a href={person.url}>{person.name}</a>
-								{i < topPeople.length - 1 ? ', ' : '.'}
-							</>
-						))
-					}
-				</p>
-				<p class="site-sidebar-more">
-					<a href="/sources/">
-						All {sources.people.length} people and {listedPublications.length}{
-							' '
-						}
-						publications
-					</a>
-				</p>
-			</section>
+					<!-- Sources -->
+					<section class="flow flow-space-2xs" aria-labelledby="sidebar-sources">
+						<h2 id="sidebar-sources">Sources</h2>
+						<p>
+							Whose work I read, share and cite: most often{' '}
+							{
+								topPeople.map((person, i) => (
+									<>
+										<a href={person.url}>{person.name}</a>
+										{i < topPeople.length - 1 ? ', ' : '.'}
+									</>
+								))
+							}
+						</p>
+						<p class="site-sidebar-more">
+							<a href="/sources/">
+								All {sources.people.length} people and {listedPublications.length}{
+									' '
+								}
+								publications
+							</a>
+						</p>
+					</section>
+					</>
+				)
+			}
 
 			<!-- Elsewhere -->
 			<section class="flow flow-space-2xs" aria-labelledby="sidebar-elsewhere">
