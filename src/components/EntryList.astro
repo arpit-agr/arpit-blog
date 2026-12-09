@@ -17,16 +17,21 @@ for (const entry of entries) {
 }
 ---
 
-<div class="entry-log pi-space-l">
+<div class="entry-log">
 	{
 		[...days].map(([day, dayEntries]) => (
-			<section class="entry-day" aria-labelledby={`day-${day}`}>
-				<h2 id={`day-${day}`} class="cluster">
-					<time datetime={day}>{formatDay(dayEntries[0].data.pubDate)}</time>
-				</h2>
-				<ul class="flow" role="list">
+			<section
+				class="entry-day flow flow-space-m"
+				aria-labelledby={`day-${day}`}
+			>
+				<div class="pi-space-gutter">
+					<h2 id={`day-${day}`} class="cluster">
+						<time datetime={day}>{formatDay(dayEntries[0].data.pubDate)}</time>
+					</h2>
+				</div>
+				<ul class="flow pi-space-gutter" role="list">
 					{dayEntries.map((entry) => (
-						<li class="entry-item">
+						<li class="entry-item flow-space-m">
 							<EntryItem entry={entry} />
 						</li>
 					))}

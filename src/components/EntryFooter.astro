@@ -38,11 +38,18 @@ const placement = await getPlacement(entry);
 	)
 }
 <footer class="entry-footer" data-single={single || undefined}>
-	<p>
+	<p class="text-balance">
 		{
 			!single && (
 				<span>
-					<a class="entry-permalink" href={entry.absoluteURL} rel="bookmark"><time datetime={toISO(pubDate)}>{formatTime(pubDate)}</time><span class="visually-hidden">, {formatDay(pubDate)}, permalink to {entryName(entry)}</span></a>
+					<a class="entry-permalink" href={entry.absoluteURL} rel="bookmark">
+						<>
+							<time datetime={toISO(pubDate)}>{formatTime(pubDate)}</time>
+							<span class="visually-hidden">
+								, {formatDay(pubDate)}, permalink to {entryName(entry)}
+							</span>
+						</>
+					</a>
 				</span>
 			)
 		}
@@ -79,8 +86,7 @@ const placement = await getPlacement(entry);
 		{
 			placement && (
 				<span>
-					in{' '}
-					<a href={placement.collection.url}>{placement.collection.title}</a>
+					in <a href={placement.collection.url}>{placement.collection.title}</a>
 				</span>
 			)
 		}
@@ -90,7 +96,10 @@ const placement = await getPlacement(entry);
 					{single && 'tagged '}
 					{tags.map((tag, i) => (
 						<>
-							<a href={`/tags/${slug(tag)}/`} rel="tag"><span class="visually-hidden">Topic: </span><span data-pagefind-filter="tag">{tag}</span></a>
+							<a href={`/tags/${slug(tag)}/`} rel="tag">
+								<span class="visually-hidden">Topic: </span>
+								<span data-pagefind-filter="tag">{tag}</span>
+							</a>
 							{i < tags.length - 1 && ', '}
 						</>
 					))}

@@ -3,14 +3,18 @@
 .entry-title {
 	font-size: var(--text-body);
 	font-weight: var(--font-bold);
-	line-height: var(--leading-snug);
+	line-height: var(--leading-normal);
 	letter-spacing: normal;
-	text-wrap: pretty;
+	text-wrap: balance;
 
 	&[data-kind='article'] {
 		font-size: var(--text-title);
 		font-weight: var(--font-heavy);
 		letter-spacing: -0.012em;
+	}
+
+	.entry-day .entry-item:first-child & {
+		text-box: unset;
 	}
 }
 
@@ -47,7 +51,7 @@
 	}
 
 	> .entry-dateline {
-		--flow-space: var(--space-2xs);
+		--flow-space: var(--space-s);
 	}
 
 	> .entry-footer {
