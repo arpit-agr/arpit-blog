@@ -1,43 +1,43 @@
-@media (prefers-reduced-motion: no-preference) {
-	@view-transition {
-		navigation: auto;
-	}
-}
-
 :root {
 	--wrapper-max-width: 70rem;
 	--measure: 60ch;
-	--gutter: var(--space-m);
+	--gutter: var(--space-s-m);
 	--center-max-width: 48rem;
 
-	--font-mono:
-		ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
-		'DejaVu Sans Mono', monospace;
-	--button-padding-block: 0.5em;
-	--button-padding-inline: 0.5ch;
-	--btn-border-radius: var(--border-radius);
-	--site-nav-padding-block: calc(1.125 * var(--space-s));
-	--site-nav-padding-inline: var(--space-2xs);
-}
+	--font-mono: ui-monospace, monospace;
 
-:root {
-	container-type: inline-size;
-	container-name: doc-root;
-	scrollbar-gutter: stable;
+	--btn-padding-block: 0.5em;
+	--btn-padding-inline: 0.5em;
+	--border-width-thick: 0px;
+	--btn-border-color: var(--color-ink);
+	--btn-radius: var(--border-radius);
+	--btn-color-bg: var(--color-ink);
+	--btn-color-text: var(--color-paper);
+	--btn-focus-ring-width: var(--border-thickness-s);
 
-	color-scheme: light dark;
-	background-color: var(--color-paper);
+	--fc-border-width: var(--border-thickness-s);
+	--fc-border-color: var(--color-ink);
+	--fc-border-focus-color: var(--color-ink);
+	--fc-radius: var(----border-radius);
+
+	--focus-ring-width: var(--border-thickness-xl);
+	--focus-ring-color: var(--color-marigold);
+	--color-text-focus: var(--color-ink);
+	--color-text-focus: #1b2130;
+	--focus-ring-offset: 0px;
+
+	--table-cell-padding-inline: var(--space-l);
+	--table-border-color: var(--color-rule);
 }
 
 body {
+	--color-bg: var(--color-paper);
+	--color-text: var(--color-ink);
+	--color-accent: var(--color-link);
+	--font-body: var(--font-sans-serif);
+
 	position: relative;
-	max-inline-size: var(--wrapper-max-width);
-	margin-inline: auto;
-	color: var(--color-ink);
-	accent-color: var(--color-link);
-	font-family: var(--font-sans-serif);
-	font-size: var(--step-0);
-	line-height: var(--leading-normal);
+	accent-color: var(--color-accent);
 	-webkit-font-smoothing: auto;
 
 	@media (prefers-color-scheme: dark) {
@@ -52,11 +52,13 @@ h2,
 h3,
 .heading-3,
 h4,
-.heading-4 {
+.heading-4,
+h5,
+h6 {
+	--font-heading: var(--font-sans-serif);
 	font-weight: var(--font-medium);
 }
 
-/* A page's h1 (B2): heavy and slightly tight. Entry titles set their own. */
 h1,
 .heading-1 {
 	font-size: var(--text-page-title);
@@ -86,30 +88,19 @@ h4,
 	letter-spacing: var(--tracking-wider);
 }
 
-/* B2: link blue with a thin underline in the same colour, thicker on
-   hover; visited links turn marigold-brown. Blocks that quieten links
-   (footers, brackets, navigation) set their own colour for both. */
 a {
-	color: var(--color-link);
-	text-decoration-thickness: 1px;
-	text-underline-offset: 0.2em;
-
-	&:visited {
-		color: var(--color-visited);
-	}
-
-	&:hover {
-		text-decoration-thickness: 2px;
-	}
+	--link-color-text: var(--color-link);
+	--link-decoration-thickness: var(--border-thickness-s);
+	--link-underline-offset: 0.2em;
+	--link-color-text-visited: var(--color-visited);
+	--link-decoration-thickness-hover: var(--border-thickness-l);
 
 	@media (forced-colors: active) {
-		&:hover {
-			text-decoration-thickness: 0.5rex;
-		}
+		--link-decoration-thickness-hover: 0.5rex;
 	}
 }
 
-button,
+/*button,
 .btn,
 input {
 	border: none;
@@ -141,7 +132,7 @@ input {
 	&:hover {
 		outline-color: var(--color-focus);
 	}
-}
+}*/
 
 :where(ol, ul):not([role='list']) {
 	::marker {
@@ -162,14 +153,14 @@ input {
 }
 
 hr {
-	color: var(--color-rule);
-	border-block-start-width: var(--border-thickness-separator);
+	--hr-border-width: var(--border-thickness-separator);
+	--hr-border-color: var(--color-rule);
 }
 
-/*blockquote,
+blockquote,
 q {
-	font-style: italic;
-}*/
+	font-style: normal;
+}
 
 blockquote {
 	position: relative;
@@ -190,7 +181,7 @@ pre,
 code {
 	font-family: var(--font-mono);
 	font-size: var(--code-font-size);
-	line-height: var(--leading-relaxed);
+	line-height: var(--leading-normal);
 }
 
 /* Code blocks are the one box on the page: a tint, no outline. */
@@ -223,19 +214,15 @@ mark,
 	color: var(--color-ink);
 }
 
-dt,
-strong {
-	font-weight: 550;
-}
-
 ins {
 	text-decoration: none;
 }
 
-dd {
-	margin-inline-start: var(--space-m);
+sub,
+sup {
+	font-size: var(--step--2);
 }
 
-:focus-visible {
-	outline: var(--border-thickness-focus) solid var(--color-focus);
+:target {
+	scroll-margin-block: 0px;
 }

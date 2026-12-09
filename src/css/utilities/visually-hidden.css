@@ -1,6 +1,6 @@
 /* .sr-only is the class the Markdown processor gives the "Footnotes"
    heading, which is for screen readers only. */
-.visually-hidden:not(:active):not(:focus),
+.visually-hidden:not(:active):not(:focus-visible),
 .sr-only {
 	position: absolute;
 	block-size: 1px;
@@ -11,7 +11,6 @@
 	white-space: nowrap;
 }
 
-[hidden],
 .hidden {
 	display: none;
 }

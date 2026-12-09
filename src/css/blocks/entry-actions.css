@@ -2,28 +2,9 @@
    edit Mastodon instance) read as links, like the rest of the row. */
 .entry-actions {
 	--flow-space: var(--space-2xs);
+	--cluster-gap: var(--space-3xs) var(--space-s);
 	margin-block-start: var(--space-l);
 	font-size: var(--text-meta);
-
-	.cluster {
-		--cluster-gap: var(--space-3xs) var(--space-s);
-	}
-
-	button {
-		padding: 0;
-		background: none;
-		text-align: start;
-		outline-offset: 0;
-		color: var(--color-link);
-		text-decoration-line: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 0.2em;
-
-		&:hover {
-			outline-color: transparent;
-			text-decoration-thickness: 2px;
-		}
-	}
 }
 
 .entry-actions-label {

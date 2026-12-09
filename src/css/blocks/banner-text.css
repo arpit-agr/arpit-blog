@@ -1,13 +1,8 @@
 .banner-text {
-	inline-size: clamp(15rem, 40vw, 23rem);
+	/*inline-size: clamp(15rem, 40vw, 23rem);*/
 
 	a {
 		display: block;
-
-		/* The link carries the one focus ring (global.css), spaced off the art. */
-		&:focus-visible {
-			outline-offset: var(--space-3xs);
-		}
 	}
 
 	svg {
@@ -19,5 +14,9 @@
 		path {
 			fill: var(--color-marigold);
 		}
+	}
+
+	a:focus-visible path {
+		fill: var(--color-ink);
 	}
 }
