@@ -166,6 +166,14 @@
 	padding-block-start: var(--space-s-xs);
 }
 
+.pbs-space-gutter {
+	padding-block-start: var(--gutter);
+}
+
+.pbe-space-gutter {
+	padding-block-end: var(--gutter);
+}
+
 .flow-space-0 {
 	--flow-space: 0;
 }
@@ -196,6 +204,10 @@
 
 .flow-space-l {
 	--flow-space: var(--space-l);
+}
+
+.flow-space-xl {
+	--flow-space: var(--space-xl);
 }
 
 .flow-space-gutter {

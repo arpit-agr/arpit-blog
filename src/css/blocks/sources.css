@@ -1,13 +1,5 @@
 /* Sources: the index's rows and key, and each source's page. */
 .sources-page {
-	--flow-space: var(--space-xl);
-	padding-block: var(--space-l) var(--space-2xl);
-
-	section > *,
-	.sources-intro > * {
-		--flow-space: var(--space-s);
-	}
-
 	h3 {
 		/*font-size: var(--text-meta);*/
 		font-weight: var(--font-heavy);
@@ -17,7 +9,7 @@
 }
 
 .sources-heading {
-	padding-block-end: var(--space-3xs);
+	padding-block-end: var(--space-2xs);
 	border-block-end: var(--border-thickness-s) solid var(--color-rule);
 	font-size: var(--text-section);
 	font-weight: var(--font-heavy);
@@ -155,7 +147,6 @@
 	display: grid;
 	grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
 	gap: var(--space-xs);
-	padding-block: var(--space-2xs);
 
 	@media (--narrow) {
 		grid-template-columns: 1fr;
@@ -170,6 +161,10 @@
 	i {
 		margin-inline-end: var(--space-2xs);
 	}
+}
+
+.source-once dd {
+	margin-inline-start: unset;
 }
 
 /* A source's page. */

@@ -38,7 +38,7 @@ const once = Object.entries(onceLabels)
 
 <BaseLayout pageTitle={SOURCES_TITLE} pageDesc={SOURCES_DESCRIPTION}>
 	<SiteMasthead />
-	<div class="page wrapper" data-wrapper-type="no-padding">
+	<div class="sources-page page wrapper" data-wrapper-type="no-padding">
 		<div>
 			<main id="main">
 				<FeedHeader sectionTitle="Sources">
@@ -47,7 +47,7 @@ const once = Object.entries(onceLabels)
 						>about</em
 					>, see <a href="/tags/">Topics</a>.
 				</FeedHeader>
-				<div class="sources-page flow pi-space-gutter">
+				<div class="flow flow-space-xl pi-space-gutter pb-space-gutter">
 					<div class="sources-intro flow">
 						<ul class="source-key cluster" aria-label="Key" role="list">
 							<li>
@@ -68,56 +68,65 @@ const once = Object.entries(onceLabels)
 					</div>
 
 					<section class="flow" aria-labelledby="people">
-						<h2 id="people" class="sources-heading">
-							People <span class="sources-count">({people.length})</span>
-						</h2>
-						<ol class="source-rows" role="list">
-							{
-								rows.map((person) => (
-									<li>
-										<a href={person.url}>{person.name}</a>
-										<SourceBar counts={person.counts} scale={scale} />
-										<span class="source-total">
-											{person.total}
-											<span class="visually-hidden">
-												{' '}
-												{person.total === 1 ? 'entry' : 'entries'}:
+						<div>
+							<h2 id="people" class="sources-heading">
+								People <span class="sources-count">({people.length})</span>
+							</h2>
+							<ol class="source-rows flow-space-0" role="list">
+								{
+									rows.map((person) => (
+										<li>
+											<a href={person.url}>{person.name}</a>
+											<SourceBar counts={person.counts} scale={scale} />
+											<span class="source-total">
+												{person.total}
+												<span class="visually-hidden">
+													{' '}
+													{person.total === 1 ? 'entry' : 'entries'}:
+												</span>
 											</span>
-										</span>
-										<span class="source-breakdown">
-											{breakdown(person.counts)}
-										</span>
-									</li>
-								))
-							}
-						</ol>
-						<h3>Once each</h3>
-						<dl class="source-once">
-							{
-								once.map(({ relationship, label, people }) => (
-									<div>
-										<dt>
-											<i data-relationship={relationship} aria-hidden="true" />
-											{label}{' '}
-											<span class="sources-count">({people.length})</span>
-										</dt>
-										<dd>
-											{people.map((person, i) => (
-												<>
-													<a href={person.entries[0].entry.source.absoluteURL}>
-														{person.name}
-														<span class="visually-hidden">
-															, in {entryName(person.entries[0].entry.source)}
-														</span>
-													</a>
-													{i < people.length - 1 && ', '}
-												</>
-											))}
-										</dd>
-									</div>
-								))
-							}
-						</dl>
+											<span class="source-breakdown">
+												{breakdown(person.counts)}
+											</span>
+										</li>
+									))
+								}
+							</ol>
+						</div>
+						<div class="flow">
+							<h3>Once each</h3>
+							<dl class="source-once flow flow-space-gutter">
+								{
+									once.map(({ relationship, label, people }) => (
+										<div>
+											<dt>
+												<i
+													data-relationship={relationship}
+													aria-hidden="true"
+												/>
+												{label}{' '}
+												<span class="sources-count">({people.length})</span>
+											</dt>
+											<dd>
+												{people.map((person, i) => (
+													<>
+														<a
+															href={person.entries[0].entry.source.absoluteURL}
+														>
+															{person.name}
+															<span class="visually-hidden">
+																, in {entryName(person.entries[0].entry.source)}
+															</span>
+														</a>
+														{i < people.length - 1 && ', '}
+													</>
+												))}
+											</dd>
+										</div>
+									))
+								}
+							</dl>
+						</div>
 					</section>
 				</div>
 			</main>

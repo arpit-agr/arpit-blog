@@ -1,8 +1,7 @@
 /* A collection's page: an index ordered by the stages of its map entry,
    each numbered in marigold. */
 .collection-page {
-	--flow-space: var(--space-l);
-	padding-block: var(--space-l) var(--space-2xl);
+	--stack-gap: var(--space-s);
 }
 
 .collection-header {
@@ -29,8 +28,7 @@
 }
 
 .collection-stage {
-	--flow-space: var(--space-2xs);
-	padding-block: var(--space-m) var(--space-2xs);
+	--flow-space: 0px;
 	border-block-start: var(--border-thickness-s) solid var(--color-rule);
 
 	h2 {

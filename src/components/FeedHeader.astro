@@ -12,30 +12,28 @@ const hasDesc = !!sectionDesc || Astro.slots.has('default');
 const hasCrumb = Astro.slots.has('crumb');
 ---
 
-<div class="feed-header pbs-space-m">
-	<div class="pi-space-gutter">
-		{
-			!!sectionTitle && hasDesc ? (
-				<hgroup class="stack align-self-stretch">
-					{hasCrumb && (
-						<p class="feed-header-crumb">
-							<slot name="crumb" />
-						</p>
-					)}
-					<h1 class="text-box-trim">{sectionTitle}</h1>
-					<p class="text-box-trim text-balance">
-						{sectionDesc}
-						<slot />
+<div class="feed-header p-space-gutter">
+	{
+		!!sectionTitle && hasDesc ? (
+			<hgroup class="stack align-self-stretch">
+				{hasCrumb && (
+					<p class="feed-header-crumb">
+						<slot name="crumb" />
 					</p>
-				</hgroup>
-			) : !!sectionTitle ? (
-				<h1 class="align-self-stretch">{sectionTitle}</h1>
-			) : (
-				<p class="align-self-stretch">
+				)}
+				<h1 class="text-box-trim">{sectionTitle}</h1>
+				<p class="text-box-trim text-balance">
 					{sectionDesc}
 					<slot />
 				</p>
-			)
-		}
-	</div>
+			</hgroup>
+		) : !!sectionTitle ? (
+			<h1 class="align-self-stretch">{sectionTitle}</h1>
+		) : (
+			<p class="align-self-stretch">
+				{sectionDesc}
+				<slot />
+			</p>
+		)
+	}
 </div>

@@ -7,23 +7,6 @@
 	h1 + p {
 		color: var(--color-soft);
 	}
-
-	/*h1 {
-		position: relative;
-
-		&::before {
-			content: '';
-			position: absolute;
-			inset-inline-start: calc(
-				(-1 * var(--space-m)) - var(--border-thickness-separator)
-			);
-			inset-block-start: 50%;
-			inline-size: calc(1 / 2 * var(--space-m));
-			block-size: 1ex;
-			background: currentColor;
-			translate: 0 -50%;
-		}
-	}*/
 }
 
 /* Above a topic's name: the way back to Topics, as on source pages. */

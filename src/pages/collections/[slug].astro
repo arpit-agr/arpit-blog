@@ -43,8 +43,11 @@ const meta = (entry: AnyEntry) =>
 	<SiteMasthead />
 	<div class="page wrapper" data-wrapper-type="no-padding">
 		<div>
-			<main id="main" class="collection-page flow pi-space-gutter">
-				<div class="collection-header flow">
+			<main
+				id="main"
+				class="collection-page flow flow-space-gutter pbs-space-gutter pi-space-gutter"
+			>
+				<div class="collection-header stack">
 					<p class="collection-label">Collection</p>
 					<h1>{collection.title}</h1>
 					<p class="collection-intro">{collection.intro}</p>
@@ -60,7 +63,7 @@ const meta = (entry: AnyEntry) =>
 							},
 							...collection.stages,
 						].map(({ number, name, gloss, entries }) => (
-							<li class="collection-stage flow">
+							<li class="collection-stage flow pb-space-s">
 								<h2 class="cluster">
 									<span
 										class="collection-number"
@@ -71,12 +74,14 @@ const meta = (entry: AnyEntry) =>
 									</span>
 									{name}
 								</h2>
-								{gloss && <p class="collection-gloss">{gloss}</p>}
+								{gloss && <p class="collection-gloss text-balance">{gloss}</p>}
 								<ul class="collection-items flow" role="list">
 									{entries.map((entry) => (
-										<li>
-											<a href={entry.absoluteURL}>{entryName(entry)}</a>
-											<span class="collection-meta">
+										<li class="flow flow-space-s">
+											<p class="text-balance">
+												<a href={entry.absoluteURL}>{entryName(entry)}</a>
+											</p>
+											<span class="collection-meta flow-space-3xs">
 												{meta(entry).join(' · ')} ·{' '}
 												<time datetime={toISO(entry.data.pubDate)}>
 													{shortDate.format(entry.data.pubDate)}

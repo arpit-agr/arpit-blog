@@ -5,7 +5,6 @@
 
 	> * {
 		font-size: var(--text-meta);
-		padding-block: var(--gutter);
 	}
 
 	h2 {
@@ -28,8 +27,7 @@
 
 	/* Wider than half the window means it follows the text. */
 	@container (width > 50vi) {
-		padding-block-start: var(--space-m);
-		border-block-start: var(--border-thickness-xl) solid var(--color-marigold);
+		border-block-start: var(--border-thickness-s) solid var(--color-marigold);
 	}
 }
 
