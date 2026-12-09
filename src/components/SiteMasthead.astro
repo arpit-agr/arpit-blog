@@ -1,4 +1,5 @@
 ---
+import { SITE_TITLE } from '@consts';
 import SiteNav from '@components/SiteNav.astro';
 import SiteSearch from '@components/SiteSearch.astro';
 
@@ -7,7 +8,7 @@ const onSearchPage = /^\/search\/?$/.test(Astro.url.pathname);
 ---
 
 <header class="masthead wrapper">
-	<a href="/" class="masthead-logo"> Arpit Agrawal </a>
+	<a href="/" class="masthead-logo"> {SITE_TITLE} </a>
 	<div class="masthead-bar">
 		<SiteNav />
 		{
