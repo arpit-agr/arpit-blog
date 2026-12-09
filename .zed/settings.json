@@ -1,0 +1,10 @@
+{
+	"file_scan_exclusions": [
+		"**/.git",
+		"**/node_modules",
+		"**/dist",
+		"**/build",
+		"**/baseline",
+		"**/explorations",
+	],
+}

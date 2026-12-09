@@ -1,0 +1,40 @@
+{
+	"version": "0.0.1",
+	"configurations": [
+		{
+			"name": "astro-dev",
+			"runtimeExecutable": "npx",
+			"runtimeArgs": [
+				"astro",
+				"dev",
+				"--port",
+				"4321"
+			],
+			"port": 4321
+		},
+		{
+			"name": "dist-static",
+			"runtimeExecutable": "python3",
+			"runtimeArgs": [
+				"-m",
+				"http.server",
+				"4322",
+				"--directory",
+				"dist"
+			],
+			"port": 4322
+		},
+		{
+			"name": "b2-prototypes",
+			"runtimeExecutable": "python3",
+			"runtimeArgs": [
+				"-m",
+				"http.server",
+				"8765",
+				"--directory",
+				"explorations"
+			],
+			"port": 8765
+		}
+	]
+}
