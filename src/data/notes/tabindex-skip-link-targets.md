@@ -4,6 +4,8 @@ tags:
   - 'html'
   - 'accessibility'
   - 'til'
+mentions:
+  - 'Manuel Matuzović'
 ---
 
 Today I learned, adding `tabindex="-1"` to skip link targets is likely no longer necessary in modern browsers.

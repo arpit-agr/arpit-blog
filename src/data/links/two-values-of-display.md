@@ -1,6 +1,7 @@
 ---
 title: 'Digging Into The Display Property: The Two Values Of Display'
 link: https://www.smashingmagazine.com/2019/04/display-two-value/
+by: 'Rachel Andrew'
 pubDate: '2024-05-13T05:30:00+05:30'
 via:
   url: https://front-end.social/@stefan/112426743422409016

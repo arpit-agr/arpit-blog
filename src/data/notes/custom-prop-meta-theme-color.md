@@ -4,11 +4,12 @@ tags:
   - 'theme-color'
   - 'html'
   - 'css'
-
   - 'custom-properties'
+mentions:
+  - 'Manuel Matuzović'
 ---
 
-I was reading [Manuel Matuzovic's article on meta theme
+I was reading [Manuel Matuzović's article on meta theme
 color](https://css-tricks.com/meta-theme-color-and-trickery/#aa-custom-properties)
 and came across this snippet:
 

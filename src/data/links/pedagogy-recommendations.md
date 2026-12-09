@@ -2,6 +2,7 @@
 title: 'Pedagogy Recommendations'
 pubDate: '2026-01-30T10:53:00+05:30'
 link: 'https://parentheticallyspeaking.org/articles/pedagogy-recommendations/'
+by: 'Shriram Krishnamurthi'
 tags:
   - 'learning'
 via:
