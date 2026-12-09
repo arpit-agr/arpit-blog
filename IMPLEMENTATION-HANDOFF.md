@@ -383,7 +383,7 @@ Production changes found by the prototype (`explorations/direction-b2-ia/build.m
   - favicons in production only, and an emoji favicon in dev;
   - `rel="me"` links (Mastodon, email) and `fediverse:creator`;
   - four RSS `alternate` links.
-- **Entry actions** (`src/components/EntryActions.astro`): share to Bluesky, share to Mastodon (`mastodon-share.js`), copy link (`copy-to-clipboard.js`), and reply by email with a prefilled subject. There is also a Back link (`<back-link>` custom element, `back-link.js`). **None of these appear in the prototypes**; keep all of them, restyled (decided 7 Dec 2026).
+- **Entry actions** (`src/components/EntryActions.astro`): share to Bluesky, copy link (`copy-to-clipboard.js`), and reply by email with a prefilled subject. There is also a Back link (`<back-link>` custom element, `back-link.js`). **None of these appear in the prototypes**; keep all of them, restyled (decided 7 Dec 2026). Mastodon sharing was hidden, then removed on 9 Dec 2026.
 - **Updated articles**: the live site shows the original date in `<del>` and the updated date in `<ins>`. B2 shows dates only ("· updated <date>"); both avoid showing diffs.
 - **View transitions**: `@view-transition { navigation: auto; }` (`src/css/global.css`, line 1).
 - **HTML minifier**: `astro-html-minifier-next` with `caseSensitive: true` and `continueOnMinifyError: false`. Inline SVG and attribute casing must survive it.

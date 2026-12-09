@@ -41,7 +41,6 @@
 @import url(/src/css/blocks/linked-from.css) layer(blocks);
 @import url(/src/css/blocks/entry-actions.css) layer(blocks);
 @import url(/src/css/blocks/pagination-control.css) layer(blocks);
-@import url(/src/css/blocks/mastodon-share.css) layer(blocks);
 @import url(/src/css/blocks/copy-to-clipboard.css) layer(blocks);
 @import url(/src/css/blocks/back-link.css) layer(blocks);
 @import url(/src/css/blocks/book-gallery.css) layer(blocks);

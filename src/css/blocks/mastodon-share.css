@@ -1,8 +1,0 @@
-.mastodon-share-container {
-	--cluster-gap: 0.5ch;
-
-	.no-js & a {
-		cursor: not-allowed;
-		opacity: 0.37;
-	}
-}

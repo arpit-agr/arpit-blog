@@ -1,6 +1,5 @@
 ---
 import CopyToClipboard from '@components/CopyToClipboard.astro';
-// import MastodonShare from '@components/MastodonShare.astro';
 
 interface Props {
 	entryTitle: string;
@@ -17,7 +16,6 @@ const mailtoLink = `mailto:hello@arpit.codes?subject=${encodeURIComponent('Re: '
 	<div class="cluster">
 		<p class="entry-actions-label">Share:</p>
 		<a href={blueskyLink}>Bluesky</a>
-		<!-- <MastodonShare /> -->
 		<CopyToClipboard text={pageURL}>
 			Copy link<span class="visually-hidden"> to this entry</span>
 		</CopyToClipboard>

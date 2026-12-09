@@ -1,5 +1,5 @@
-/* Share and reply, after the entry's footer. The buttons (copy link,
-   edit Mastodon instance) read as links, like the rest of the row. */
+/* Share and reply, after the entry's footer. The copy link button reads
+   as a link, like the rest of the row. */
 .entry-actions {
 	--cluster-gap: var(--space-3xs) var(--space-s);
 	font-size: var(--text-meta);
