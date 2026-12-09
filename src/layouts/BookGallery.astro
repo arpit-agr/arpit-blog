@@ -31,9 +31,9 @@ const uniqueTags = [...new Set(books.flatMap((entry) => entry.data.tags))];
 
 <BaseLayout pageTitle={pageTitle} pageDesc={pageDesc}>
 	<SiteMasthead />
-	<div class="page wrapper">
+	<div class="page wrapper" data-wrapper-type="no-padding">
 		<div>
-			<main id="main" class="book-gallery flow pi-space-l">
+			<main id="main" class="book-gallery flow pi-space-gutter">
 				<div class="book-gallery-header flow">
 					<div class="cluster">
 						{

@@ -20,14 +20,14 @@ const featured = topics.featured.flatMap(
 
 <BaseLayout pageTitle={TAGS_TITLE} pageDesc={TAGS_DESCRIPTION}>
 	<SiteMasthead />
-	<div class="page wrapper">
+	<div class="page wrapper" data-wrapper-type="no-padding">
 		<div>
 			<main id="main">
 				<FeedHeader sectionTitle="Topics">
-					What I write about. For the people and publications whose work I
-					share and cite, see <a href="/sources/">Sources</a>.
+					What I write about. For the people and publications whose work I share
+					and cite, see <a href="/sources/">Sources</a>.
 				</FeedHeader>
-				<div class="topics-page flow pi-space-l">
+				<div class="topics-page flow pi-space-gutter">
 					<section class="flow" aria-labelledby="topics-featured">
 						<h2 id="topics-featured">Featured</h2>
 						<ul class="topic-list cluster" data-size="large" role="list">

@@ -1,9 +1,8 @@
 /* ← Newer   Page n of N   Older → */
 .pagination-control {
 	--repel-gap: var(--space-s);
-	/* Margin, not padding, so the rule lines up with the day headings'. */
-	margin: var(--space-xl) var(--edge) 0;
-	padding-block: var(--space-s) var(--space-l);
+
+	/*padding-block: var(--space-s) var(--space-l);*/
 	border-block-start: var(--border-thickness-s) solid var(--color-rule);
 	font-size: var(--text-meta);
 

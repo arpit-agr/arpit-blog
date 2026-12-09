@@ -3,3 +3,7 @@
 	margin-inline: auto;
 	padding-inline: var(--gutter, var(--space-s-m));
 }
+
+.wrapper[data-wrapper-type='no-padding'] {
+	padding-inline: 0;
+}

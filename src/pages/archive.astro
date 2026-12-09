@@ -38,14 +38,14 @@ const archiveByYear = Array.from(archive.keys())
 
 <BaseLayout pageTitle={ARCHIVE_TITLE} pageDesc={ARCHIVE_DESCRIPTION}>
 	<SiteMasthead />
-	<div class="page wrapper">
+	<div class="page wrapper" data-wrapper-type="no-padding">
 		<div>
 			<main id="main">
 				<FeedHeader
 					sectionTitle="Archive"
 					sectionDesc="Browse all entries grouped by year and month."
 				/>
-				<div class="archive-index flow pi-space-l">
+				<div class="archive-index flow pi-space-gutter">
 					{
 						archiveByYear.map(({ year, months }) => (
 							<section class="flow" aria-labelledby={`archive-${year}`}>

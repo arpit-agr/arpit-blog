@@ -20,9 +20,11 @@ const entryCount = (await loadAllEntries()).length;
 
 const all = [...people, ...publications];
 const involved = new Set(
-	all.flatMap((source) => source.entries.map(
-		(ref) => `${ref.entry.source.collection}/${ref.entry.source.id}`,
-	)),
+	all.flatMap((source) =>
+		source.entries.map(
+			(ref) => `${ref.entry.source.collection}/${ref.entry.source.id}`,
+		),
+	),
 ).size;
 const scale = Math.max(...all.map((source) => source.total));
 
@@ -45,20 +47,26 @@ const onceGroups = {
 	publication: { linked: 'I linked to it', via: 'It sent me there' },
 } as const;
 
-const byRelationship = <S extends { entries: { relationship: Relationship }[] }>(
+const byRelationship = <
+	S extends { entries: { relationship: Relationship }[] },
+>(
 	sources: S[],
 	labels: Partial<Record<Relationship, string>>,
 ) =>
-	Object.entries(labels).map(([relationship, label]) => ({
-		relationship,
-		label,
-		sources: sources.filter((s) => s.entries[0].relationship === relationship),
-	})).filter((group) => group.sources.length > 0);
+	Object.entries(labels)
+		.map(([relationship, label]) => ({
+			relationship,
+			label,
+			sources: sources.filter(
+				(s) => s.entries[0].relationship === relationship,
+			),
+		}))
+		.filter((group) => group.sources.length > 0);
 ---
 
 <BaseLayout pageTitle={SOURCES_TITLE} pageDesc={SOURCES_DESCRIPTION}>
 	<SiteMasthead />
-	<div class="page wrapper">
+	<div class="page wrapper" data-wrapper-type="no-padding">
 		<div>
 			<main id="main">
 				<FeedHeader sectionTitle="Sources">
@@ -66,13 +74,11 @@ const byRelationship = <S extends { entries: { relationship: Relationship }[] }>
 					who sent me there, and the ones I mention or cite in my own writing.
 					{involved} of {entryCount} entries involve at least one.
 				</FeedHeader>
-				<div class="sources-page flow pi-space-l">
+				<div class="sources-page flow pi-space-gutter">
 					<div class="sources-intro flow">
 						<p>
-							Each entry counts once per source, under its closest
-							relationship. For what I write <em>about</em>, see <a
-								href="/tags/">Topics</a
-							>.
+							Each entry counts once per source, under its closest relationship.
+							For what I write <em>about</em>, see <a href="/tags/">Topics</a>.
 						</p>
 						<ul class="source-key cluster" aria-label="Key" role="list">
 							<li>

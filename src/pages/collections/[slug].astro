@@ -40,9 +40,9 @@ const meta = (entry: AnyEntry) =>
 		entry.collection === 'links' ? host(entry.data.link) : undefined,
 	].filter(Boolean);
 
-const dates = collection.sequence.map((entry) => entry.data.pubDate).toSorted(
-	(a, b) => a.getTime() - b.getTime(),
-);
+const dates = collection.sequence
+	.map((entry) => entry.data.pubDate)
+	.toSorted((a, b) => a.getTime() - b.getTime());
 const span = `${monthYear.format(dates[0])} to ${monthYear.format(dates.at(-1)!)}`;
 ---
 
@@ -51,9 +51,9 @@ const span = `${monthYear.format(dates[0])} to ${monthYear.format(dates.at(-1)!)
 	pageDesc={collection.intro}
 >
 	<SiteMasthead />
-	<div class="page wrapper">
+	<div class="page wrapper" data-wrapper-type="no-padding">
 		<div>
-			<main id="main" class="collection-page flow pi-space-l">
+			<main id="main" class="collection-page flow pi-space-gutter">
 				<div class="collection-header flow">
 					<p class="collection-label">Collection</p>
 					<h1>{collection.title}</h1>
@@ -76,7 +76,10 @@ const span = `${monthYear.format(dates[0])} to ${monthYear.format(dates.at(-1)!)
 						].map(({ number, name, gloss, entries }) => (
 							<li class="collection-stage flow">
 								<h2 class="cluster">
-									<span class="collection-number" aria-hidden={number === '→' || undefined}>
+									<span
+										class="collection-number"
+										aria-hidden={number === '→' || undefined}
+									>
 										{number}
 										{number !== '→' && <span class="visually-hidden">. </span>}
 									</span>

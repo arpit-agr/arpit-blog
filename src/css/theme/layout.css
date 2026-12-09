@@ -1,29 +1,11 @@
-/* Redesign (B2) layout: a text column and a sidebar sharing one left edge. */
 :root {
-	/* About 80 characters of Figtree body text at any size. 1ch is the width of
-	   "0" (0.64em in Figtree), so set this on an element with body-size text. */
-	--measure-text: 56ch;
-	--measure-sidebar: 15rem;
-	--gap-columns: 5rem;
+	--measure-sidebar: min(100%, 17rem);
 	/* Space between the window and the content's left edge. */
-	--edge: var(--space-l);
-	/* The masthead and the columns share this width, so their edges line up. */
-	--frame-max-width: calc(
-		var(--measure-text) + var(--measure-sidebar) + var(--gap-columns) + 2 *
-			var(--edge)
-	);
 }
 
-/* A day heading sticks to the top of the window (entry-log.css). Its height is
-   fixed, and pages that have one scroll-pad by it, so keyboard focus and
-   in-page links never end up underneath it. */
-:root {
-	--day-heading-size: 3rem;
-}
-
-:root:has(.entry-day) {
+/*:root:has(.entry-day) {
 	scroll-padding-block-start: var(--day-heading-size);
-}
+}*/
 
 /* Sources rows stack their breakdown below this. */
 @custom-media --narrow (width < 36rem);

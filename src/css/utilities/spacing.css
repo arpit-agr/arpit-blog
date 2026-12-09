@@ -14,6 +14,10 @@
 	margin-block-start: var(--space-m);
 }
 
+.mbs-space-2xs {
+	margin-block-start: var(--space-2xs);
+}
+
 .mbs-space-xl-m {
 	margin-block-start: var(--space-xl-m);
 }
@@ -164,6 +168,10 @@
 
 .flow-space-0 {
 	--flow-space: 0;
+}
+
+.flow-space-4xs {
+	--flow-space: var(--space-4xs);
 }
 
 .flow-space-3xs {

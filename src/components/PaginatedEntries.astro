@@ -7,7 +7,10 @@ const { page, entries } = Astro.props;
 <EntryList entries={entries} />
 {
 	page.lastPage > 1 && (
-		<nav class="pagination-control repel" aria-label="Pagination">
+		<nav
+			class="pagination-control repel wrapper pb-space-gutter"
+			aria-label="Pagination"
+		>
 			{page.url.prev ? (
 				<a href={page.url.prev} rel="prev">
 					&larr; Newer

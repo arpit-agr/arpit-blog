@@ -2,10 +2,6 @@
    results in the feeds' type. With JavaScript, results come as you type,
    so Search gives way to Clear. */
 .site-search[data-size='page'] {
-	form {
-		max-inline-size: var(--measure-text);
-	}
-
 	input[type='search'] {
 		flex: 1;
 		inline-size: auto;

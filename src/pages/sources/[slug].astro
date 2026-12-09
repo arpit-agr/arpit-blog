@@ -59,7 +59,10 @@ const GROUPS: Record<
 	publication: {
 		linked: ['What I linked to', 'Links to pieces published here.'],
 		via: ['Things it sent me to', 'Links I found through it.'],
-		cited: ['Where I cite it', 'My own writing that links to it along the way.'],
+		cited: [
+			'Where I cite it',
+			'My own writing that links to it along the way.',
+		],
 	},
 };
 
@@ -77,12 +80,14 @@ const groups = RELATIONSHIPS.filter((r) => source.counts[r] > 0).map((r) => ({
 	pageDesc={`${source.name} on Arpit's Blog: ${source.total} entries, ${breakdown(source.counts)}.`}
 >
 	<SiteMasthead />
-	<div class="page wrapper">
+	<div class="page wrapper" data-wrapper-type="no-padding">
 		<div>
 			<main id="main">
-				<div class="source-header flow pi-space-l">
+				<div class="source-header flow pi-space-gutter">
 					<p class="source-crumb">
-						<a href="/sources/">Sources</a> / {isPerson ? 'Person' : 'Publication'}
+						<a href="/sources/">Sources</a> / {
+							isPerson ? 'Person' : 'Publication'
+						}
 					</p>
 					<h1>{source.name}</h1>
 					<p class="source-summary cluster">
@@ -115,23 +120,30 @@ const groups = RELATIONSHIPS.filter((r) => source.counts[r] > 0).map((r) => ({
 						)
 					}
 				</div>
-				<div class="sources-page flow pi-space-l">
+				<div class="sources-page flow pi-space-gutter">
 					{
 						groups.map(({ relationship, heading, gloss, compact, refs }) => (
-							<section class="source-group flow" aria-labelledby={`group-${relationship}`}>
+							<section
+								class="source-group flow"
+								aria-labelledby={`group-${relationship}`}
+							>
 								<h2 id={`group-${relationship}`} class="sources-heading">
 									<i data-relationship={relationship} aria-hidden="true" />
-									{heading} <span class="sources-count">{refs.length}</span>
+									{heading} <span class="sources-count">({refs.length})</span>
 								</h2>
 								<p class="source-gloss">{gloss}</p>
 								{compact ? (
 									<ul class="source-mentions flow" role="list">
 										{refs.map(({ entry, linkText }) => (
 											<li>
-												<a href={entry.source.absoluteURL}>{entryName(entry.source)}</a>{' '}
+												<a href={entry.source.absoluteURL}>
+													{entryName(entry.source)}
+												</a>{' '}
 												<span class="source-meta">
 													{KINDS[entry.source.collection]} ·{' '}
-													<time datetime={toISO(entry.date)}>{formatDay(entry.date)}</time>
+													<time datetime={toISO(entry.date)}>
+														{formatDay(entry.date)}
+													</time>
 												</span>
 												{linkText && (
 													<p class="source-meta">links to it as “{linkText}”</p>
@@ -144,7 +156,9 @@ const groups = RELATIONSHIPS.filter((r) => source.counts[r] > 0).map((r) => ({
 										{refs.map(({ entry }) => (
 											<li class="entry-item">
 												<p class="source-date">
-													<time datetime={toISO(entry.date)}>{formatDay(entry.date)}</time>
+													<time datetime={toISO(entry.date)}>
+														{formatDay(entry.date)}
+													</time>
 												</p>
 												<EntryItem entry={entry.source} />
 											</li>
