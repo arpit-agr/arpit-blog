@@ -4,8 +4,9 @@ import myImage from '@images/arpit.jpg';
 import topics from '../data/topics.json';
 import { loadAllEntries } from '@utils/loadAllEntries';
 import { getSources } from '@utils/loadSources';
-import { countTopics } from '@utils/topics';
+import { countTopics, type Topic } from '@utils/topics';
 import { getCollections } from '@utils/loadCollections';
+import { listParts } from '@utils/list';
 
 // The sidebar is for exploring. No link here is repeated in the navigation
 // or the footer.
@@ -26,6 +27,14 @@ const allTopics = countTopics(await loadAllEntries());
 const featuredTopics = topics.featured.map(
 	(tag) => allTopics.find((topic) => topic.tag === tag) ?? { tag, count: 0 },
 );
+// Topics as a sentence: "css (33), html (19) … and 44 more."
+const shownTopics = featuredTopics.slice(0, 5);
+const moreTopics = allTopics.length - shownTopics.length;
+// The rest are a count, not a link: "All topics" below links to them.
+const topicItems: (Topic | string)[] = [
+	...shownTopics,
+	...(moreTopics > 0 ? [`${moreTopics} more`] : []),
+];
 
 const sources = await getSources();
 const topPeople = sources.people.filter((person) => person.url).slice(0, 3);
@@ -84,16 +93,22 @@ const feeds = [
 					<!-- Topics -->
 					<section class="flow flow-space-2xs" aria-labelledby="sidebar-topics">
 						<h2 id="sidebar-topics">Topics</h2>
-						<ul class="cluster" role="list">
+						<p class="text-balance">
 							{
-								featuredTopics.map(({ tag, count }) => (
-									<li>
-										<a href={`/tags/${tag}/`}>{tag}</a>{' '}
-										<span class="site-sidebar-count">({count})</span>
-									</li>
-								))
-							}
-						</ul>
+								listParts(topicItems).map((part) =>
+									'literal' in part ? (
+										part.literal
+									) : typeof part.item === 'string' ? (
+										<span class="text-nowrap">{part.item}</span>
+									) : (
+										<span class="text-nowrap">
+											<a href={`/tags/${part.item.tag}/`}>{part.item.tag}</a>{' '}
+											<span class="site-sidebar-count">({part.item.count})</span>
+										</span>
+									),
+								)
+							}.
+						</p>
 						<p class="site-sidebar-more"><a href="/tags/">All topics</a></p>
 					</section>
 
@@ -123,13 +138,14 @@ const feeds = [
 						<p>
 							Whose work I read, share and cite: most often{' '}
 							{
-								topPeople.map((person, i) => (
-									<>
-										<a href={person.url}>{person.name}</a>
-										{i < topPeople.length - 1 ? ', ' : '.'}
-									</>
-								))
-							}
+								listParts(topPeople).map((part) =>
+									'literal' in part ? (
+										part.literal
+									) : (
+										<a href={part.item.url}>{part.item.name}</a>
+									),
+								)
+							}.
 						</p>
 						<p class="site-sidebar-more">
 							<a href="/sources/">
