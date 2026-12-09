@@ -40,7 +40,6 @@
 }
 
 .archive-count {
-	font-family: var(--font-mono);
 	font-size: var(--text-fine);
 	color: var(--color-soft);
 }

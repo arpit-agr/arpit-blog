@@ -28,7 +28,6 @@
 }
 
 .sources-count {
-	font-family: var(--font-mono);
 	font-size: var(--text-fine);
 	font-weight: var(--font-regular);
 	color: var(--color-soft);

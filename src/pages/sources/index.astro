@@ -126,7 +126,7 @@ const byRelationship = <
 						].map(({ id, title, count, rows, once }) => (
 							<section class="flow" aria-labelledby={id}>
 								<h2 id={id} class="sources-heading">
-									{title} <span class="sources-count">{count}</span>
+									{title} <span class="sources-count">({count})</span>
 								</h2>
 								<ol class="source-rows" role="list">
 									{rows.map((source) => (
@@ -151,13 +151,19 @@ const byRelationship = <
 									{once.map(({ relationship, label, sources }) => (
 										<div>
 											<dt>
-												<i data-relationship={relationship} aria-hidden="true" />
-												{label} <span class="sources-count">{sources.length}</span>
+												<i
+													data-relationship={relationship}
+													aria-hidden="true"
+												/>
+												{label}{' '}
+												<span class="sources-count">({sources.length})</span>
 											</dt>
 											<dd>
 												{sources.map((source, i) => (
 													<>
-														<a href={source.entries[0].entry.source.absoluteURL}>
+														<a
+															href={source.entries[0].entry.source.absoluteURL}
+														>
 															{source.name}
 															<span class="visually-hidden">
 																, in {entryName(source.entries[0].entry.source)}

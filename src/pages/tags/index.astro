@@ -35,7 +35,7 @@ const featured = topics.featured.flatMap(
 								featured.map(({ tag, count }) => (
 									<li>
 										<a href={`/tags/${slug(tag)}/`}>{tag}</a>{' '}
-										<span class="topic-count">{count}</span>
+										<span class="topic-count">({count})</span>
 									</li>
 								))
 							}
@@ -48,7 +48,7 @@ const featured = topics.featured.flatMap(
 								allTopics.map(({ tag, count }) => (
 									<li>
 										<a href={`/tags/${slug(tag)}/`}>{tag}</a>{' '}
-										<span class="topic-count">{count}</span>
+										<span class="topic-count">({count})</span>
 									</li>
 								))
 							}
