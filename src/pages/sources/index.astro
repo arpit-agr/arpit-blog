@@ -69,9 +69,11 @@ const once = Object.entries(onceLabels)
 
 					<section class="flow" aria-labelledby="people">
 						<div>
-							<h2 id="people" class="sources-heading">
-								People <span class="sources-count">({people.length})</span>
-							</h2>
+							<div class="sources-heading-group">
+								<h2 id="people" class="sources-heading">
+									People <span class="sources-count">({people.length})</span>
+								</h2>
+							</div>
 							<ol class="source-rows flow-space-0" role="list">
 								{
 									rows.map((person) => (

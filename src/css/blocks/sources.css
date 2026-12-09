@@ -9,15 +9,23 @@
 	}
 }
 
-.sources-heading {
+.sources-heading-group {
+	--stack-gap: var(--space-2xs) 0;
 	padding-block-end: var(--space-2xs);
 	border-block-end: var(--border-thickness-s) solid var(--color-rule);
+}
+
+.sources-heading {
 	font-size: var(--text-section);
 	font-weight: var(--font-heavy);
 
 	i {
 		margin-inline-end: var(--space-2xs);
 	}
+}
+
+.source-gloss {
+	margin-inline-start: calc(1.2rem + var(--space-2xs));
 }
 
 .sources-count {

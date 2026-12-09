@@ -39,14 +39,11 @@ const SHELF_STATUS = {
 const KINDS = { notes: 'Note', links: 'Link', articles: 'Article' };
 
 const GROUPS: Record<Relationship, [string, string]> = {
-	linked: ['Their work I linked to', 'Links to things they wrote or made.'],
-	via: [
-		'Things they sent me to',
-		'Links I found through them. Someone else made these.',
-	],
+	linked: ['Their work I linked to', 'Links to things they wrote or made'],
+	via: ['Things they sent me to', 'Links I found through them'],
 	mentioned: [
 		'Where I mention them',
-		'My own notes and articles, and my comments on other links, that name them.',
+		'My own notes and articles, and my comments on other links, that name them',
 	],
 };
 
@@ -102,11 +99,13 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 								class="source-group flow"
 								aria-labelledby={`group-${relationship}`}
 							>
-								<h2 id={`group-${relationship}`} class="sources-heading">
-									<i data-relationship={relationship} aria-hidden="true" />
-									{heading} <span class="sources-count">({refs.length})</span>
-								</h2>
-								<p class="source-gloss">{gloss}</p>
+								<div class="sources-heading-group stack">
+									<h2 id={`group-${relationship}`} class="sources-heading">
+										<i data-relationship={relationship} aria-hidden="true" />
+										{heading} <span class="sources-count">({refs.length})</span>
+									</h2>
+									<p class="source-gloss text-box-trim-end">{gloss}</p>
+								</div>
 								{compact ? (
 									<ul class="source-mentions flow flow-space-s" role="list">
 										{refs.map(({ entry }) => (
