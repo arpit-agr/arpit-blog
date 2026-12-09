@@ -10,6 +10,8 @@ tags:
   - 'html'
   - 'typescript'
   - 'semantic-html'
+mentions:
+  - 'Jen Simmons'
 ---
 
 Mandy Michael uses a brilliant analogy to explain why developers must get to know the HTML elements available to them and use the appropriate one for their content.
