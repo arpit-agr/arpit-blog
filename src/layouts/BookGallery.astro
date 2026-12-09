@@ -4,7 +4,6 @@ import { slug } from 'github-slugger';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
-import SiteSidebar from '@components/SiteSidebar.astro';
 import BookCover from '@components/BookCover.astro';
 
 // /library/ and /antilibrary/: the same gallery, filtered by status.
@@ -31,95 +30,92 @@ const uniqueTags = [...new Set(books.flatMap((entry) => entry.data.tags))];
 
 <BaseLayout pageTitle={pageTitle} pageDesc={pageDesc}>
 	<SiteMasthead />
-	<div class="page wrapper" data-wrapper-type="no-padding">
-		<div>
-			<main id="main" class="book-gallery flow pi-space-gutter">
-				<div class="book-gallery-header flow">
-					<div class="cluster">
-						{
-							isLibraryPage ? (
-								<>
-									<h1 aria-describedby="section-desc">Library</h1>
-									<span aria-hidden="true">/</span>
-									<a href="/antilibrary/">Antilibrary</a>
-								</>
-							) : (
-								<>
-									<a href="/library/">Library</a>
-									<span aria-hidden="true">/</span>
-									<h1 aria-describedby="section-desc">Antilibrary</h1>
-								</>
-							)
-						}
-					</div>
-					<p id="section-desc">{sectionDesc}</p>
-				</div>
-
-				<slot />
-
-				<fieldset class="book-filters" disabled>
-					<legend>Filter</legend>
-					<div class="cluster">
-						<div>
-							<input name="filter" id="all" type="radio" value="all" checked />
-							<label for="all">All</label>
-						</div>
-						{
-							uniqueTags.map((tag) => {
-								const tagID = `tag-${slug(tag)}`;
-								return (
-									<div>
-										<input name="filter" id={tagID} type="radio" value={tag} />
-										<label for={tagID}>{tag}</label>
-									</div>
-								);
-							})
-						}
-					</div>
-				</fieldset>
-
-				<h2 id="books-results-count" aria-live="polite" class="visually-hidden">
-					{books.length} books
-				</h2>
-				<ul class="book-list grid" role="list">
+	<div class="wrapper" data-wrapper-type="no-padding">
+		<main id="main" class="book-gallery flow pi-space-gutter">
+			<div class="book-gallery-header flow">
+				<div class="cluster">
 					{
-						books.map((item, index) => {
-							const rotationAngle = `${Math.random() - 0.5}deg`;
+						isLibraryPage ? (
+							<>
+								<h1 aria-describedby="section-desc">Library</h1>
+								<span aria-hidden="true">/</span>
+								<a href="/antilibrary/">Antilibrary</a>
+							</>
+						) : (
+							<>
+								<a href="/library/">Library</a>
+								<span aria-hidden="true">/</span>
+								<h1 aria-describedby="section-desc">Antilibrary</h1>
+							</>
+						)
+					}
+				</div>
+				<p id="section-desc">{sectionDesc}</p>
+			</div>
+
+			<slot />
+
+			<fieldset class="book-filters" disabled>
+				<legend>Filter</legend>
+				<div class="cluster">
+					<div>
+						<input name="filter" id="all" type="radio" value="all" checked />
+						<label for="all">All</label>
+					</div>
+					{
+						uniqueTags.map((tag) => {
+							const tagID = `tag-${slug(tag)}`;
 							return (
-								<li
-									data-tags={item.data.tags}
-									style={{ 'view-transition-name': `book-${item.id}` }}
-								>
-									<div class="book-caption">
-										<h2>{item.data.title}</h2>
-										<p>{item.data.author}</p>
-									</div>
-									<div
-										class="book-wrapper"
-										style={{
-											'--dominant-color': item.data.dominantColor,
-											rotate: rotationAngle,
-										}}
-									>
-										<div>
-											<div class="cover">
-												<BookCover
-													imagePath={item.data.cover}
-													widths={[315, 630]}
-													priority={index < 8}
-													sizes="(width < 30rem) 45vw, (width < 56rem) 28vw, 12rem"
-												/>
-											</div>
-										</div>
-									</div>
-								</li>
+								<div>
+									<input name="filter" id={tagID} type="radio" value={tag} />
+									<label for={tagID}>{tag}</label>
+								</div>
 							);
 						})
 					}
-				</ul>
-			</main>
-		</div>
-		<SiteSidebar />
+				</div>
+			</fieldset>
+
+			<h2 id="books-results-count" aria-live="polite" class="visually-hidden">
+				{books.length} books
+			</h2>
+			<ul class="book-list grid" role="list">
+				{
+					books.map((item, index) => {
+						const rotationAngle = `${Math.random() - 0.5}deg`;
+						return (
+							<li
+								data-tags={item.data.tags}
+								style={{ 'view-transition-name': `book-${item.id}` }}
+							>
+								<div class="book-caption">
+									<h2>{item.data.title}</h2>
+									<p>{item.data.author}</p>
+								</div>
+								<div
+									class="book-wrapper"
+									style={{
+										'--dominant-color': item.data.dominantColor,
+										rotate: rotationAngle,
+									}}
+								>
+									<div>
+										<div class="cover">
+											<BookCover
+												imagePath={item.data.cover}
+												widths={[315, 630]}
+												priority={index < 8}
+												sizes="(width < 30rem) 45vw, (width < 56rem) 28vw, 12rem"
+											/>
+										</div>
+									</div>
+								</div>
+							</li>
+						);
+					})
+				}
+			</ul>
+		</main>
 	</div>
 	<SiteFooter />
 </BaseLayout>
