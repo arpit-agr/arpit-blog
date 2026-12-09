@@ -110,15 +110,17 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 									<ul class="source-mentions flow flow-space-s" role="list">
 										{refs.map(({ entry }) => (
 											<li>
-												<a href={entry.source.absoluteURL}>
-													{entryName(entry.source)}
-												</a>{' '}
-												<span class="source-meta">
+												<p class="text-balance">
+													<a href={entry.source.absoluteURL}>
+														{entryName(entry.source)}
+													</a>
+												</p>
+												<p class="source-meta">
 													{KINDS[entry.source.collection]} ·{' '}
 													<time datetime={toISO(entry.date)}>
 														{formatDay(entry.date)}
 													</time>
-												</span>
+												</p>
 											</li>
 										))}
 									</ul>

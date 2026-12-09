@@ -41,6 +41,10 @@
 	color: var(--color-soft);
 }
 
+.source-meta {
+	display: block;
+}
+
 /* The key: a swatch per relationship, the same marks as the bars. */
 .source-key {
 	--cluster-gap: var(--space-3xs) var(--space-l);
