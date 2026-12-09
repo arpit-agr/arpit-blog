@@ -1,7 +1,7 @@
 :root {
 	@utopia typeScale({
-    minFontSize: 16,
-    maxFontSize: 18,
+    minFontSize: 18,
+    maxFontSize: 20,
     minTypeScale: 1.125,
     maxTypeScale: 1.2,
     positiveSteps: 6,
@@ -10,11 +10,11 @@
     prefix: 'step'
   });
 	@utopia spaceScale({
-    minSize: 16,
-    maxSize: 18,
+    minSize: 18,
+    maxSize: 20,
     positiveSteps: [1.5, 2, 2.5, 3, 4, 5, 6, 7],
     negativeSteps: [0.75, 0.5, 0.25, 0.125, 0.0625],
-    customSizes: ['s-l', 'm-s', 's-xs', 's-5xs', 'm-5xs', 'l-5xs', 'l-m', 'xl-m', '5xs-m'],
+    customSizes: ['s-l', 'm-s','m-xs', 's-xs', 's-5xs', 'm-5xs', 'l-5xs', 'l-m', 'xl-m', '5xs-m'],
     relativeTo: 'viewport',
     prefix: 'space',
     usePx: false,
