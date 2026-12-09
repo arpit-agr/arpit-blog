@@ -1,21 +1,46 @@
 .site-nav {
+	padding-block: var(--fc-padding-block, 0.5rem);
+	border: var(--fc-border-width, 1px) var(--fc-border-style, solid) #0000;
+
 	ul {
-		--cluster-gap: var(--space-3xs) var(--space-m);
+		--_col-gap: var(--space-s);
+		--cluster-gap: var(--space-3xs) var(--_col-gap);
 		font-weight: var(--font-bold);
 	}
 
-	a,
-	a:visited {
-		color: var(--color-ink);
-		text-decoration-color: transparent;
-		text-decoration-thickness: var(--border-thickness-l);
-		text-underline-offset: 0.4em;
+	a {
+		position: relative;
+
+		&:after {
+			--_inset: calc(-1 * var(--space-s));
+
+			content: '';
+			position: absolute;
+			inset: var(--_inset) 0;
+		}
 	}
 
 	/* The current section: aria-current="page" on its first page,
 	   "true" on its later pages and entries. */
-	a:hover,
 	[aria-current] {
-		text-decoration-color: var(--color-marigold);
+		--link-decoration-color: var(--color-ink);
+	}
+
+	@media (hover: hover) {
+		li a:after {
+			--_inset: calc(-1 / 2 * var(--_col-gap));
+		}
+
+		li:first-child a:after {
+			inset-inline: 0 var(--_inset);
+		}
+
+		li + li:not(:last-child) a:after {
+			inset-inline: var(--_inset);
+		}
+
+		li:last-child a:after {
+			inset-inline: var(--_inset) 0;
+		}
 	}
 }

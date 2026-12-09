@@ -3,15 +3,12 @@
 ---
 
 <search class="site-search">
-	<form class="cluster" action="/search/" method="get">
-		<label class="visually-hidden" for="site-search-q">Search this site</label>
-		<input
-			id="site-search-q"
-			type="search"
-			name="q"
-			placeholder="Search"
-			autocomplete="off"
-		/>
-		<button type="submit">Search</button>
+	<form action="/search/" method="get">
+		<div>
+			<label class="visually-hidden" for="site-search-q">Search this site</label
+			>
+			<input id="site-search-q" type="search" name="q" autocomplete="off" />
+		</div>
+		<button class="sidebar" type="submit">Search</button>
 	</form>
 </search>

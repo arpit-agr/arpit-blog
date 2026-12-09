@@ -1,5 +1,4 @@
 ---
-import SiteBanner from '@components/SiteBanner.astro';
 import SiteNav from '@components/SiteNav.astro';
 import SiteSearch from '@components/SiteSearch.astro';
 
@@ -7,14 +6,16 @@ import SiteSearch from '@components/SiteSearch.astro';
 const onSearchPage = /^\/search\/?$/.test(Astro.url.pathname);
 ---
 
-<header class="masthead wrapper flow flow-space-xs">
-	<SiteBanner />
-	<p class="masthead-tagline">
-		The online home of <a href="https://arpit.codes/">Arpit Agrawal</a>, a web
-		designer-developer from India.
-	</p>
-	<div class="masthead-bar repel flow-space-s">
+<header class="masthead wrapper">
+	<a href="/" class="logo"> Arpit Agrawal </a>
+	<div class="masthead-bar">
 		<SiteNav />
-		{!onSearchPage && <SiteSearch />}
+		{
+			!onSearchPage && (
+				<div class="sidebar">
+					<SiteSearch />
+				</div>
+			)
+		}
 	</div>
 </header>

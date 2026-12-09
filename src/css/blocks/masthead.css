@@ -2,25 +2,31 @@
    repel on one row when they fit. Layout comes from .flow and .repel; this
    adds the spacing and the marigold rule, which runs edge to edge. */
 .masthead {
-	--wrapper-max-width: var(--frame-max-width);
-	--gutter: var(--edge);
-	padding-block: var(--space-m) var(--space-s);
-	border-block-end: var(--border-thickness-xl) solid var(--color-marigold);
+	padding-block: var(--space-m-s);
+	border-block-end: var(--border-thickness-s) solid var(--color-rule);
 	/* Carry the rule past the body's max width to both edges of the window. */
-	border-image: linear-gradient(var(--color-marigold) 0 0) 0 0 1 0 / 0 0
-		var(--border-thickness-xl) 0 / 0 100vw;
-}
+	border-image: linear-gradient(var(--color-rule) 0 0) 0 0 1 0 / 0 0
+		var(--border-thickness-s) 0 / 0 100vw;
 
-.masthead-tagline {
-	font-size: var(--text-meta);
-	color: var(--color-soft);
+	.logo {
+		--link-decoration-color: transparent;
 
-	a,
-	a:visited {
-		color: inherit;
+		font-weight: var(--font-bold);
+		font-size: var(--step-3);
+		text-box: trim-start cap alphabetic;
+	}
+
+	a {
+		--link-color-text: var(--color-ink);
+		--link-color-text-visited: var(--color-ink);
+		--link-decoration-color-hover: var(--color-marigold);
+		--link-decoration-thickness: var(--border-thickness-l);
+		--link-decoration-thickness-hover: var(--border-thickness-l);
 	}
 }
 
 .masthead-bar {
-	--repel-gap: var(--space-2xs) var(--space-l);
+	--sidebar-wrap-at: 50%;
+	--sidebar-min-width: var(--measure-sidebar);
+	--sidebar-gap: var(--space-s);
 }
