@@ -28,7 +28,7 @@ const hasCrumb = Astro.slots.has('crumb');
 				</p>
 			</hgroup>
 		) : !!sectionTitle ? (
-			<h1 class="align-self-stretch">{sectionTitle}</h1>
+			<h1>{sectionTitle}</h1>
 		) : (
 			<p class="align-self-stretch">
 				{sectionDesc}

@@ -1,6 +1,6 @@
 .feed-header {
 	hgroup {
-		--stack-gap: var(--space-s);
+		--stack-gap: var(--space-xs);
 	}
 
 	/* The description under the h1 is quiet, as in B2. */
