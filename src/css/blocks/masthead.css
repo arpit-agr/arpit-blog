@@ -1,6 +1,7 @@
-/* Banner over tagline at every width, then navigation and search, which
-   repel on one row when they fit. Layout comes from .flow and .repel; this
-   adds the spacing and the marigold rule, which runs edge to edge. */
+/* The name as a text logo, then .masthead-bar: navigation and search side
+   by side, laid out by the .sidebar composition, with search following
+   when the bar is too narrow. This adds the spacing, the link colours and
+   the hairline, which runs edge to edge. */
 .masthead {
 	padding-block: var(--space-m-s);
 	border-block-end: var(--border-thickness-s) solid var(--color-rule);
@@ -8,7 +9,7 @@
 	border-image: linear-gradient(var(--color-rule) 0 0) 0 0 1 0 / 0 0
 		var(--border-thickness-s) 0 / 0 100vw;
 
-	.logo {
+	.masthead-logo {
 		--link-decoration-color: transparent;
 
 		font-weight: var(--font-bold);
