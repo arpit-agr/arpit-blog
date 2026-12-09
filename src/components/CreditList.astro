@@ -1,5 +1,6 @@
 ---
 import type { Credit } from '@utils/loadSources';
+import { listParts } from '@utils/list';
 
 // "Jeremy Wagner and Rachel Andrew", each name linked where it has a link.
 
@@ -8,24 +9,16 @@ interface Props {
 }
 
 const { credits } = Astro.props;
-let i = 0;
-const parts = new Intl.ListFormat('en', { type: 'conjunction' })
-	.formatToParts(credits.map((credit) => credit.name))
-	.map((part) =>
-		part.type === 'element'
-			? { credit: credits[i++] }
-			: { text: part.value },
-	);
 ---
 
 {
-	parts.map((part) =>
-		'text' in part ? (
-			part.text
-		) : part.credit.href ? (
-			<a href={part.credit.href}>{part.credit.name}</a>
+	listParts(credits).map((part) =>
+		'literal' in part ? (
+			part.literal
+		) : part.item.href ? (
+			<a href={part.item.href}>{part.item.name}</a>
 		) : (
-			part.credit.name
+			part.item.name
 		),
 	)
 }
