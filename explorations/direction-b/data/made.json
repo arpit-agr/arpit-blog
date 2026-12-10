@@ -1,6 +1,0 @@
-{
-	"_comment": "Things Arpit built. 'announcedIn' marks the post that introduced it; that post is labelled Made.",
-	"made": [
-		{ "slug": "cascade-explainer", "title": "CSS cascade, a visual explainer", "url": "https://cascade.arpit.codes/", "announcedIn": "notes/cascade/index.md" }
-	]
-}

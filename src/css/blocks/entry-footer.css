@@ -26,12 +26,3 @@
 		border-block-start: var(--border-width-s) solid var(--color-rule);
 	}
 }
-
-/*.entry-permalink {
-	font-weight: var(--font-weight-medium);
-
-	&:not(:hover) {
-		color: var(--color-text);
-		text-decoration-color: transparent;
-	}
-}*/

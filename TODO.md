@@ -18,7 +18,6 @@
 
 ## Someday/Maybe
 
-- [ ] Update README.md
 - [ ] Manually syndicate posts to Bluesky and Mastodon
 - [ ] Automate syndication to Bluesky and Mastodon
 - [ ] Bring in likes/replies from the IndieWeb and the Fediverse

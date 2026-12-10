@@ -1,6 +1,6 @@
 # arpit.blog
 
-Personal blog. Astro 6 static site, layered CSS, Pagefind for search.
+Personal blog. Astro 7 static site, layered CSS, Pagefind for search.
 
 For a deeper architectural tour (data flow, routing patterns, RSS internals, build pipeline), open [`technical-overview.html`](technical-overview.html) in a browser.
 
@@ -24,12 +24,12 @@ Frontmatter requirements live in `src/content.config.ts` (Zod schemas). The buil
 
 ## Project structure
 
-- `src/pages/` — routes (file-based). `[...page].astro` is a paginated feed; `[...slug].astro` is a single entry.
+- `src/pages/` — routes (file-based). `[...page].astro` is a paginated feed; `[...slug].astro` is a single entry. `sources/` (people behind the entries), `collections/` (curated reading paths), `tags/` (topics) and `archive/` are index pages.
 - `src/layouts/` — `BaseLayout`, `FeedPage`, `EntryPage`, `BookGallery`.
 - `src/components/` — Astro components used across pages.
-- `src/utils/` — `loadAndFormatCollection` (per collection) and `loadAllEntries` (merged) feed every page.
+- `src/utils/` — `loadAndFormatCollection` (per collection) and `loadAllEntries` (merged) feed every page. `sources.ts` (pure, framework-free) derives people from frontmatter; `loadSources`, `loadCollections` and `loadBacklinks` feed their pages.
 - `src/types/entries.ts` — shared TS types for the union of collections.
-- `src/scripts/` — small vanilla JS for the few interactive bits (copy, share, search, filters).
+- `src/scripts/` — small vanilla JS for the few interactive bits (back link, copy, search, book filters).
 - `public/` — copied verbatim (fonts, favicon, OG image).
 - `scripts/` — Node scripts run outside the build (e.g. book cover colors).
 

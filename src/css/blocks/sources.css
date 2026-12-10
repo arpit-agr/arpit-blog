@@ -2,7 +2,6 @@
    wrapper is .sources-page; the rest are pieces both pages use. */
 .sources-page {
 	h3 {
-		/*font-size: var(--font-size-meta);*/
 		font-weight: var(--font-weight-heavy);
 		letter-spacing: normal;
 	}

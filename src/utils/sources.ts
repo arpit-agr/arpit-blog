@@ -5,7 +5,7 @@
  * Pure and framework-free, so it runs in Node as well as Astro.
  * `getSources()` in `@utils/loadSources` feeds it the site's real entries.
  *
- * Rules (see IMPLEMENTATION-HANDOFF.md §3):
+ * Rules:
  * - People come from frontmatter only:
  *   `byline` (linked), the names in a `via` (sent me) and `mentions` (mentioned).
  * - Publications and organisations aren't sources: people write for them.

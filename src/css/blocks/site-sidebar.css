@@ -36,10 +36,6 @@
 	color: var(--color-text-soft);
 }
 
-/*.site-sidebar-more {
-	font-size: var(--font-size-fine);
-}*/
-
 .site-sidebar-me {
 	--cluster-gap: var(--space-xs);
 	--cluster-wrap: nowrap;

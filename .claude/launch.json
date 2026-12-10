@@ -23,18 +23,6 @@
 				"dist"
 			],
 			"port": 4322
-		},
-		{
-			"name": "b2-prototypes",
-			"runtimeExecutable": "python3",
-			"runtimeArgs": [
-				"-m",
-				"http.server",
-				"8765",
-				"--directory",
-				"explorations"
-			],
-			"port": 8765
 		}
 	]
 }

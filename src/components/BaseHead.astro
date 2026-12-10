@@ -1,7 +1,6 @@
 ---
 import { Font } from 'astro:assets';
 import stylesUrl from '@css/style.css?url';
-// import printStylesUrl from "@css/print.css?url";
 
 interface Props {
 	pageTitle: string;
@@ -38,7 +37,6 @@ const {
 
 <Font cssVariable="--font-sans-serif" preload />
 <link rel="stylesheet" href={stylesUrl} />
-<!-- <link rel="stylesheet" href={printStylesUrl} media="print" /> -->
 
 <meta property="og:title" content={pageTitle} />
 {!!pageDesc && <meta name="description" content={pageDesc} />}
