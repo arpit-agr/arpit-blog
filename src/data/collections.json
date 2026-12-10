@@ -4,7 +4,7 @@
 		{
 			"slug": "how-css-decides",
 			"title": "How CSS decides",
-			"intro": "The final value of a CSS property is the result of a multi-step calculation. These are the notes, links and articles I’ve written along the way, placed under the step each one is about.",
+			"intro": "A CSS property's value goes through several stages of processing before it determines how an element is rendered. Here are the notes, links and articles I’ve written along the way, organised by the stage they relate to.",
 			"introIsDraft": true,
 			"_introIsDraft": "The intro is Claude's draft. Replace it with your own and set introIsDraft to false.",
 			"warnTag": "cascade",
@@ -12,21 +12,20 @@
 			"stages": [
 				{
 					"name": "Filtering",
-					"gloss": "Collect all declarations that apply to a given element",
+					"gloss": "Collect all declarations that apply to a given element.",
 					"entries": ["articles/pseudo-elements-not-valid-inside-is.mdx"]
 				},
 				{
 					"name": "Cascading",
-					"gloss": "For each property, sort by precedence and resolve competing declarations",
+					"gloss": "For each property, sort declarations by precedence and resolve competing declarations.",
 					"entries": [
 						"notes/cascade/index.md",
-						"notes/css-cascade-site-update.md",
 						"notes/root-pseudo-class-specificity.md"
 					]
 				},
 				{
 					"name": "Defaulting",
-					"gloss": "Supply a value where the cascade produced none (inheritance or initial value), and resolve the CSS-wide keywords",
+					"gloss": "Supply a value where the cascade produced none (inheritance or initial value), and resolve the CSS-wide keywords.",
 					"entries": [
 						"notes/rollback-css.md",
 						"links/don-t-inherit-the-box-model.md",
@@ -36,17 +35,17 @@
 				},
 				{
 					"name": "Resolving",
-					"gloss": "Absolutise the specified values as far as possible without layout",
+					"gloss": "Absolutise the specified values as far as possible without layout.",
 					"entries": ["notes/undefined-custom-property.md"]
 				},
 				{
 					"name": "Formatting",
-					"gloss": "Complete the remaining calculations, which require laying out the document",
+					"gloss": "Complete the remaining calculations, which require laying out the document.",
 					"entries": []
 				},
 				{
 					"name": "Constraining",
-					"gloss": "Adjust the used values based on what the rendering environment can actually do",
+					"gloss": "Adjust the used values based on what the rendering environment can actually do.",
 					"entries": []
 				}
 			]
