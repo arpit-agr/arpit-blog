@@ -1,15 +1,10 @@
-/* The tag filter on the library pages: toggle buttons drawn as chips.
-   The reset draws buttons; this block sets its --btn-* knobs. */
 .book-filters {
-	--_focus-width: calc(1.25 * var(--space-4xs));
-
-	> * {
-		--flow-space: var(--space-xs);
-	}
-
+	--cluster-gap: var(--space-2xs);
 	/* It only works with JavaScript, so without it there is no filter. */
-	@media (scripting: none) {
-		display: none;
+	display: none;
+
+	.js & {
+		display: block;
 	}
 
 	h2 {
@@ -19,14 +14,9 @@
 		text-transform: uppercase;
 	}
 
-	.cluster {
-		--cluster-gap: var(--space-2xs);
-	}
-
 	button {
 		--btn-padding-block: var(--space-2xs);
 		--btn-padding-inline: var(--space-2xs);
-		--btn-radius: var(--space-3xs);
 		--btn-color-border: var(--color-rule);
 		--btn-color-bg: transparent;
 		--btn-color-bg-hover: transparent;
@@ -45,17 +35,6 @@
 			--btn-color-bg-hover: var(--color-bg-inverse);
 			--btn-color-text: var(--color-text-inverse);
 			--btn-color-text-hover: var(--color-text-inverse);
-		}
-
-		/* Focus looks as it does on links (utilities/focus.css): dark text
-		   on marigold with a bar under it, pressed or not. The outline
-		   stays, transparent, for forced colours. */
-		&:focus-visible {
-			outline: var(--_focus-width) solid transparent;
-			border-color: var(--focus-color-text);
-			background: var(--focus-color-bg);
-			color: var(--focus-color-text);
-			box-shadow: 0 var(--_focus-width) 0 var(--focus-color-text);
 		}
 	}
 
