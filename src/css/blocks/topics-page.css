@@ -16,7 +16,7 @@
 }
 
 .topic-list {
-	--cluster-gap: var(--space-2xs) var(--space-xs);
+	--cluster-gap: var(--space-4xs) var(--space-xs);
 	--multi-col-width: 15ch;
 
 	&[data-size='large'] {

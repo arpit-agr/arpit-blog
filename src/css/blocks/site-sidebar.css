@@ -27,7 +27,7 @@
 
 	/* Wider than half the window means it follows the text. */
 	@container (width > 50vi) {
-		border-block-start: var(--border-thickness-s) solid var(--color-marigold);
+		border-block-start: var(--border-thickness-s) solid var(--color-rule);
 	}
 }
 
