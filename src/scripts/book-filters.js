@@ -1,40 +1,74 @@
-const fieldset = document.querySelector('.book-filters');
-const inputs = fieldset.querySelectorAll('input');
+// The tag filter on /library/ and /antilibrary/: a multi-select toggle
+// button group. Press a tag to show only books with it, press it again
+// to drop it. With several pressed, a book shows if it has any of them;
+// with none pressed, every book shows.
+
+const toolbar = document.querySelector('.book-filters [role="toolbar"]');
+const buttons = Array.from(toolbar.querySelectorAll('button'));
 const books = Array.from(document.querySelectorAll('.book-list li'));
-let bookResultsCount = document.getElementById('books-results-count');
+const summary = document.getElementById('books-results-summary');
 
-function applyFilter(value) {
-	books.forEach((item) => {
-		const matches = value === 'all' || item.dataset.tags.includes(value);
-		item.toggleAttribute('hidden', !matches);
-	});
+// "Politics, Fiction, or Design": the "or" says it's a union.
+const anyOf = new Intl.ListFormat('en', { type: 'disjunction' });
+
+// Arrow keys between the buttons come from focusgroup. Where it isn't
+// built in, load the polyfill; the check is the polyfill's own.
+const supportsFocusgroup =
+	'focusgroup' in HTMLElement.prototype ||
+	'focusGroup' in HTMLElement.prototype;
+
+if (!supportsFocusgroup) {
+	import('@microsoft/focusgroup-polyfill/shadowless').then(({ polyfill }) =>
+		polyfill(toolbar),
+	);
 }
 
-function updateCounts() {
-	const count = books.filter((book) => !book.hasAttribute('hidden')).length;
-	bookResultsCount.textContent = `${count} ${count === 1 ? 'book' : 'books'}`;
+function pressedTags() {
+	return buttons
+		.filter((button) => button.getAttribute('aria-pressed') === 'true')
+		.map((button) => button.value);
 }
 
-fieldset.removeAttribute('disabled');
-
-inputs.forEach((input) => {
-	input.addEventListener('change', (e) => {
-		const value = e.target.value;
-
-		if (!document.startViewTransition) {
-			applyFilter(value);
-			updateCounts();
-			return;
-		}
-
-		// A quick second change skips the first transition: that is fine, the
-		// filter still applied, so swallow the rejections the skip raises.
-		const transition = document.startViewTransition(() => {
-			applyFilter(value);
-			updateCounts();
-		});
-		transition.ready.catch(() => {});
-		transition.finished.catch(() => {});
-		transition.updateCallbackDone.catch(() => {});
+function showBooks(tags) {
+	books.forEach((book) => {
+		const bookTags = book.dataset.tags.split(',');
+		const shown =
+			tags.length === 0 || tags.some((tag) => bookTags.includes(tag));
+		book.hidden = !shown;
 	});
+
+	summarise(books.filter((book) => !book.hidden).length, tags);
+}
+
+// "6 books tagged Politics or Fiction", or "14 books" with none pressed.
+// The heading is a live region, so screen readers hear it too.
+function summarise(count, tags) {
+	const total = document.createElement('strong');
+	total.textContent = `${count} ${count === 1 ? 'book' : 'books'}`;
+
+	const rest = tags.length > 0 ? ` tagged ${anyOf.format(tags)}` : '';
+	summary.replaceChildren(total, rest);
+}
+
+toolbar.addEventListener('click', (event) => {
+	const button = event.target.closest('button');
+	if (!button) return;
+
+	const pressed = button.getAttribute('aria-pressed') === 'true';
+	button.setAttribute('aria-pressed', String(!pressed));
+
+	if (!document.startViewTransition) {
+		showBooks(pressedTags());
+		return;
+	}
+
+	// A second press before the first transition ends skips it. Each
+	// update reads the buttons as they are when it runs, so the last one
+	// matches them; the rejections the skip raises can be ignored.
+	const transition = document.startViewTransition(() =>
+		showBooks(pressedTags()),
+	);
+	transition.ready.catch(() => {});
+	transition.finished.catch(() => {});
+	transition.updateCallbackDone.catch(() => {});
 });

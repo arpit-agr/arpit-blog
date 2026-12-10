@@ -1,13 +1,18 @@
-/* The tag filter on the library pages: radios drawn as small chips. */
+/* The tag filter on the library pages: toggle buttons drawn as chips.
+   The reset draws buttons; this block sets its --btn-* knobs. */
 .book-filters {
 	--_focus-width: calc(1.25 * var(--space-4xs));
 
-	padding: 0;
-	border: none;
+	> * {
+		--flow-space: var(--space-xs);
+	}
 
-	legend {
-		margin-block-end: var(--space-2xs);
-		padding: 0;
+	/* It only works with JavaScript, so without it there is no filter. */
+	@media (scripting: none) {
+		display: none;
+	}
+
+	h2 {
 		font-size: var(--font-size-fine);
 		font-weight: var(--font-weight-heavy);
 		letter-spacing: var(--tracking-widest);
@@ -18,27 +23,34 @@
 		--cluster-gap: var(--space-2xs);
 	}
 
-	.cluster > div {
-		position: relative;
-		border: 1px solid var(--color-rule);
-		border-radius: var(--space-3xs);
+	button {
+		--btn-padding-block: var(--space-2xs);
+		--btn-padding-inline: var(--space-2xs);
+		--btn-radius: var(--space-3xs);
+		--btn-color-border: var(--color-rule);
+		--btn-color-bg: transparent;
+		--btn-color-bg-hover: transparent;
+		--btn-color-text: var(--color-text);
+		--btn-color-text-hover: var(--color-text);
+
 		font-size: var(--font-size-meta);
 
 		&:hover {
-			border-color: var(--color-text);
+			--btn-color-border: var(--color-text);
 		}
 
-		&:has(:checked) {
-			border-color: var(--color-bg-inverse);
-			background: var(--color-bg-inverse);
-			color: var(--color-text-inverse);
-			font-weight: var(--font-weight-medium);
+		&[aria-pressed='true'] {
+			--btn-color-border: var(--color-bg-inverse);
+			--btn-color-bg: var(--color-bg-inverse);
+			--btn-color-bg-hover: var(--color-bg-inverse);
+			--btn-color-text: var(--color-text-inverse);
+			--btn-color-text-hover: var(--color-text-inverse);
 		}
 
-		/* Focus looks as it does on links and buttons (utilities/focus.css):
-		   dark text on marigold with a bar under it, checked or not. The
-		   outline stays, transparent, for forced colours. */
-		&:has(:focus-visible) {
+		/* Focus looks as it does on links (utilities/focus.css): dark text
+		   on marigold with a bar under it, pressed or not. The outline
+		   stays, transparent, for forced colours. */
+		&:focus-visible {
 			outline: var(--_focus-width) solid transparent;
 			border-color: var(--focus-color-text);
 			background: var(--focus-color-bg);
@@ -47,32 +59,14 @@
 		}
 	}
 
-	input {
-		position: absolute;
-		inline-size: 1px;
-		block-size: 1px;
-		clip-path: inset(50%);
-		overflow: hidden;
-		white-space: nowrap;
-	}
-
-	label {
-		display: block;
-		padding: var(--space-3xs) var(--space-2xs);
-		cursor: pointer;
-	}
-
-	&[disabled] {
-		opacity: 0.5;
-
-		label {
-			cursor: not-allowed;
-		}
-	}
-
+	/* Forced colours drop the pressed fill: use the system's own colours
+	   for a selected item instead. */
 	@media (forced-colors: active) {
-		.cluster > div:has(:checked) {
-			border-width: 3px;
+		button[aria-pressed='true'] {
+			forced-color-adjust: none;
+			border-color: SelectedItem;
+			background: SelectedItem;
+			color: SelectedItemText;
 		}
 	}
 }

@@ -1,14 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
-import { slug } from 'github-slugger';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
 import BookCover from '@components/BookCover.astro';
 
 // /library/ and /antilibrary/: the same gallery, filtered by status.
-// Without JavaScript the filter stays disabled and every book shows;
-// book-filters.js enables it.
+// The tag filter is a multi-select toggle button group: one tab stop,
+// arrow keys between the buttons (focusgroup). book-filters.js runs it;
+// without JavaScript it is hidden and every book shows.
 
 type Props = {
 	pageTitle: string;
@@ -55,29 +55,26 @@ const uniqueTags = [...new Set(books.flatMap((entry) => entry.data.tags))];
 
 			<slot />
 
-			<fieldset class="book-filters" disabled>
-				<legend>Filter</legend>
-				<div class="cluster">
-					<div>
-						<input name="filter" id="all" type="radio" value="all" checked />
-						<label for="all">All</label>
-					</div>
+			<div class="book-filters flow">
+				<h2 id="book-filters-heading">Filter by tag</h2>
+				<div
+					class="cluster"
+					role="toolbar"
+					focusgroup="toolbar"
+					aria-labelledby="book-filters-heading"
+				>
 					{
-						uniqueTags.map((tag) => {
-							const tagID = `tag-${slug(tag)}`;
-							return (
-								<div>
-									<input name="filter" id={tagID} type="radio" value={tag} />
-									<label for={tagID}>{tag}</label>
-								</div>
-							);
-						})
+						uniqueTags.map((tag) => (
+							<button type="button" value={tag} aria-pressed="false">
+								{tag}
+							</button>
+						))
 					}
 				</div>
-			</fieldset>
+			</div>
 
-			<h2 id="books-results-count" aria-live="polite" class="visually-hidden">
-				{books.length} books
+			<h2 id="books-results-summary" class="book-results" aria-live="polite">
+				<strong>{books.length} books</strong>
 			</h2>
 			<ul class="book-list grid" role="list">
 				{
@@ -85,7 +82,7 @@ const uniqueTags = [...new Set(books.flatMap((entry) => entry.data.tags))];
 						const rotationAngle = `${Math.random() - 0.5}deg`;
 						return (
 							<li
-								data-tags={item.data.tags}
+								data-tags={item.data.tags.join(',')}
 								style={{ 'view-transition-name': `book-${item.id}` }}
 							>
 								<div class="book-caption">
