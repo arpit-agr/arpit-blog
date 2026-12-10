@@ -5,7 +5,7 @@
 		/*font-size: var(--font-size-meta);*/
 		font-weight: var(--font-weight-heavy);
 		letter-spacing: normal;
-		color: var(--color-text-soft);
+		/*color: var(--color-text-soft);*/
 	}
 }
 
@@ -157,7 +157,7 @@
 	color: var(--color-text-soft);
 }
 
-.source-once > div {
+/*.source-once > div {
 	display: grid;
 	grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
 	gap: var(--space-xs);
@@ -166,6 +166,11 @@
 		grid-template-columns: 1fr;
 		gap: var(--space-3xs);
 	}
+}*/
+
+.source-once > div {
+	--sidebar-min-width: min(22ch, 100%);
+	--sidebar-gap: var(--space-3xs) var(--space-s);
 }
 
 .source-once dt {

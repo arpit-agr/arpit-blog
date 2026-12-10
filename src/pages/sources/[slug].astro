@@ -50,7 +50,6 @@ const GROUPS: Record<Relationship, [string, string]> = {
 const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 	relationship: r,
 	heading: GROUPS[r][0],
-	gloss: GROUPS[r][1],
 	compact: r === 'mentioned',
 	refs: person.entries.filter((ref) => ref.relationship === r),
 }));
@@ -76,7 +75,7 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 						</span>
 					</p>
 				</div>
-				<div class="flow flow-space-xl">
+				<div class="flow flow-space-m">
 					{
 						shelf.length > 0 && (
 							<p class="source-shelf">
@@ -94,9 +93,9 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 						)
 					}
 					{
-						groups.map(({ relationship, heading, gloss, compact, refs }) => (
+						groups.map(({ relationship, heading, compact, refs }) => (
 							<section
-								class="source-group flow"
+								class="source-group flow flow-space-l"
 								aria-labelledby={`group-${relationship}`}
 							>
 								<div class="sources-heading-group stack">
@@ -104,7 +103,6 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 										<i data-relationship={relationship} aria-hidden="true" />
 										{heading} <span class="sources-count">({refs.length})</span>
 									</h2>
-									<p class="source-gloss text-box-trim-end">{gloss}</p>
 								</div>
 								{compact ? (
 									<ul class="source-mentions flow flow-space-s" role="list">
