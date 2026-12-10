@@ -1,35 +1,8 @@
-/* /library/ and /antilibrary/: the header that switches between them. */
-.book-gallery {
-	> * {
-		--flow-space: var(--space-xl);
-	}
-
-	/* What the filter shows: "6 books tagged Politics or Fiction". It
-	   heads the list, so it sits close to it. */
-	.book-results {
-		color: var(--color-text-soft);
-		font-size: var(--font-size-meta);
-		font-weight: var(--font-weight-regular);
-
-		strong {
-			color: var(--color-text);
-			font-weight: var(--font-weight-heavy);
-		}
-
-		+ * {
-			--flow-space: var(--space-s);
-		}
-	}
-}
-
 .book-gallery-header {
-	> * {
-		--flow-space: var(--space-xs);
-	}
+	--cluster-gap: var(--space-2xs);
+	--cluster-vertical-alignment: baseline;
 
-	.cluster {
-		--cluster-gap: var(--space-2xs);
-		align-items: baseline;
+	> div {
 		font-size: var(--font-size-page-title);
 		font-weight: var(--font-weight-heavy);
 		line-height: var(--leading-tight);
@@ -45,11 +18,18 @@
 		font-weight: var(--font-weight-regular);
 	}
 
-	a {
-		font-weight: var(--font-weight-medium);
-	}
-
 	p {
 		color: var(--color-text-soft);
+	}
+}
+
+.book-results {
+	color: var(--color-text-soft);
+	font-size: var(--font-size-meta);
+	font-weight: var(--font-weight-regular);
+
+	strong {
+		color: var(--color-text);
+		font-weight: var(--font-weight-heavy);
 	}
 }

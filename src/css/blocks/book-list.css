@@ -20,11 +20,9 @@
 
 /* Title and author under each cover. */
 .book-caption {
-	:is(h2, h3) {
+	h2 {
 		font-size: var(--font-size-meta);
-		font-weight: var(--font-weight-medium);
 		line-height: var(--leading-tight);
-		letter-spacing: normal;
 	}
 
 	p {
@@ -45,12 +43,6 @@
 		transition: transform 0.5s;
 		transition-delay: 100ms;
 	}
-
-	/*@media (hover: hover) {
-		&:hover > * {
-			transform: rotate3d(0, 1, 0, 25deg);
-		}
-	}*/
 }
 
 .cover {

@@ -53,8 +53,8 @@ const coverSizes =
 <BaseLayout pageTitle={pageTitle} pageDesc={pageDesc}>
 	<SiteMasthead />
 	<div class="wrapper" data-wrapper-type="no-padding">
-		<main id="main" class="book-gallery flow p-space-gutter">
-			<div class="book-gallery-header flow">
+		<main id="main" class="book-gallery flow flow-space-xl p-space-gutter">
+			<div class="book-gallery-header flow flow-space-xs">
 				<div class="cluster">
 					{
 						isLibraryPage ? (
@@ -82,7 +82,7 @@ const coverSizes =
 					<div class="book-filters flow">
 						<h2 id="book-filters-heading">Filter by tag</h2>
 						<div
-							class="cluster"
+							class="cluster flow-space-xs"
 							role="toolbar"
 							focusgroup="toolbar"
 							aria-labelledby="book-filters-heading"
@@ -100,7 +100,7 @@ const coverSizes =
 			<h2 id="books-results-summary" class="book-results" aria-live="polite">
 				<strong>{books.length} books</strong>
 			</h2>
-			<ul class="book-list grid" role="list">
+			<ul class="book-list grid flow-space-s" role="list">
 				{
 					books.map((item, index) => {
 						const rotationAngle = `${Math.random() - 0.5}deg`;
