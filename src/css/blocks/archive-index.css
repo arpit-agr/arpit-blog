@@ -6,9 +6,7 @@
 		--cluster-gap: var(--space-2xs);
 		padding-block-end: var(--space-3xs);
 		border-block-end: var(--border-width-s) solid var(--color-rule);
-		font-size: var(--font-size-section);
 		font-weight: var(--font-weight-heavy);
-		letter-spacing: normal;
 
 		&::before {
 			content: '';
@@ -28,7 +26,11 @@
 }
 
 .archive-months {
-	--multi-col-width: 12ch;
+	--multi-col-width: 11ch;
+
+	a {
+		display: inline-block;
+	}
 }
 
 .archive-count {

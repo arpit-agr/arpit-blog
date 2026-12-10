@@ -57,7 +57,10 @@ const archiveByYear = Array.from(archive.keys())
 								<ul class="archive-months multi-col flow-space-2xs" role="list">
 									{months.map(({ month, label, count }) => (
 										<li>
-											<a href={`/archive/${year}/${month}/`}>
+											<a
+												class="pb-space-3xs"
+												href={`/archive/${year}/${month}/`}
+											>
 												{label}
 												<span class="visually-hidden"> {year}</span>
 											</a>{' '}
