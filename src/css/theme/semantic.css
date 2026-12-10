@@ -26,7 +26,10 @@
 	--color-link: var(--color-blue);
 	--color-link-visited: var(--color-ochre);
 	/* Dividers and other lines; also a quiet fill. */
-	--color-rule: color-mix(in oklab, var(--color-ink) 12%, var(--color-paper));
+	--color-rule: light-dark(
+		color-mix(in oklab, var(--color-ink) 12%, var(--color-paper)),
+		color-mix(in oklab, var(--color-ink) 25%, var(--color-paper))
+	);
 	--color-rule-strong: color-mix(
 		in oklab,
 		var(--color-ink) 18%,
