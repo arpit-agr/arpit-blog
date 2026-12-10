@@ -4,8 +4,8 @@
 a {
 	--link-color-text: var(--color-link);
 	--link-color-text-visited: var(--color-visited);
-	--link-decoration-thickness: var(--border-thickness-s);
-	--link-decoration-thickness-hover: var(--border-thickness-l);
+	--link-decoration-thickness: var(--border-width-s);
+	--link-decoration-thickness-hover: var(--border-width-l);
 	--link-underline-offset: 0.2em;
 
 	@media (forced-colors: active) {
@@ -20,40 +20,40 @@ button,
 ::file-selector-button {
 	--btn-padding-block: 0.5em;
 	--btn-padding-inline: 0.5em;
-	--btn-border-color: var(--color-ink);
-	--btn-radius: var(--border-radius);
+	--btn-color-border: var(--color-ink);
+	--btn-radius: var(--radius);
 	--btn-color-bg: var(--color-ink);
 	--btn-color-text: var(--color-paper);
 	--btn-color-bg-hover: var(--color-marigold);
 	--btn-color-text-hover: var(--color-ink);
 	--btn-shadow: none;
-	--btn-focus-ring-width: var(--border-thickness-s);
+	--btn-focus-ring-width: var(--border-width-s);
 }
 
 /* On :root, not form: .site-nav reads these to line up with the search box. */
 :root {
-	--fc-border-width: var(--border-thickness-s);
-	--fc-border-color: var(--color-ink);
-	--fc-border-focus-color: var(--color-ink);
-	--fc-radius: var(--border-radius);
+	--fc-border-width: var(--border-width-s);
+	--fc-color-border: var(--color-ink);
+	--fc-color-border-focus: var(--color-ink);
+	--fc-radius: var(--radius);
 }
 
 hr {
-	--hr-border-width: var(--border-thickness-separator);
-	--hr-border-color: var(--color-rule);
+	--hr-border-width: var(--border-width-separator);
+	--hr-color-border: var(--color-rule);
 }
 
 table {
 	--table-cell-padding-inline: var(--space-l);
-	--table-border-color: var(--color-rule);
+	--table-color-border: var(--color-rule);
 }
 
 pre,
 code {
 	--code-font-size: 0.875em;
-	--code-font-weight: var(--font-regular);
-	--code-border-thickness: var(--border-thickness-separator);
-	--code-border-radius: calc(1.5 * var(--border-thickness-l));
+	--code-font-weight: var(--font-weight-regular);
+	--code-border-width: var(--border-width-separator);
+	--code-radius: calc(1.5 * var(--border-width-l));
 	--code-padding-block: var(--space-2xs-xs);
 	--code-padding-inline: var(--space-2xs-xs);
 }

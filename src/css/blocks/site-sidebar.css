@@ -4,12 +4,12 @@
 	container-type: inline-size;
 
 	> * {
-		font-size: var(--text-meta);
+		font-size: var(--font-size-meta);
 	}
 
 	h2 {
-		font-size: var(--text-fine);
-		font-weight: var(--font-heavy);
+		font-size: var(--font-size-fine);
+		font-weight: var(--font-weight-heavy);
 		letter-spacing: var(--tracking-widest);
 		text-transform: uppercase;
 	}
@@ -27,17 +27,17 @@
 
 	/* Wider than half the window means it follows the text. */
 	@container (width > 50vi) {
-		border-block-start: var(--border-thickness-s) solid var(--color-rule);
+		border-block-start: var(--border-width-s) solid var(--color-rule);
 	}
 }
 
 .site-sidebar-count {
-	font-size: var(--text-fine);
+	font-size: var(--font-size-fine);
 	color: var(--color-soft);
 }
 
 /*.site-sidebar-more {
-	font-size: var(--text-fine);
+	font-size: var(--font-size-fine);
 }*/
 
 .site-sidebar-me {

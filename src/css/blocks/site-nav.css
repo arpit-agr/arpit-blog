@@ -5,7 +5,7 @@
 	ul {
 		--_col-gap: var(--space-s);
 		--cluster-gap: var(--space-3xs) var(--_col-gap);
-		font-weight: var(--font-bold);
+		font-weight: var(--font-weight-bold);
 	}
 
 	a {
@@ -23,7 +23,7 @@
 	/* The current section: aria-current="page" on its first page,
 	   "true" on its later pages and entries. */
 	[aria-current] {
-		--link-decoration-color: var(--color-ink);
+		--link-color-decoration: var(--color-ink);
 	}
 
 	@media (hover: hover) {

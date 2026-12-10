@@ -82,15 +82,15 @@
 }
 
 .font-regular {
-	font-weight: var(--font-regular);
+	font-weight: var(--font-weight-regular);
 }
 
 .font-medium {
-	font-weight: var(--font-medium);
+	font-weight: var(--font-weight-medium);
 }
 
 .font-bold {
-	font-weight: var(--font-bold);
+	font-weight: var(--font-weight-bold);
 }
 
 .line-clamp-2 {

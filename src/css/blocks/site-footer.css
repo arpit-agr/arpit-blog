@@ -1,16 +1,16 @@
 /* Archive · Library · Antilibrary, under a hairline that runs edge to edge. */
 .site-footer {
 	padding-block: var(--space-m);
-	border-block-start: var(--border-thickness-s) solid var(--color-rule);
+	border-block-start: var(--border-width-s) solid var(--color-rule);
 	/* Carry the rule past the body's max width to both edges of the window. */
 	border-image: linear-gradient(var(--color-rule) 0 0) 1 0 0 0 /
-		var(--border-thickness-s) 0 0 0 / 0 100vw;
+		var(--border-width-s) 0 0 0 / 0 100vw;
 
 	/* Size the text here, not on the footer: the frame is measured in ch,
 	   which follows the footer's own font size. */
 	ul {
 		--cluster-gap: var(--space-3xs) var(--space-2xs);
-		font-size: var(--text-meta);
+		font-size: var(--font-size-meta);
 		color: var(--color-soft);
 	}
 

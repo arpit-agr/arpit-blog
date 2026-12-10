@@ -8,8 +8,8 @@
 	}
 
 	h2 {
-		font-size: var(--text-fine);
-		font-weight: var(--font-heavy);
+		font-size: var(--font-size-fine);
+		font-weight: var(--font-weight-heavy);
 		letter-spacing: var(--tracking-widest);
 		text-transform: uppercase;
 	}
@@ -20,8 +20,8 @@
 	--multi-col-width: 15ch;
 
 	&[data-size='large'] {
-		font-size: var(--text-section);
-		font-weight: var(--font-medium);
+		font-size: var(--font-size-section);
+		font-weight: var(--font-weight-medium);
 	}
 
 	&.multi-col li {
@@ -31,7 +31,7 @@
 }
 
 .topic-count {
-	font-size: var(--text-fine);
-	font-weight: var(--font-regular);
+	font-size: var(--font-size-fine);
+	font-weight: var(--font-weight-regular);
 	color: var(--color-soft);
 }

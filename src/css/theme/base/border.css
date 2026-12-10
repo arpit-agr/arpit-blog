@@ -1,13 +1,13 @@
 :root {
-	--border-thickness-s: var(--space-5xs);
-	--border-thickness-m: calc(1.5 * var(--space-5xs));
-	--border-thickness-l: var(--space-4xs);
-	--border-thickness-xl: var(--space-3xs);
-	--border-thickness-2xl: var(--space-2xs);
+	--border-width-s: var(--space-5xs);
+	--border-width-m: calc(1.5 * var(--space-5xs));
+	--border-width-l: var(--space-4xs);
+	--border-width-xl: var(--space-3xs);
+	--border-width-2xl: var(--space-2xs);
 
-	--border-thickness-separator: var(--border-thickness-m);
-	--border-thickness-blockquote: calc(1.5 * var(--border-thickness-l));
-	--border-thickness-focus: calc(1.25 * var(--space-4xs));
+	--border-width-separator: var(--border-width-m);
+	--border-width-blockquote: calc(1.5 * var(--border-width-l));
+	--border-width-focus: calc(1.25 * var(--space-4xs));
 
-	--border-radius: var(--space-3xs);
+	--radius: var(--space-3xs);
 }

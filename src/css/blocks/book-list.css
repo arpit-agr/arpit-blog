@@ -21,15 +21,15 @@
 /* Title and author under each cover. */
 .book-caption {
 	:is(h2, h3) {
-		font-size: var(--text-meta);
-		font-weight: var(--font-medium);
+		font-size: var(--font-size-meta);
+		font-weight: var(--font-weight-medium);
 		line-height: var(--leading-tight);
 		letter-spacing: normal;
 	}
 
 	p {
 		margin-block-start: var(--space-3xs);
-		font-size: var(--text-fine);
+		font-size: var(--font-size-fine);
 		color: var(--color-soft);
 	}
 }

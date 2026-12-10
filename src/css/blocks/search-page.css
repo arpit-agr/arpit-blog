@@ -5,7 +5,7 @@
 	input[type='search'] {
 		flex: 1;
 		inline-size: auto;
-		font-size: var(--text-body);
+		font-size: var(--font-size-body);
 	}
 
 	.js & .search-btn,
@@ -25,8 +25,8 @@
 
 #search-results-count {
 	margin-block-end: var(--space-m);
-	font-size: var(--text-meta);
-	font-weight: var(--font-heavy);
+	font-size: var(--font-size-meta);
+	font-weight: var(--font-weight-heavy);
 	letter-spacing: normal;
 }
 

@@ -11,7 +11,7 @@
 
 	button {
 		--sidebar-min-width: 6rem;
-		--btn-radius: 0 var(--border-radius) var(--border-radius) 0;
-		font-weight: var(--font-medium);
+		--btn-radius: 0 var(--radius) var(--radius) 0;
+		font-weight: var(--font-weight-medium);
 	}
 }

@@ -1,13 +1,13 @@
 :root {
-	--font-regular: 400;
-	--font-medium: 600;
-	--font-bold: 700;
-	--font-heavy: 750; /* page, article and section headings */
+	--font-weight-regular: 400;
+	--font-weight-medium: 600;
+	--font-weight-bold: 700;
+	--font-weight-heavy: 750; /* page, article and section headings */
 
 	@media (prefers-color-scheme: dark) {
-		--font-regular: 350;
-		--font-medium: 550;
-		--font-bold: 650;
-		--font-heavy: 700;
+		--font-weight-regular: 350;
+		--font-weight-medium: 550;
+		--font-weight-bold: 650;
+		--font-weight-heavy: 700;
 	}
 }

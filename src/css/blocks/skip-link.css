@@ -1,7 +1,7 @@
 .skip-link-group {
-	border-block-end: var(--border-thickness-s) solid var(--color-rule);
+	border-block-end: var(--border-width-s) solid var(--color-rule);
 	border-image: linear-gradient(var(--color-rule) 0 0) 0 0 1 0 / 0 0
-		var(--border-thickness-s) 0 / 0 100vw;
+		var(--border-width-s) 0 / 0 100vw;
 }
 
 .skip-link-group:not(:focus-within) {

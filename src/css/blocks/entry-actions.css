@@ -2,7 +2,7 @@
    as a link, like the rest of the row. */
 .entry-actions {
 	--cluster-gap: var(--space-3xs) var(--space-s);
-	font-size: var(--text-meta);
+	font-size: var(--font-size-meta);
 }
 
 .entry-actions-label {

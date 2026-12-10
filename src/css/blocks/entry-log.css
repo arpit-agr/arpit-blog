@@ -15,9 +15,9 @@
 	/*block-size: var(--day-heading-size);*/
 	/*margin-block-end: var(--space-s);*/
 	padding-block-end: var(--space-2xs);
-	border-block-end: var(--border-thickness-s) solid var(--color-rule);
-	font-size: var(--text-meta);
-	font-weight: var(--font-heavy);
+	border-block-end: var(--border-width-s) solid var(--color-rule);
+	font-size: var(--font-size-meta);
+	font-weight: var(--font-weight-heavy);
 	letter-spacing: normal;
 
 	&::before {
@@ -49,7 +49,7 @@
 
 .entry-item + .entry-item {
 	padding-block-start: var(--gutter);
-	border-block-start: var(--border-thickness-s) dotted var(--color-rule);
+	border-block-start: var(--border-width-s) dotted var(--color-rule);
 }
 
 /*.entry-day,

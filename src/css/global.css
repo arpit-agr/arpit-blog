@@ -18,13 +18,13 @@ h4,
 .heading-4,
 h5,
 h6 {
-	font-weight: var(--font-medium);
+	font-weight: var(--font-weight-medium);
 }
 
 h1,
 .heading-1 {
-	font-size: var(--text-page-title);
-	font-weight: var(--font-heavy);
+	font-size: var(--font-size-page-title);
+	font-weight: var(--font-weight-heavy);
 	line-height: var(--leading-tight);
 	letter-spacing: -0.015em;
 }
@@ -55,7 +55,7 @@ h4,
 input {
 	border: none;
 	padding: var(--button-padding-block) var(--button-padding-inline);
-	outline: var(--border-thickness-separator) solid #0000;
+	outline: var(--border-width-separator) solid #0000;
 	border-radius: var(--btn-border-radius);
 	transition-property: background, outline-color, opacity;
 	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -110,8 +110,7 @@ q {
 blockquote {
 	position: relative;
 	padding-inline-start: var(--space-s);
-	border-inline-start: var(--border-thickness-blockquote) solid
-		var(--color-rule);
+	border-inline-start: var(--border-width-blockquote) solid var(--color-rule);
 
 	> * + * {
 		margin-block-start: var(--flow-space, 0.5lh);
@@ -132,7 +131,7 @@ code {
 /* Code blocks are the one box on the page: a tint, no outline. */
 pre {
 	padding: var(--code-padding-block) var(--code-padding-inline);
-	border-radius: var(--code-border-radius);
+	border-radius: var(--code-radius);
 	background: var(--color-tint);
 	line-height: var(--leading-normal);
 	scrollbar-color: var(--color-rule) var(--color-paper);
@@ -150,7 +149,7 @@ pre {
 :not(pre) > code {
 	padding: var(--space-5xs) var(--space-4xs);
 	background: var(--color-tint);
-	border-radius: var(--code-border-radius);
+	border-radius: var(--code-radius);
 }
 
 mark,

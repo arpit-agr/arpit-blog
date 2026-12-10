@@ -4,15 +4,15 @@
    the hairline, which runs edge to edge. */
 .masthead {
 	padding-block: var(--space-m-s);
-	border-block-end: var(--border-thickness-s) solid var(--color-rule);
+	border-block-end: var(--border-width-s) solid var(--color-rule);
 	/* Carry the rule past the body's max width to both edges of the window. */
 	border-image: linear-gradient(var(--color-rule) 0 0) 0 0 1 0 / 0 0
-		var(--border-thickness-s) 0 / 0 100vw;
+		var(--border-width-s) 0 / 0 100vw;
 
 	.masthead-logo {
-		--link-decoration-color: transparent;
+		--link-color-decoration: transparent;
 
-		font-weight: var(--font-bold);
+		font-weight: var(--font-weight-bold);
 		font-size: var(--step-3);
 		text-box: trim-start cap alphabetic;
 	}
@@ -20,9 +20,9 @@
 	a {
 		--link-color-text: var(--color-ink);
 		--link-color-text-visited: var(--color-ink);
-		--link-decoration-color-hover: var(--color-marigold);
-		--link-decoration-thickness: var(--border-thickness-l);
-		--link-decoration-thickness-hover: var(--border-thickness-l);
+		--link-color-decoration-hover: var(--color-marigold);
+		--link-decoration-thickness: var(--border-width-l);
+		--link-decoration-thickness-hover: var(--border-width-l);
 	}
 }
 

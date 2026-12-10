@@ -69,7 +69,7 @@ dd {
 dt,
 strong,
 b {
-	font-weight: var(--font-medium, 600);
+	font-weight: var(--font-weight-medium, 600);
 }
 
 small {
@@ -105,7 +105,7 @@ hr {
 	block-size: 0;
 	border: 0;
 	border-block-start: var(--hr-border-width, 1px) var(--hr-border-style, solid)
-		var(--hr-border-color, currentColor);
+		var(--hr-color-border, currentColor);
 	color: inherit;
 	overflow: visible;
 }
@@ -173,7 +173,7 @@ a {
 	color: var(--link-color-text, LinkText);
 	text-decoration-line: var(--link-decoration-line, underline);
 	text-decoration-style: var(--link-decoration-style, solid);
-	text-decoration-color: var(--link-decoration-color, currentColor);
+	text-decoration-color: var(--link-color-decoration, currentColor);
 	text-decoration-thickness: var(--link-decoration-thickness, auto);
 	text-underline-offset: var(--link-underline-offset, 0.1625em);
 
@@ -183,7 +183,7 @@ a {
 
 	&:hover {
 		text-decoration-style: var(--link-decoration-style-hover, solid);
-		text-decoration-color: var(--link-decoration-color-hover, currentColor);
+		text-decoration-color: var(--link-color-decoration-hover, currentColor);
 		text-decoration-thickness: var(--link-decoration-thickness-hover, 3px);
 		text-decoration-skip-ink: none;
 	}
@@ -231,7 +231,7 @@ fieldset {
 legend,
 label {
 	display: block;
-	font-weight: var(--font-medium, 500);
+	font-weight: var(--font-weight-medium, 500);
 	line-height: var(--fc-label-line-height, 1.3);
 	text-wrap: balance;
 }
@@ -252,7 +252,7 @@ legend {
 
 	&:has(input:hover, label:hover) label::before {
 		box-shadow: 0 0 0 var(--focus-ring-width)
-			var(--fc-shadow-color, oklch(from currentColor l c h / 0.25));
+			var(--fc-color-shadow, oklch(from currentColor l c h / 0.25));
 	}
 
 	input {
@@ -283,7 +283,7 @@ legend {
 			inline-size: var(--_fc-radio-size);
 			block-size: var(--_fc-radio-size);
 			border: var(--fc-border-width, 1px) var(--fc-border-style, solid)
-				var(--fc-border-color, currentColor);
+				var(--fc-color-border, currentColor);
 		}
 	}
 
@@ -356,13 +356,13 @@ select {
 	padding-block: var(--fc-padding-block, 0.5rem);
 	padding-inline: var(--fc-padding-inline, 0.75rem);
 	border: var(--fc-border-width, 1px) var(--fc-border-style, solid)
-		var(--fc-border-color, currentColor);
+		var(--fc-color-border, currentColor);
 	border-radius: var(--fc-radius, 0.25rem);
-	background-color: var(--fc-background-color, #0000);
-	color: var(--fc-value-color, inherit);
+	background-color: var(--fc-color-bg, #0000);
+	color: var(--fc-color-value, inherit);
 
 	&::placeholder {
-		color: var(--fc-placeholder-color, currentColor);
+		color: var(--fc-color-placeholder, currentColor);
 		opacity: 0.5;
 		user-select: none;
 	}
@@ -373,7 +373,7 @@ select {
 	}
 
 	&:focus-visible {
-		border-color: var(--fc-border-focus-color, currentColor);
+		border-color: var(--fc-color-border-focus, currentColor);
 	}
 }
 
@@ -396,7 +396,7 @@ input[type='color'] {
 	min-block-size: 2.5rem;
 	padding: calc(var(--fc-border-width, 1px) * 2);
 	border: var(--fc-border-width, 1px) var(--fc-border-style, solid)
-		var(--fc-border-color, currentColor);
+		var(--fc-color-border, currentColor);
 	border-radius: var(--fc-radius, 0.25rem);
 	background: #0000;
 
@@ -455,7 +455,7 @@ select[multiple] {
 }
 
 optgroup {
-	font-weight: var(--font-medium, 500);
+	font-weight: var(--font-weight-medium, 500);
 }
 
 /* ============================================
@@ -477,7 +477,7 @@ button,
 	}
 
 	border: var(--btn-border-width, 1px) var(--btn-border-style, solid)
-		var(--btn-border-color, #0000);
+		var(--btn-color-border, #0000);
 	border-radius: var(--btn-radius, 0.25rem);
 	background: var(--btn-color-bg, ButtonFace);
 	color: var(--btn-color-text, ButtonText);
@@ -644,7 +644,7 @@ details[open] {
 dialog {
 	background-color: var(--dialog-color-bg, Canvas);
 	border: var(--dialog-border-width, 1px) var(--dialog-border-style, solid)
-		var(--dialog-border-color, currentColor);
+		var(--dialog-color-border, currentColor);
 	border-radius: var(--dialog-radius, 0.5rem);
 	max-block-size: calc(100vb - (2 * var(--region-space, 1lh)));
 	max-inline-size: min(
@@ -726,7 +726,7 @@ td {
 
 caption,
 th {
-	font-weight: var(--font-bold, 700);
+	font-weight: var(--font-weight-bold, 700);
 }
 
 caption {
@@ -742,7 +742,7 @@ td {
 	padding-block: var(--table-cell-padding-block, 0.25rem);
 	padding-inline: 0 var(--table-cell-padding-inline, 0.5rem);
 	border-block-end: var(--table-border-width, 1px)
-		var(--table-border-style, solid) var(--table-border-color, currentColor);
+		var(--table-border-style, solid) var(--table-color-border, currentColor);
 	text-align: start;
 	vertical-align: text-top;
 

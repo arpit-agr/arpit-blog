@@ -1,15 +1,15 @@
 /* Link and article titles. A link's title goes to the linked page and is
    followed by its site in brackets; articles are heavier and tighter. */
 .entry-title {
-	font-size: var(--text-body);
-	font-weight: var(--font-bold);
+	font-size: var(--font-size-body);
+	font-weight: var(--font-weight-bold);
 	line-height: var(--leading-normal);
 	letter-spacing: normal;
 	text-wrap: balance;
 
 	&[data-kind='article'] {
-		font-size: var(--text-title);
-		font-weight: var(--font-heavy);
+		font-size: var(--font-size-title);
+		font-weight: var(--font-weight-heavy);
 		letter-spacing: -0.012em;
 	}
 
@@ -19,31 +19,31 @@
 }
 
 .entry-title-source {
-	font-size: var(--text-meta);
-	font-weight: var(--font-regular);
+	font-size: var(--font-size-meta);
+	font-weight: var(--font-weight-regular);
 	color: var(--color-soft);
 }
 
 /* Under an article's title on its own page, so readers know how old the
    code is. Dates only: revisions aren't shown as diffs. */
 .entry-dateline {
-	font-size: var(--text-meta);
+	font-size: var(--font-size-meta);
 	color: var(--color-soft);
 }
 
 /* An entry's own page: the title is the page's h1. */
 .entry-single {
 	> h1.entry-title {
-		font-size: var(--text-title);
+		font-size: var(--font-size-title);
 
 		&[data-kind='article'] {
-			font-size: var(--text-display);
+			font-size: var(--font-size-display);
 			line-height: var(--leading-tight);
 			letter-spacing: -0.02em;
 		}
 
 		.entry-title-source {
-			font-size: var(--text-body);
+			font-size: var(--font-size-body);
 		}
 	}
 

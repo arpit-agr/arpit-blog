@@ -13,9 +13,9 @@
 	h2 {
 		--cluster-gap: var(--space-2xs);
 		padding-block-end: var(--space-3xs);
-		border-block-end: var(--border-thickness-s) solid var(--color-rule);
-		font-size: var(--text-section);
-		font-weight: var(--font-heavy);
+		border-block-end: var(--border-width-s) solid var(--color-rule);
+		font-size: var(--font-size-section);
+		font-weight: var(--font-weight-heavy);
 		letter-spacing: normal;
 
 		&::before {
@@ -40,6 +40,6 @@
 }
 
 .archive-count {
-	font-size: var(--text-fine);
+	font-size: var(--font-size-fine);
 	color: var(--color-soft);
 }

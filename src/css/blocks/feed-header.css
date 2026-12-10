@@ -11,6 +11,6 @@
 
 /* Above a topic's name: the way back to Topics, as on source pages. */
 .feed-header-crumb {
-	font-size: var(--text-meta);
+	font-size: var(--font-size-meta);
 	color: var(--color-soft);
 }

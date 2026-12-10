@@ -21,7 +21,7 @@
 	--color-focus-text: var(--color-midnight);
 
 	/* Focus ring */
-	--focus-ring-width: var(--border-thickness-xl);
+	--focus-ring-width: var(--border-width-xl);
 	--focus-ring-color: var(--color-marigold);
 	--focus-ring-offset: 0px;
 
@@ -31,13 +31,15 @@
 
 	/* Type roles on the Utopia scale. Hierarchy comes from weight more than
 	   size; footers and brackets are one step below body text. */
-	--text-fine: var(--step--2); /* small labels and numbers */
-	--text-meta: var(--step--1); /* footers, brackets, tagline, day headings */
-	--text-body: var(--step-0); /* body, entry titles, headings inside posts */
-	--text-section: var(--step-1); /* section headings */
-	--text-title: var(--step-2); /* article and single-entry titles */
-	--text-page-title: var(--step-2); /* page h1 */
-	--text-display: var(--step-4); /* an article's title on its own page */
+	--font-size-fine: var(--step--2); /* small labels and numbers */
+	/* footers, brackets, tagline, day headings */
+	--font-size-meta: var(--step--1);
+	/* body, entry titles, headings inside posts */
+	--font-size-body: var(--step-0);
+	--font-size-section: var(--step-1); /* section headings */
+	--font-size-title: var(--step-2); /* article and single-entry titles */
+	--font-size-page-title: var(--step-2); /* page h1 */
+	--font-size-display: var(--step-4); /* an article's title on its own page */
 }
 
 /* Sources rows stack their breakdown below this. */

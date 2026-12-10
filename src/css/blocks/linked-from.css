@@ -1,12 +1,12 @@
 /* Entries of mine that link to this one, after the entry's footer. */
 .linked-from {
 	margin-block-start: var(--space-l);
-	font-size: var(--text-meta);
+	font-size: var(--font-size-meta);
 
 	h2 {
 		margin-block-end: var(--space-3xs);
 		font-size: inherit;
-		font-weight: var(--font-bold);
+		font-weight: var(--font-weight-bold);
 		letter-spacing: normal;
 	}
 

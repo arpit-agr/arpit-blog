@@ -2,8 +2,8 @@
    wrapper is .sources-page; the rest are pieces both pages use. */
 .sources-page {
 	h3 {
-		/*font-size: var(--text-meta);*/
-		font-weight: var(--font-heavy);
+		/*font-size: var(--font-size-meta);*/
+		font-weight: var(--font-weight-heavy);
 		letter-spacing: normal;
 		color: var(--color-soft);
 	}
@@ -12,12 +12,12 @@
 .sources-heading-group {
 	--stack-gap: var(--space-2xs) 0;
 	padding-block-end: var(--space-2xs);
-	border-block-end: var(--border-thickness-s) solid var(--color-rule);
+	border-block-end: var(--border-width-s) solid var(--color-rule);
 }
 
 .sources-heading {
-	font-size: var(--text-section);
-	font-weight: var(--font-heavy);
+	font-size: var(--font-size-section);
+	font-weight: var(--font-weight-heavy);
 
 	i {
 		margin-inline-end: var(--source-mark-gap);
@@ -30,15 +30,15 @@
 }
 
 .sources-count {
-	font-size: var(--text-fine);
-	font-weight: var(--font-regular);
+	font-size: var(--font-size-fine);
+	font-weight: var(--font-weight-regular);
 	color: var(--color-soft);
 }
 
 .sources-note,
 .source-gloss,
 .source-meta {
-	font-size: var(--text-meta);
+	font-size: var(--font-size-meta);
 	color: var(--color-soft);
 }
 
@@ -49,10 +49,10 @@
 /* The key: a swatch per relationship, the same marks as the bars. */
 .source-key {
 	--cluster-gap: var(--space-3xs) var(--space-l);
-	font-size: var(--text-meta);
+	font-size: var(--font-size-meta);
 
 	b {
-		font-weight: var(--font-bold);
+		font-weight: var(--font-weight-bold);
 	}
 
 	i {
@@ -153,7 +153,7 @@
 }
 
 .source-breakdown {
-	font-size: var(--text-meta);
+	font-size: var(--font-size-meta);
 	color: var(--color-soft);
 }
 
@@ -169,7 +169,7 @@
 }
 
 .source-once dt {
-	font-size: var(--text-meta);
+	font-size: var(--font-size-meta);
 	color: var(--color-soft);
 
 	i {
@@ -187,7 +187,7 @@
 }
 
 .source-crumb {
-	font-size: var(--text-meta);
+	font-size: var(--font-size-meta);
 	color: var(--color-soft);
 }
 
@@ -215,7 +215,7 @@
 }
 
 .source-date {
-	font-size: var(--text-meta);
-	font-weight: var(--font-bold);
+	font-size: var(--font-size-meta);
+	font-weight: var(--font-weight-bold);
 	color: var(--color-soft);
 }

@@ -8,20 +8,20 @@
 	--flow-space: var(--space-2xs);
 
 	h1 {
-		font-size: var(--text-page-title);
-		font-weight: var(--font-heavy);
+		font-size: var(--font-size-page-title);
+		font-weight: var(--font-weight-heavy);
 	}
 }
 
 .collection-label,
 .collection-gloss,
 .collection-meta {
-	font-size: var(--text-meta);
+	font-size: var(--font-size-meta);
 	color: var(--color-soft);
 }
 
 .collection-intro {
-	font-size: var(--text-section);
+	font-size: var(--font-size-section);
 	line-height: var(--leading-snug);
 	color: var(--color-ink);
 	text-wrap: pretty;
@@ -29,12 +29,12 @@
 
 .collection-stage {
 	--flow-space: 0px;
-	border-block-start: var(--border-thickness-s) solid var(--color-rule);
+	border-block-start: var(--border-width-s) solid var(--color-rule);
 
 	h2 {
 		--cluster-gap: var(--space-xs);
-		font-size: var(--text-section);
-		font-weight: var(--font-heavy);
+		font-size: var(--font-size-section);
+		font-weight: var(--font-weight-heavy);
 	}
 }
 
@@ -47,8 +47,8 @@
 	background: var(--color-marigold);
 	color: var(--color-midnight); /* on marigold in both modes */
 
-	font-size: var(--text-meta);
-	font-weight: var(--font-bold);
+	font-size: var(--font-size-meta);
+	font-weight: var(--font-weight-bold);
 
 	@media (forced-colors: active) {
 		border: 1px solid CanvasText;
@@ -65,7 +65,7 @@
 	--flow-space: var(--space-xs);
 
 	a {
-		font-weight: var(--font-medium);
+		font-weight: var(--font-weight-medium);
 	}
 }
 
@@ -76,6 +76,6 @@
 /* "Part of How CSS decides, Cascading, 3 of 10" on an entry's page. */
 .collection-nav {
 	padding-inline-start: var(--space-s);
-	border-inline-start: var(--border-thickness-xl) solid var(--color-marigold);
-	font-size: var(--text-meta);
+	border-inline-start: var(--border-width-xl) solid var(--color-marigold);
+	font-size: var(--font-size-meta);
 }

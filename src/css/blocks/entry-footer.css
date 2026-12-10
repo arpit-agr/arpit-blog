@@ -1,6 +1,6 @@
 /* Time (the permalink) / credits / topics, one step below body text. */
 .entry-footer {
-	font-size: var(--text-meta);
+	font-size: var(--font-size-meta);
 	color: var(--color-soft);
 
 	p > span + span::before {
@@ -23,12 +23,12 @@
 	/* On the entry's own page, under a rule. */
 	&[data-single] {
 		padding-block-start: var(--space-xs);
-		border-block-start: var(--border-thickness-s) solid var(--color-rule);
+		border-block-start: var(--border-width-s) solid var(--color-rule);
 	}
 }
 
 /*.entry-permalink {
-	font-weight: var(--font-medium);
+	font-weight: var(--font-weight-medium);
 
 	&:not(:hover) {
 		color: var(--color-ink);

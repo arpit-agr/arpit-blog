@@ -3,8 +3,8 @@
 	--repel-gap: var(--space-s);
 
 	/*padding-block: var(--space-s) var(--space-l);*/
-	border-block-start: var(--border-thickness-s) solid var(--color-rule);
-	font-size: var(--text-meta);
+	border-block-start: var(--border-width-s) solid var(--color-rule);
+	font-size: var(--font-size-meta);
 
 	p {
 		color: var(--color-soft);
