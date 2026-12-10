@@ -88,7 +88,12 @@ const coverSizes =
 							aria-labelledby="book-filters-heading"
 						>
 							{filterTags.map((tag) => (
-								<button type="button" value={tag} aria-pressed="false">
+								<button
+									type="button"
+									data-variant="outline"
+									value={tag}
+									aria-pressed="false"
+								>
 									{tag}
 								</button>
 							))}

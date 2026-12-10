@@ -31,6 +31,43 @@ button,
 	--btn-focus-ring-width: var(--border-width-s);
 }
 
+/* A quieter button: an outline that fills with ink when pressed.
+   Use it with data-variant="outline". */
+button[data-variant='outline'] {
+	--btn-padding-block: var(--space-2xs);
+	--btn-padding-inline: var(--space-2xs);
+	--btn-color-border: var(--color-rule);
+	--btn-color-bg: transparent;
+	--btn-color-bg-hover: transparent;
+	--btn-color-text: var(--color-text);
+	--btn-color-text-hover: var(--color-text);
+
+	font-size: var(--font-size-meta);
+
+	&:hover {
+		--btn-color-border: var(--color-text);
+	}
+
+	&[aria-pressed='true'] {
+		--btn-color-border: var(--color-bg-inverse);
+		--btn-color-bg: var(--color-bg-inverse);
+		--btn-color-bg-hover: var(--color-bg-inverse);
+		--btn-color-text: var(--color-text-inverse);
+		--btn-color-text-hover: var(--color-text-inverse);
+	}
+
+	/* Forced colours drop the pressed fill: use the system's own colours
+	   for a selected item instead. */
+	@media (forced-colors: active) {
+		&[aria-pressed='true'] {
+			forced-color-adjust: none;
+			border-color: SelectedItem;
+			background: SelectedItem;
+			color: SelectedItemText;
+		}
+	}
+}
+
 /* On :root, not form: .site-nav reads these to line up with the search box. */
 :root {
 	--field-border-width: var(--border-width-s);

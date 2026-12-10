@@ -12,7 +12,7 @@ const { text, statusMsg } = Astro.props;
 	status-msg={statusMsg}
 	copied-btn-label="Copied!"
 >
-	<button><slot /></button>
+	<button data-variant="outline"><slot /></button>
 </copy-to-clipboard>
 
 <script src="/src/scripts/copy-to-clipboard.js"></script>
