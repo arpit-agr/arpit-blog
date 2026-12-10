@@ -93,10 +93,7 @@ const filterTags = [...tagCounts]
 					books.map((item, index) => {
 						const rotationAngle = `${Math.random() - 0.5}deg`;
 						return (
-							<li
-								data-tags={item.data.tags.join(',')}
-								style={{ 'view-transition-name': `book-${item.id}` }}
-							>
+							<li data-tags={item.data.tags.join(',')}>
 								<div class="book-caption">
 									<h2>{item.data.title}</h2>
 									<p>{item.data.author}</p>

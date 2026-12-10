@@ -6,7 +6,8 @@
 // The gallery leaves the filter out when no tag is on two books.
 const toolbar = document.querySelector('.book-filters [role="toolbar"]');
 const buttons = Array.from(toolbar?.querySelectorAll('button') ?? []);
-const books = Array.from(document.querySelectorAll('.book-list li'));
+const list = document.querySelector('.book-list');
+const books = Array.from(list.querySelectorAll(':scope > li'));
 const summary = document.getElementById('books-results-summary');
 
 // "Politics, Fiction, or Design": the "or" says it's a union.
@@ -30,13 +31,13 @@ function pressedTags() {
 		.map((button) => button.value);
 }
 
+function matches(book, tags) {
+	const bookTags = book.dataset.tags.split(',');
+	return tags.length === 0 || tags.some((tag) => bookTags.includes(tag));
+}
+
 function showBooks(tags) {
-	books.forEach((book) => {
-		const bookTags = book.dataset.tags.split(',');
-		const shown =
-			tags.length === 0 || tags.some((tag) => bookTags.includes(tag));
-		book.hidden = !shown;
-	});
+	books.forEach((book) => (book.hidden = !matches(book, tags)));
 
 	summarise(books.filter((book) => !book.hidden).length, tags);
 }
@@ -51,7 +52,33 @@ function summarise(count, tags) {
 	summary.replaceChildren(total, rest);
 }
 
-toolbar?.addEventListener('click', (event) => {
+// Covers further down load lazily. A filter can bring one up before it
+// has, and the transition would capture it blank. So fetch them all once
+// the filter is about to be used, and before animating, give the covers
+// about to show a moment to decode (not long: a slow network won't hold
+// the transition up).
+const covers = books
+	.map((book) => book.querySelector('img'))
+	.filter((img) => img !== null);
+
+function loadCovers() {
+	covers.forEach((img) => (img.loading = 'eager'));
+}
+
+function coversReady(tags) {
+	const shown = covers.filter((img) => matches(img.closest('li'), tags));
+	return Promise.race([
+		Promise.allSettled(shown.map((img) => img.decode())),
+		new Promise((resolve) => setTimeout(resolve, 300)),
+	]);
+}
+
+toolbar?.addEventListener('pointerenter', loadCovers, { once: true });
+toolbar?.addEventListener('focusin', loadCovers, { once: true });
+
+let latestTransition = null;
+
+toolbar?.addEventListener('click', async (event) => {
 	const button = event.target.closest('button');
 	if (!button) return;
 
@@ -63,13 +90,29 @@ toolbar?.addEventListener('click', (event) => {
 		return;
 	}
 
+	await coversReady(pressedTags());
+
+	// Only the books animate. While the class is on, the page itself isn't
+	// snapshotted (book-list.css), so the chips and the summary update in
+	// place instead of cross-fading. Not scoped to the list with
+	// list.startViewTransition(): in Chrome that aborts transitions that
+	// hide books ("Prepaint layout check failed").
+	document.documentElement.classList.add('filtering-books');
+
 	// A second press before the first transition ends skips it. Each
 	// update reads the buttons as they are when it runs, so the last one
-	// matches them; the rejections the skip raises can be ignored.
+	// matches them; the rejections the skip raises can be ignored. Only
+	// the latest transition takes the class off when it ends.
 	const transition = document.startViewTransition(() =>
 		showBooks(pressedTags()),
 	);
+	latestTransition = transition;
 	transition.ready.catch(() => {});
-	transition.finished.catch(() => {});
 	transition.updateCallbackDone.catch(() => {});
+	transition.finished
+		.catch(() => {})
+		.then(() => {
+			if (transition !== latestTransition) return;
+			document.documentElement.classList.remove('filtering-books');
+		});
 });
