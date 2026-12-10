@@ -3,8 +3,9 @@
 // to drop it. With several pressed, a book shows if it has any of them;
 // with none pressed, every book shows.
 
+// The gallery leaves the filter out when no tag is on two books.
 const toolbar = document.querySelector('.book-filters [role="toolbar"]');
-const buttons = Array.from(toolbar.querySelectorAll('button'));
+const buttons = Array.from(toolbar?.querySelectorAll('button') ?? []);
 const books = Array.from(document.querySelectorAll('.book-list li'));
 const summary = document.getElementById('books-results-summary');
 
@@ -17,7 +18,7 @@ const supportsFocusgroup =
 	'focusgroup' in HTMLElement.prototype ||
 	'focusGroup' in HTMLElement.prototype;
 
-if (!supportsFocusgroup) {
+if (toolbar && !supportsFocusgroup) {
 	import('@microsoft/focusgroup-polyfill/shadowless').then(({ polyfill }) =>
 		polyfill(toolbar),
 	);
@@ -50,7 +51,7 @@ function summarise(count, tags) {
 	summary.replaceChildren(total, rest);
 }
 
-toolbar.addEventListener('click', (event) => {
+toolbar?.addEventListener('click', (event) => {
 	const button = event.target.closest('button');
 	if (!button) return;
 

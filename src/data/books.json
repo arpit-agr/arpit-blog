@@ -3,7 +3,8 @@
 		"id": "1984",
 		"title": "1984",
 		"author": "George Orwell",
-		"tags": ["Classics", "Dystopia", "Politics", "Fiction"],
+		"form": "fiction",
+		"tags": ["Classics", "Dystopia", "Politics"],
 		"status": "read",
 		"cover": "/src/images/book-covers/1984.jpg",
 		"dominantColor": "#f85808"
@@ -13,7 +14,8 @@
 		"title": "A Life In Words",
 		"subtitle": "Memoirs",
 		"author": "Ismat Chughtai (Tr. Asaduddin)",
-		"tags": ["Biography", "Autobiography", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Memoir", "India"],
 		"cover": "/src/images/book-covers/a-life-in-words.jpg",
 		"dominantColor": "#583838"
 	},
@@ -21,7 +23,8 @@
 		"id": "a-short-history-of-nearly-everything",
 		"title": "A Short History of Nearly Everything",
 		"author": "Bill Bryson",
-		"tags": ["Popular science", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Science"],
 		"cover": "/src/images/book-covers/a-short-history-of-nearly-everything.jpeg",
 		"dominantColor": "#283878"
 	},
@@ -29,7 +32,8 @@
 		"id": "animal-farm",
 		"title": "Animal Farm",
 		"author": "George Orwell",
-		"tags": ["Politics", "Fiction"],
+		"form": "fiction",
+		"tags": ["Politics"],
 		"cover": "/src/images/book-covers/animal-farm.jpg",
 		"dominantColor": "#a81818"
 	},
@@ -38,7 +42,8 @@
 		"title": "Annihilation of Caste",
 		"subtitle": "The Annotated Critical Edition",
 		"author": "B.R. Ambedkar",
-		"tags": ["Sociology", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["India", "Caste"],
 		"status": "read",
 		"cover": "/src/images/book-covers/annihilation-of-caste.jpg",
 		"dominantColor": "#080808"
@@ -48,7 +53,8 @@
 		"title": "Ants among Elephants",
 		"subtitle": "An Untouchable Family and the Making of Modern India",
 		"author": "Sujatha Gidla",
-		"tags": ["Autobiography", "Biography", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Memoir", "India", "Caste"],
 		"cover": "/src/images/book-covers/ants-among-elephants.jpg",
 		"dominantColor": "#c8c8c8"
 	},
@@ -56,7 +62,8 @@
 		"id": "anxious-people",
 		"title": "Anxious People",
 		"author": "Fredrik Backman",
-		"tags": ["Humour", "Fiction"],
+		"form": "fiction",
+		"tags": ["Humour"],
 		"cover": "/src/images/book-covers/anxious-people.jpeg",
 		"dominantColor": "#d83828"
 	},
@@ -65,7 +72,8 @@
 		"title": "Atomic Habits",
 		"subtitle": "An Easy & Proven Way to Build Good Habits & Break Bad Ones",
 		"author": "James Clear",
-		"tags": ["Self Help", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": [],
 		"status": "read",
 		"cover": "/src/images/book-covers/atomic-habits.jpg",
 		"dominantColor": "#f8f8f8"
@@ -74,7 +82,8 @@
 		"id": "bad-science",
 		"title": "Bad Science",
 		"author": "Ben Goldacre",
-		"tags": ["Popular science", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Science"],
 		"cover": "/src/images/book-covers/bad-science.jpg",
 		"dominantColor": "#e80828"
 	},
@@ -83,7 +92,8 @@
 		"title": "Behind the Beautiful Forevers",
 		"subtitle": "Life, Death, and Hope in a Mumbai Undercity",
 		"author": "Katherine Boo",
-		"tags": ["Biography", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["India", "Journalism"],
 		"cover": "/src/images/book-covers/behind-the-beautiful-forevers.jpg",
 		"dominantColor": "#080808"
 	},
@@ -92,7 +102,8 @@
 		"title": "Bhimayana",
 		"subtitle": "Experiences of Untouchability",
 		"author": "Subhash Vyam, S. Anand, Durga Bai Vyam, Srividya Natarajan",
-		"tags": ["Graphic novel", "Biography", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Comics", "Biography", "India", "Caste"],
 		"cover": "/src/images/book-covers/bhimayana.jpeg",
 		"dominantColor": "#183878"
 	},
@@ -100,7 +111,8 @@
 		"id": "black-leopard-red-wolf",
 		"title": "Black Leopard, Red Wolf",
 		"author": "Marlon James",
-		"tags": ["Fantasy", "Fiction"],
+		"form": "fiction",
+		"tags": ["Speculative fiction"],
 		"cover": "/src/images/book-covers/black-leopard-red-wolf.jpeg",
 		"dominantColor": "#080808"
 	},
@@ -109,7 +121,8 @@
 		"title": "Born A Crime",
 		"subtitle": "Stories From A South African Childhood",
 		"author": "Trevor Noah",
-		"tags": ["Humour", "Biography", "Autobiography"],
+		"form": "non-fiction",
+		"tags": ["Memoir", "Humour"],
 		"status": "read",
 		"cover": "/src/images/book-covers/born-a-crime.jpg",
 		"dominantColor": "#4868a8"
@@ -118,7 +131,8 @@
 		"id": "brave-new-world",
 		"title": "Brave New World",
 		"author": "Aldous Huxley",
-		"tags": ["Classics", "Dystopia", "Politics", "Fiction"],
+		"form": "fiction",
+		"tags": ["Classics", "Dystopia", "Politics"],
 		"cover": "/src/images/book-covers/brave-new-world.jpeg",
 		"dominantColor": "#282828"
 	},
@@ -126,7 +140,8 @@
 		"id": "dom-scripting",
 		"title": "DOM Scripting",
 		"author": "Jeremy Keith",
-		"tags": ["Web", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Web"],
 		"status": "reading",
 		"cover": "/src/images/book-covers/dom-scripting.jpg",
 		"dominantColor": "#F1218F"
@@ -135,7 +150,8 @@
 		"id": "educated",
 		"title": "Educated",
 		"author": "Tara Westover",
-		"tags": ["Biography", "Autobiography", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Memoir"],
 		"cover": "/src/images/book-covers/educated.jpeg",
 		"dominantColor": "#985828"
 	},
@@ -143,7 +159,8 @@
 		"id": "eloquent-java-script",
 		"title": "Eloquent JavaScript",
 		"author": "Marijn Haverbeke",
-		"tags": ["Web", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Web"],
 		"status": "reading",
 		"cover": "/src/images/book-covers/eloquent-java-script.jpg",
 		"dominantColor": "#FDD618"
@@ -152,7 +169,8 @@
 		"id": "footnotes-in-gaza",
 		"title": "Footnotes in Gaza",
 		"author": "Joe Sacco",
-		"tags": ["Graphic novel", "Journalism", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Comics", "Journalism"],
 		"cover": "/src/images/book-covers/footnotes-in-gaza.jpg",
 		"dominantColor": "#c8c8c8"
 	},
@@ -161,7 +179,8 @@
 		"title": "H-Pop",
 		"subtitle": "The Secretive World of Hindutva Pop Stars",
 		"author": "Kunal Purohit",
-		"tags": ["Politics", "Art", "Music", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Politics", "Arts", "India"],
 		"cover": "/src/images/book-covers/h-pop.jpg",
 		"dominantColor": "#080808"
 	},
@@ -170,7 +189,8 @@
 		"title": "Halla Bol",
 		"subtitle": "The Death and Life of Safdar Hashmi",
 		"author": "Sudhanva Deshpande",
-		"tags": ["Biography", "Politics", "Theatre", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Biography", "Politics", "Arts", "India"],
 		"cover": "/src/images/book-covers/halla-bol.jpeg",
 		"dominantColor": "#080808"
 	},
@@ -179,7 +199,8 @@
 		"title": "How Democracies Die",
 		"subtitle": "What History Reveals About Our Future",
 		"author": "Steven Levitsky, Daniel Ziblatt",
-		"tags": ["Politics", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Politics"],
 		"status": "read",
 		"cover": "/src/images/book-covers/how-democracies-die.jpg",
 		"dominantColor": "#f8f8e8"
@@ -189,7 +210,8 @@
 		"title": "How Fascism Works",
 		"subtitle": "The Politics of Us and Them",
 		"author": "Jason Stanley",
-		"tags": ["Politics", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Politics"],
 		"status": "read",
 		"cover": "/src/images/book-covers/how-fascism-works.jpg",
 		"dominantColor": "#f8f8e8"
@@ -199,7 +221,8 @@
 		"title": "India After Gandhi",
 		"subtitle": "The History of the World's Largest Democracy",
 		"author": "Ramachandra Guha",
-		"tags": ["History", "Politics", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["History", "Politics", "India"],
 		"status": "read",
 		"cover": "/src/images/book-covers/india-after-gandhi.jpeg",
 		"dominantColor": "#181818"
@@ -209,7 +232,8 @@
 		"title": "Interrogating My Chandal Life",
 		"subtitle": "An Autobiography Of A Dalit",
 		"author": "Manoranjan Byapari",
-		"tags": ["Biography", "Autobiography", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Memoir", "India", "Caste"],
 		"status": "read",
 		"cover": "/src/images/book-covers/interrogating-my-chandal-life.jpg",
 		"dominantColor": "#f8f8f8"
@@ -219,7 +243,8 @@
 		"title": "Jadunama",
 		"subtitle": "Javed Akhtar - Ek Safar",
 		"author": "Arvind Mandloi",
-		"tags": ["Biography", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Biography", "India"],
 		"cover": "/src/images/book-covers/jadunama.jpg",
 		"dominantColor": "#b8a868"
 	},
@@ -228,7 +253,8 @@
 		"title": "Jaya",
 		"subtitle": "An Illustrated Retelling Of The Mahabharata",
 		"author": "Devdutt Pattanaik",
-		"tags": ["Classics", "Mythology", "India", "Fiction"],
+		"form": "fiction",
+		"tags": ["Classics", "India"],
 		"status": "read",
 		"cover": "/src/images/book-covers/jaya.jpeg",
 		"dominantColor": "#f8c808"
@@ -237,7 +263,8 @@
 		"id": "journalism",
 		"title": "Journalism",
 		"author": "Joe Sacco",
-		"tags": ["Journalism", "Graphic novel", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Journalism", "Comics"],
 		"cover": "/src/images/book-covers/journalism.jpg",
 		"dominantColor": "#f8f8f8"
 	},
@@ -246,7 +273,8 @@
 		"title": "Masala Lab",
 		"subtitle": "The Science of Indian Cooking",
 		"author": "Krish Ashok",
-		"tags": ["Food", "Cooking", "Science", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Science", "India"],
 		"cover": "/src/images/book-covers/masala-lab.jpg",
 		"dominantColor": "#f8f8f8"
 	},
@@ -254,7 +282,8 @@
 		"id": "maus",
 		"title": "The Complete Maus",
 		"author": "Art Spiegelman",
-		"tags": ["Graphic novel", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Comics"],
 		"cover": "/src/images/book-covers/maus.jpg",
 		"dominantColor": "#f8f8f8"
 	},
@@ -263,7 +292,8 @@
 		"title": "Note by Note",
 		"subtitle": "The India Story 1947-2017",
 		"author": "Ankur Bhardwaj, Seema Chisti, Sushant Singh",
-		"tags": ["Music", "History", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Arts", "History", "India"],
 		"cover": "/src/images/book-covers/note-by-note.jpg",
 		"dominantColor": "#e8e8e8"
 	},
@@ -271,7 +301,8 @@
 		"id": "palestine",
 		"title": "Palestine",
 		"author": "Joe Sacco",
-		"tags": ["Graphic novel", "History", "Politics", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Comics", "History", "Politics"],
 		"cover": "/src/images/book-covers/palestine.jpeg",
 		"dominantColor": "#c8e8f8"
 	},
@@ -280,7 +311,8 @@
 		"title": "Persepolis",
 		"subtitle": "The Story of a Childhood and The Story of a Return",
 		"author": "Marjane Satrapi",
-		"tags": ["Graphic novel", "Biography", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Memoir", "Comics"],
 		"cover": "/src/images/book-covers/persepolis.jpg",
 		"dominantColor": "#080808"
 	},
@@ -288,7 +320,8 @@
 		"id": "pricing-design",
 		"title": "Pricing Design",
 		"author": "Dan Mall",
-		"tags": ["Design", "Business", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Design"],
 		"status": "read",
 		"cover": "/src/images/book-covers/pricing-design.jpg",
 		"dominantColor": "#688858"
@@ -298,7 +331,8 @@
 		"title": "Rebel Sultans",
 		"subtitle": "The Deccan from Khilji to Shivaji",
 		"author": "Manu S. Pillai",
-		"tags": ["History", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["History", "India"],
 		"cover": "/src/images/book-covers/rebel-sultans.jpeg",
 		"dominantColor": "#486878"
 	},
@@ -306,7 +340,8 @@
 		"id": "steve-jobs",
 		"title": "Steve Jobs",
 		"author": "Walter Isaacson",
-		"tags": ["Biography", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Biography"],
 		"status": "read",
 		"cover": "/src/images/book-covers/steve-jobs.jpg",
 		"dominantColor": "#f8f8f8"
@@ -315,7 +350,8 @@
 		"id": "tarkash",
 		"title": "Tarkash",
 		"author": "Javed Akhtar",
-		"tags": ["Poetry"],
+		"form": "poetry",
+		"tags": [],
 		"cover": "/src/images/book-covers/tarkash.jpg",
 		"dominantColor": "#282828"
 	},
@@ -323,7 +359,8 @@
 		"id": "the-brothers-karamazov",
 		"title": "The Brothers Karamazov",
 		"author": "Fyodor Dostoevsky",
-		"tags": ["Classics", "Fiction"],
+		"form": "fiction",
+		"tags": ["Classics"],
 		"cover": "/src/images/book-covers/the-brothers-karamazov.jpeg",
 		"dominantColor": "#181808"
 	},
@@ -331,7 +368,8 @@
 		"id": "the-curious-incident-of-the-dog-in-the-night-time",
 		"title": "The Curious Incident of the Dog in the Night-Time",
 		"author": "Mark Haddon",
-		"tags": ["Mystery", "Fiction"],
+		"form": "fiction",
+		"tags": [],
 		"cover": "/src/images/book-covers/the-curious-incident-of-the-dog-in-the-night-time.jpeg",
 		"dominantColor": "#087898"
 	},
@@ -339,7 +377,8 @@
 		"id": "the-far-field",
 		"title": "The Far Field",
 		"author": "Madhuri Vijay",
-		"tags": ["Fiction", "India"],
+		"form": "fiction",
+		"tags": ["India"],
 		"cover": "/src/images/book-covers/the-far-field.jpeg",
 		"dominantColor": "#f8f8e8"
 	},
@@ -348,7 +387,8 @@
 		"title": "The Free Voice",
 		"subtitle": "On Democracy, Culture And The Nation ",
 		"author": "Ravish Kumar",
-		"tags": ["Politics", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Politics", "India"],
 		"status": "read",
 		"cover": "/src/images/book-covers/the-free-voice.jpg",
 		"dominantColor": "#080808"
@@ -357,7 +397,8 @@
 		"id": "the-god-of-small-things",
 		"title": "The God of Small Things",
 		"author": "Arundhati Roy",
-		"tags": ["India", "Fiction"],
+		"form": "fiction",
+		"tags": ["India"],
 		"cover": "/src/images/book-covers/the-god-of-small-things.jpeg",
 		"dominantColor": "#284848"
 	},
@@ -365,7 +406,8 @@
 		"id": "the-hitch-hikers-guide-to-the-galaxy",
 		"title": "The Hitch Hiker's Guide To The Galaxy",
 		"author": "Douglas Adams",
-		"tags": ["Sci-Fi", "Humour", "Fiction"],
+		"form": "fiction",
+		"tags": ["Speculative fiction", "Humour"],
 		"cover": "/src/images/book-covers/the-hitch-hikers-guide-to-the-galaxy.jpg",
 		"dominantColor": "#080808"
 	},
@@ -374,7 +416,8 @@
 		"title": "The Ivory Throne",
 		"subtitle": "Chronicles of the House of Travancore",
 		"author": "Manu S. Pillai",
-		"tags": ["History", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["History", "India"],
 		"cover": "/src/images/book-covers/the-ivory-throne.jpeg",
 		"dominantColor": "#b8b8b8"
 	},
@@ -382,7 +425,8 @@
 		"id": "the-life-and-times-of-the-thunderbolt-kid",
 		"title": "The Life and Times of the Thunderbolt Kid",
 		"author": "Bill Bryson",
-		"tags": ["Biography", "Autobiography", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Memoir"],
 		"cover": "/src/images/book-covers/the-life-and-times-of-the-thunderbolt-kid.jpeg",
 		"dominantColor": "#586898"
 	},
@@ -391,7 +435,8 @@
 		"title": "The Speaking Constitution",
 		"subtitle": "A Sisyphean Life in Law",
 		"author": "K.G. Kannabiran (Tr. Kalpana Kannabiran)",
-		"tags": ["Law", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Law", "India"],
 		"cover": "/src/images/book-covers/the-speaking-constitution.jpg",
 		"dominantColor": "#f8c808"
 	},
@@ -400,7 +445,8 @@
 		"title": "The Transformative Constitution",
 		"subtitle": "A Radical Biography in Nine Acts",
 		"author": "Gautam Bhatia",
-		"tags": ["Law", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Law", "India"],
 		"status": "read",
 		"cover": "/src/images/book-covers/the-transformative-constitution.jpeg",
 		"dominantColor": "#f8f8f8"
@@ -409,7 +455,8 @@
 		"id": "the-wall",
 		"title": "The Wall",
 		"author": "Gautam Bhatia",
-		"tags": ["Sci-Fi", "Dystopia", "India", "Fiction"],
+		"form": "fiction",
+		"tags": ["Speculative fiction", "Dystopia", "India"],
 		"cover": "/src/images/book-covers/the-wall.jpg",
 		"dominantColor": "#281828"
 	},
@@ -417,7 +464,8 @@
 		"id": "theres-gunpowder-in-the-air",
 		"title": "There's Gunpowder in the Air",
 		"author": "Manoranjan Byapari",
-		"tags": ["Politics", "India", "Fiction"],
+		"form": "fiction",
+		"tags": ["Politics", "India", "Caste"],
 		"cover": "/src/images/book-covers/theres-gunpowder-in-the-air.jpeg",
 		"dominantColor": "#f8f8f8"
 	},
@@ -425,7 +473,8 @@
 		"id": "thinking-fast-and-slow",
 		"title": "Thinking, Fast and Slow",
 		"author": "Daniel Kahneman",
-		"tags": ["Psychology", "Science", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Science"],
 		"cover": "/src/images/book-covers/thinking-fast-and-slow.jpeg",
 		"dominantColor": "#e8e8e8"
 	},
@@ -434,7 +483,8 @@
 		"title": "This Life At Play",
 		"subtitle": "Memoirs",
 		"author": "Girish Karnad",
-		"tags": ["Biography", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Memoir", "India"],
 		"cover": "/src/images/book-covers/this-life-at-play.jpeg",
 		"dominantColor": "#080808"
 	},
@@ -442,7 +492,8 @@
 		"id": "tomorrow-and-tomorrow-and-tomorrow",
 		"title": "Tomorrow and Tomorrow and Tomorrow",
 		"author": "Gabrielle Zevin",
-		"tags": ["Coming of age", "Fiction"],
+		"form": "fiction",
+		"tags": [],
 		"cover": "/src/images/book-covers/tomorrow-and-tomorrow-and-tomorrow.webp",
 		"dominantColor": "#f8f8f8"
 	},
@@ -451,7 +502,8 @@
 		"title": "Understanding Comics",
 		"subtitle": "The Invisible Art",
 		"author": "Scott McCloud",
-		"tags": ["Graphic novel", "Art", "Design", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Comics", "Arts", "Design"],
 		"cover": "/src/images/book-covers/understanding-comics.jpg",
 		"dominantColor": "#080808"
 	},
@@ -460,7 +512,8 @@
 		"title": "Unsealed Covers",
 		"subtitle": "A Decade of the Constitution, the Courts and the State",
 		"author": "Gautam Bhatia",
-		"tags": ["Law", "India", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Law", "India"],
 		"cover": "/src/images/book-covers/unsealed-covers.jpg",
 		"dominantColor": "#f8e8e8"
 	},
@@ -468,7 +521,8 @@
 		"id": "watchmen",
 		"title": "Watchmen",
 		"author": "Alan Moore, Dave Gibbons",
-		"tags": ["Graphic novel", "Fiction", "Dystopia"],
+		"form": "fiction",
+		"tags": ["Comics", "Dystopia"],
 		"cover": "/src/images/book-covers/watchmen.jpeg",
 		"dominantColor": "#080808"
 	},
@@ -476,7 +530,8 @@
 		"id": "what-i-talk-about-when-i-talk-about-running",
 		"title": "What I Talk About When I Talk About Running",
 		"author": "Haruki Murakami",
-		"tags": ["Sports", "Biography", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Memoir"],
 		"status": "read",
 		"cover": "/src/images/book-covers/what-i-talk-about-when-i-talk-about-running.jpg",
 		"dominantColor": "#f8f8f8"
@@ -486,7 +541,8 @@
 		"title": "What If",
 		"subtitle": "Serious Scientific Answers to Absurd Hypothetical Questions",
 		"author": "Randall Munroe",
-		"tags": ["Popular science", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Science"],
 		"cover": "/src/images/book-covers/what-if.jpeg",
 		"dominantColor": "#c80818"
 	},
@@ -495,7 +551,8 @@
 		"title": "Whole Numbers And Half Truths",
 		"subtitle": "What Data Can and Cannot Tell Us About Modern India",
 		"author": "Rukmini S.",
-		"tags": ["Non-fiction", "India", "Economics"],
+		"form": "non-fiction",
+		"tags": ["India", "Journalism"],
 		"cover": "/src/images/book-covers/whole-numbers-and-half-truths.jpeg",
 		"dominantColor": "#f8f8f8"
 	},
@@ -504,7 +561,8 @@
 		"title": "Web Accessibility Cookbook",
 		"subtitle": "Creating Inclusive Experiences",
 		"author": "Manuel Matuzović",
-		"tags": ["Web", "Non-fiction"],
+		"form": "non-fiction",
+		"tags": ["Web"],
 		"status": "reading",
 		"cover": "/src/images/book-covers/web-accessibility-cookbook.jpg",
 		"dominantColor": "#f8f8f8"

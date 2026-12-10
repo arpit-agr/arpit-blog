@@ -25,7 +25,17 @@ const books = await getCollection('books', ({ data }) =>
 	filterStatuses.includes(data.status),
 );
 
-const uniqueTags = [...new Set(books.flatMap((entry) => entry.data.tags))];
+// The filter offers a tag only if two books or more on this page carry
+// it: a chip that finds one book isn't filtering. Alphabetical, so the
+// chips don't reorder when a book is added.
+const tagCounts = Map.groupBy(
+	books.flatMap((entry) => entry.data.tags),
+	(tag) => tag,
+);
+const filterTags = [...tagCounts]
+	.filter(([, uses]) => uses.length >= 2)
+	.map(([tag]) => tag)
+	.sort((a, b) => a.localeCompare(b));
 ---
 
 <BaseLayout pageTitle={pageTitle} pageDesc={pageDesc}>
@@ -55,23 +65,25 @@ const uniqueTags = [...new Set(books.flatMap((entry) => entry.data.tags))];
 
 			<slot />
 
-			<div class="book-filters flow">
-				<h2 id="book-filters-heading">Filter by tag</h2>
-				<div
-					class="cluster"
-					role="toolbar"
-					focusgroup="toolbar"
-					aria-labelledby="book-filters-heading"
-				>
-					{
-						uniqueTags.map((tag) => (
-							<button type="button" value={tag} aria-pressed="false">
-								{tag}
-							</button>
-						))
-					}
-				</div>
-			</div>
+			{
+				filterTags.length > 0 && (
+					<div class="book-filters flow">
+						<h2 id="book-filters-heading">Filter by tag</h2>
+						<div
+							class="cluster"
+							role="toolbar"
+							focusgroup="toolbar"
+							aria-labelledby="book-filters-heading"
+						>
+							{filterTags.map((tag) => (
+								<button type="button" value={tag} aria-pressed="false">
+									{tag}
+								</button>
+							))}
+						</div>
+					</div>
+				)
+			}
 
 			<h2 id="books-results-summary" class="book-results" aria-live="polite">
 				<strong>{books.length} books</strong>

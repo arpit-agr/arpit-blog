@@ -71,6 +71,31 @@ const links = defineCollection({
 		})),
 });
 
+// The book tags the library filter offers: what a book is about, not its
+// form (see `form`). A new tag goes here first, so a typo or a casing
+// variant fails the build instead of becoming a stray filter. A tag is
+// kept only while two books or more carry it; a book may have none. The
+// gallery also leaves out any tag on fewer than two books on its page.
+const bookTags = [
+	'Arts',
+	'Biography',
+	'Caste',
+	'Classics',
+	'Comics',
+	'Design',
+	'Dystopia',
+	'History',
+	'Humour',
+	'India',
+	'Journalism',
+	'Law',
+	'Memoir',
+	'Politics',
+	'Science',
+	'Speculative fiction',
+	'Web',
+] as const;
+
 const books = defineCollection({
 	loader: file('src/data/books.json'),
 	schema: z.object({
@@ -79,7 +104,8 @@ const books = defineCollection({
 		subtitle: z.string().optional(),
 		author: z.string(),
 		cover: z.string(),
-		tags: z.array(z.string()),
+		form: z.enum(['fiction', 'non-fiction', 'poetry']),
+		tags: z.array(z.enum(bookTags)),
 		status: z.enum(['unread', 'read', 'reading']).default('unread'),
 		dominantColor: z.string(),
 	}),
