@@ -36,6 +36,18 @@ const filterTags = [...tagCounts]
 	.filter(([, uses]) => uses.length >= 2)
 	.map(([tag]) => tag)
 	.sort((a, b) => a.localeCompare(b));
+
+// Covers: the first two may be the largest paint, so only they get high
+// priority; the first 14 fill a desktop screen, so they load without
+// waiting for layout. Their file is picked before layout, from these
+// breakpoints, measured where the grid changes columns (one column
+// below 22.5rem, then 2–7 of 8rem or more). Retune them if the grid
+// changes. Lazy covers are laid out before they load, so they ask for
+// their real width (sizes="auto") and fall back to the breakpoints
+// where auto is ignored: when book-filters.js makes them eager.
+const eagerCovers = 14;
+const coverSizes =
+	'(width < 22.5rem) 85vw, (width < 30rem) calc(50vw - 2.25rem), (width < 40.75rem) 28vw, (width < 78rem) 10rem, 8.5rem';
 ---
 
 <BaseLayout pageTitle={pageTitle} pageDesc={pageDesc}>
@@ -109,9 +121,14 @@ const filterTags = [...tagCounts]
 										<div class="cover">
 											<BookCover
 												imagePath={item.data.cover}
-												widths={[315, 630]}
-												priority={index < 8}
-												sizes="(width < 30rem) 45vw, (width < 56rem) 28vw, 12rem"
+												widths={[160, 320, 480, 640]}
+												sizes={
+													index < eagerCovers
+														? coverSizes
+														: `auto, ${coverSizes}`
+												}
+												priority={index < 2}
+												loading={index < eagerCovers ? 'eager' : 'lazy'}
 											/>
 										</div>
 									</div>

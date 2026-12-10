@@ -61,8 +61,18 @@ const covers = books
 	.map((book) => book.querySelector('img'))
 	.filter((img) => img !== null);
 
+// A lazy cover's sizes starts with "auto", which only a lazy image may
+// use. Chrome doesn't fall back to the rest of the list for an eager one:
+// it sizes it to the viewport and fetches the largest file. So drop
+// "auto" (on the <source>s too) before making a cover eager.
 function loadCovers() {
-	covers.forEach((img) => (img.loading = 'eager'));
+	for (const img of covers) {
+		if (img.loading !== 'lazy') continue;
+		for (const el of img.parentElement.querySelectorAll('source, img')) {
+			el.sizes = el.sizes.replace(/^\s*auto\s*,\s*/, '');
+		}
+		img.loading = 'eager';
+	}
 }
 
 function coversReady(tags) {
