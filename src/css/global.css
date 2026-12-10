@@ -20,7 +20,7 @@
 	--fc-border-width: var(--border-thickness-s);
 	--fc-border-color: var(--color-ink);
 	--fc-border-focus-color: var(--color-ink);
-	--fc-radius: var(----border-radius);
+	--fc-radius: var(--border-radius);
 
 	--focus-ring-width: var(--border-thickness-xl);
 	--focus-ring-color: var(--color-marigold);
