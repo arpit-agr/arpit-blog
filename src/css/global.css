@@ -1,47 +1,4 @@
-:root {
-	--wrapper-max-width: 72rem;
-	--measure: 60ch;
-	--gutter: var(--space-m);
-	--center-max-width: 48rem;
-
-	--font-mono: ui-monospace, monospace;
-
-	--btn-padding-block: 0.5em;
-	--btn-padding-inline: 0.5em;
-	--border-width-thick: 0px;
-	--btn-border-color: var(--color-ink);
-	--btn-radius: var(--border-radius);
-	--btn-color-bg: var(--color-ink);
-	--btn-color-text: var(--color-paper);
-	--btn-color-bg-hover: var(--color-marigold);
-	--btn-color-text-hover: var(--color-ink);
-	--btn-focus-ring-width: var(--border-thickness-s);
-
-	--fc-border-width: var(--border-thickness-s);
-	--fc-border-color: var(--color-ink);
-	--fc-border-focus-color: var(--color-ink);
-	--fc-radius: var(--border-radius);
-
-	--focus-ring-width: var(--border-thickness-xl);
-	--focus-ring-color: var(--color-marigold);
-	--color-text-focus: var(--color-ink);
-	--color-text-focus: #1b2130;
-	--focus-ring-offset: 0px;
-
-	--table-cell-padding-inline: var(--space-l);
-	--table-border-color: var(--color-rule);
-
-	/* Sources' relationship marks, and the gap after one. */
-	--source-mark-width: 1.2rem;
-	--source-mark-gap: var(--space-2xs);
-}
-
 body {
-	--color-bg: var(--color-paper);
-	--color-text: var(--color-ink);
-	--color-accent: var(--color-link);
-	--font-body: var(--font-sans-serif);
-
 	position: relative;
 	accent-color: var(--color-accent);
 	-webkit-font-smoothing: auto;
@@ -61,7 +18,6 @@ h4,
 .heading-4,
 h5,
 h6 {
-	--font-heading: var(--font-sans-serif);
 	font-weight: var(--font-medium);
 }
 
@@ -92,18 +48,6 @@ h4,
 	text-transform: uppercase;
 	line-height: var(--leading-normal);
 	letter-spacing: var(--tracking-wider);
-}
-
-a {
-	--link-color-text: var(--color-link);
-	--link-decoration-thickness: var(--border-thickness-s);
-	--link-underline-offset: 0.2em;
-	--link-color-text-visited: var(--color-visited);
-	--link-decoration-thickness-hover: var(--border-thickness-l);
-
-	@media (forced-colors: active) {
-		--link-decoration-thickness-hover: 0.5rex;
-	}
 }
 
 /*button,
@@ -156,11 +100,6 @@ input {
 
 :where(ul):not([role='list']) {
 	list-style: square;
-}
-
-hr {
-	--hr-border-width: var(--border-thickness-separator);
-	--hr-border-color: var(--color-rule);
 }
 
 blockquote,

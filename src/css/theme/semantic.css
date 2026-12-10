@@ -1,0 +1,44 @@
+/* What each base value is for. Blocks and global rules read these;
+   these read only the base tokens in this folder. */
+:root {
+	/* Layout */
+	--wrapper-max-width: 72rem;
+	--center-max-width: 48rem;
+	--measure: 60ch;
+	--measure-sidebar: min(100%, 17rem);
+	/* Space between the window and the content's left edge. */
+	--gutter: var(--space-m);
+
+	/* Colour roles */
+	--color-bg: var(--color-paper);
+	--color-text: var(--color-ink);
+	--color-accent: var(--color-link);
+	/* The link colour: marigold on paper is about 1.7:1, under the 3:1
+	   that focus indicators need. */
+	--color-focus: var(--color-link);
+	/* A focused link or button: dark text on marigold, in both schemes. */
+	--color-focus-bg: var(--color-marigold);
+	--color-focus-text: var(--color-midnight);
+
+	/* Focus ring */
+	--focus-ring-width: var(--border-thickness-xl);
+	--focus-ring-color: var(--color-marigold);
+	--focus-ring-offset: 0px;
+
+	/* Fonts. --font-sans-serif comes from the <Font> component in BaseHead. */
+	--font-body: var(--font-sans-serif);
+	--font-heading: var(--font-sans-serif);
+
+	/* Type roles on the Utopia scale. Hierarchy comes from weight more than
+	   size; footers and brackets are one step below body text. */
+	--text-fine: var(--step--2); /* small labels and numbers */
+	--text-meta: var(--step--1); /* footers, brackets, tagline, day headings */
+	--text-body: var(--step-0); /* body, entry titles, headings inside posts */
+	--text-section: var(--step-1); /* section headings */
+	--text-title: var(--step-2); /* article and single-entry titles */
+	--text-page-title: var(--step-2); /* page h1 */
+	--text-display: var(--step-4); /* an article's title on its own page */
+}
+
+/* Sources rows stack their breakdown below this. */
+@custom-media --narrow (width < 36rem);

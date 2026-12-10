@@ -1,7 +1,8 @@
 :root {
-	/* Contrast against paper is recorded in IMPLEMENTATION-HANDOFF.md. */
 	--color-paper: light-dark(#ffffff, #151515);
-	--color-ink: light-dark(#1b2130, #eceae6);
+	/* Light-scheme ink, and the text on marigold in both schemes. */
+	--color-midnight: #1b2130;
+	--color-ink: light-dark(var(--color-midnight), #eceae6);
 	--color-soft: light-dark(#596172, #aaa7a1);
 	--color-link: light-dark(#2c4b85, #9cb8ee);
 	--color-visited: light-dark(#8a5a00, #e6b65c);
@@ -9,10 +10,4 @@
 	--color-tint: color-mix(in oklab, var(--color-ink) 4.5%, var(--color-paper));
 	/* 1.73:1 on white: decoration only, never text or the only carrier of meaning. */
 	--color-marigold: #ffb800;
-	/* The link colour: marigold on paper is about 1.7:1, under the 3:1
-	   that focus indicators need. */
-	--color-focus: var(--color-link);
-	/* A focused link or button: dark text on marigold, in both schemes. */
-	--color-focus-bg: var(--color-marigold);
-	--color-focus-text: #1b2130;
 }

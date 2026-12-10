@@ -1,0 +1,4 @@
+:root {
+	/* The sans-serif stack is --font-sans-serif, set by the <Font> component. */
+	--font-mono: ui-monospace, monospace;
+}

@@ -45,7 +45,7 @@
 	block-size: 1.75rem;
 	border-radius: 50%;
 	background: var(--color-marigold);
-	color: #1b2130; /* ink on marigold in both modes */
+	color: var(--color-midnight); /* on marigold in both modes */
 
 	font-size: var(--text-meta);
 	font-weight: var(--font-bold);

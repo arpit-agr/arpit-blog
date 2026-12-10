@@ -1,17 +1,21 @@
 @layer reset, theme, global, composition, blocks, utilities, exceptions;
+@layer theme.base, theme.semantic, theme.components;
 
 @import url(/src/css/reset.css) layer(reset);
-@import url(/src/css/theme/utopia.css) layer(theme);
-@import url(/src/css/theme/color.css) layer(theme);
-@import url(/src/css/theme/text-weights.css) layer(theme);
-@import url(/src/css/theme/leading.css) layer(theme);
-@import url(/src/css/theme/tracking.css) layer(theme);
-@import url(/src/css/theme/text-roles.css) layer(theme);
-@import url(/src/css/theme/layout.css) layer(theme);
-@import url(/src/css/theme/border.css) layer(theme);
-/*@import url(/src/css/theme/shadows.css) layer(theme);*/
-/*@import url(/src/css/theme/easings.css) layer(theme);*/
-@import url(/src/css/theme/code.css) layer(theme);
+/* Base: raw scales and palette. */
+@import url(/src/css/theme/base/utopia.css) layer(theme.base);
+@import url(/src/css/theme/base/color.css) layer(theme.base);
+@import url(/src/css/theme/base/font.css) layer(theme.base);
+@import url(/src/css/theme/base/text-weights.css) layer(theme.base);
+@import url(/src/css/theme/base/leading.css) layer(theme.base);
+@import url(/src/css/theme/base/tracking.css) layer(theme.base);
+@import url(/src/css/theme/base/border.css) layer(theme.base);
+/*@import url(/src/css/theme/base/shadows.css) layer(theme.base);*/
+/*@import url(/src/css/theme/base/easings.css) layer(theme.base);*/
+/* Semantic: what each base value is for. */
+@import url(/src/css/theme/semantic.css) layer(theme.semantic);
+/* Components: per-element knobs. */
+@import url(/src/css/theme/components.css) layer(theme.components);
 @import url(/src/css/global.css) layer(global);
 @import url(/src/css/composition/box.css) layer(composition);
 @import url(/src/css/composition/center.css) layer(composition);
