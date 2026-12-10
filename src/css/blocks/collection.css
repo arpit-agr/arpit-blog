@@ -2,6 +2,7 @@
    each numbered in marigold. */
 .collection-page {
 	--stack-gap: var(--space-s);
+	--number-size: 1.75rem;
 }
 
 .collection-header {
@@ -42,8 +43,8 @@
 .collection-number {
 	display: inline-grid;
 	place-items: center;
-	inline-size: 1.75rem;
-	block-size: 1.75rem;
+	inline-size: var(--number-size);
+	block-size: var(--number-size);
 	border-radius: 50%;
 	background: var(--color-accent);
 	color: var(--color-text-on-accent);
@@ -60,12 +61,10 @@
 .collection-gloss,
 .collection-empty,
 .collection-items {
-	margin-inline-start: calc(1.75rem + var(--space-xs));
+	margin-inline-start: calc(var(--number-size) + var(--space-xs));
 }
 
 .collection-items {
-	--flow-space: var(--space-xs);
-
 	a {
 		font-weight: var(--font-weight-medium);
 	}

@@ -80,9 +80,9 @@ const meta = (entry: AnyEntry) =>
 								{entries.length === 0 ? (
 									<p class="collection-empty">Nothing here yet.</p>
 								) : (
-									<ul class="collection-items flow" role="list">
+									<ul class="collection-items flow flow-space-xs" role="list">
 										{entries.map((entry) => (
-											<li class="flow flow-space-s">
+											<li class="flow flow-space-xs">
 												<p class="text-balance">
 													<a href={entry.absoluteURL}>{entryName(entry)}</a>
 												</p>
