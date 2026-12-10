@@ -1,5 +1,7 @@
 /* The tag filter on the library pages: radios drawn as small chips. */
 .book-filters {
+	--_focus-width: calc(1.25 * var(--space-4xs));
+
 	padding: 0;
 	border: none;
 
@@ -37,11 +39,11 @@
 		   dark text on marigold with a bar under it, checked or not. The
 		   outline stays, transparent, for forced colours. */
 		&:has(:focus-visible) {
-			outline: var(--border-width-focus) solid transparent;
-			border-color: var(--color-focus-text);
-			background: var(--color-focus-bg);
-			color: var(--color-focus-text);
-			box-shadow: 0 var(--border-width-focus) 0 var(--color-focus-text);
+			outline: var(--_focus-width) solid transparent;
+			border-color: var(--focus-color-text);
+			background: var(--focus-color-bg);
+			color: var(--focus-color-text);
+			box-shadow: 0 var(--_focus-width) 0 var(--focus-color-text);
 		}
 	}
 

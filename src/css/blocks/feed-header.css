@@ -5,12 +5,12 @@
 
 	/* The description under the h1 is quiet, as in B2. */
 	h1 + p {
-		color: var(--color-soft);
+		color: var(--color-text-soft);
 	}
 }
 
 /* Above a topic's name: the way back to Topics, as on source pages. */
 .feed-header-crumb {
 	font-size: var(--font-size-meta);
-	color: var(--color-soft);
+	color: var(--color-text-soft);
 }

@@ -3,7 +3,7 @@
 
 a {
 	--link-color-text: var(--color-link);
-	--link-color-text-visited: var(--color-visited);
+	--link-color-text-visited: var(--color-link-visited);
 	--link-decoration-thickness: var(--border-width-s);
 	--link-decoration-thickness-hover: var(--border-width-l);
 	--link-underline-offset: 0.2em;
@@ -32,10 +32,14 @@ button,
 
 /* On :root, not form: .site-nav reads these to line up with the search box. */
 :root {
-	--fc-border-width: var(--border-width-s);
-	--fc-color-border: var(--color-ink);
-	--fc-color-border-focus: var(--color-ink);
-	--fc-radius: var(--radius);
+	--field-border-width: var(--border-width-s);
+	--field-color-border: var(--color-ink);
+	--field-color-border-focus: var(--color-ink);
+	--field-radius: var(--radius);
+}
+
+blockquote {
+	--blockquote-border-width: calc(1.5 * var(--border-width-l));
 }
 
 hr {

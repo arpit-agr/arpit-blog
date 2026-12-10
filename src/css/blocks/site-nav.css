@@ -1,6 +1,6 @@
 .site-nav {
-	padding-block: var(--fc-padding-block, 0.5rem);
-	border: var(--fc-border-width, 1px) var(--fc-border-style, solid) #0000;
+	padding-block: var(--field-padding-block, 0.5rem);
+	border: var(--field-border-width, 1px) var(--field-border-style, solid) #0000;
 
 	ul {
 		--_col-gap: var(--space-s);

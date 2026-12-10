@@ -33,5 +33,5 @@
 .topic-count {
 	font-size: var(--font-size-fine);
 	font-weight: var(--font-weight-regular);
-	color: var(--color-soft);
+	color: var(--color-text-soft);
 }

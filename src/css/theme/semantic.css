@@ -11,16 +11,26 @@
 
 	/* Colour roles */
 	--color-bg: var(--color-paper);
+	--color-bg-tint: color-mix(
+		in oklab,
+		var(--color-ink) 4.5%,
+		var(--color-paper)
+	);
 	--color-text: var(--color-ink);
+	--color-text-soft: var(--color-slate);
+	--color-link: var(--color-blue);
+	--color-link-visited: var(--color-ochre);
 	--color-accent: var(--color-link);
-	/* The link colour: marigold on paper is about 1.7:1, under the 3:1
-	   that focus indicators need. */
-	--color-focus: var(--color-link);
-	/* A focused link or button: dark text on marigold, in both schemes. */
-	--color-focus-bg: var(--color-marigold);
-	--color-focus-text: var(--color-midnight);
+	/* Dividers and other lines; also a quiet fill. */
+	--color-rule: color-mix(in oklab, var(--color-ink) 12%, var(--color-paper));
 
-	/* Focus ring */
+	/* Borders */
+	--border-width-separator: var(--border-width-m);
+
+	/* Focus: a focused link or button is dark text on marigold, in both
+	   schemes; other controls get a marigold ring. */
+	--focus-color-bg: var(--color-marigold);
+	--focus-color-text: var(--color-midnight);
 	--focus-ring-width: var(--border-width-xl);
 	--focus-ring-color: var(--color-marigold);
 	--focus-ring-offset: 0px;

@@ -1,7 +1,7 @@
 /* Time (the permalink) / credits / topics, one step below body text. */
 .entry-footer {
 	font-size: var(--font-size-meta);
-	color: var(--color-soft);
+	color: var(--color-text-soft);
 
 	p > span + span::before {
 		content: '/' / '';

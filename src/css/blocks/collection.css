@@ -17,7 +17,7 @@
 .collection-gloss,
 .collection-meta {
 	font-size: var(--font-size-meta);
-	color: var(--color-soft);
+	color: var(--color-text-soft);
 }
 
 .collection-intro {

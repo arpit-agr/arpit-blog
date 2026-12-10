@@ -86,7 +86,7 @@ input {
 
 :where(ol, ul):not([role='list']) {
 	::marker {
-		color: var(--color-soft);
+		color: var(--color-text-soft);
 	}
 
 	> * + * {
@@ -110,7 +110,7 @@ q {
 blockquote {
 	position: relative;
 	padding-inline-start: var(--space-s);
-	border-inline-start: var(--border-width-blockquote) solid var(--color-rule);
+	border-inline-start: var(--blockquote-border-width) solid var(--color-rule);
 
 	> * + * {
 		margin-block-start: var(--flow-space, 0.5lh);
@@ -132,7 +132,7 @@ code {
 pre {
 	padding: var(--code-padding-block) var(--code-padding-inline);
 	border-radius: var(--code-radius);
-	background: var(--color-tint);
+	background: var(--color-bg-tint);
 	line-height: var(--leading-normal);
 	scrollbar-color: var(--color-rule) var(--color-paper);
 
@@ -148,7 +148,7 @@ pre {
 
 :not(pre) > code {
 	padding: var(--space-5xs) var(--space-4xs);
-	background: var(--color-tint);
+	background: var(--color-bg-tint);
 	border-radius: var(--code-radius);
 }
 

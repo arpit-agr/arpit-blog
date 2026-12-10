@@ -3,11 +3,9 @@
 	/* Light-scheme ink, and the text on marigold in both schemes. */
 	--color-midnight: #1b2130;
 	--color-ink: light-dark(var(--color-midnight), #eceae6);
-	--color-soft: light-dark(#596172, #aaa7a1);
-	--color-link: light-dark(#2c4b85, #9cb8ee);
-	--color-visited: light-dark(#8a5a00, #e6b65c);
-	--color-rule: color-mix(in oklab, var(--color-ink) 12%, var(--color-paper));
-	--color-tint: color-mix(in oklab, var(--color-ink) 4.5%, var(--color-paper));
+	--color-slate: light-dark(#596172, #aaa7a1);
+	--color-blue: light-dark(#2c4b85, #9cb8ee);
+	--color-ochre: light-dark(#8a5a00, #e6b65c);
 	/* 1.73:1 on white: decoration only, never text or the only carrier of meaning. */
 	--color-marigold: #ffb800;
 }

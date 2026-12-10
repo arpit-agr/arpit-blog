@@ -7,6 +7,6 @@
 	font-size: var(--font-size-meta);
 
 	p {
-		color: var(--color-soft);
+		color: var(--color-text-soft);
 	}
 }

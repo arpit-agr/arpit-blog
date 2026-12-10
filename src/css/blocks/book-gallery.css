@@ -23,7 +23,7 @@
 
 	/* The slash steps back; the other page is an ordinary link. */
 	span {
-		color: var(--color-soft);
+		color: var(--color-text-soft);
 		font-weight: var(--font-weight-regular);
 	}
 
@@ -32,6 +32,6 @@
 	}
 
 	p {
-		color: var(--color-soft);
+		color: var(--color-text-soft);
 	}
 }

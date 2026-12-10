@@ -5,9 +5,5 @@
 	--border-width-xl: var(--space-3xs);
 	--border-width-2xl: var(--space-2xs);
 
-	--border-width-separator: var(--border-width-m);
-	--border-width-blockquote: calc(1.5 * var(--border-width-l));
-	--border-width-focus: calc(1.25 * var(--space-4xs));
-
 	--radius: var(--space-3xs);
 }

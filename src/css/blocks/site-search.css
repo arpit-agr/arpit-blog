@@ -4,7 +4,7 @@
 	}
 
 	input {
-		--fc-radius: var(--space-3xs) 0 0 var(--space-3xs);
+		--field-radius: var(--space-3xs) 0 0 var(--space-3xs);
 		min-inline-size: calc(var(--measure-sidebar) - 5rem);
 		inline-size: 100%;
 	}

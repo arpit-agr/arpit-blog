@@ -21,14 +21,14 @@
 .entry-title-source {
 	font-size: var(--font-size-meta);
 	font-weight: var(--font-weight-regular);
-	color: var(--color-soft);
+	color: var(--color-text-soft);
 }
 
 /* Under an article's title on its own page, so readers know how old the
    code is. Dates only: revisions aren't shown as diffs. */
 .entry-dateline {
 	font-size: var(--font-size-meta);
-	color: var(--color-soft);
+	color: var(--color-text-soft);
 }
 
 /* An entry's own page: the title is the page's h1. */
