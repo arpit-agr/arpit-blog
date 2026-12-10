@@ -47,7 +47,8 @@
 
 	img {
 		float: inline-end;
-		shape-outside: circle(50%);
+		shape-outside: circle(50%) border-box;
+		shape-margin: 1ch;
 		margin-inline-start: 1ch;
 		inline-size: 3lh;
 		block-size: 3lh;
