@@ -1,5 +1,5 @@
 ---
-title: 'Inherited properties leak through the donut scope'
+title: '@scope isolates selectors, not inheritance'
 pubDate: '2026-03-14T16:20:00+05:30'
 tags:
   - 'selectors'
