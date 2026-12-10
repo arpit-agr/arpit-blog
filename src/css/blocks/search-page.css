@@ -3,9 +3,12 @@
    so Search gives way to Clear. */
 .site-search[data-size='page'] {
 	input[type='search'] {
-		flex: 1;
-		inline-size: auto;
-		font-size: var(--font-size-body);
+		inline-size: 100%;
+	}
+
+	button {
+		block-size: 100%;
+		inline-size: 100%;
 	}
 
 	.js & .search-btn,
@@ -20,7 +23,6 @@
 
 .search-page {
 	--flow-space: var(--space-l);
-	padding-block: var(--space-m) var(--space-xl);
 }
 
 #search-results-count {

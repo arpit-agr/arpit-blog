@@ -21,6 +21,7 @@ button,
 	--btn-padding-block: 0.5em;
 	--btn-padding-inline: 0.5em;
 	--btn-color-border: var(--color-ink);
+	--btn-color-border-focus: var(--color-midnight);
 	--btn-radius: var(--radius);
 	--btn-color-bg: var(--color-ink);
 	--btn-color-text: var(--color-paper);

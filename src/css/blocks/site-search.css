@@ -1,6 +1,7 @@
 .site-search {
 	form {
 		--sidebar-gap: 0;
+		--sidebar-min-width: 6rem;
 	}
 
 	input {
@@ -10,7 +11,6 @@
 	}
 
 	button {
-		--sidebar-min-width: 6rem;
 		--btn-radius: 0 var(--radius) var(--radius) 0;
 		font-weight: var(--font-weight-medium);
 	}
