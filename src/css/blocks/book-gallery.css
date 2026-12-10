@@ -1,7 +1,8 @@
 /* /library/ and /antilibrary/: the header that switches between them. */
 .book-gallery {
-	--flow-space: var(--space-xl);
-	padding-block: var(--space-l) var(--space-2xl);
+	> * {
+		--flow-space: var(--space-xl);
+	}
 }
 
 .book-gallery-header {
