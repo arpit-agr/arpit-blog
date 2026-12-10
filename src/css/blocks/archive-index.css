@@ -2,14 +2,6 @@
    with how many entries they have. Spacing follows Topics and Sources;
    the year heading takes the day headings' marigold tick and hairline. */
 .archive-index {
-	--flow-space: var(--space-xl);
-	padding-block: var(--space-l) var(--space-2xl);
-
-	/* On the children: on the section it would also shrink the gap above it. */
-	section > * {
-		--flow-space: var(--space-s);
-	}
-
 	h2 {
 		--cluster-gap: var(--space-2xs);
 		padding-block-end: var(--space-3xs);
@@ -36,7 +28,7 @@
 }
 
 .archive-months {
-	--cluster-gap: var(--space-2xs) var(--space-m);
+	--multi-col-width: 12ch;
 }
 
 .archive-count {
