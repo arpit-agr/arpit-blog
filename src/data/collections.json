@@ -5,8 +5,6 @@
 			"slug": "how-css-decides",
 			"title": "How CSS decides",
 			"intro": "A CSS property's value goes through several stages of processing before it determines how an element is rendered. Here are the notes, links and articles I’ve written along the way, organised by the stage they relate to.",
-			"introIsDraft": true,
-			"_introIsDraft": "The intro is Claude's draft. Replace it with your own and set introIsDraft to false.",
 			"warnTag": "cascade",
 			"map": "articles/css-value-resolution-process.mdx",
 			"stages": [
