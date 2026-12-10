@@ -5,16 +5,23 @@ import BookCover from '@components/BookCover.astro';
 // On /library/: the books with `status: reading`, which neither gallery
 // shows. Nothing renders when there are none.
 
-const books = await getCollection('books', ({ data }) => data.status === 'reading');
+const books = await getCollection(
+	'books',
+	({ data }) => data.status === 'reading',
+);
 ---
 
 {
 	!!books.length && (
 		<section class="currently-reading flow" aria-labelledby="currently-reading">
 			<h2 id="currently-reading">Currently reading</h2>
-			<ul class="grid" role="list">
+			<ul class="grid flow-space-xs" role="list">
 				{books.map((item) => (
 					<li class="cluster">
+						<div class="book-caption">
+							<h3>{item.data.title}</h3>
+							<p>{item.data.author}</p>
+						</div>
 						<div class="cover">
 							<BookCover
 								imagePath={item.data.cover}
@@ -22,10 +29,6 @@ const books = await getCollection('books', ({ data }) => data.status === 'readin
 								sizes="4rem"
 								priority={true}
 							/>
-						</div>
-						<div class="book-caption">
-							<h3>{item.data.title}</h3>
-							<p>{item.data.author}</p>
 						</div>
 					</li>
 				))}

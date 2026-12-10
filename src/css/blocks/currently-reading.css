@@ -1,9 +1,5 @@
 /* /library/: the books I'm reading now, above the gallery. */
 .currently-reading {
-	> * {
-		--flow-space: var(--space-xs);
-	}
-
 	h2 {
 		font-size: var(--font-size-fine);
 		font-weight: var(--font-weight-heavy);
@@ -11,7 +7,7 @@
 		text-transform: uppercase;
 	}
 
-	.grid {
+	> ul {
 		--grid-min-item-size: min(13rem, 100%);
 		--grid-row-gap: var(--space-m);
 		--grid-column-gap: var(--space-m);
@@ -24,6 +20,7 @@
 	}
 
 	.cover {
+		order: -1;
 		flex-shrink: 0;
 		inline-size: 4rem;
 	}
