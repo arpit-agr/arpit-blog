@@ -18,6 +18,14 @@ I keep forgetting how each of the following CSS values rolls back a declaration 
 	</div>
 	<div>
 		<dt>
+			<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/inherit">
+				<code>inherit</code>
+			</a>
+		</dt>
+		<dd>Takes the parent element's computed value</dd>
+	</div>
+	<div>
+		<dt>
 			<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/unset">
 				<code>unset</code>
 			</a>
@@ -30,7 +38,7 @@ I keep forgetting how each of the following CSS values rolls back a declaration 
 				<code>revert</code>
 			</a>
 		</dt>
-		<dd>Reverts to the user agent's default value</dd>
+		<dd>Rolls back to the value in the previous origin (usually the <abbr title="user agent">UA</abbr>'s)</dd>
 	</div>
 	<div>
 		<dt>
