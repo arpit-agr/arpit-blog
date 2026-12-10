@@ -30,6 +30,10 @@
 
 	--table-cell-padding-inline: var(--space-l);
 	--table-border-color: var(--color-rule);
+
+	/* Sources' relationship marks, and the gap after one. */
+	--source-mark-width: 1.2rem;
+	--source-mark-gap: var(--space-2xs);
 }
 
 body {

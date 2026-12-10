@@ -20,12 +20,13 @@
 	font-weight: var(--font-heavy);
 
 	i {
-		margin-inline-end: var(--space-2xs);
+		margin-inline-end: var(--source-mark-gap);
 	}
 }
 
 .source-gloss {
-	margin-inline-start: calc(1.2rem + var(--space-2xs));
+	/* Line up with the heading's text, after its mark. */
+	margin-inline-start: calc(var(--source-mark-width) + var(--source-mark-gap));
 }
 
 .sources-count {
@@ -55,7 +56,7 @@
 	}
 
 	i {
-		margin-inline-end: var(--space-2xs);
+		margin-inline-end: var(--source-mark-gap);
 	}
 }
 
@@ -103,7 +104,7 @@
 
 :is(.source-key, .sources-heading, .source-once) i {
 	display: inline-block;
-	inline-size: 1.2rem;
+	inline-size: var(--source-mark-width);
 	block-size: 8px;
 	vertical-align: middle;
 }
@@ -172,7 +173,7 @@
 	color: var(--color-soft);
 
 	i {
-		margin-inline-end: var(--space-2xs);
+		margin-inline-end: var(--source-mark-gap);
 	}
 }
 
