@@ -15,6 +15,7 @@
 
 .collection-label,
 .collection-gloss,
+.collection-empty,
 .collection-meta {
 	font-size: var(--font-size-meta);
 	color: var(--color-text-soft);
@@ -57,6 +58,7 @@
 
 /* Glosses and items line up with the stage's name, after the number. */
 .collection-gloss,
+.collection-empty,
 .collection-items {
 	margin-inline-start: calc(1.75rem + var(--space-xs));
 }
@@ -71,6 +73,12 @@
 
 .collection-meta {
 	display: block;
+}
+
+/* Where a stage has nothing placed yet; spaced like a list of entries. */
+.collection-empty {
+	--flow-space: var(--space-xs);
+	font-style: italic;
 }
 
 /* "Part of How CSS decides, Cascading, 3 of 10" on an entry's page. */

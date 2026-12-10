@@ -11,7 +11,9 @@ import { host } from '@utils/sources';
 import { toISO } from '@utils/date';
 
 // A collection is an index, not a feed: its map entry, then each stage
-// with its gloss and the entries placed in it.
+// with its gloss and the entries placed in it. Every stage of the map is
+// listed, so the collection follows it to the end; a stage with nothing
+// placed yet says so.
 
 export const getStaticPaths = (async () =>
 	(await getCollections()).map((collection) => ({
@@ -75,21 +77,25 @@ const meta = (entry: AnyEntry) =>
 									{name}
 								</h2>
 								{gloss && <p class="collection-gloss text-balance">{gloss}</p>}
-								<ul class="collection-items flow" role="list">
-									{entries.map((entry) => (
-										<li class="flow flow-space-s">
-											<p class="text-balance">
-												<a href={entry.absoluteURL}>{entryName(entry)}</a>
-											</p>
-											<span class="collection-meta flow-space-3xs">
-												{meta(entry).join(' · ')} ·{' '}
-												<time datetime={toISO(entry.data.pubDate)}>
-													{shortDate.format(entry.data.pubDate)}
-												</time>
-											</span>
-										</li>
-									))}
-								</ul>
+								{entries.length === 0 ? (
+									<p class="collection-empty">Nothing here yet.</p>
+								) : (
+									<ul class="collection-items flow" role="list">
+										{entries.map((entry) => (
+											<li class="flow flow-space-s">
+												<p class="text-balance">
+													<a href={entry.absoluteURL}>{entryName(entry)}</a>
+												</p>
+												<span class="collection-meta flow-space-3xs">
+													{meta(entry).join(' · ')} ·{' '}
+													<time datetime={toISO(entry.data.pubDate)}>
+														{shortDate.format(entry.data.pubDate)}
+													</time>
+												</span>
+											</li>
+										))}
+									</ul>
+								)}
 							</li>
 						))
 					}

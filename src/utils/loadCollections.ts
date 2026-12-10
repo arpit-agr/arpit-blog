@@ -6,7 +6,7 @@ import data from '../data/collections.json';
 // entries, ordered by the stages of a "map" entry.
 
 export interface Stage {
-	/** The stage's number in the map, kept when empty stages are left out. */
+	/** The stage's number in the map. */
 	number: number;
 	name: string;
 	gloss: string;
@@ -19,7 +19,7 @@ export interface Collection {
 	intro: string;
 	url: string;
 	map: AnyEntry;
-	/** Only stages with entries. */
+	/** Every stage of the map, in order, including ones with no entries yet. */
 	stages: Stage[];
 	/** The map, then every placed entry in stage order: for "n of N" and Before/Next. */
 	sequence: AnyEntry[];
@@ -55,14 +55,12 @@ export function getCollections(): Promise<Collection[]> {
 
 		return data.collections.map((c) => {
 			const map = find(c.map);
-			const stages = c.stages
-				.map((stage, i) => ({
-					number: i + 1,
-					name: stage.name,
-					gloss: stage.gloss,
-					entries: stage.entries.map(find),
-				}))
-				.filter((stage) => stage.entries.length > 0);
+			const stages = c.stages.map((stage, i) => ({
+				number: i + 1,
+				name: stage.name,
+				gloss: stage.gloss,
+				entries: stage.entries.map(find),
+			}));
 			const collection: Collection = {
 				slug: c.slug,
 				title: c.title,
