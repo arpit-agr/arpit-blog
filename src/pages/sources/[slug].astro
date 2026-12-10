@@ -38,18 +38,15 @@ const SHELF_STATUS = {
 
 const KINDS = { notes: 'Note', links: 'Link', articles: 'Article' };
 
-const GROUPS: Record<Relationship, [string, string]> = {
-	linked: ['Their work I linked to', 'Links to things they wrote or made'],
-	via: ['Things they sent me to', 'Links I found through them'],
-	mentioned: [
-		'Where I mention them',
-		'My own notes and articles, and my comments on other links, that name them',
-	],
+const HEADINGS: Record<Relationship, string> = {
+	linked: 'Their work I linked to',
+	via: 'Things they sent me to',
+	mentioned: 'Where I mention them',
 };
 
 const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 	relationship: r,
-	heading: GROUPS[r][0],
+	heading: HEADINGS[r],
 	compact: r === 'mentioned',
 	refs: person.entries.filter((ref) => ref.relationship === r),
 }));

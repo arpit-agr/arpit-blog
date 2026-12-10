@@ -5,7 +5,6 @@
 		/*font-size: var(--font-size-meta);*/
 		font-weight: var(--font-weight-heavy);
 		letter-spacing: normal;
-		/*color: var(--color-text-soft);*/
 	}
 }
 
@@ -24,11 +23,6 @@
 	}
 }
 
-.source-gloss {
-	/* Line up with the heading's text, after its mark. */
-	margin-inline-start: calc(var(--source-mark-width) + var(--source-mark-gap));
-}
-
 .sources-count {
 	font-size: var(--font-size-fine);
 	font-weight: var(--font-weight-regular);
@@ -36,7 +30,6 @@
 }
 
 .sources-note,
-.source-gloss,
 .source-meta {
 	font-size: var(--font-size-meta);
 	color: var(--color-text-soft);
@@ -157,17 +150,6 @@
 	color: var(--color-text-soft);
 }
 
-/*.source-once > div {
-	display: grid;
-	grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
-	gap: var(--space-xs);
-
-	@media (--narrow) {
-		grid-template-columns: 1fr;
-		gap: var(--space-3xs);
-	}
-}*/
-
 .source-once > div {
 	--sidebar-min-width: min(22ch, 100%);
 	--sidebar-gap: var(--space-3xs) var(--space-s);
@@ -203,10 +185,6 @@
 	.source-bar {
 		inline-size: 8rem;
 	}
-}
-
-.source-group > .source-gloss {
-	--flow-space: var(--space-3xs);
 }
 
 .source-entries {
