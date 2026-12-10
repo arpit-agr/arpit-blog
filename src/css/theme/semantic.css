@@ -1,5 +1,10 @@
-/* What each base value is for. Blocks and global rules read these;
-   these read only the base tokens in this folder. */
+/* What each base value is for.
+
+   Outside theme/, colours come from these roles (or component tokens),
+   never the palette in base/color.css. Scales (space, weight, leading,
+   tracking, border width, radius) may be read directly; for type size,
+   use a --font-size-* role when one fits, and a raw --step-* only in
+   utilities or for a true one-off. */
 :root {
 	/* Layout */
 	--wrapper-max-width: 72rem;
@@ -20,19 +25,32 @@
 	--color-text-soft: var(--color-slate);
 	--color-link: var(--color-blue);
 	--color-link-visited: var(--color-ochre);
-	--color-accent: var(--color-link);
 	/* Dividers and other lines; also a quiet fill. */
 	--color-rule: color-mix(in oklab, var(--color-ink) 12%, var(--color-paper));
+	--color-rule-strong: color-mix(
+		in oklab,
+		var(--color-ink) 18%,
+		var(--color-paper)
+	);
+	/* Swapped text and background, as on a checked filter chip. */
+	--color-bg-inverse: var(--color-ink);
+	--color-text-inverse: var(--color-paper);
+	/* The marigold accent: rules, bars, marks, and native form controls'
+	   accent-color. About 1.7:1 on paper, so never text or the only
+	   carrier of meaning. */
+	--color-accent: var(--color-marigold);
+	/* Text set on the accent: dark in both schemes. */
+	--color-text-on-accent: var(--color-midnight);
 
 	/* Borders */
 	--border-width-separator: var(--border-width-m);
 
 	/* Focus: a focused link or button is dark text on marigold, in both
 	   schemes; other controls get a marigold ring. */
-	--focus-color-bg: var(--color-marigold);
-	--focus-color-text: var(--color-midnight);
+	--focus-color-bg: var(--color-accent);
+	--focus-color-text: var(--color-text-on-accent);
 	--focus-ring-width: var(--border-width-xl);
-	--focus-ring-color: var(--color-marigold);
+	--focus-ring-color: var(--color-accent);
 	--focus-ring-offset: 0px;
 
 	/* Fonts. --font-sans-serif comes from the <Font> component in BaseHead. */

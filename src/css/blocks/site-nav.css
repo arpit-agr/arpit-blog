@@ -23,7 +23,7 @@
 	/* The current section: aria-current="page" on its first page,
 	   "true" on its later pages and entries. */
 	[aria-current] {
-		--link-color-decoration: var(--color-ink);
+		--link-color-decoration: var(--color-text);
 	}
 
 	@media (hover: hover) {

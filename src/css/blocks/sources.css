@@ -64,7 +64,7 @@
    outlined: three marks that hold up in greyscale. */
 :is(.source-bar > span, .source-key i, .sources-heading i, .source-once i) {
 	&[data-relationship='linked'] {
-		background: var(--color-marigold);
+		background: var(--color-accent);
 	}
 
 	&[data-relationship='via'] {
@@ -116,7 +116,7 @@
 	/* The gap is drawn inside each segment, so the widths stay true. */
 	> span {
 		block-size: 100%;
-		border-inline-end: 2px solid var(--color-paper);
+		border-inline-end: 2px solid var(--color-bg);
 
 		&:last-child {
 			border-inline-end: 0;

@@ -23,7 +23,7 @@
 			flex: none;
 			inline-size: 0.4em;
 			block-size: 0.4em;
-			background: var(--color-marigold);
+			background: var(--color-accent);
 		}
 
 		@media (forced-colors: active) {

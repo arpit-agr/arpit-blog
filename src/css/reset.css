@@ -265,7 +265,7 @@ legend {
 	}
 
 	label {
-		--_fc-radio-size: 1.5rem;
+		--_field-radio-size: 1.5rem;
 
 		flex-grow: 99999;
 		padding-block: 0.625rem;
@@ -280,8 +280,8 @@ legend {
 		}
 
 		&::before {
-			inline-size: var(--_fc-radio-size);
-			block-size: var(--_fc-radio-size);
+			inline-size: var(--_field-radio-size);
+			block-size: var(--_field-radio-size);
 			border: var(--field-border-width, 1px) var(--field-border-style, solid)
 				var(--field-color-border, currentColor);
 		}
@@ -292,11 +292,11 @@ legend {
 	}
 
 	[type='radio'] + label::after {
-		inset-inline-start: calc(var(--_fc-radio-size) / 2);
-		inline-size: calc(var(--_fc-radio-size) / 2);
-		block-size: calc(var(--_fc-radio-size) / 2);
+		inset-inline-start: calc(var(--_field-radio-size) / 2);
+		inline-size: calc(var(--_field-radio-size) / 2);
+		block-size: calc(var(--_field-radio-size) / 2);
 		border-radius: var(--radius-full, 50%);
-		background: var(--color-accent, LinkText);
+		background: var(--field-color-radio-dot, currentColor);
 		opacity: 0;
 		translate: -50% 0;
 	}
@@ -304,7 +304,7 @@ legend {
 	[type='checkbox'] + label::after {
 		transform: rotate(-45deg);
 		border: solid;
-		border-color: var(--color-accent, LinkText);
+		border-color: var(--field-color-checkmark, currentColor);
 		border-block-start-color: #0000;
 		border-inline-end-color: #0000;
 		inset-block-start: 0;

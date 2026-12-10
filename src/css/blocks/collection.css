@@ -23,7 +23,7 @@
 .collection-intro {
 	font-size: var(--font-size-section);
 	line-height: var(--leading-snug);
-	color: var(--color-ink);
+	color: var(--color-text);
 	text-wrap: pretty;
 }
 
@@ -44,8 +44,8 @@
 	inline-size: 1.75rem;
 	block-size: 1.75rem;
 	border-radius: 50%;
-	background: var(--color-marigold);
-	color: var(--color-midnight); /* on marigold in both modes */
+	background: var(--color-accent);
+	color: var(--color-text-on-accent);
 
 	font-size: var(--font-size-meta);
 	font-weight: var(--font-weight-bold);
@@ -76,6 +76,6 @@
 /* "Part of How CSS decides, Cascading, 3 of 10" on an entry's page. */
 .collection-nav {
 	padding-inline-start: var(--space-s);
-	border-inline-start: var(--border-width-xl) solid var(--color-marigold);
+	border-inline-start: var(--border-width-xl) solid var(--color-accent);
 	font-size: var(--font-size-meta);
 }

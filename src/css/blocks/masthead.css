@@ -18,9 +18,9 @@
 	}
 
 	a {
-		--link-color-text: var(--color-ink);
-		--link-color-text-visited: var(--color-ink);
-		--link-color-decoration-hover: var(--color-marigold);
+		--link-color-text: var(--color-text);
+		--link-color-text-visited: var(--color-text);
+		--link-color-decoration-hover: var(--color-accent);
 		--link-decoration-thickness: var(--border-width-l);
 		--link-decoration-thickness-hover: var(--border-width-l);
 	}
