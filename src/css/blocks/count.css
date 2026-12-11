@@ -1,0 +1,8 @@
+/* A count in brackets after a label: topics, collections, Sources groups
+   and the archive's months. Regular weight so it stays quiet inside a
+   bold heading. */
+.count {
+	font-size: var(--font-size-fine);
+	font-weight: var(--font-weight-regular);
+	color: var(--color-text-soft);
+}

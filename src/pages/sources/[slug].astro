@@ -98,7 +98,7 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 								<div class="sources-heading-group ruled-heading stack">
 									<h2 id={`group-${relationship}`} class="sources-heading">
 										<i data-relationship={relationship} aria-hidden="true" />
-										{heading} <span class="sources-count">({refs.length})</span>
+										{heading} <span class="count">({refs.length})</span>
 									</h2>
 								</div>
 								{compact ? (

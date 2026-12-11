@@ -98,7 +98,7 @@ const feeds = [
 									) : (
 										<span class="text-nowrap">
 											<a href={`/tags/${part.item.tag}/`}>{part.item.tag}</a>{' '}
-											<span class="site-sidebar-count">({part.item.count})</span>
+											<span class="count">({part.item.count})</span>
 										</span>
 									),
 								)
@@ -118,7 +118,7 @@ const feeds = [
 								collections.map((collection) => (
 									<li>
 										<a href={collection.url}>{collection.title}</a>{' '}
-										<span class="site-sidebar-count">
+										<span class="count">
 											({collection.sequence.length})
 										</span>
 									</li>
