@@ -14,7 +14,7 @@ const books = await getCollection(
 {
 	!!books.length && (
 		<section class="currently-reading flow" aria-labelledby="currently-reading">
-			<h2 id="currently-reading">Currently reading</h2>
+			<h2 id="currently-reading" class="heading-5">Currently reading</h2>
 			<ul class="grid flow-space-xs" role="list">
 				{books.map((item) => (
 					<li class="cluster">

@@ -1,12 +1,5 @@
 /* /library/: the books I'm reading now, above the gallery. */
 .currently-reading {
-	h2 {
-		font-size: var(--font-size-fine);
-		font-weight: var(--font-weight-heavy);
-		letter-spacing: var(--tracking-widest);
-		text-transform: uppercase;
-	}
-
 	> ul {
 		--grid-min-item-size: min(13rem, 100%);
 		--grid-row-gap: var(--space-m);

@@ -50,6 +50,16 @@ h4,
 	letter-spacing: var(--tracking-wider);
 }
 
+/* A small uppercase label over a section: the sidebar, Topics, the
+   library's filters and Currently reading. */
+h5,
+.heading-5 {
+	font-size: var(--font-size-fine);
+	font-weight: var(--font-weight-heavy);
+	text-transform: uppercase;
+	letter-spacing: var(--tracking-widest);
+}
+
 /*button,
 .btn,
 input {

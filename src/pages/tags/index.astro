@@ -29,7 +29,7 @@ const featured = topics.featured.flatMap(
 				</FeedHeader>
 				<div class="topics-page flow p-space-gutter">
 					<section class="flow" aria-labelledby="topics-featured">
-						<h2 id="topics-featured">Featured</h2>
+						<h2 id="topics-featured" class="heading-5">Featured</h2>
 						<ul class="topic-list cluster" data-size="large" role="list">
 							{
 								featured.map(({ tag, count }) => (
@@ -42,7 +42,7 @@ const featured = topics.featured.flatMap(
 						</ul>
 					</section>
 					<section class="flow" aria-labelledby="topics-all">
-						<h2 id="topics-all">All {allTopics.length}, A to Z</h2>
+						<h2 id="topics-all" class="heading-5">All {allTopics.length}, A to Z</h2>
 						<ul class="topic-list multi-col" role="list">
 							{
 								allTopics.map(({ tag, count }) => (

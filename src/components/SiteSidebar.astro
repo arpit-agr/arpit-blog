@@ -62,7 +62,7 @@ const feeds = [
 		<div class="site-sidebar-sections grid p-space-gutter">
 			<!-- About -->
 			<section class="flow flow-space-2xs" aria-labelledby="sidebar-about">
-				<h2 id="sidebar-about">About</h2>
+				<h2 id="sidebar-about" class="heading-5">About</h2>
 				<div class="site-sidebar-me flow flow-space-2xs">
 					<Image
 						src={myImage}
@@ -87,7 +87,7 @@ const feeds = [
 					<>
 					<!-- Topics -->
 					<section class="flow flow-space-2xs" aria-labelledby="sidebar-topics">
-						<h2 id="sidebar-topics">Topics</h2>
+						<h2 id="sidebar-topics" class="heading-5">Topics</h2>
 						<p class="text-balance">
 							{
 								listParts(topicItems).map((part) =>
@@ -112,7 +112,7 @@ const feeds = [
 						class="flow flow-space-2xs"
 						aria-labelledby="sidebar-collections"
 					>
-						<h2 id="sidebar-collections">Collections</h2>
+						<h2 id="sidebar-collections" class="heading-5">Collections</h2>
 						<ul role="list">
 							{
 								collections.map((collection) => (
@@ -129,7 +129,7 @@ const feeds = [
 
 					<!-- Sources -->
 					<section class="flow flow-space-2xs" aria-labelledby="sidebar-sources">
-						<h2 id="sidebar-sources">Sources</h2>
+						<h2 id="sidebar-sources" class="heading-5">Sources</h2>
 						<p>
 							Whose work I read, share and mention: most often{' '}
 							{
@@ -152,7 +152,7 @@ const feeds = [
 
 			<!-- Elsewhere -->
 			<section class="flow flow-space-2xs" aria-labelledby="sidebar-elsewhere">
-				<h2 id="sidebar-elsewhere">Elsewhere</h2>
+				<h2 id="sidebar-elsewhere" class="heading-5">Elsewhere</h2>
 				<ul class="cluster" role="list">
 					{
 						elsewhere.map(({ label, href }) => (
@@ -168,7 +168,7 @@ const feeds = [
 
 			<!-- Subscribe -->
 			<section class="flow flow-space-2xs" aria-labelledby="sidebar-subscribe">
-				<h2 id="sidebar-subscribe">Subscribe via RSS</h2>
+				<h2 id="sidebar-subscribe" class="heading-5">Subscribe via RSS</h2>
 				<ul class="cluster" role="list">
 					{
 						feeds.map(({ label, href }) => (

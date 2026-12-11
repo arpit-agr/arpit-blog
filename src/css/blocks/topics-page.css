@@ -6,13 +6,6 @@
 	section > * {
 		--flow-space: var(--space-s);
 	}
-
-	h2 {
-		font-size: var(--font-size-fine);
-		font-weight: var(--font-weight-heavy);
-		letter-spacing: var(--tracking-widest);
-		text-transform: uppercase;
-	}
 }
 
 .topic-list {

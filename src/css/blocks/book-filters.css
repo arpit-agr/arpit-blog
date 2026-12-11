@@ -6,11 +6,4 @@
 	.js & {
 		display: block;
 	}
-
-	h2 {
-		font-size: var(--font-size-fine);
-		font-weight: var(--font-weight-heavy);
-		letter-spacing: var(--tracking-widest);
-		text-transform: uppercase;
-	}
 }
