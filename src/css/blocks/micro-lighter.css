@@ -41,7 +41,7 @@ micro-lighter > pre {
 micro-lighter::part(copy-button) {
 	margin: var(--code-padding-block) var(--code-padding-inline);
 	padding: var(--space-3xs) var(--space-2xs);
-	border: var(--border-width-s) solid var(--color-rule);
+	border: var(--border-width-s) solid var(--color-midnight);
 	border-radius: var(--radius);
 	background: var(--color-text);
 	color: var(--color-bg);
@@ -59,7 +59,6 @@ micro-lighter::part(copy-button):hover {
 }
 
 micro-lighter::part(copy-button):focus-visible {
-	border-color: var(--color-midnight);
 	outline-color: var(--focus-ring-color);
 	outline-width: var(--focus-ring-width);
 	outline-offset: var(--focus-ring-offset);
