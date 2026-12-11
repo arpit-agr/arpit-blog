@@ -10,13 +10,9 @@
 	}
 
 	a {
-		&:not(:focus-visible) {
+		&:not(:focus-visible, :hover) {
+			--link-color-decoration: currentColor;
 			color: inherit;
-			text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
-		}
-
-		&:hover {
-			color: var(--color-link);
 		}
 	}
 
