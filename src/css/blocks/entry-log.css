@@ -1,5 +1,6 @@
 .entry-day {
 	padding-block-start: calc(var(--gutter) - var(--space-2xs));
+	padding-block-end: var(--gutter);
 }
 
 .entry-day > :first-child {

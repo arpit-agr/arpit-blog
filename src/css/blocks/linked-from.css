@@ -1,6 +1,5 @@
 /* Entries of mine that link to this one, after the entry's footer. */
 .linked-from {
-	margin-block-start: var(--space-l);
 	font-size: var(--font-size-meta);
 
 	h2 {
@@ -8,9 +7,5 @@
 		font-size: inherit;
 		font-weight: var(--font-weight-bold);
 		letter-spacing: normal;
-	}
-
-	ul {
-		padding-inline-start: var(--space-s);
 	}
 }

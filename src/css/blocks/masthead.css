@@ -1,10 +1,8 @@
 /* The name as a text logo, then .masthead-bar: navigation and search side
    by side, laid out by the .sidebar composition, with search following
-   when the bar is too narrow. This adds the spacing and the link colours;
-   .rule-bleed-end draws the hairline, which runs edge to edge. */
+   when the bar is too narrow. This adds the link colours; .pb-space-gutter
+   spaces it and .rule-bleed-end draws the hairline, edge to edge. */
 .masthead {
-	padding-block: var(--space-m-s);
-
 	.masthead-logo {
 		--link-color-decoration: transparent;
 

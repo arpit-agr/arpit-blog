@@ -1,14 +1,9 @@
-/* Archive · Library · Antilibrary, under a hairline that runs edge to
-   edge (.rule-bleed-start). */
 .site-footer {
-	padding-block: var(--space-m);
+	font-size: var(--font-size-meta);
+	color: var(--color-text-soft);
 
-	/* Size the text here, not on the footer: the frame is measured in ch,
-	   which follows the footer's own font size. */
 	ul {
 		--cluster-gap: var(--space-3xs) var(--space-2xs);
-		font-size: var(--font-size-meta);
-		color: var(--color-text-soft);
 	}
 
 	/* The middle dot is decoration, so it has empty alternative text. */

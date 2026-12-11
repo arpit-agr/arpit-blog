@@ -14,9 +14,9 @@ const backlinks = await getBacklinks(Astro.props.entry);
 
 {
 	backlinks.length > 0 && (
-		<section class="linked-from" aria-labelledby="linked-from">
+		<section class="linked-from flow" aria-labelledby="linked-from">
 			<h2 id="linked-from">Linked from</h2>
-			<ul>
+			<ul class="flow-space-2xs">
 				{backlinks.map((source) => (
 					<li>
 						<a href={source.absoluteURL}>{entryName(source)}</a>
