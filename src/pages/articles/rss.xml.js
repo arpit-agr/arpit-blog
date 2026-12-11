@@ -1,7 +1,7 @@
 import rss from '@astrojs/rss';
 import { loadAndFormatCollection } from '@utils/collection';
 import { renderRSSItems } from '@utils/rss';
-import { ARTICLES_TITLE, ARTICLES_DESCRIPTION } from 'src/consts';
+import { ARTICLES_TITLE, ARTICLES_DESCRIPTION } from '@consts';
 
 export async function GET(context) {
 	const baseUrl = context.site.origin;
