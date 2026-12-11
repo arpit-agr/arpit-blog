@@ -1,0 +1,21 @@
+/* A heading over a hairline: the day headings, the archive's years and
+   the Sources groups. With data-tick, a marigold square leads it; put it
+   on a .cluster so the square sits beside the text. Sized in rem so it
+   stays the same size whatever the heading's font size. */
+.ruled-heading {
+	padding-block-end: var(--ruled-heading-space, var(--space-2xs));
+	border-block-end: var(--border-width-s) solid var(--color-rule);
+
+	&[data-tick]::before {
+		content: '';
+		flex: none;
+		inline-size: var(--ruled-heading-tick-size, 0.55rem);
+		block-size: var(--ruled-heading-tick-size, 0.55rem);
+		background: var(--color-accent);
+
+		@media (forced-colors: active) {
+			background: CanvasText;
+			forced-color-adjust: none;
+		}
+	}
+}

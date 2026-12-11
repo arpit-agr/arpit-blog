@@ -35,6 +35,7 @@
 @import url(/src/css/blocks/site-sidebar.css) layer(blocks);
 @import url(/src/css/blocks/site-footer.css) layer(blocks);
 @import url(/src/css/blocks/feed-header.css) layer(blocks);
+@import url(/src/css/blocks/ruled-heading.css) layer(blocks);
 @import url(/src/css/blocks/topics-page.css) layer(blocks);
 @import url(/src/css/blocks/sources.css) layer(blocks);
 @import url(/src/css/blocks/collection.css) layer(blocks);

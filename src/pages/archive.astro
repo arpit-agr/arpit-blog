@@ -51,7 +51,7 @@ const archiveByYear = Array.from(archive.keys())
 					{
 						archiveByYear.map(({ year, months }) => (
 							<section class="flow" aria-labelledby={`archive-${year}`}>
-								<h2 id={`archive-${year}`} class="cluster">
+								<h2 id={`archive-${year}`} class="cluster ruled-heading" data-tick>
 									{year}
 								</h2>
 								<ul class="archive-months multi-col flow-space-2xs" role="list">

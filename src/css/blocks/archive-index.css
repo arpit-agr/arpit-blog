@@ -1,27 +1,11 @@
 /* /archive/: a section per year, newest first, each listing its months
    with how many entries they have. Spacing follows Topics and Sources;
-   the year heading takes the day headings' marigold tick and hairline. */
+   the year heading is a .ruled-heading, tighter over its hairline. */
 .archive-index {
 	h2 {
 		--cluster-gap: var(--space-2xs);
-		padding-block-end: var(--space-3xs);
-		border-block-end: var(--border-width-s) solid var(--color-rule);
+		--ruled-heading-space: var(--space-3xs);
 		font-weight: var(--font-weight-heavy);
-
-		&::before {
-			content: '';
-			flex: none;
-			inline-size: 0.4em;
-			block-size: 0.4em;
-			background: var(--color-accent);
-		}
-
-		@media (forced-colors: active) {
-			&::before {
-				background: CanvasText;
-				forced-color-adjust: none;
-			}
-		}
 	}
 }
 

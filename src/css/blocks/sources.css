@@ -9,8 +9,6 @@
 
 .sources-heading-group {
 	--stack-gap: var(--space-2xs) 0;
-	padding-block-end: var(--space-2xs);
-	border-block-end: var(--border-width-s) solid var(--color-rule);
 }
 
 .sources-heading {
