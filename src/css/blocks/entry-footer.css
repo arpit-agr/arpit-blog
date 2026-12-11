@@ -10,7 +10,7 @@
 	}
 
 	a {
-		&:not(:focus-visible, :hover) {
+		&:not(:visited, :hover, :active, :focus-visible) {
 			--link-color-decoration: currentColor;
 			color: inherit;
 		}
