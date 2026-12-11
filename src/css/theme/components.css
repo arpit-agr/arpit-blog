@@ -90,11 +90,12 @@ table {
 	--table-color-border: var(--color-rule);
 }
 
+micro-lighter,
 pre,
 code {
 	--code-font-size: 0.875em;
 	--code-font-weight: var(--font-weight-regular);
-	--code-border-width: var(--border-width-separator);
+	--code-border-width: var(--border-width-l);
 	--code-radius: calc(1.5 * var(--border-width-l));
 	--code-padding-block: var(--space-2xs-xs);
 	--code-padding-inline: var(--space-2xs-xs);

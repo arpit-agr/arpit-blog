@@ -1,8 +1,35 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import { satteri } from '@astrojs/markdown-satteri';
 import pagefind from 'astro-pagefind';
 import htmlMinifierNext from 'astro-html-minifier-next';
+
+// Wraps each code block in <micro-lighter controls="copy">, which highlights
+// it and adds a copy button once src/scripts/micro-lighter.js loads it.
+// The pre is what scrolls, so it takes focus: the arrow keys only scroll the
+// focused element (Shiki used to add this).
+/** @type {import('satteri').HastPluginDefinition} */
+const microLighter = {
+	name: 'micro-lighter',
+	element: {
+		filter: ['pre'],
+		visit(node, ctx) {
+			const hasCode = node.children.some(
+				(child) => child.type === 'element' && child.tagName === 'code',
+			);
+			if (!hasCode) return;
+
+			ctx.setProperty(node, 'tabIndex', 0);
+			ctx.wrapNode(node, {
+				type: 'element',
+				tagName: 'micro-lighter',
+				properties: { controls: 'copy' },
+				children: [],
+			});
+		},
+	},
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -26,17 +53,18 @@ export default defineConfig({
 		},
 	],
 	markdown: {
-		shikiConfig: {
-			theme: 'css-variables',
-			defaultColor: false,
-		},
+		// Code is highlighted in the browser by <micro-lighter>, not at build time.
+		syntaxHighlight: false,
+		processor: satteri({ hastPlugins: [microLighter] }),
 	},
 	integrations: [
 		mdx(),
 		pagefind(),
 		htmlMinifierNext({
 			caseSensitive: true,
-			collapseBooleanAttributes: true,
+			// Off: it treats any `controls` as the boolean media attribute, and
+			// would strip <micro-lighter controls="copy"> down to `controls`.
+			collapseBooleanAttributes: false,
 			collapseWhitespace: true,
 			continueOnMinifyError: false,
 			keepClosingSlash: false,
@@ -48,7 +76,17 @@ export default defineConfig({
 		}),
 	],
 	vite: {
+		// Pre-bundling would move micro-lighter away from the grammar files it
+		// imports by relative path (./grammars/css.js), so serve it as is.
+		optimizeDeps: {
+			exclude: ['microlighter'],
+		},
 		build: {
+			// Vite leaves dynamic imports in node_modules alone, so micro-lighter's
+			// grammars would not be emitted. Let it handle that one package.
+			dynamicImportVarsOptions: {
+				exclude: [/node_modules\/(?!microlighter\/)/],
+			},
 			rolldownOptions: {
 				external: ['/pagefind/pagefind.js'],
 			},

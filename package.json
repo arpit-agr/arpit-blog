@@ -11,6 +11,7 @@
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.12",
+		"@astrojs/markdown-satteri": "^0.4.10",
 		"@astrojs/mdx": "^8.1.6",
 		"@astrojs/rss": "^4.0.19",
 		"@microsoft/focusgroup-polyfill": "^1.6.0",
@@ -19,6 +20,7 @@
 		"astro-pagefind": "^2.0.1",
 		"github-slugger": "^2.0.0",
 		"markdown-it": "^14.1.0",
+		"microlighter": "^2.2.0",
 		"postcss-utopia": "^1.1.0",
 		"sanitize-html": "^2.17.0",
 		"sharp": "^0.35.0-rc.2",

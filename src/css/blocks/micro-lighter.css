@@ -1,0 +1,125 @@
+/* Code blocks, highlighted in the browser by <micro-lighter> with the CSS
+   Custom Highlight API: no token spans, just named ranges styled below.
+   https://github.com/davatron5000/microlighter */
+
+micro-lighter {
+	/* largely based on shiki themes min-light and min-dark. The element's
+	   own styles read --syntax-background, -foreground, -comment and -keyword. */
+	--syntax-background: var(--color-bg-tint);
+	--syntax-foreground: light-dark(#24292eff, #b392f0);
+	--syntax-constant: light-dark(#1974ce, #79b8ff);
+	--syntax-string: light-dark(#2c5581, #9db1c5);
+	--syntax-string-expression: light-dark(#228439, #ffab70);
+	--syntax-comment: light-dark(#727374, #7d8690);
+	--syntax-keyword: light-dark(#d32f2f, #f97583);
+	--syntax-parameter: light-dark(#a76300, #ff9800);
+	--syntax-function: light-dark(#6f42c1, #b392f0);
+	--syntax-punctuation: light-dark(#212121, #bbbbbb);
+	--syntax-link: light-dark(#1b75d2, #1f85ef);
+
+	display: grid;
+}
+
+/* The pre scrolls (see the reset), not the code: the arrow keys only scroll
+   the focused element, so the pre takes focus (astro.config.mjs). The code
+   grows to its longest line so its padding stays at the end of it. */
+micro-lighter > pre {
+	padding: unset;
+	color: var(--syntax-foreground);
+
+	> code {
+		display: block;
+		inline-size: max-content;
+		min-inline-size: 100%;
+		padding: var(--code-padding-block) var(--code-padding-inline);
+	}
+}
+
+/* The copy button sits in the top right corner, in the element's shadow
+   root, so the page's button rules don't reach it: this is the outline
+   button, restated. */
+micro-lighter::part(copy-button) {
+	margin: var(--code-padding-block) var(--code-padding-inline);
+	padding: var(--space-3xs) var(--space-2xs);
+	border: var(--border-width-s) solid var(--color-rule);
+	border-radius: var(--radius);
+	background: var(--color-text);
+	color: var(--color-bg);
+	font-family: var(--font-sans-serif);
+	font-size: var(--font-size-fine);
+	letter-spacing: var(--tracking-wider);
+	line-height: var(--leading-flat);
+	cursor: copy;
+}
+
+micro-lighter::part(copy-button):hover {
+	background-color: var(--color-accent);
+	color: var(--color-text);
+	border-color: var(--color-text);
+}
+
+micro-lighter::part(copy-button):focus-visible {
+	border-color: var(--color-midnight);
+	outline-color: var(--focus-ring-color);
+	outline-width: var(--focus-ring-width);
+	outline-offset: var(--focus-ring-offset);
+	box-shadow: inset 0 0 0 var(--border-width-s) var(--focus-color-text);
+	background: var(--focus-ring-color);
+	color: var(--focus-color-text);
+}
+
+/* Tokens. Highlight names are micro-lighter's categories, grouped to match
+   how Shiki coloured them: property names and values blue, selectors and
+   functions purple, strings and tags green, keywords and at-rules red. */
+::highlight(comment),
+::highlight(quote) {
+	color: var(--syntax-comment);
+}
+
+::highlight(keyword),
+::highlight(storage),
+::highlight(at-rule),
+::highlight(doctype),
+::highlight(important),
+::highlight(operator),
+::highlight(deleted) {
+	color: var(--syntax-keyword);
+}
+
+::highlight(punctuation) {
+	color: var(--syntax-punctuation);
+}
+
+::highlight(string),
+::highlight(regexp),
+::highlight(attribute-value),
+::highlight(raw),
+::highlight(tag),
+::highlight(inserted) {
+	color: var(--syntax-string-expression);
+}
+
+::highlight(numeric),
+::highlight(boolean),
+::highlight(constant),
+::highlight(symbol),
+::highlight(character-entity),
+::highlight(entity),
+::highlight(property),
+::highlight(key),
+::highlight(variable),
+::highlight(support) {
+	color: var(--syntax-constant);
+}
+
+::highlight(function),
+::highlight(selector),
+::highlight(attribute-name),
+::highlight(type),
+::highlight(decorator) {
+	color: var(--syntax-function);
+}
+
+::highlight(link) {
+	color: var(--syntax-link);
+}

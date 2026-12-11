@@ -131,6 +131,8 @@ code {
 /* Code blocks are the one box on the page: a tint, no outline. */
 pre {
 	padding: var(--code-padding-block) var(--code-padding-inline);
+	border: var(--code-border-width, 1px) var(--code-border-style, solid)
+		var(--code-border-color, #0000);
 	border-radius: var(--code-radius);
 	background: var(--color-bg-tint);
 	line-height: var(--leading-normal);
@@ -138,6 +140,10 @@ pre {
 
 	&:hover {
 		scrollbar-color: var(--color-rule-strong) var(--color-bg);
+	}
+
+	&:focus-visible {
+		--code-border-color: var(--color-midnight);
 	}
 }
 
