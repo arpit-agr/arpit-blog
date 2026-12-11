@@ -1,20 +1,14 @@
-/* Link and article titles. A link's title goes to the linked page and is
-   followed by its site in brackets; articles are heavier and tighter. */
+/* Link and article titles, the same size and weight in a feed. A link's
+   title goes to the linked page and is followed by its site in brackets. */
 .entry-title {
-	font-size: var(--font-size-body);
-	font-weight: var(--font-weight-bold);
+	font-size: var(--font-size-title);
+	font-weight: var(--font-weight-heavy);
 	line-height: var(--leading-normal);
 	letter-spacing: normal;
 	text-wrap: balance;
 
-	&[data-kind='article'] {
-		font-size: var(--font-size-title);
-		font-weight: var(--font-weight-heavy);
-		letter-spacing: -0.012em;
-	}
-
 	.entry-day .entry-item:first-child & {
-		text-box: unset;
+		text-box: normal;
 	}
 }
 
