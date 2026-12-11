@@ -68,7 +68,7 @@ const once = Object.entries(onceLabels)
 					</div>
 
 					<section class="flow" aria-labelledby="people">
-						<div>
+						<div class="container-type-inline">
 							<div class="sources-heading-group ruled-heading">
 								<h2 id="people" class="sources-heading">
 									People <span class="count">({people.length})</span>
@@ -106,8 +106,7 @@ const once = Object.entries(onceLabels)
 													data-relationship={relationship}
 													aria-hidden="true"
 												/>
-												{label}{' '}
-												<span class="count">({people.length})</span>
+												{label} <span class="count">({people.length})</span>
 											</dt>
 											<dd>
 												{people.map((person, i) => (

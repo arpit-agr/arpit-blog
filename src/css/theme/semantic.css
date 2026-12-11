@@ -72,6 +72,3 @@
 	--font-size-page-title: var(--step-2); /* page h1 */
 	--font-size-display: var(--step-4); /* an article's title on its own page */
 }
-
-/* Sources rows stack their breakdown below this. */
-@custom-media --narrow (width < 36rem);

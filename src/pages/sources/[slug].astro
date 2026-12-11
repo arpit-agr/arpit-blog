@@ -122,7 +122,7 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 								) : (
 									<ul class="source-entries flow flow-space-gutter" role="list">
 										{refs.map(({ entry }) => (
-											<li class="entry-item flow-space-gutter">
+											<li class="entry-item flow flow-space-gutter">
 												<p class="source-date">
 													<time datetime={toISO(entry.date)}>
 														{formatDay(entry.date)}

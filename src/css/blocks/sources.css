@@ -89,13 +89,14 @@
 :is(.source-key, .sources-heading, .source-once) i {
 	display: inline-block;
 	inline-size: var(--source-mark-width);
-	block-size: 8px;
+	block-size: 0.55rem;
 	vertical-align: middle;
 }
 
 .source-bar {
 	display: flex;
-	block-size: 8px;
+	justify-content: flex-end;
+	block-size: 0.55rem;
 
 	/* The gap is drawn inside each segment, so the widths stay true. */
 	> span {
@@ -108,28 +109,35 @@
 	}
 }
 
-.source-rows li {
+.source-rows {
 	display: grid;
-	grid-template-columns: minmax(9rem, 13rem) minmax(3rem, 8rem) 2.5ch minmax(
-			0,
-			1fr
-		);
-	gap: var(--space-3xs) var(--space-xs);
+	grid-template-columns: auto minmax(8rem, 1fr) max-content;
+
+	@container (width < 20rem) {
+		grid-template-columns: 1fr max-content;
+
+		.source-bar {
+			display: none;
+		}
+	}
+
+	@container (width > 42rem) {
+		grid-template-columns: auto minmax(8rem, 1fr) max-content auto;
+	}
+
+	li {
+		grid-column: 1/-1;
+
+		display: grid;
+		grid-template-columns: subgrid;
+	}
+}
+
+.source-rows li {
+	gap: var(--space-3xs) var(--space-s-l);
 	align-items: center;
 	padding-block: var(--space-3xs);
 	border-block-end: var(--border-width-s) dotted var(--color-rule);
-
-	a {
-		overflow-wrap: anywhere;
-	}
-
-	@media (--narrow) {
-		grid-template-columns: minmax(0, 1fr) 4rem 2.5ch;
-
-		.source-breakdown {
-			grid-column: 1 / -1;
-		}
-	}
 }
 
 .source-total {
@@ -175,16 +183,6 @@
 
 	.source-bar {
 		inline-size: 8rem;
-	}
-}
-
-.source-entries {
-	> li > * + * {
-		margin-block-start: var(--space-xs);
-	}
-
-	article {
-		--flow-space: var(--space-s);
 	}
 }
 
