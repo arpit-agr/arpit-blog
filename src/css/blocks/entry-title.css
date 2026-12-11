@@ -28,13 +28,8 @@
 /* An entry's own page: the title is the page's h1. */
 .entry-single {
 	> h1.entry-title {
-		font-size: var(--font-size-title);
-
-		&[data-kind='article'] {
-			font-size: var(--font-size-display);
-			line-height: var(--leading-tight);
-			letter-spacing: -0.02em;
-		}
+		font-size: var(--font-size-display);
+		line-height: var(--leading-tight);
 
 		.entry-title-source {
 			font-size: var(--font-size-body);
