@@ -117,7 +117,7 @@
 	gap: var(--space-3xs) var(--space-xs);
 	align-items: center;
 	padding-block: var(--space-3xs);
-	border-block-end: 1px dotted var(--color-rule);
+	border-block-end: var(--border-width-s) dotted var(--color-rule);
 
 	a {
 		overflow-wrap: anywhere;

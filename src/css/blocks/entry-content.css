@@ -22,7 +22,7 @@
 	/* B2: footnotes are quiet, under a hairline. */
 	.footnotes {
 		padding-block-start: var(--gutter);
-		border-block-start: 1px solid var(--color-rule);
+		border-block-start: var(--border-width-s) solid var(--color-rule);
 		font-size: var(--font-size-meta);
 		color: var(--color-text-soft);
 	}
