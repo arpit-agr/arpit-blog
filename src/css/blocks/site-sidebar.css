@@ -1,5 +1,3 @@
-/* Sections stack in a single column beside the text, and form a grid of
-   columns when the sidebar follows the text, under a marigold rule. */
 .site-sidebar {
 	container-type: inline-size;
 

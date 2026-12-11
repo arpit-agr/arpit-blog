@@ -1,7 +1,7 @@
 /* A heading over a hairline: the day headings, the archive's years and
    the Sources groups. With data-tick, a marigold square leads it; put it
-   on a .cluster so the square sits beside the text. Sized in rem so it
-   stays the same size whatever the heading's font size. */
+   on a .cluster so the square sits beside the text. */
+
 .ruled-heading {
 	padding-block-end: var(--ruled-heading-space, var(--space-2xs));
 	border-block-end: var(--border-width-s) solid var(--color-rule);

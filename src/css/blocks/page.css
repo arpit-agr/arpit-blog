@@ -1,10 +1,4 @@
-/* The text column and the sidebar, laid out by the .sidebar composition:
-   the sidebar sits beside the text while the text keeps at least 65% of the
-   width, and follows it below that (about 56rem). No boxes or rules between
-   them; the sidebar draws its own rule when it follows the text.
-
-   The text column's components still pad themselves by --gutter, so the
-   column itself has none, and the gap allows for that padding. */
+/* The text column and the sidebar */
 .page {
 	--sidebar-min-width: calc(var(--measure-sidebar) + 2 * var(--gutter));
 	--sidebar-gap: 0;
