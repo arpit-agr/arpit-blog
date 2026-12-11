@@ -1,6 +1,5 @@
 .entry-day {
 	padding-block-start: calc(var(--gutter) - var(--space-2xs));
-	padding-block-end: var(--gutter);
 }
 
 .entry-day > :first-child {
@@ -33,3 +32,8 @@
 	padding-block-start: var(--gutter);
 	border-block-start: var(--border-width-s) dotted var(--color-rule);
 }
+
+/*.entry-day,
+.entry-day li {
+	outline: 1px solid red;
+}*/
