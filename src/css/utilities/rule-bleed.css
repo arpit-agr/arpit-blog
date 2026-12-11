@@ -1,0 +1,14 @@
+/* A hairline above or below that runs past the wrapper to both edges of
+   the window: the border-image outset carries it 100vw each way. Used by
+   the skip links, the masthead and the site footer. */
+.rule-bleed-start {
+	border-block-start: var(--border-width-s) solid var(--color-rule);
+	border-image: linear-gradient(var(--color-rule) 0 0) 1 0 0 0 /
+		var(--border-width-s) 0 0 0 / 0 100vw;
+}
+
+.rule-bleed-end {
+	border-block-end: var(--border-width-s) solid var(--color-rule);
+	border-image: linear-gradient(var(--color-rule) 0 0) 0 0 1 0 / 0 0
+		var(--border-width-s) 0 / 0 100vw;
+}

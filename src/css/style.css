@@ -61,6 +61,7 @@
 @import url(/src/css/utilities/spacing.css) layer(utilities);
 @import url(/src/css/utilities/sizing.css) layer(utilities);
 @import url(/src/css/utilities/layout.css) layer(utilities);
+@import url(/src/css/utilities/rule-bleed.css) layer(utilities);
 @import url(/src/css/utilities/typography.css) layer(utilities);
 @import url(/src/css/utilities/flex-grid.css) layer(utilities);
 @import url(/src/css/exceptions/sources.css) layer(exceptions);

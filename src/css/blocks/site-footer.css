@@ -1,10 +1,7 @@
-/* Archive · Library · Antilibrary, under a hairline that runs edge to edge. */
+/* Archive · Library · Antilibrary, under a hairline that runs edge to
+   edge (.rule-bleed-start). */
 .site-footer {
 	padding-block: var(--space-m);
-	border-block-start: var(--border-width-s) solid var(--color-rule);
-	/* Carry the rule past the body's max width to both edges of the window. */
-	border-image: linear-gradient(var(--color-rule) 0 0) 1 0 0 0 /
-		var(--border-width-s) 0 0 0 / 0 100vw;
 
 	/* Size the text here, not on the footer: the frame is measured in ch,
 	   which follows the footer's own font size. */
