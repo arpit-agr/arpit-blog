@@ -10,11 +10,10 @@
 	&[data-kind='article'] {
 		font-size: var(--font-size-title);
 		font-weight: var(--font-weight-heavy);
-		letter-spacing: -0.012em;
 	}
 
 	.entry-day .entry-item:first-child & {
-		text-box: unset;
+		text-box: normal;
 	}
 }
 
@@ -39,7 +38,6 @@
 		&[data-kind='article'] {
 			font-size: var(--font-size-display);
 			line-height: var(--leading-tight);
-			letter-spacing: -0.02em;
 		}
 
 		.entry-title-source {
