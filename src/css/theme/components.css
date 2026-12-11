@@ -1,6 +1,3 @@
-/* Per-element knobs the reset and global rules read. Each set sits on the
-   element that uses it, so a block overrides it on that element. */
-
 a {
 	--link-color-text: var(--color-link);
 	--link-color-text-visited: var(--color-link-visited);
@@ -31,8 +28,6 @@ button,
 	--btn-focus-ring-width: var(--border-width-s);
 }
 
-/* A quieter button: an outline that fills with ink when pressed.
-   Use it with data-variant="outline". */
 button[data-variant='outline'] {
 	--btn-padding-block: var(--space-2xs);
 	--btn-padding-inline: var(--space-2xs);

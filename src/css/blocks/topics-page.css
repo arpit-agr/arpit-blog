@@ -1,11 +1,6 @@
 /* /tags/, titled Topics: featured topics, then all of them A to Z. */
 .topics-page {
 	--flow-space: var(--space-xl);
-
-	/* On the children: on the section it would also shrink the gap above it. */
-	section > * {
-		--flow-space: var(--space-s);
-	}
 }
 
 .topic-list {

@@ -1,10 +1,3 @@
-/* What each base value is for.
-
-   Outside theme/, colours come from these roles (or component tokens),
-   never the palette in base/color.css. Scales (space, weight, leading,
-   tracking, border width, radius) may be read directly; for type size,
-   use a --font-size-* role when one fits, and a raw --step-* only in
-   utilities or for a true one-off. */
 :root {
 	/* Layout */
 	--wrapper-max-width: 72rem;
