@@ -39,6 +39,10 @@
 	&[data-inline] {
 		display: inline-block;
 		margin-inline-end: 0.25em;
-		vertical-align: center;
+		vertical-align: middle;
+
+		@supports (vertical-align: central) {
+			vertical-align: central;
+		}
 	}
 }
