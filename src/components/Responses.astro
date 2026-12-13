@@ -39,6 +39,31 @@ const hasAny = reactions.length > 0 || replies.length > 0;
 	hasAny && (
 		<section class="responses flow" aria-labelledby="responses">
 			<h2 id="responses">Responses</h2>
+			{replies.length > 0 && (
+				<ol class="responses-replies flow" role="list">
+					{replies.map((reply) => (
+						<li>
+							<article class="flow flow-space-2xs">
+								<h3 class="responses-meta">
+									{reply.author.url ? (
+										<a href={reply.author.url}>{reply.author.name}</a>
+									) : (
+										reply.author.name
+									)}{' '}
+									<a href={reply.url}>
+										{reply.kind === 'reply' ? 'replied' : 'mentioned this'}
+										{' on '}
+										<time datetime={toISO(reply.published)}>
+											{formatDay(reply.published)}
+										</time>
+									</a>
+								</h3>
+								{reply.text && <p>{reply.text}</p>}
+							</article>
+						</li>
+					))}
+				</ol>
+			)}
 			{reactions.map(({ label, people }) => {
 				const names = listParts(people).map((part) =>
 					'literal' in part ? (
@@ -50,7 +75,7 @@ const hasAny = reactions.length > 0 || replies.length > 0;
 					),
 				);
 				return people.length > MAX_NAMES ? (
-					<details class="flow-space-2xs">
+					<details>
 						<summary>
 							<span class="responses-label">{label}</span>{' '}
 							{listParts([
@@ -61,34 +86,11 @@ const hasAny = reactions.length > 0 || replies.length > 0;
 						<p>{names}</p>
 					</details>
 				) : (
-					<p class="flow-space-2xs">
+					<p>
 						<span class="responses-label">{label}</span> {names}
 					</p>
 				);
 			})}
-			{replies.length > 0 && (
-				<ol class="responses-replies flow" role="list">
-					{replies.map((reply) => (
-						<li class="flow flow-space-3xs">
-							<p class="responses-meta">
-								{reply.author.url ? (
-									<a href={reply.author.url}>{reply.author.name}</a>
-								) : (
-									reply.author.name
-								)}{' '}
-								<a href={reply.url}>
-									{reply.kind === 'reply' ? 'replied' : 'mentioned this'}
-									{' on '}
-									<time datetime={toISO(reply.published)}>
-										{formatDay(reply.published)}
-									</time>
-								</a>
-							</p>
-							{reply.text && <p>{reply.text}</p>}
-						</li>
-					))}
-				</ol>
-			)}
 		</section>
 	)
 }

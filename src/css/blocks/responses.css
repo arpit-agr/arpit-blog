@@ -1,21 +1,26 @@
 /* Replies, likes and reposts from elsewhere, after "Linked from". Set like
    it, at the footer's size. */
 .responses {
+	border-block-start: var(--border-width-s) solid var(--color-rule);
+	padding-block-start: var(--gutter);
 	font-size: var(--font-size-meta);
 
-	h2 {
+	h2,
+	h3 {
 		font-size: inherit;
-		font-weight: var(--font-weight-bold);
 		letter-spacing: normal;
+	}
+
+	h2 {
+		font-weight: var(--font-weight-bold);
+	}
+
+	> :is(p, details) + :is(p, details) {
+		--flow-space: var(--space-2xs);
 	}
 }
 
 .responses-label,
 .responses-meta {
 	color: var(--color-text-soft);
-}
-
-.responses-replies {
-	--flow-space: var(--space-s);
-	padding: 0;
 }
