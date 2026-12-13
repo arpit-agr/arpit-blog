@@ -54,8 +54,8 @@ micro-lighter::part(copy-button) {
 
 micro-lighter::part(copy-button):hover {
 	background-color: var(--color-accent);
-	color: var(--color-text);
-	border-color: var(--color-text);
+	color: var(--color-midnight);
+	border-color: var(--color-midnight);
 }
 
 micro-lighter::part(copy-button):focus-visible {

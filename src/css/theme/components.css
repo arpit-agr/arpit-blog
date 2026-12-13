@@ -23,7 +23,7 @@ button,
 	--btn-color-bg: var(--color-ink);
 	--btn-color-text: var(--color-paper);
 	--btn-color-bg-hover: var(--color-marigold);
-	--btn-color-text-hover: var(--color-ink);
+	--btn-color-text-hover: var(--color-midnight);
 	--btn-shadow: none;
 	--btn-focus-ring-width: var(--border-width-s);
 }
