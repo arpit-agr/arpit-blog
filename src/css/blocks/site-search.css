@@ -13,5 +13,9 @@
 	button {
 		--btn-radius: 0 var(--radius) var(--radius) 0;
 		font-weight: var(--font-weight-medium);
+
+		&:hover {
+			border-left-color: #0000;
+		}
 	}
 }
