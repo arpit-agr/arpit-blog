@@ -1,0 +1,84 @@
+---
+import { getResponses, type Person } from '@utils/webmentions';
+import { formatDay, toISO } from '@utils/date';
+import { listParts } from '@utils/list';
+
+// Replies, likes and reposts from elsewhere: Mastodon and Bluesky (through
+// Bridgy) and other sites, as webmentions. See @utils/webmentions. Nothing
+// shows when there are none.
+//
+// Likes and reposts are a line of names; past MAX_NAMES the rest are a count.
+// Replies and mentions are listed oldest first, each linking to the original.
+
+interface Props {
+	url: string;
+}
+
+const responses = await getResponses(Astro.props.url);
+const MAX_NAMES = 8;
+
+const reactions = responses
+	? [
+			{ label: 'Liked by', people: responses.likes },
+			{ label: 'Reposted by', people: responses.reposts },
+			{ label: 'Bookmarked by', people: responses.bookmarks },
+		].filter(({ people }) => people.length > 0)
+	: [];
+
+/** The first names, then "N others" as a plain string. */
+function names(people: Person[]): (Person | string)[] {
+	if (people.length <= MAX_NAMES) return people;
+	const rest = people.length - (MAX_NAMES - 1);
+	return [...people.slice(0, MAX_NAMES - 1), `${rest} others`];
+}
+
+const replies = responses?.replies ?? [];
+const hasAny = reactions.length > 0 || replies.length > 0;
+---
+
+{
+	hasAny && (
+		<section class="responses flow" aria-labelledby="responses">
+			<h2 id="responses">Responses</h2>
+			{reactions.map(({ label, people }) => (
+				<p class="flow-space-2xs">
+					<span class="responses-label">{label}</span>{' '}
+					{listParts(names(people)).map((part) =>
+						'literal' in part ? (
+							part.literal
+						) : typeof part.item === 'string' ? (
+							part.item
+						) : part.item.url ? (
+							<a href={part.item.url}>{part.item.name}</a>
+						) : (
+							part.item.name
+						),
+					)}
+				</p>
+			))}
+			{replies.length > 0 && (
+				<ol class="responses-replies flow" role="list">
+					{replies.map((reply) => (
+						<li class="flow flow-space-3xs">
+							<p class="responses-meta">
+								{reply.author.url ? (
+									<a href={reply.author.url}>{reply.author.name}</a>
+								) : (
+									reply.author.name
+								)}{' '}
+								<a href={reply.url}>
+									{reply.kind === 'reply' ? 'replied' : 'mentioned this'}
+									{' on '}
+									<time datetime={toISO(reply.published)}>
+										{formatDay(reply.published)}
+									</time>
+								</a>
+							</p>
+							{reply.text && <p>{reply.text}</p>}
+						</li>
+					))}
+				</ol>
+			)}
+		</section>
+	)
+}

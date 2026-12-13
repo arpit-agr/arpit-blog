@@ -1,0 +1,22 @@
+/* Replies, likes and reposts from elsewhere, after "Linked from". Set like
+   it, at the footer's size. */
+.responses {
+	font-size: var(--font-size-meta);
+
+	h2 {
+		margin-block-end: var(--space-3xs);
+		font-size: inherit;
+		font-weight: var(--font-weight-bold);
+		letter-spacing: normal;
+	}
+}
+
+.responses-label,
+.responses-meta {
+	color: var(--color-text-soft);
+}
+
+.responses-replies {
+	--flow-space: var(--space-s);
+	padding: 0;
+}
