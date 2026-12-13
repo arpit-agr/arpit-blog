@@ -23,7 +23,7 @@
 	}
 
 	> :is(p, details) + :is(p, details) {
-		--flow-space: var(--space-2xs);
+		--flow-space: var(--space-xs);
 	}
 }
 

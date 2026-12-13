@@ -52,6 +52,6 @@
 	}
 
 	> .entry-footer {
-		--flow-space: var(--space-l);
+		--flow-space: var(--gutter);
 	}
 }
