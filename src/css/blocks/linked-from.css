@@ -1,6 +1,7 @@
 /* Entries of mine that link to this one, after the entry's footer. */
 .linked-from {
 	font-size: var(--font-size-meta);
+	color: var(--color-text-soft);
 
 	h2 {
 		margin-block-end: var(--space-3xs);

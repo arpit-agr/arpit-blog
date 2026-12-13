@@ -25,8 +25,8 @@ const SUMMARY_NAMES = 3;
 
 const reactions = responses
 	? [
-			{ label: 'Liked by', people: responses.likes },
 			{ label: 'Reposted by', people: responses.reposts },
+			{ label: 'Liked by', people: responses.likes },
 			{ label: 'Bookmarked by', people: responses.bookmarks },
 		].filter(({ people }) => people.length > 0)
 	: [];
@@ -45,12 +45,8 @@ const hasAny = reactions.length > 0 || replies.length > 0;
 						<li>
 							<article class="flow flow-space-2xs">
 								<h3 class="responses-meta">
-									{reply.author.url ? (
-										<a href={reply.author.url}>{reply.author.name}</a>
-									) : (
-										reply.author.name
-									)}{' '}
 									<a href={reply.url}>
+										{reply.author.name}{' '}
 										{reply.kind === 'reply' ? 'replied' : 'mentioned this'}
 										{' on '}
 										<time datetime={toISO(reply.published)}>

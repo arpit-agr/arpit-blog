@@ -4,6 +4,7 @@
 	border-block-start: var(--border-width-s) solid var(--color-rule);
 	padding-block-start: var(--gutter);
 	font-size: var(--font-size-meta);
+	color: var(--color-text-soft);
 
 	h2,
 	h3 {
@@ -15,12 +16,11 @@
 		font-weight: var(--font-weight-bold);
 	}
 
+	h3 {
+		text-box: trim-start cap alphabetic;
+	}
+
 	> :is(p, details) + :is(p, details) {
 		--flow-space: var(--space-2xs);
 	}
-}
-
-.responses-label,
-.responses-meta {
-	color: var(--color-text-soft);
 }
