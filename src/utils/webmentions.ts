@@ -36,13 +36,16 @@ interface JF2Entry {
 	published?: string | null;
 	'wm-received': string;
 	name?: string;
-	author?: { name?: string; url?: string };
+	/** photo is webmention.io's archived copy, on avatars.webmention.io. */
+	author?: { name?: string; url?: string; photo?: string };
 	content?: { text?: string };
 }
 
 export interface Person {
 	name: string;
 	url?: string;
+	/** An avatar URL: webmention.io's archived copy, so it outlives the original. */
+	photo?: string;
 }
 
 export interface Response {
@@ -82,10 +85,11 @@ function trim(text: string): string {
 }
 
 function person(entry: JF2Entry): Person {
-	const { name, url } = entry.author ?? {};
+	const { name, url, photo } = entry.author ?? {};
 	return {
 		name: name?.trim() || (url ? new URL(url).hostname : 'Someone'),
 		url: url || undefined,
+		photo: photo?.startsWith('https://') ? photo : undefined,
 	};
 }
 

@@ -17,10 +17,28 @@
 	}
 
 	h3 {
+		--cluster-gap: var(--space-2xs);
+		--cluster-wrap: nowrap;
 		text-box: trim-start cap alphabetic;
 	}
 
 	> :is(p, details) + :is(p, details) {
 		--flow-space: var(--space-2xs);
+	}
+}
+
+.responses-avatar {
+	--avatar-size: 1lh;
+	flex-shrink: 0;
+	inline-size: var(--avatar-size);
+	block-size: var(--avatar-size);
+	border-radius: 50%;
+	object-fit: cover;
+
+	/* Before a name in running text: a line's height, sat on the text. */
+	&[data-inline] {
+		display: inline-block;
+		margin-inline-end: 0.25em;
+		vertical-align: center;
 	}
 }

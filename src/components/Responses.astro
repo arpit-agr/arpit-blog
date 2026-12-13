@@ -14,6 +14,8 @@ import { listParts } from '@utils/list';
 // C and 11 more"); opening it lists everyone. The summary's names aren't
 // links, as a link inside the toggle would compete with it.
 // Replies and mentions are listed oldest first, each linking to the original.
+// Each name, in replies and reactions alike, comes after the person's avatar
+// as webmention.io archived it (alt="", as the name follows).
 
 interface Props {
 	url: string;
@@ -44,7 +46,18 @@ const hasAny = reactions.length > 0 || replies.length > 0;
 					{replies.map((reply) => (
 						<li>
 							<article class="flow flow-space-2xs">
-								<h3 class="responses-meta">
+								<h3 class="responses-meta cluster">
+									{reply.author.photo && (
+										<img
+											class="responses-avatar"
+											src={reply.author.photo}
+											alt=""
+											width="32"
+											height="32"
+											loading="lazy"
+											decoding="async"
+										/>
+									)}
 									<a href={reply.url}>
 										{reply.author.name}{' '}
 										{reply.kind === 'reply' ? 'replied' : 'mentioned this'}
@@ -61,13 +74,32 @@ const hasAny = reactions.length > 0 || replies.length > 0;
 				</ol>
 			)}
 			{reactions.map(({ label, people }) => {
+				const face = (person: (typeof people)[number]) =>
+					person.photo && (
+						<img
+							class="responses-avatar"
+							data-inline
+							src={person.photo}
+							alt=""
+							width="20"
+							height="20"
+							loading="lazy"
+							decoding="async"
+						/>
+					);
 				const names = listParts(people).map((part) =>
 					'literal' in part ? (
 						part.literal
 					) : part.item.url ? (
-						<a href={part.item.url}>{part.item.name}</a>
+						<a href={part.item.url}>
+							{face(part.item)}
+							{part.item.name}
+						</a>
 					) : (
-						part.item.name
+						<>
+							{face(part.item)}
+							{part.item.name}
+						</>
 					),
 				);
 				return people.length > MAX_NAMES ? (
@@ -75,9 +107,20 @@ const hasAny = reactions.length > 0 || replies.length > 0;
 						<summary>
 							<span class="responses-label">{label}</span>{' '}
 							{listParts([
-								...people.slice(0, SUMMARY_NAMES).map((person) => person.name),
+								...people.slice(0, SUMMARY_NAMES),
 								`${people.length - SUMMARY_NAMES} more`,
-							]).map((part) => ('literal' in part ? part.literal : part.item))}
+							]).map((part) =>
+								'literal' in part ? (
+									part.literal
+								) : typeof part.item === 'string' ? (
+									part.item
+								) : (
+									<>
+										{face(part.item)}
+										{part.item.name}
+									</>
+								),
+							)}
 						</summary>
 						<p>{names}</p>
 					</details>
