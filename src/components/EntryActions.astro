@@ -5,6 +5,10 @@ import { listParts } from '@utils/list';
 // After an entry: where to reply. Links to the entry's own posts on Bluesky
 // and Mastodon, where replies come back here through Bridgy (see
 // @utils/syndication), and email. Entries never posted there get email only.
+// Then a form for replies written on other blogs: it sends a webmention to
+// webmention.io, which checks that the page links here. The visitor lands
+// on webmention.io's status page; the response shows after the next
+// rebuild (see netlify/functions/webmention-rebuild.mts).
 
 interface Props {
 	entryTitle: string;
@@ -19,10 +23,12 @@ const mailtoLink = `mailto:hello@arpit.codes?subject=${encodeURIComponent('Re: '
 const networks = [
 	{ label: 'Bluesky', href: syndication.bluesky },
 	{ label: 'Mastodon', href: syndication.mastodon },
-].filter((network): network is { label: string; href: string } => !!network.href);
+].filter(
+	(network): network is { label: string; href: string } => !!network.href,
+);
 ---
 
-<section class="entry-actions" aria-label="Reply">
+<section class="entry-actions flow" aria-label="Reply">
 	<p>
 		{
 			networks.length > 0 ? (
@@ -44,4 +50,26 @@ const networks = [
 			)
 		}
 	</p>
+	<form
+		class="flow"
+		action="https://webmention.io/arpit.blog/webmention"
+		method="post"
+	>
+		<label for="webmention-source">
+			Have you published a response to this? Let me know the URL:
+		</label>
+		<div class="flow-space-2xs">
+			<div>
+				<input
+					id="webmention-source"
+					type="url"
+					name="source"
+					placeholder="https://"
+					required
+				/>
+			</div>
+			<button class="sidebar" type="submit">Send</button>
+		</div>
+		<input type="hidden" name="target" value={pageURL} />
+	</form>
 </section>

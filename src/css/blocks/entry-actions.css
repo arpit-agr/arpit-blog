@@ -1,5 +1,31 @@
-/* Where to reply, after the entry's footer. */
+/* Where to reply, after the entry's footer: the conversation links, then
+   the webmention form, laid out like the site search (input + button). */
 .entry-actions {
 	font-size: var(--font-size-meta);
 	color: var(--color-text-soft);
+
+	form {
+		--measure: 44ch;
+		--sidebar-gap: 0;
+		--sidebar-min-width: 5rem;
+		max-inline-size: var(--measure);
+	}
+
+	label {
+		font-weight: var(--font-weight-regular);
+	}
+
+	input {
+		--field-radius: var(--radius) 0 0 var(--radius);
+		inline-size: 100%;
+	}
+
+	button {
+		--btn-radius: 0 var(--radius) var(--radius) 0;
+		font-weight: var(--font-weight-medium);
+
+		&:hover {
+			border-left-color: #0000;
+		}
+	}
 }
