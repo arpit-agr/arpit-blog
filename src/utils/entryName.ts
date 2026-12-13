@@ -40,6 +40,26 @@ export function firstSentence(body: string): string {
 		: sentence;
 }
 
+/**
+ * The whole body as plain text, one paragraph per line pair. Quotes are
+ * wrapped in quotation marks; code blocks, images, tables, HTML and MDX
+ * imports are dropped.
+ */
+export function plainText(body: string): string {
+	return body
+		.replace(/```[\s\S]*?```/g, '\n\n')
+		.split(/\n\s*\n/)
+		.map((p) => p.trim())
+		.filter((p) => p && !/^(<|!\[|\||import )/.test(p))
+		.map((p) => {
+			const quote = p.startsWith('>');
+			const text = plain(p.replace(/^>\s?/gm, '')).replace(/\s+/g, ' ').trim();
+			return text && quote ? `“${text}”` : text;
+		})
+		.filter(Boolean)
+		.join('\n\n');
+}
+
 export function entryName(entry: {
 	collection: string;
 	body?: string;
