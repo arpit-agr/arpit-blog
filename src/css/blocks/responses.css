@@ -4,7 +4,6 @@
 	font-size: var(--font-size-meta);
 
 	h2 {
-		margin-block-end: var(--space-3xs);
 		font-size: inherit;
 		font-weight: var(--font-weight-bold);
 		letter-spacing: normal;
