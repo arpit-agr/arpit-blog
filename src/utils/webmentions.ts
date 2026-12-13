@@ -6,8 +6,9 @@
  * - Bridgy (brid.gy) watches the Mastodon and Bluesky accounts. When someone
  *   replies to, likes or reposts a post that links to an entry (every post
  *   deploy-succeeded.mts makes does), Bridgy sends a webmention for it.
- * - webmention.io calls a Netlify build hook on each new one, so the next
- *   build shows it.
+ * - netlify/functions/webmention-rebuild.mts checks webmention.io every six
+ *   hours and rebuilds the site if anything new arrived, so a response
+ *   shows within about six hours (or sooner, with any other deploy).
  *
  * WEBMENTION_IO_TOKEN is the API key from webmention.io/settings. Without
  * it, or if the API is down, entries simply show no responses: a build never
