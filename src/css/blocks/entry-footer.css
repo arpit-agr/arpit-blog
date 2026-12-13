@@ -18,7 +18,7 @@
 
 	/* On the entry's own page, under a rule. */
 	&[data-single] {
-		padding-block-start: var(--space-xs);
+		padding-block-start: var(--gutter);
 		border-block-start: var(--border-width-s) solid var(--color-rule);
 	}
 }

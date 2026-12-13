@@ -80,28 +80,42 @@ const syndication = await getSyndication(permalink);
 						<Content />
 					</div>
 					<EntryFooter entry={entry} single />
-					{/* Microformats for Bridgy and webmention.io: which page this is,
+					{
+						/* Microformats for Bridgy and webmention.io: which page this is,
 					   when it was published and who wrote it. Hidden, as the
 					   visible versions are spread across the heading and footer.
-					   Last, so it shifts no spacing in the flow. */}
+					   Last, so it shifts no spacing in the flow. */
+					}
 					<p hidden data-pagefind-ignore>
 						<a class="u-url" href={permalink}>{name}</a>
 						{entry.collection !== 'notes' && <span class="p-name">{name}</span>}
-						<time class="dt-published" datetime={toISO(entry.data.pubDate)} />
+						<time class="dt-published" datetime={toISO(entry.data.pubDate)}
+						></time>
 						<a class="p-author h-card" href={Astro.site}>Arpit Agrawal</a>
-						{Object.values(syndication).map((url) => url && (
-							<a class="u-syndication" href={url}>{url}</a>
-						))}
-						{entry.collection === 'links' && (
-							<a class="u-bookmark-of" href={entry.data.link}>{entry.data.title}</a>
-						)}
+						{
+							Object.values(syndication).map(
+								(url) =>
+									url && (
+										<a class="u-syndication" href={url}>
+											{url}
+										</a>
+									),
+							)
+						}
+						{
+							entry.collection === 'links' && (
+								<a class="u-bookmark-of" href={entry.data.link}>
+									{entry.data.title}
+								</a>
+							)
+						}
 					</p>
 				</article>
 				<CollectionNav entry={entry} />
 				<LinkedFrom entry={entry} />
 				<Responses url={permalink} />
+				<EntryActions entryTitle={name} syndication={syndication} />
 			</main>
-			<EntryActions entryTitle={name} syndication={syndication} />
 			<BackLink />
 		</div>
 		<SiteSidebar variant="entry" />
