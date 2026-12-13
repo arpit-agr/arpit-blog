@@ -1,10 +1,5 @@
-/* Share and reply, after the entry's footer. The copy link button reads
-   as a link, like the rest of the row. */
+/* Where to reply, after the entry's footer. */
 .entry-actions {
-	--cluster-gap: var(--space-3xs) var(--space-s);
 	font-size: var(--font-size-meta);
-}
-
-.entry-actions-label {
 	color: var(--color-text-soft);
 }

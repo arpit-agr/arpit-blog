@@ -12,6 +12,7 @@ import BackLink from '@components/BackLink.astro';
 import EntryActions from '@components/EntryActions.astro';
 import LinkedFrom from '@components/LinkedFrom.astro';
 import Responses from '@components/Responses.astro';
+import { getSyndication } from '@utils/syndication';
 import CollectionNav from '@components/CollectionNav.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 
@@ -38,6 +39,7 @@ const sectionTitles = {
 };
 const pageTitle = `${name} - ${sectionTitles[entry.collection]}`;
 const permalink = new URL(entry.absoluteURL, Astro.site).href;
+const syndication = await getSyndication(permalink);
 ---
 
 <BaseLayout
@@ -87,6 +89,9 @@ const permalink = new URL(entry.absoluteURL, Astro.site).href;
 						{entry.collection !== 'notes' && <span class="p-name">{name}</span>}
 						<time class="dt-published" datetime={toISO(entry.data.pubDate)} />
 						<a class="p-author h-card" href={Astro.site}>Arpit Agrawal</a>
+						{Object.values(syndication).map((url) => url && (
+							<a class="u-syndication" href={url}>{url}</a>
+						))}
 						{entry.collection === 'links' && (
 							<a class="u-bookmark-of" href={entry.data.link}>{entry.data.title}</a>
 						)}
@@ -96,7 +101,7 @@ const permalink = new URL(entry.absoluteURL, Astro.site).href;
 				<LinkedFrom entry={entry} />
 				<Responses url={permalink} />
 			</main>
-			<EntryActions entryTitle={name} />
+			<EntryActions entryTitle={name} syndication={syndication} />
 			<BackLink />
 		</div>
 		<SiteSidebar variant="entry" />

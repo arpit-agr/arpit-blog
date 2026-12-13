@@ -11,6 +11,10 @@
  * - MASTODON_TOKEN: access token of an app on indieweb.social with write:statuses
  * - BLUESKY_APP_PASSWORD: an app password from Bluesky → Settings → App passwords
  * Leave one unset to skip that platform.
+ * - WEBMENTION_BUILD_HOOK: after posting anything, this rebuilds the site
+ *   once, so the new entry's "Join the conversation" links (found at build
+ *   time by src/utils/syndication.ts) appear. That build posts nothing new,
+ *   so it ends there.
  */
 import { getStore } from '@netlify/blobs';
 
@@ -167,6 +171,7 @@ export default async (req: Request) => {
 	const blueskyPassword = process.env.BLUESKY_APP_PASSWORD;
 	let session: Awaited<ReturnType<typeof blueskySession>> | undefined;
 	const log: string[] = [];
+	let posted = false;
 
 	// Oldest first, so posts appear in the order they were published.
 	for (const item of fresh.reverse()) {
@@ -175,6 +180,7 @@ export default async (req: Request) => {
 		try {
 			if (mastodonToken && !record.mastodon) {
 				record.mastodon = await postToMastodon(item, mastodonToken);
+				posted = true;
 				log.push(`Mastodon: ${item.url} → ${record.mastodon}`);
 			}
 		} catch (error) {
@@ -185,6 +191,7 @@ export default async (req: Request) => {
 			if (blueskyPassword && !record.bluesky) {
 				session ??= await blueskySession(blueskyPassword);
 				record.bluesky = await postToBluesky(item, session);
+				posted = true;
 				log.push(`Bluesky: ${item.url} → ${record.bluesky}`);
 			}
 		} catch (error) {
@@ -192,6 +199,16 @@ export default async (req: Request) => {
 		}
 
 		await store.setJSON(item.url, record);
+	}
+
+	const hook = process.env.WEBMENTION_BUILD_HOOK;
+	if (posted && hook) {
+		try {
+			const res = await fetch(hook, { method: 'POST', body: '{}' });
+			log.push(res.ok ? 'Rebuilding for the new posts' : `Build hook ${res.status}`);
+		} catch (error) {
+			log.push(`Build hook failed: ${error}`);
+		}
 	}
 
 	const summary = log.length ? log.join('\n') : 'Nothing new to post';
