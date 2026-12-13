@@ -2,6 +2,7 @@
 pubDate: '2026-07-09T03:46:00+05:30'
 tags:
   - 'css'
+  - 'learning'
   - 'course'
 ---
 

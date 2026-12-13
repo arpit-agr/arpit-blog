@@ -2,8 +2,10 @@
 title: '@scope isolates selectors, not inheritance'
 pubDate: '2026-03-14T16:20:00+05:30'
 tags:
-  - 'selectors'
   - 'css'
+  - 'selectors'
+  - 'cascade'
+  - 'inheritance'
   - 'til'
 mentions:
   - 'Miriam Suzanne'

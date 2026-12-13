@@ -6,6 +6,7 @@ byline: 'Alex Russell'
 tags:
   - 'web-platform'
   - 'frameworks'
+  - 'web-performance'
   - 'video'
 ---
 

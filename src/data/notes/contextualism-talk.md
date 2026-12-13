@@ -2,6 +2,8 @@
 pubDate: '2026-08-13T17:23:00+05:30'
 tags:
   - 'css'
+  - 'components'
+  - 'responsive-design'
   - 'conference'
 mentions:
   - 'Adam Argyle'

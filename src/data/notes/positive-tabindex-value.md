@@ -3,6 +3,7 @@ pubDate: '2026-11-26T10:51:48+05:30'
 tags:
   - 'html'
   - 'accessibility'
+  - 'keyboard-navigation'
   - 'til'
 ---
 

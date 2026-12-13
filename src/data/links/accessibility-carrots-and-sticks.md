@@ -5,6 +5,7 @@ link: 'https://www.sheribyrnehaber.com/getting-developers-to-care-about-accessib
 byline: 'Sheri Byrne-Haber'
 tags:
   - 'accessibility'
+  - 'career'
 via:
   url: 'https://bsky.app/profile/sarasoueidan.com/post/3ml4dhgzlds2c'
   label: 'Sara Soueidan'

@@ -5,6 +5,7 @@ link: 'https://tombedor.dev/human-attention-and-human-effort/'
 byline: 'Tom Bedor'
 tags:
   - 'ai'
+  - 'craft'
 via:
   url: 'https://chriscoyier.net/2026/06/16/13720/'
   label: 'Chris Coyier'

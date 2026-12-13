@@ -5,6 +5,7 @@ byline: 'Donnie D’Amato'
 pubDate: '2025-10-15T09:48:00+05:30'
 tags:
   - 'astro'
+  - 'blogging'
   - 'resource'
 ---
 

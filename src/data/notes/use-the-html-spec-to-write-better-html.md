@@ -4,6 +4,7 @@ tags:
   - 'html'
   - 'semantic-html'
   - 'web-platform'
+  - 'specs'
 mentions:
   - 'Olivia Coumans'
 ---

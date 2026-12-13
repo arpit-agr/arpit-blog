@@ -1,8 +1,9 @@
 ---
 pubDate: '2024-01-19T07:00:00+05:30'
 tags:
-  - 'text-decoration'
   - 'css'
+  - 'text-decoration'
+  - 'typography'
   - 'til'
 mentions:
   - 'Kevin Powell'

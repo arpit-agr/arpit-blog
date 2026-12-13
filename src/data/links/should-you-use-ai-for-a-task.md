@@ -5,6 +5,8 @@ link: 'https://www.schneier.com/blog/archives/2026/07/should-you-use-ai-for-a-ta
 byline: 'Bruce Schneier'
 tags:
   - 'ai'
+  - 'craft'
+  - 'learning'
 via:
   url: 'https://simonwillison.net/2026/Jul/30/bruce-schneier/'
   label: 'Simon Willison'

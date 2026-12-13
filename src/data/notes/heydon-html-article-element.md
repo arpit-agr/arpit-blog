@@ -2,6 +2,7 @@
 pubDate: '2025-08-14T08:12:00+05:30'
 tags:
   - 'html'
+  - 'semantic-html'
 mentions:
   - 'Heydon Pickering'
 ---

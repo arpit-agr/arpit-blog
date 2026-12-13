@@ -6,6 +6,7 @@ byline: 'Brecht De Ruyte'
 tags:
   - 'ai'
   - 'agentic-engineering'
+  - 'css'
 ---
 
 Excellent article by Brecht De Ruyte on Modern Web Guidance: specifically what it is, how it works and how he pairs it with his own skills.

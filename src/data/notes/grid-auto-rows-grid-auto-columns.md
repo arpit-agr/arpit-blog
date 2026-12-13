@@ -1,8 +1,9 @@
 ---
 pubDate: '2025-02-05T05:30:00+05:30'
 tags:
-  - 'grid'
   - 'css'
+  - 'grid'
+  - 'layout'
   - 'til'
 ---
 

@@ -5,6 +5,8 @@ link: 'https://www.youtube.com/watch?v=wBnIyD5I8mM'
 byline: 'Andy Allen'
 tags:
   - 'design'
+  - 'animations'
+  - 'conference'
   - 'video'
 ---
 

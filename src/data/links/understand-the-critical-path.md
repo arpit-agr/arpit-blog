@@ -5,6 +5,7 @@ link: 'https://web.dev/learn/performance/understanding-the-critical-path?hl=en'
 tags:
   - 'web-performance'
   - 'javascript'
+  - 'how-browsers-work'
 ---
 
 Before the browser can render a single pixel, it has to work through the following steps. It is known as the critical rendering path.

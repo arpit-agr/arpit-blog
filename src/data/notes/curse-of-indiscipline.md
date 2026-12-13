@@ -2,7 +2,7 @@
 pubDate: '2026-08-30T10:18:00+05:30'
 tags:
   - 'mindset'
-  - 'quote'
+  - 'habits'
 ---
 
 [Hemant Mohapatra](https://x.com/MohapatraHemant/status/2086255070585495862) on the real difference between discipline and indiscipline:

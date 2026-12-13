@@ -5,6 +5,8 @@ byline: 'Andy Bell'
 pubDate: '2025-10-01T18:27:00+05:30'
 tags:
   - 'accessibility'
+  - 'semantic-html'
+  - 'components'
   - 'piccalilli'
 ---
 

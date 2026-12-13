@@ -6,6 +6,7 @@ byline: 'Sara Soueidan'
 tags:
   - 'accessibility'
   - 'semantic-html'
+  - 'html'
 ---
 
 > ARIA is a polyfill for HTML semantics.

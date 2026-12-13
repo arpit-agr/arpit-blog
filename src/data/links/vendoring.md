@@ -5,7 +5,7 @@ link: 'https://htmx.org/essays/vendoring/'
 byline: 'Carson Gross'
 tags:
   - 'dependencies'
-  - 'javascript'
+  - 'software-engineering'
   - 'til'
 via:
   url: 'https://blog.jim-nielsen.com/2025/be-mindful-of-what-you-make-easy/index.html'

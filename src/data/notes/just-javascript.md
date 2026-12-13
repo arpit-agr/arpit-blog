@@ -2,6 +2,7 @@
 pubDate: '2026-10-23T11:05:39+05:30'
 tags:
   - 'javascript'
+  - 'learning'
   - 'course'
 ---
 

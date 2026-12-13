@@ -4,6 +4,7 @@ tags:
   - 'html'
   - 'images'
   - 'web-performance'
+  - 'lazy-loading'
   - 'til'
 ---
 

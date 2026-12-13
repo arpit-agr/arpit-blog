@@ -5,6 +5,8 @@ byline: 'Eric Meyer'
 pubDate: '2024-06-25T05:30:00+05:30'
 tags:
   - 'web-components'
+  - 'progressive-enhancement'
+  - 'javascript'
 ---
 
 Eric Meyer describes his journey of learning about and implementing fully-Light-DOM web components.

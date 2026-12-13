@@ -4,9 +4,10 @@ link: https://frontendmasters.com/blog/you-want-border-color-transparent-not-bor
 byline: 'Dave Rupert'
 pubDate: '2024-05-21T05:30:00+05:30'
 tags:
+  - 'accessibility'
   - 'high-contrast-mode'
   - 'testing'
-  - 'accessibility'
+  - 'forms'
 mentions:
   - 'Dave Rupert'
 ---

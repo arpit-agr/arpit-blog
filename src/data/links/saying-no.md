@@ -6,6 +6,7 @@ byline: 'Jim Nielsen'
 tags:
   - 'design'
   - 'software-engineering'
+  - 'simplicity'
 ---
 
 > It’s never been a good idea to ship everything you think of. Every addition accretes complexity and comes with a cognitive cost.

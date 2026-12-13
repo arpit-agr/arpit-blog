@@ -6,6 +6,7 @@ byline: 'Roman Komarov'
 tags:
   - 'astro'
   - 'javascript'
+  - 'components'
 ---
 
 Roman Komarov on how they use an [IIFE (Immediately Invoked Function Expression)](https://developer.mozilla.org/en-US/docs/Glossary/IIFE) to handle complex conditional rendering in `.astro` components.

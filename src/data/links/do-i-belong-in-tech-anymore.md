@@ -6,6 +6,8 @@ byline: 'Ky Decker'
 tags:
   - 'ai'
   - 'mindset'
+  - 'career'
+  - 'craft'
 via:
   url: 'https://notes.jim-nielsen.com/n/2026-04-25-1523/'
   label: 'Jim Nielsen'

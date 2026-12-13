@@ -5,6 +5,7 @@ link: 'https://gruhn.me/blog/2026-08-03/'
 byline: 'Niklas Gruhn'
 tags:
   - 'ai'
+  - 'craft'
 via:
   url: 'https://simonwillison.net/2026/Aug/3/dont-be-a-meat-proxy/'
   label: 'Simon Willison'

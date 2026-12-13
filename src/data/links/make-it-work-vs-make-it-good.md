@@ -5,6 +5,8 @@ link: 'https://blog.jim-nielsen.com/2026/make-it-work-make-it-good/'
 byline: 'Jim Nielsen'
 tags:
   - 'software-engineering'
+  - 'craft'
+  - 'ai'
 ---
 
 I love how Jim Nielsen articulates the difference between making it work and making it good. "Does it work?" is exactly the kind of signal an LLM can be trained against: the tests pass or they don't. There's no equivalent for "Is it good?", is there?

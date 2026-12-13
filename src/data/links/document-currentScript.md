@@ -5,6 +5,8 @@ link: 'https://leanrada.com/notes/inline-rendering-currentscript/'
 byline: 'Lean Rada'
 tags:
   - 'javascript'
+  - 'dom'
+  - 'progressive-enhancement'
   - 'til'
 
 via:

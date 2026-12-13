@@ -6,6 +6,7 @@ byline: 'Simon Willison'
 tags:
   - 'agentic-engineering'
   - 'software-engineering'
+  - 'ai'
 ---
 
 > Writing code has never been the sole activity of a software engineer. The craft has always been figuring out what code to write. Any given software problem has dozens of potential solutions, each with their own tradeoffs. Our job is to navigate those options and find the ones that are the best fit for our unique set of circumstances and requirements.

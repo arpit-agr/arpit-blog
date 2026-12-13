@@ -7,6 +7,7 @@ tags:
   - 'css'
   - 'accessibility'
   - 'semantic-html'
+  - 'components'
 via:
   url: 'https://stephaniewalter.design/blog/pixels-of-the-week-july-5-2026/'
   label: 'Stéphanie Walter'

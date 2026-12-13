@@ -3,6 +3,7 @@ pubDate: '2026-09-02T10:44:00+05:30'
 tags:
   - 'html'
   - 'accessibility'
+  - 'semantic-html'
   - 'til'
 ---
 

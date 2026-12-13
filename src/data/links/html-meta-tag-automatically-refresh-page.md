@@ -5,7 +5,7 @@ link: https://www.youtube.com/watch?v=RRqnRCXBpzY
 byline: 'Nic Chan'
 tags:
   - 'html'
-  - 'javascript'
+  - 'progressive-enhancement'
   - 'video'
 ---
 

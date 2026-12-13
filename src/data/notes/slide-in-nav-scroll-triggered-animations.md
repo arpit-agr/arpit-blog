@@ -1,8 +1,9 @@
 ---
 pubDate: '2026-03-09T21:34:00+05:30'
 tags:
-  - 'animations'
   - 'css'
+  - 'animations'
+  - 'browser-support'
 mentions:
   - 'Kevin Powell'
 ---

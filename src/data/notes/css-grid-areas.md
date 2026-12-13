@@ -1,8 +1,9 @@
 ---
 pubDate: '2024-07-22T05:30:00+05:30'
 tags:
-  - 'grid'
   - 'css'
+  - 'grid'
+  - 'layout'
 mentions:
   - 'Ahmad Shadeed'
 ---

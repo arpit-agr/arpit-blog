@@ -2,6 +2,7 @@
 pubDate: '2026-04-18T04:18:00+05:30'
 tags:
   - 'css'
+  - 'color'
 mentions:
   - 'Dave Rupert'
   - 'Bramus'

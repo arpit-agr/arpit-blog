@@ -5,6 +5,7 @@ link: 'https://blog.jim-nielsen.com/2026/opacity-of-generative-tools/'
 byline: 'Jim Nielsen'
 tags:
   - 'ai'
+  - 'craft'
 ---
 
 > When you offload your thinking, you might be on-loading someone else’s you’d never agree to — personally or collectively.

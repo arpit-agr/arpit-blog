@@ -2,6 +2,8 @@
 pubDate: '2025-11-28T10:14:00+05:30'
 tags:
   - 'design'
+  - 'freelancing'
+  - 'design-engineering'
   - 'course'
   - 'piccalilli'
 mentions:

@@ -2,6 +2,8 @@
 pubDate: '2025-12-18T21:07:00+05:30'
 tags:
   - 'css'
+  - 'layout'
+  - 'responsive-design'
   - 'til'
 mentions:
   - 'Temani Afif'

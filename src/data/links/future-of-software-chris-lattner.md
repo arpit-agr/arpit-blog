@@ -6,6 +6,7 @@ byline: 'Chris Lattner'
 tags:
   - 'ai'
   - 'software-engineering'
+  - 'agentic-engineering'
 via:
   url: 'https://simonwillison.net/2026/Feb/22/ccc/'
   label: 'Simon Willison'

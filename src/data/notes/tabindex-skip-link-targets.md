@@ -3,6 +3,7 @@ pubDate: '2026-05-21T15:01:00+05:30'
 tags:
   - 'html'
   - 'accessibility'
+  - 'keyboard-navigation'
   - 'til'
 mentions:
   - 'Manuel Matuzović'

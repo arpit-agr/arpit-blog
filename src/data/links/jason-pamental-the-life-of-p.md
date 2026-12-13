@@ -4,9 +4,9 @@ pubDate: '2026-01-01T22:03:00+05:30'
 link: 'https://www.youtube.com/watch?v=4ggOmfBtWRM'
 byline: 'Jason Pamental'
 tags:
-  - 'fonts'
-  - 'design'
   - 'css'
+  - 'typography'
+  - 'responsive-design'
   - 'video'
 ---
 

@@ -5,6 +5,7 @@ pubDate: '2025-11-17T14:34:00+05:30'
 tags:
   - 'html'
   - 'images'
+  - 'responsive-design'
   - 'resource'
 mentions:
   - 'Chris Coyier'

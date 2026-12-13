@@ -5,7 +5,8 @@ link: 'https://macwright.com/2026/06/24/accidental-anonymity'
 byline: 'Tom MacWright'
 tags:
   - 'career'
-  - 'ai'
+  - 'blogging'
+  - 'personal-branding'
 via:
   url: 'https://notes.jim-nielsen.com/n/2026-06-24-0911/'
   label: 'Jim Nielsen'

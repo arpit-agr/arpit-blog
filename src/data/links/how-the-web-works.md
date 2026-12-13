@@ -4,6 +4,7 @@ link: https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_sta
 pubDate: '2025-09-22T11:35:00+05:30'
 tags:
   - 'web-platform'
+  - 'how-browsers-work'
 ---
 
 I really like this explanation of what happens in between the user entering a web address into the browser and the browser displaying the result.

@@ -2,6 +2,8 @@
 pubDate: '2026-05-13T17:36:00+05:30'
 tags:
   - 'maths'
+  - 'javascript'
+  - 'til'
 ---
 
 Today, while working through an exercise in [Eloquent JavaScript](https://eloquentjavascript.net/), I learned about the concept of parity in maths.

@@ -5,6 +5,8 @@ link: 'https://simonwillison.net/guides/agentic-engineering-patterns/code-is-che
 byline: 'Simon Willison'
 tags:
   - 'agentic-engineering'
+  - 'ai'
+  - 'software-engineering'
 ---
 
 Simon Willison on what they mean by "good code":

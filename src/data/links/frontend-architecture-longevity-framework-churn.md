@@ -5,6 +5,8 @@ link: 'https://www.zachleat.com/twitter/982251377010270210/'
 byline: 'Zach Leatherman'
 tags:
   - 'frameworks'
+  - 'components'
+  - 'career'
 via:
   url: 'https://bsky.app/profile/vale.rocks/post/3meifzsskgc2l'
   label: 'Vale'

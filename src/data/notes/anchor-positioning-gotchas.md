@@ -1,8 +1,9 @@
 ---
 pubDate: '2026-03-11T18:52:00+05:30'
 tags:
-  - 'anchor-positioning'
   - 'css'
+  - 'anchor-positioning'
+  - 'layout'
 mentions:
   - 'Chris Coyier'
   - 'Temani Afif'

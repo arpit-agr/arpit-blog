@@ -6,6 +6,7 @@ byline: 'Matheus Lima'
 tags:
   - 'software-engineering'
   - 'career'
+  - 'simplicity'
 via:
   url: 'https://adactio.com/links/22442'
   label: 'Jeremy Keith'
