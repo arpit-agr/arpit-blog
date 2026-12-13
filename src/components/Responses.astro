@@ -1,5 +1,5 @@
 ---
-import { getResponses, type Person } from '@utils/webmentions';
+import { getResponses } from '@utils/webmentions';
 import { formatDay, toISO } from '@utils/date';
 import { listParts } from '@utils/list';
 
@@ -7,7 +7,12 @@ import { listParts } from '@utils/list';
 // Bridgy) and other sites, as webmentions. See @utils/webmentions. Nothing
 // shows when there are none.
 //
-// Likes and reposts are a line of names; past MAX_NAMES the rest are a count.
+// Likes, reposts and bookmarks are a line of names. Past MAX_NAMES, the
+// line becomes a <details>, as Jeremy Keith does for a tune's alternative
+// names on The Session (https://adactio.com/journal/20083): the summary
+// names the first SUMMARY_NAMES people and counts the rest ("Liked by A, B,
+// C and 11 more"); opening it lists everyone. The summary's names aren't
+// links, as a link inside the toggle would compete with it.
 // Replies and mentions are listed oldest first, each linking to the original.
 
 interface Props {
@@ -16,6 +21,7 @@ interface Props {
 
 const responses = await getResponses(Astro.props.url);
 const MAX_NAMES = 8;
+const SUMMARY_NAMES = 3;
 
 const reactions = responses
 	? [
@@ -25,13 +31,6 @@ const reactions = responses
 		].filter(({ people }) => people.length > 0)
 	: [];
 
-/** The first names, then "N others" as a plain string. */
-function names(people: Person[]): (Person | string)[] {
-	if (people.length <= MAX_NAMES) return people;
-	const rest = people.length - (MAX_NAMES - 1);
-	return [...people.slice(0, MAX_NAMES - 1), `${rest} others`];
-}
-
 const replies = responses?.replies ?? [];
 const hasAny = reactions.length > 0 || replies.length > 0;
 ---
@@ -40,22 +39,33 @@ const hasAny = reactions.length > 0 || replies.length > 0;
 	hasAny && (
 		<section class="responses flow" aria-labelledby="responses">
 			<h2 id="responses">Responses</h2>
-			{reactions.map(({ label, people }) => (
-				<p class="flow-space-2xs">
-					<span class="responses-label">{label}</span>{' '}
-					{listParts(names(people)).map((part) =>
-						'literal' in part ? (
-							part.literal
-						) : typeof part.item === 'string' ? (
-							part.item
-						) : part.item.url ? (
-							<a href={part.item.url}>{part.item.name}</a>
-						) : (
-							part.item.name
-						),
-					)}
-				</p>
-			))}
+			{reactions.map(({ label, people }) => {
+				const names = listParts(people).map((part) =>
+					'literal' in part ? (
+						part.literal
+					) : part.item.url ? (
+						<a href={part.item.url}>{part.item.name}</a>
+					) : (
+						part.item.name
+					),
+				);
+				return people.length > MAX_NAMES ? (
+					<details class="flow-space-2xs">
+						<summary>
+							<span class="responses-label">{label}</span>{' '}
+							{listParts([
+								...people.slice(0, SUMMARY_NAMES).map((person) => person.name),
+								`${people.length - SUMMARY_NAMES} more`,
+							]).map((part) => ('literal' in part ? part.literal : part.item))}
+						</summary>
+						<p>{names}</p>
+					</details>
+				) : (
+					<p class="flow-space-2xs">
+						<span class="responses-label">{label}</span> {names}
+					</p>
+				);
+			})}
 			{replies.length > 0 && (
 				<ol class="responses-replies flow" role="list">
 					{replies.map((reply) => (
