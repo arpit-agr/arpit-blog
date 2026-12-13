@@ -10,6 +10,7 @@
 	&[data-kind='article'] {
 		font-size: var(--font-size-title);
 		font-weight: var(--font-weight-heavy);
+		line-height: var(--leading-snug);
 	}
 
 	.entry-day .entry-item:first-child & {
@@ -34,6 +35,7 @@
 .entry-single {
 	> h1.entry-title {
 		font-size: var(--font-size-title);
+		line-height: var(--leading-snug);
 
 		&[data-kind='article'] {
 			font-size: var(--font-size-display);
