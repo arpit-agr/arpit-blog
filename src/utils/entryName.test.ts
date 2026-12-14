@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { entryName, firstSentence, plainText } from './entryName.ts';
+import { entryName, firstSentence, plainText, plainTextWithLinks } from './entryName.ts';
 
 test('firstSentence: the first sentence of the first paragraph of prose', () => {
 	const body = [
@@ -39,6 +39,30 @@ test('plainText: quotes in quotation marks; code, images and HTML dropped', () =
 		'Last.',
 	].join('\n\n');
 	assert.equal(plainText(body), 'First para.\n\n“Quoted text.”\n\nLast.');
+});
+
+test('plainTextWithLinks: finds each link in the flattened text', () => {
+	const body = [
+		'See [*the* spec](https://html.spec.whatwg.org "Title") and [mine](/notes/a/).',
+		'> Quoted <a href="https://example.com/q">bit</a>.',
+	].join('\n\n');
+	const { text, links } = plainTextWithLinks(body);
+	assert.equal(text, 'See the spec and mine.\n\n“Quoted bit.”');
+	assert.deepEqual(
+		links.map((l) => [text.slice(l.start, l.end), l.url]),
+		[
+			['the spec', 'https://html.spec.whatwg.org'],
+			['mine', '/notes/a/'],
+			['bit', 'https://example.com/q'],
+		],
+	);
+});
+
+test('plainTextWithLinks: skips links in code, and links with no text', () => {
+	const body = 'Write `[x](y)` or [![img](/a.png)](https://example.com) here.';
+	const { text, links } = plainTextWithLinks(body);
+	assert.equal(text, 'Write [x](y) or here.');
+	assert.deepEqual(links, []);
 });
 
 test('entryName: notes use their first sentence, others their title', () => {

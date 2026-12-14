@@ -1,12 +1,14 @@
 import type { APIContext } from 'astro';
 import { loadAllEntries } from '@utils/loadAllEntries';
-import { plainText } from '@utils/entryName';
+import { plainTextWithLinks } from '@utils/entryName';
+import type { Item } from '@utils/syndicationText';
 
 /**
  * The newest entries, ready to post to Mastodon and Bluesky. Read by
  * netlify/functions/deploy-succeeded.mts after each production deploy.
  *
- * - notes: the whole note as plain text (the function trims it to fit)
+ * - notes: the whole note as plain text (the function trims it to fit),
+ *   with where its links are, for Bluesky's link facets
  * - articles: the title
  * - links: the title of the linked piece
  *
@@ -20,16 +22,27 @@ export async function GET(context: APIContext) {
 	const origin = context.site!.origin;
 	const entries = (await loadAllEntries()).slice(0, 10);
 
-	const items = entries.map((entry) => ({
-		url: new URL(entry.absoluteURL, origin).href,
-		collection: entry.collection,
-		pubDate: entry.data.pubDate.toISOString(),
-		title: entry.collection === 'notes' ? undefined : entry.data.title,
-		text:
-			entry.collection === 'notes'
-				? plainText(entry.body ?? '')
-				: entry.data.title,
-	}));
+	const items = entries.map((entry): Item => {
+		const url = new URL(entry.absoluteURL, origin).href;
+		const base = {
+			url,
+			collection: entry.collection,
+			pubDate: entry.data.pubDate.toISOString(),
+		};
+		if (entry.collection !== 'notes') {
+			return { ...base, title: entry.data.title, text: entry.data.title };
+		}
+		const { text, links } = plainTextWithLinks(entry.body ?? '');
+		return {
+			...base,
+			text,
+			// Relative links resolve against the note; ones that don't parse are dropped.
+			links: links.flatMap((link) => {
+				const href = URL.parse(link.url, url)?.href;
+				return href ? [{ ...link, url: href }] : [];
+			}),
+		};
+	});
 
 	return new Response(JSON.stringify({ items }, null, '\t'), {
 		headers: { 'Content-Type': 'application/json' },

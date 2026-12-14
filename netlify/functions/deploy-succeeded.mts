@@ -17,6 +17,12 @@
  *   new, so it ends there.
  */
 import { getStore } from '@netlify/blobs';
+import {
+	blueskyText,
+	fit,
+	mastodonText,
+	type Item,
+} from '../../src/utils/syndicationText.ts';
 
 const SITE = 'https://arpit.blog';
 const MASTODON_INSTANCE = 'https://indieweb.social';
@@ -24,49 +30,9 @@ const BLUESKY_HANDLE = 'arpit.codes';
 const BLUESKY_SERVICE = 'https://bsky.social';
 const MAX_AGE_DAYS = 7;
 
-// Mastodon counts every link as 23 characters; Bluesky counts graphemes.
-const MASTODON_LIMIT = 500;
-const MASTODON_LINK_LENGTH = 23;
-const BLUESKY_LIMIT = 300;
-
-export interface Item {
-	url: string;
-	collection: 'notes' | 'articles' | 'links';
-	pubDate: string;
-	title?: string;
-	text: string;
-}
-
 interface Syndicated {
 	mastodon?: string;
 	bluesky?: string;
-}
-
-const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
-const length = (s: string) => [...segmenter.segment(s)].length;
-
-/** Cuts text to at most `max` graphemes at a word boundary, adding "…". */
-export function fit(text: string, max: number): string {
-	if (length(text) <= max) return text;
-	const graphemes = [...segmenter.segment(text)].map((s) => s.segment);
-	const cut = graphemes.slice(0, max - 1).join('');
-	const space = cut.search(/\s\S*$/);
-	return (space > 0 ? cut.slice(0, space) : cut).replace(/[\s,;:.]+$/, '') + '…';
-}
-
-/** The link as it reads in a post: no scheme, no trailing slash. */
-export const displayURL = (url: string) =>
-	url.replace(/^https?:\/\//, '').replace(/\/$/, '');
-
-export function mastodonText(item: Item): string {
-	const room = MASTODON_LIMIT - MASTODON_LINK_LENGTH - 2;
-	return `${fit(item.text, room)}\n\n${item.url}`;
-}
-
-export function blueskyText(item: Item): { text: string; link: string } {
-	const link = displayURL(item.url);
-	const room = BLUESKY_LIMIT - length(link) - 2;
-	return { text: `${fit(item.text, room)}\n\n${link}`, link };
 }
 
 async function postToMastodon(item: Item, token: string): Promise<string> {
@@ -106,23 +72,14 @@ async function postToBluesky(
 	item: Item,
 	session: { did: string; accessJwt: string },
 ): Promise<string> {
-	const { text, link } = blueskyText(item);
-	// Facets index UTF-8 bytes, not characters.
-	const bytes = new TextEncoder();
-	const byteStart = bytes.encode(text.slice(0, text.lastIndexOf(link))).length;
-	const byteEnd = byteStart + bytes.encode(link).length;
+	const { text, facets } = blueskyText(item);
 
 	const record = {
 		$type: 'app.bsky.feed.post',
 		text,
 		createdAt: new Date().toISOString(),
 		langs: ['en'],
-		facets: [
-			{
-				index: { byteStart, byteEnd },
-				features: [{ $type: 'app.bsky.richtext.facet#link', uri: item.url }],
-			},
-		],
+		facets,
 		embed: {
 			$type: 'app.bsky.embed.external',
 			external: {
