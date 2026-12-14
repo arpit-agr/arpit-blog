@@ -16,6 +16,11 @@
 // people with the most entries, each a search for its name. Hidden
 // until search.js shows them, so without JavaScript (when the form goes
 // to DuckDuckGo) and on arriving with ?q= there's nothing to hide.
+//
+// Results come 20 at a time, with Show more for the rest. The status
+// heading isn't a live region: it also says "Searching…", so screen
+// readers would hear every search twice. #search-announcer, last and
+// visually hidden, gets only the final status.
 import topics from '../data/topics.json';
 import { getSources } from '@utils/loadSources';
 
@@ -107,10 +112,16 @@ const kinds = [
 				Newest first
 			</button>
 		</div>
-		<h2 id="search-results-count" class="mbs-space-m" aria-live="polite">
-			Results
-		</h2>
+		<h2 id="search-results-count" class="mbs-space-m">Results</h2>
 		<ol id="search-results-list" class="flow" role="list"></ol>
+		<button
+			type="button"
+			class="search-more mbs-space-m"
+			data-variant="outline"
+			hidden
+		>
+			Show more
+		</button>
 		<p class="search-noresults" hidden>
 			Try fewer or other words, browse <a href="/tags/">all topics</a> or{' '}
 			<a href="/sources/">everyone whose work I read, share and mention</a>, or{
@@ -139,4 +150,5 @@ const kinds = [
 			}
 		</ul>
 	</section>
+	<p id="search-announcer" class="visually-hidden" aria-live="polite"></p>
 </div>

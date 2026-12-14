@@ -15,6 +15,7 @@ const debounce = (fn, ms) => {
 
 const KINDS = { notes: 'Note', links: 'Link', articles: 'Article' };
 const anyOf = new Intl.ListFormat('en', { type: 'disjunction' });
+const PAGE_SIZE = 20;
 
 // Numeronyms the posts spell out. Pagefind doesn't index "a11y" as a
 // word, so on its own it loosely matches most of the site.
@@ -41,6 +42,10 @@ class Search {
 		this.pages = null;
 		this.suggestions = null;
 		this.noResults = null;
+		this.announcer = null;
+		this.moreButton = null;
+		// Results found but not shown yet: Show more loads them.
+		this.unshown = [];
 
 		this.debouncedSearch = debounce(this.performSearch, 300);
 	}
@@ -48,6 +53,8 @@ class Search {
 	clearResults() {
 		this.searchResultsCount.textContent = 'Results';
 		this.searchResultsList.innerHTML = '';
+		this.unshown = [];
+		this.updateMore();
 	}
 
 	escapeHTML(str) {
@@ -97,8 +104,9 @@ class Search {
 	}
 
 	/**
-	 * Updates the UI text.
-	 * Added a 'isLoading' parameter to handle the "Searching..." state.
+	 * The status above the results, and the page title. "Searching…" and
+	 * the one-letter hint are only shown: screen readers hear the final
+	 * status alone, from the live region, not every step to it.
 	 */
 	updateUI(count, query, isLoading = false) {
 		let statusText = 'Results';
@@ -108,18 +116,22 @@ class Search {
 		const kinds = this.pressedKinds();
 		const scope = kinds.length ? ` in ${anyOf.format(kinds)}` : '';
 
-		if (isLoading) {
-			statusText = `Searching for '${query}'...`;
-		} else if (query && query.length > 1) {
+		if (query.length === 1) {
+			statusText = 'Keep typing: searches start at two letters';
+		} else if (isLoading) {
+			statusText = `Searching for ‘${query}’…`;
+		} else if (query.length > 1) {
 			if (count > 0) {
 				const plural = count !== 1 ? 's' : '';
-				statusText = `${count} result${plural} for '${query}'${scope}`;
+				statusText = `${count} result${plural} for ‘${query}’${scope}`;
 			} else {
-				statusText = `No matches found for '${query}'${scope}`;
+				statusText = `No matches found for ‘${query}’${scope}`;
 			}
 			titleText = `${statusText} - Search`;
+			this.announcer.textContent = statusText;
 		}
 
+		if (query.length <= 1) this.announcer.textContent = '';
 		this.searchResultsCount.textContent = statusText;
 		document.title = `${titleText} | Arpit's Blog`;
 	}
@@ -199,13 +211,20 @@ class Search {
 			});
 			if (isStale()) return;
 
-			const results = await Promise.all(search.results.map((r) => r.data()));
+			// Only the first page's data loads now (each result is a fetch);
+			// the rest wait for Show more. Loaded before the old results go,
+			// so the list never flashes empty.
+			const firstPage = await Promise.all(
+				search.results.slice(0, PAGE_SIZE).map((r) => r.data()),
+			);
 			if (isStale()) return;
 
 			this.renderPages(pages, expandAliases(value));
-			this.searchResultsList.innerHTML = results
+			this.searchResultsList.innerHTML = firstPage
 				.map((result) => this.createResultHTML(result))
 				.join('');
+			this.unshown = search.results.slice(PAGE_SIZE);
+			this.updateMore();
 
 			// Each kind's count ignores the kinds pressed, so it says what
 			// pressing it would add. With no match at all there is nothing
@@ -220,25 +239,60 @@ class Search {
 				search.unfilteredResultCount === 0 && kinds.length === 0;
 
 			// 2. Update with the actual results
-			this.updateUI(results.length, value, false);
+			const count = search.results.length;
+			this.updateUI(count, value, false);
 			this.searchResultsList.classList.toggle(
 				'search-results-notfound',
-				results.length === 0,
+				count === 0,
 			);
 
 			// No match isn't the end: other words, the topic and people
 			// pages, or the same search on DuckDuckGo (as without JavaScript).
-			this.noResults.hidden = results.length > 0;
+			this.noResults.hidden = count > 0;
 			const elsewhere = new URL('https://duckduckgo.com/');
 			elsewhere.searchParams.set('q', value);
 			elsewhere.searchParams.set('sites', 'arpit.blog');
 			this.noResults.querySelector('.search-elsewhere').href = elsewhere;
 		} else {
 			this.clearResults();
-			this.searchResults.classList.add('hidden');
 			this.suggestions.hidden = false;
-			this.updateUI(0, '');
+			this.updateUI(0, value);
+			// One letter: only the status shows, asking for another.
+			const oneLetter = value.length === 1;
+			this.searchResults.classList.toggle('hidden', !oneLetter);
+			this.searchPages.hidden = true;
+			this.searchControls.hidden = true;
+			this.noResults.hidden = true;
 		}
+	}
+
+	// "Show 20 more", or as many as are left; hidden when none are.
+	updateMore() {
+		const next = Math.min(this.unshown.length, PAGE_SIZE);
+		this.moreButton.hidden = next === 0;
+		this.moreButton.textContent = `Show ${next} more`;
+	}
+
+	// The next page, after the ones shown. Focus goes to its first result,
+	// so a keyboard carries on where the list grew rather than at the
+	// button, which has moved down or gone.
+	async showMore() {
+		const searchId = this.latestSearch;
+		const page = this.unshown.slice(0, PAGE_SIZE);
+		this.moreButton.disabled = true;
+
+		const results = await Promise.all(page.map((r) => r.data()));
+		this.moreButton.disabled = false;
+		if (searchId !== this.latestSearch) return;
+
+		const firstNew = this.searchResultsList.children.length;
+		this.searchResultsList.insertAdjacentHTML(
+			'beforeend',
+			results.map((result) => this.createResultHTML(result)).join(''),
+		);
+		this.unshown = this.unshown.slice(page.length);
+		this.updateMore();
+		this.searchResultsList.children[firstNew]?.querySelector('a')?.focus();
 	}
 
 	pressedKinds() {
@@ -275,6 +329,9 @@ class Search {
 		this.searchPages = document.querySelector('.search-pages');
 		this.suggestions = document.querySelector('.search-suggestions');
 		this.noResults = document.querySelector('.search-noresults');
+		this.announcer = document.getElementById('search-announcer');
+		this.moreButton = document.querySelector('.search-more');
+		this.moreButton.addEventListener('click', () => this.showMore());
 
 		const toolbar = this.searchControls?.querySelector('[role="toolbar"]');
 		this.kindButtons = Array.from(toolbar?.querySelectorAll('button') ?? []);
