@@ -34,7 +34,6 @@
 .responses-people {
 	--multi-col-width: 13ch;
 	padding-inline-start: var(--summary-padding-inline-start, 1rem);
-
 	max-inline-size: var(--measure);
 
 	li {
