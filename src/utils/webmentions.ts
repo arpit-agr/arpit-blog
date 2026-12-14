@@ -113,8 +113,25 @@ export function nameFromUrl(url: string | undefined): string | undefined {
 	return u.hostname;
 }
 
+/**
+ * `url` when it is an http(s) URL, else undefined. The sender of a webmention
+ * controls the URLs in it, and webmention.io passes a `javascript:` URL
+ * through from ActivityStreams and JSON Feed sources: one must never reach
+ * an href.
+ */
+export function webUrl(url: string | undefined): string | undefined {
+	if (!url) return undefined;
+	try {
+		const { protocol } = new URL(url);
+		return protocol === 'https:' || protocol === 'http:' ? url : undefined;
+	} catch {
+		return undefined;
+	}
+}
+
 function person(entry: JF2Entry): Person {
-	const { name, url, photo } = entry.author ?? {};
+	const { name, photo } = entry.author ?? {};
+	const url = webUrl(entry.author?.url);
 	return {
 		// webmention.io accepts author URLs that don't parse (e.g. with spaces);
 		// one of those must not throw and empty every entry's responses.
@@ -137,7 +154,8 @@ export function groupMentions(entries: JF2Entry[]): Map<string, Responses> {
 		} catch {
 			continue;
 		}
-		const url = entry.url || entry['wm-source'];
+		const url = webUrl(entry.url) ?? webUrl(entry['wm-source']);
+		if (!url) continue;
 		// Bridgy re-sends a webmention when a post is edited; keep one.
 		const key = `${target} ${entry['wm-property']} ${url}`;
 		if (seen.has(key)) continue;

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { groupMentions, nameFromUrl, normalize } from './webmentions.ts';
+import { groupMentions, nameFromUrl, normalize, webUrl } from './webmentions.ts';
 
 type Entry = Parameters<typeof groupMentions>[0][number];
 
@@ -139,4 +139,43 @@ test('groupMentions: long reply text is cut at a word with an ellipsis', () => {
 	const text = groups.get(TARGET)!.replies[0].text;
 	assert.ok(text.length <= 601, `${text.length} characters`);
 	assert.ok(text.endsWith('word…'));
+});
+
+test('webUrl: keeps http(s) URLs only', () => {
+	assert.equal(webUrl('https://example.com/a'), 'https://example.com/a');
+	assert.equal(webUrl('http://example.com/a'), 'http://example.com/a');
+	assert.equal(webUrl('javascript:alert(1)'), undefined);
+	assert.equal(webUrl(' JavaScript:alert(1)'), undefined);
+	assert.equal(webUrl('data:text/html,<script>alert(1)</script>'), undefined);
+	assert.equal(webUrl('not a url'), undefined);
+	assert.equal(webUrl(undefined), undefined);
+});
+
+test('groupMentions: drops a non-http author URL', () => {
+	const groups = groupMentions([
+		mention({ author: { name: 'A', url: 'javascript:alert(1)' } }),
+		mention({ author: { name: 'B', url: 'https://example.com/b' } }),
+	]);
+	assert.deepEqual(
+		groups.get(TARGET)!.likes.map((p) => p.url),
+		[undefined, 'https://example.com/b'],
+	);
+});
+
+test('groupMentions: a non-http reply URL falls back to the source', () => {
+	const groups = groupMentions([
+		mention({
+			'wm-property': 'in-reply-to',
+			'wm-source': 'https://example.com/post',
+			url: 'javascript:alert(1)',
+		}),
+	]);
+	assert.equal(groups.get(TARGET)!.replies[0].url, 'https://example.com/post');
+});
+
+test('groupMentions: skips a mention with no http URL at all', () => {
+	const groups = groupMentions([
+		mention({ 'wm-source': 'javascript:alert(1)', url: 'javascript:alert(2)' }),
+	]);
+	assert.equal(groups.get(TARGET), undefined);
 });
