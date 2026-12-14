@@ -4,9 +4,10 @@
  *
  * deploy-succeeded.mts posts new entries after a deploy and keeps the post
  * URLs in Netlify Blobs, but a build can't read those without credentials.
- * Asking the networks instead needs none, works locally too, and also finds
- * entries shared by hand. A post counts when it links to an entry; if several
- * do, the earliest wins, as that is where replies have gathered.
+ * Asking the networks instead needs none and works locally too. It also finds
+ * posts written by hand, not just the ones deploy-succeeded made, since any
+ * post that links to an entry counts. If several do, the earliest wins, as
+ * that is where replies have gathered.
  *
  * Only the newest few hundred posts are read. If either network is down,
  * entries simply show no link for it: a build never fails over this.
