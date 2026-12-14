@@ -39,6 +39,8 @@ class Search {
 		this.sortButton = null;
 		this.searchPages = null;
 		this.pages = null;
+		this.suggestions = null;
+		this.noResults = null;
 
 		this.debouncedSearch = debounce(this.performSearch, 300);
 	}
@@ -179,6 +181,7 @@ class Search {
 			// 1. Show the "Searching..." state immediately
 			this.updateUI(0, value, true);
 			this.searchResults.classList.remove('hidden');
+			this.suggestions.hidden = true;
 
 			const [pagefind, pages] = await Promise.all([
 				this.getLibrary(),
@@ -222,9 +225,18 @@ class Search {
 				'search-results-notfound',
 				results.length === 0,
 			);
+
+			// No match isn't the end: other words, the topic and people
+			// pages, or the same search on DuckDuckGo (as without JavaScript).
+			this.noResults.hidden = results.length > 0;
+			const elsewhere = new URL('https://duckduckgo.com/');
+			elsewhere.searchParams.set('q', value);
+			elsewhere.searchParams.set('sites', 'arpit.blog');
+			this.noResults.querySelector('.search-elsewhere').href = elsewhere;
 		} else {
 			this.clearResults();
 			this.searchResults.classList.add('hidden');
+			this.suggestions.hidden = false;
 			this.updateUI(0, '');
 		}
 	}
@@ -261,6 +273,8 @@ class Search {
 		this.searchResultsCount = document.getElementById('search-results-count');
 		this.searchControls = document.querySelector('.search-controls');
 		this.searchPages = document.querySelector('.search-pages');
+		this.suggestions = document.querySelector('.search-suggestions');
+		this.noResults = document.querySelector('.search-noresults');
 
 		const toolbar = this.searchControls?.querySelector('[role="toolbar"]');
 		this.kindButtons = Array.from(toolbar?.querySelectorAll('button') ?? []);
@@ -302,6 +316,25 @@ class Search {
 			this.performSearch(text.value);
 		});
 
+		// Clear does nothing on an empty field, so it says so.
+		const updateClear = () => {
+			if (clearButton) clearButton.disabled = !text.value;
+		};
+
+		// A suggestion searches here and now, without reloading the page.
+		// It hides once the search runs, so focus goes back to the field.
+		this.suggestions.addEventListener('click', (event) => {
+			const link = event.target.closest('a');
+			if (!link) return;
+			event.preventDefault();
+
+			text.value = link.textContent;
+			this.updateURL(text.value);
+			updateClear();
+			this.performSearch(text.value);
+			text.focus();
+		});
+
 		if (form) form.addEventListener('submit', (e) => e.preventDefault());
 
 		if (text) {
@@ -309,13 +342,20 @@ class Search {
 				const value = event.target.value;
 				this.debouncedSearch(value);
 				this.updateURL(value);
+				updateClear();
 			});
 
 			const initialQuery = params.get('q');
 			if (initialQuery) {
 				text.value = initialQuery;
 				this.performSearch(initialQuery);
+			} else {
+				// Arriving with nothing to search: offer some, and be ready
+				// to type.
+				this.suggestions.hidden = false;
+				text.focus();
 			}
+			updateClear();
 		}
 
 		if (clearButton) {

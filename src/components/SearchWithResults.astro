@@ -11,6 +11,20 @@
 // Above them, the topic and person pages whose names match the query
 // (search.js fills them in from /search/pages.json). The kind filter
 // is for entries, so it doesn't apply to these.
+//
+// Before a search, suggestions: the sidebar's featured topics and the
+// people with the most entries, each a search for its name. Hidden
+// until search.js shows them, so without JavaScript (when the form goes
+// to DuckDuckGo) and on arriving with ?q= there's nothing to hide.
+import topics from '../data/topics.json';
+import { getSources } from '@utils/loadSources';
+
+const topPeople = (await getSources()).people
+	.filter((person) => person.url)
+	.slice(0, 3)
+	.map((person) => person.name);
+const suggestions = [...topics.featured, ...topPeople];
+
 const kinds = [
 	{ value: 'notes', label: 'Notes' },
 	{ value: 'links', label: 'Links' },
@@ -44,22 +58,22 @@ const kinds = [
 	<div id="search-results" class="hidden">
 		<div class="search-pages flow flow-space-s" hidden>
 			<section
-				class="flow flow-space-2xs"
+				class="flow"
 				data-pages="topics"
 				aria-labelledby="search-topics"
 				hidden
 			>
 				<h2 id="search-topics" class="heading-5">Topics</h2>
-				<ul class="cluster" role="list"></ul>
+				<ul class="cluster flow-space-2xs" role="list"></ul>
 			</section>
 			<section
-				class="flow flow-space-2xs"
+				class="flow"
 				data-pages="people"
 				aria-labelledby="search-people"
 				hidden
 			>
 				<h2 id="search-people" class="heading-5">People</h2>
-				<ul class="cluster" role="list"></ul>
+				<ul class="cluster flow-space-2xs" role="list"></ul>
 			</section>
 		</div>
 		<div class="search-controls repel mbs-space-m">
@@ -97,5 +111,32 @@ const kinds = [
 			Results
 		</h2>
 		<ol id="search-results-list" class="flow" role="list"></ol>
+		<p class="search-noresults" hidden>
+			Try fewer or other words, browse <a href="/tags/">all topics</a> or{' '}
+			<a href="/sources/">everyone whose work I read, share and mention</a>, or{
+				' '
+			}
+			<a
+				class="search-elsewhere"
+				href="https://duckduckgo.com/?sites=arpit.blog"
+				>search arpit.blog on DuckDuckGo</a
+			>.
+		</p>
 	</div>
+	<section
+		class="search-suggestions flow"
+		aria-labelledby="search-suggestions"
+		hidden
+	>
+		<h2 id="search-suggestions" class="heading-5">Try searching for</h2>
+		<ul class="cluster flow-space-2xs" role="list">
+			{
+				suggestions.map((query) => (
+					<li>
+						<a href={`/search/?q=${encodeURIComponent(query)}`}>{query}</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
 </div>

@@ -27,8 +27,10 @@
 }
 
 /* Topic and person pages matching the query (search.js), above the
-   entries: a line of links each, like the sidebar's Topics. */
-.search-pages {
+   entries, and before a search, suggested searches: a line of links
+   each, like the sidebar's Topics. */
+.search-pages,
+.search-suggestions {
 	--cluster-gap: var(--space-3xs) var(--space-s);
 }
 
