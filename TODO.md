@@ -2,25 +2,13 @@
 
 ## Next Up
 
-- [x] Add page numbers to the page title for paginated pages
-- [ ] Add [microdata](https://schema.org/docs/gs.html)
-- [ ] [Add Bluesky comments](https://brittanyellich.com/bluesky-comments-likes/)
-- [x] Add links to tags (See the markup on Jeremy's website)
-- [x] Add skip to content link
-- [x] Update article entry page layout
-- [x] Update meta theme color
-- [x] Add favicon
-
-## Foreseeable Future
-
-- [ ] Update social image URL
-- [ ] Fix `og:type`
+- [ ] Fix the social image: every page points `og:image` at `/images/opengraph.png`, which doesn't exist (`BaseHead.astro`)
+- [ ] Fix `og:type`: only feed pages set `website`; archive, tags, library, search and sources fall back to `article`
+- [ ] Post from mobile editors
 
 ## Someday/Maybe
 
-- [ ] Manually syndicate posts to Bluesky and Mastodon
-- [ ] Automate syndication to Bluesky and Mastodon
-- [ ] Bring in likes/replies from the IndieWeb and the Fediverse
-- [ ] Post from mobile editors
+- [ ] Reply to Mastodon/Bluesky posts from this site (see [docs/reply-posts.md](docs/reply-posts.md))
+- [ ] Add [microdata](https://schema.org/docs/gs.html) (entries already carry `h-entry` microformats)
 - [ ] Show preview cards for external links
 - [ ] Add print stylesheet
