@@ -12,7 +12,7 @@ import { listParts } from '@utils/list';
 // names on The Session (https://adactio.com/journal/20083): the summary
 // names the first SUMMARY_NAMES people and counts the rest ("Liked by A, B,
 // C and 11 more"); opening it lists everyone, one per line in as many
-// columns as fit (.responses-names). The summary's names aren't
+// columns as fit (.responses-people). The summary's names aren't
 // links, as a link inside the toggle would compete with it.
 // Replies and mentions are listed oldest first, each linking to the original.
 // Each name, in replies and reactions alike, comes after the person's avatar
@@ -85,7 +85,7 @@ const hasAny = reactions.length > 0 || replies.length > 0;
 										: person(part.item, false),
 							)}
 						</summary>
-						<ul class="responses-names multi-col" role="list">
+						<ul class="responses-people multi-col" role="list">
 							{people.map((item) => (
 								<li>{person(item)}</li>
 							))}

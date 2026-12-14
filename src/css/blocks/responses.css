@@ -1,6 +1,10 @@
 /* Replies, likes and reposts from elsewhere, after "Linked from". Set like
    it, at the footer's size. */
 .responses {
+	--avatar-size: 1lh;
+	--cluster-gap: var(--space-3xs);
+	--cluster-wrap: nowrap;
+
 	border-block-start: var(--border-width-s) solid var(--color-rule);
 	padding-block-start: var(--gutter);
 	font-size: var(--font-size-meta);
@@ -17,8 +21,6 @@
 	}
 
 	h3 {
-		--cluster-gap: var(--space-3xs);
-		--cluster-wrap: nowrap;
 		text-box: trim-start cap alphabetic;
 	}
 
@@ -29,8 +31,11 @@
 
 /* Everyone who reacted, once the <details> is open: one name a line, in as
    many columns as fit. */
-.responses-names {
+.responses-people {
 	--multi-col-width: 13ch;
+	padding-inline-start: var(--summary-padding-inline-start, 1rem);
+
+	max-inline-size: var(--measure);
 
 	li {
 		position: relative;
@@ -47,7 +52,6 @@
 }
 
 .responses-avatar {
-	--avatar-size: 1lh;
 	flex-shrink: 0;
 	inline-size: var(--avatar-size);
 	block-size: var(--avatar-size);
@@ -69,14 +73,14 @@
 	}
 }
 
-.responses-names {
-	padding-inline-start: var(--summary-padding-inline-start, 1rem);
-}
-
 /* Cut short with an ellipsis when a column is too narrow for it. */
 .responses-name {
 	min-inline-size: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+
+	.responses-person:not(:has(.responses-avatar)) & {
+		margin-inline-start: calc(var(--avatar-size) + var(--cluster-gap));
+	}
 }
