@@ -16,6 +16,8 @@ const debounce = (fn, ms) => {
 const KINDS = { notes: 'Note', links: 'Link', articles: 'Article' };
 const anyOf = new Intl.ListFormat('en', { type: 'disjunction' });
 const PAGE_SIZE = 20;
+// How long a search runs before screen readers are told it's searching.
+const SLOW_SEARCH_MS = 1000;
 
 // Numeronyms the posts spell out. Pagefind doesn't index "a11y" as a
 // word, so on its own it loosely matches most of the site.
@@ -46,6 +48,7 @@ class Search {
 		this.moreButton = null;
 		// Results found but not shown yet: Show more loads them.
 		this.unshown = [];
+		this.slowSearch = null;
 
 		this.debouncedSearch = debounce(this.performSearch, 300);
 	}
@@ -136,16 +139,40 @@ class Search {
 		document.title = `${titleText} | Arpit's Blog`;
 	}
 
-	async getLibrary() {
-		if (!this.pagefind) {
-			try {
-				this.pagefind = await import('/pagefind/pagefind.js');
-				await this.pagefind.options({ excerptLength: 35 });
-			} catch (error) {
+	// Pagefind, loaded once: its script, then its index's entry file
+	// (init). One promise, so the warm-up on focus and the first search
+	// share a download. A failed load is forgotten, so the next search
+	// tries again rather than failing for good on one dropped request.
+	getLibrary() {
+		this.pagefind ??= import('/pagefind/pagefind.js')
+			.then(async (pagefind) => {
+				await pagefind.options({ excerptLength: 35 });
+				await pagefind.init();
+				return pagefind;
+			})
+			.catch((error) => {
 				console.error('Error loading Pagefind:', error);
-			}
-		}
+				this.pagefind = null;
+				return null;
+			});
 		return this.pagefind;
+	}
+
+	// The first search would otherwise wait for Pagefind and the topic
+	// and person list to download. Start both as soon as the field is
+	// used, before a word is finished.
+	warmUp() {
+		this.getLibrary();
+		this.getPages();
+	}
+
+	// While the 300ms debounce waits, fetch the index files this query
+	// will need, so the search itself has less to download.
+	preload(value) {
+		if (value.length < 2) return;
+		this.getLibrary().then((pagefind) =>
+			pagefind?.preload(expandAliases(value)),
+		);
 	}
 
 	// The topic and person pages (src/pages/search/pages.json.ts), fetched
@@ -185,6 +212,22 @@ class Search {
 		this.searchPages.hidden = !any;
 	}
 
+	// While a search runs, what's shown belongs to the last query: mark it
+	// busy (search-page.css fades it if the wait is noticeable). Screen
+	// readers otherwise hear only the final status, so a search slower
+	// than a second also announces that it's searching.
+	setBusy(value) {
+		clearTimeout(this.slowSearch);
+		if (value === null) {
+			this.searchResults.removeAttribute('aria-busy');
+			return;
+		}
+		this.searchResults.setAttribute('aria-busy', 'true');
+		this.slowSearch = setTimeout(() => {
+			this.announcer.textContent = `Searching for ‘${value}’…`;
+		}, SLOW_SEARCH_MS);
+	}
+
 	async performSearch(value) {
 		const searchId = ++this.latestSearch;
 		const isStale = () => searchId !== this.latestSearch;
@@ -194,12 +237,22 @@ class Search {
 			this.updateUI(0, value, true);
 			this.searchResults.classList.remove('hidden');
 			this.suggestions.hidden = true;
+			this.setBusy(value);
 
 			const [pagefind, pages] = await Promise.all([
 				this.getLibrary(),
 				this.getPages(),
 			]);
-			if (!pagefind || isStale()) return;
+			if (isStale()) return;
+			if (!pagefind) {
+				// Pagefind didn't download. Say so, rather than "Searching…"
+				// for ever; the next search tries again.
+				this.setBusy(null);
+				this.searchResultsCount.textContent =
+					'Search couldn’t load. Check your connection and try again.';
+				this.announcer.textContent = this.searchResultsCount.textContent;
+				return;
+			}
 
 			const kinds = this.pressedKinds();
 			const search = await pagefind.search(expandAliases(value), {
@@ -243,6 +296,7 @@ class Search {
 
 			// 2. Update with the actual results
 			const count = search.results.length;
+			this.setBusy(null);
 			this.updateUI(count, value, false);
 			this.searchResultsList.classList.toggle(
 				'search-results-notfound',
@@ -257,6 +311,7 @@ class Search {
 			elsewhere.searchParams.set('sites', 'arpit.blog');
 			this.noResults.querySelector('.search-elsewhere').href = elsewhere;
 		} else {
+			this.setBusy(null);
 			this.clearResults();
 			this.suggestions.hidden = false;
 			this.updateUI(0, value);
@@ -282,10 +337,14 @@ class Search {
 	async showMore() {
 		const searchId = this.latestSearch;
 		const page = this.unshown.slice(0, PAGE_SIZE);
-		this.moreButton.disabled = true;
+		// Says it's working. aria-disabled, not disabled: a disabled button
+		// drops keyboard focus, and the click handler ignores it meanwhile.
+		if (this.moreButton.getAttribute('aria-disabled') === 'true') return;
+		this.moreButton.setAttribute('aria-disabled', 'true');
+		this.moreButton.textContent = 'Loading…';
 
 		const results = await Promise.all(page.map((r) => r.data()));
-		this.moreButton.disabled = false;
+		this.moreButton.removeAttribute('aria-disabled');
 		if (searchId !== this.latestSearch) return;
 
 		const firstNew = this.searchResultsList.children.length;
@@ -398,11 +457,19 @@ class Search {
 		if (form) form.addEventListener('submit', (e) => e.preventDefault());
 
 		if (text) {
+			text.addEventListener('focus', () => this.warmUp(), { once: true });
+
 			text.addEventListener('input', (event) => {
 				const value = event.target.value;
 				this.debouncedSearch(value);
+				this.preload(value);
 				this.updateURL(value);
 				updateClear();
+				// The status says it's searching from the first keystroke, not
+				// from when the debounce ends. The fade waits for the search
+				// itself (setBusy): from here, typing a word on a fast
+				// connection would fade the results for no wait at all.
+				if (value.length > 1) this.updateUI(0, value, true);
 			});
 
 			const initialQuery = params.get('q');
@@ -411,9 +478,11 @@ class Search {
 				this.performSearch(initialQuery);
 			} else {
 				// Arriving with nothing to search: offer some, and be ready
-				// to type.
+				// to type. Warmed up here too: focus() fires no focus event
+				// while the window itself isn't focused.
 				this.suggestions.hidden = false;
 				text.focus();
+				this.warmUp();
 			}
 			updateClear();
 		}
