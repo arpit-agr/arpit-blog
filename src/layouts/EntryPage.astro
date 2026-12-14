@@ -56,6 +56,7 @@ const syndication = await getSyndicationLinks(permalink);
 					class="entry-single h-entry flow"
 					data-pagefind-body
 					data-pagefind-meta={`date:${toISO(entry.data.pubDate)}`}
+					data-pagefind-sort={`date:${toISO(entry.data.pubDate)}`}
 					data-pagefind-filter={`collection:${entry.collection}`}
 				>
 					<EntryHeading entry={entry} />

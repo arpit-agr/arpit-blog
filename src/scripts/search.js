@@ -11,12 +11,16 @@ const debounce = (fn, ms) => {
 };
 
 const KINDS = { notes: 'Note', links: 'Link', articles: 'Article' };
+const anyOf = new Intl.ListFormat('en', { type: 'disjunction' });
 
 // Numeronyms the posts spell out. Pagefind doesn't index "a11y" as a
 // word, so on its own it loosely matches most of the site.
 const ALIASES = { a11y: 'accessibility' };
 const expandAliases = (query) =>
-	query.replace(/[\p{L}\p{N}]+/gu, (word) => ALIASES[word.toLowerCase()] ?? word);
+	query.replace(
+		/[\p{L}\p{N}]+/gu,
+		(word) => ALIASES[word.toLowerCase()] ?? word,
+	);
 
 class Search {
 	constructor() {
@@ -27,6 +31,9 @@ class Search {
 		// Bumped by every search, so one that finishes late can tell
 		// a newer one has started and drop its results.
 		this.latestSearch = 0;
+		this.searchControls = null;
+		this.kindButtons = [];
+		this.sortButton = null;
 
 		this.debouncedSearch = debounce(this.performSearch, 300);
 	}
@@ -91,14 +98,18 @@ class Search {
 		let statusText = 'Results';
 		let titleText = 'Search';
 
+		// "… in notes or links": the "or" says the kinds are a union.
+		const kinds = this.pressedKinds();
+		const scope = kinds.length ? ` in ${anyOf.format(kinds)}` : '';
+
 		if (isLoading) {
 			statusText = `Searching for '${query}'...`;
 		} else if (query && query.length > 1) {
 			if (count > 0) {
 				const plural = count !== 1 ? 's' : '';
-				statusText = `${count} result${plural} for '${query}'`;
+				statusText = `${count} result${plural} for '${query}'${scope}`;
 			} else {
-				statusText = `No matches found for '${query}'`;
+				statusText = `No matches found for '${query}'${scope}`;
 			}
 			titleText = `${statusText} - Search`;
 		}
@@ -131,7 +142,14 @@ class Search {
 			const pagefind = await this.getLibrary();
 			if (!pagefind || isStale()) return;
 
-			const search = await pagefind.search(expandAliases(value));
+			const kinds = this.pressedKinds();
+			const search = await pagefind.search(expandAliases(value), {
+				// Always a collection filter: an empty `any` matches every
+				// kind, and Pagefind only counts by kind when filtering.
+				filters: { collection: { any: kinds } },
+				// Without a sort, Pagefind ranks by relevance.
+				...(this.newestFirst() && { sort: { date: 'desc' } }),
+			});
 			if (isStale()) return;
 
 			const results = await Promise.all(search.results.map((r) => r.data()));
@@ -140,6 +158,18 @@ class Search {
 			this.searchResultsList.innerHTML = results
 				.map((result) => this.createResultHTML(result))
 				.join('');
+
+			// Each kind's count ignores the kinds pressed, so it says what
+			// pressing it would add. With no match at all there is nothing
+			// to filter, so the controls go; with a filter pressed they
+			// stay, or there'd be no way to unpress it.
+			const totals = search.totalFilters?.collection ?? {};
+			for (const button of this.kindButtons) {
+				button.querySelector('.count').textContent =
+					`(${totals[button.value] ?? 0})`;
+			}
+			this.searchControls.hidden =
+				search.unfilteredResultCount === 0 && kinds.length === 0;
 
 			// 2. Update with the actual results
 			this.updateUI(results.length, value, false);
@@ -154,6 +184,28 @@ class Search {
 		}
 	}
 
+	pressedKinds() {
+		return this.kindButtons
+			.filter((button) => button.getAttribute('aria-pressed') === 'true')
+			.map((button) => button.value);
+	}
+
+	newestFirst() {
+		return this.sortButton?.getAttribute('aria-pressed') === 'true';
+	}
+
+	// The query, kinds and sort live in the URL (?q=css&kind=notes,links
+	// &sort=newest), so a search can be shared or come back to.
+	updateURL(query) {
+		const url = new URL(window.location);
+		const set = (key, value) =>
+			value ? url.searchParams.set(key, value) : url.searchParams.delete(key);
+		set('q', query);
+		set('kind', this.pressedKinds().join(','));
+		set('sort', this.newestFirst() ? 'newest' : '');
+		window.history.replaceState({}, '', url);
+	}
+
 	hydrate() {
 		const form = document.getElementById('search-form');
 		const text = document.getElementById('search-term');
@@ -162,6 +214,47 @@ class Search {
 		this.searchResults = document.getElementById('search-results');
 		this.searchResultsList = document.getElementById('search-results-list');
 		this.searchResultsCount = document.getElementById('search-results-count');
+		this.searchControls = document.querySelector('.search-controls');
+
+		const toolbar = this.searchControls?.querySelector('[role="toolbar"]');
+		this.kindButtons = Array.from(toolbar?.querySelectorAll('button') ?? []);
+		this.sortButton = this.searchControls?.querySelector('[name="sort"]');
+
+		// Arrow keys between the kinds come from focusgroup. Where it isn't
+		// built in, load the polyfill (as book-filters.js does).
+		const supportsFocusgroup =
+			'focusgroup' in HTMLElement.prototype ||
+			'focusGroup' in HTMLElement.prototype;
+		if (toolbar && !supportsFocusgroup) {
+			import('@microsoft/focusgroup-polyfill/shadowless').then(({ polyfill }) =>
+				polyfill(toolbar),
+			);
+		}
+
+		const params = new URLSearchParams(window.location.search);
+		const initialKinds = (params.get('kind') ?? '').split(',');
+		for (const button of this.kindButtons) {
+			button.setAttribute(
+				'aria-pressed',
+				String(initialKinds.includes(button.value)),
+			);
+		}
+		this.sortButton?.setAttribute(
+			'aria-pressed',
+			String(params.get('sort') === 'newest'),
+		);
+
+		// A kind or the sort changes the search at once: no typing to wait for.
+		this.searchControls?.addEventListener('click', (event) => {
+			const button = event.target.closest('button');
+			if (!button) return;
+
+			const pressed = button.getAttribute('aria-pressed') === 'true';
+			button.setAttribute('aria-pressed', String(!pressed));
+
+			this.updateURL(text.value);
+			this.performSearch(text.value);
+		});
 
 		if (form) form.addEventListener('submit', (e) => e.preventDefault());
 
@@ -169,14 +262,9 @@ class Search {
 			text.addEventListener('input', (event) => {
 				const value = event.target.value;
 				this.debouncedSearch(value);
-
-				const url = new URL(window.location);
-				if (value) url.searchParams.set('q', value);
-				else url.searchParams.delete('q');
-				window.history.replaceState({}, '', url);
+				this.updateURL(value);
 			});
 
-			const params = new URLSearchParams(window.location.search);
 			const initialQuery = params.get('q');
 			if (initialQuery) {
 				text.value = initialQuery;

@@ -1,6 +1,17 @@
 ---
 // Pagefind results as you type (src/scripts/search.js). Without
 // JavaScript the form searches arpit.blog on DuckDuckGo.
+//
+// The kind filter works like the library's tag filter: a multi-select
+// toggle button group, one tab stop, arrow keys between the buttons
+// (focusgroup). None pressed shows every kind. search.js fills in the
+// counts for the current query. The values are Pagefind's collection
+// filter (data-pagefind-filter in EntryPage.astro).
+const kinds = [
+	{ value: 'notes', label: 'Notes' },
+	{ value: 'links', label: 'Links' },
+	{ value: 'articles', label: 'Articles' },
+];
 ---
 
 <div class="search-page flow pbe-space-gutter pi-space-gutter">
@@ -27,7 +38,40 @@
 		</form>
 	</search>
 	<div id="search-results" class="hidden">
-		<h2 id="search-results-count" aria-live="polite">Results</h2>
+		<div class="search-controls repel">
+			<div
+				class="cluster"
+				role="toolbar"
+				focusgroup="toolbar"
+				aria-label="Show only"
+			>
+				{
+					kinds.map(({ value, label }) => (
+						<button
+							type="button"
+							data-variant="outline"
+							name="kind"
+							value={value}
+							aria-pressed="false"
+						>
+							{label} <span class="count" />
+						</button>
+					))
+				}
+			</div>
+			<button
+				type="button"
+				data-variant="outline"
+				name="sort"
+				value="newest"
+				aria-pressed="false"
+			>
+				Newest first
+			</button>
+		</div>
+		<h2 id="search-results-count" class="mbs-space-m" aria-live="polite">
+			Results
+		</h2>
 		<ol id="search-results-list" class="flow" role="list"></ol>
 	</div>
 </div>

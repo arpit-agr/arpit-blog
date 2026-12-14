@@ -26,6 +26,17 @@
 	--flow-space: var(--space-l);
 }
 
+/* The kind filter and the sort toggle (search.js), above the count. */
+.search-controls {
+	--repel-gap: var(--space-xs);
+	--cluster-gap: var(--space-2xs);
+
+	/* The count's soft grey is unreadable on a pressed button's fill. */
+	[aria-pressed='true'] .count {
+		color: inherit;
+	}
+}
+
 #search-results-count {
 	margin-block-end: var(--space-m);
 	font-size: var(--font-size-meta);
