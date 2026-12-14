@@ -12,12 +12,21 @@ const debounce = (fn, ms) => {
 
 const KINDS = { notes: 'Note', links: 'Link', articles: 'Article' };
 
+// Numeronyms the posts spell out. Pagefind doesn't index "a11y" as a
+// word, so on its own it loosely matches most of the site.
+const ALIASES = { a11y: 'accessibility' };
+const expandAliases = (query) =>
+	query.replace(/[\p{L}\p{N}]+/gu, (word) => ALIASES[word.toLowerCase()] ?? word);
+
 class Search {
 	constructor() {
 		this.searchResults = null;
 		this.searchResultsList = null;
 		this.searchResultsCount = null;
 		this.pagefind = null;
+		// Bumped by every search, so one that finishes late can tell
+		// a newer one has started and drop its results.
+		this.latestSearch = 0;
 
 		this.debouncedSearch = debounce(this.performSearch, 300);
 	}
@@ -111,20 +120,22 @@ class Search {
 	}
 
 	async performSearch(value) {
+		const searchId = ++this.latestSearch;
+		const isStale = () => searchId !== this.latestSearch;
+
 		if (value.length > 1) {
 			// 1. Show the "Searching..." state immediately
 			this.updateUI(0, value, true);
 			this.searchResults.classList.remove('hidden');
 
 			const pagefind = await this.getLibrary();
-			if (!pagefind) return;
+			if (!pagefind || isStale()) return;
 
-			const search = await pagefind.search(value);
-
-			// If user cleared the input while we were waiting for Pagefind, abort
-			if (!this.searchResultsCount.textContent.includes('Searching')) return;
+			const search = await pagefind.search(expandAliases(value));
+			if (isStale()) return;
 
 			const results = await Promise.all(search.results.map((r) => r.data()));
+			if (isStale()) return;
 
 			this.searchResultsList.innerHTML = results
 				.map((result) => this.createResultHTML(result))
