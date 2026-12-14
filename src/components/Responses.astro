@@ -42,6 +42,61 @@ const hasAny = reactions.length > 0 || replies.length > 0;
 	hasAny && (
 		<section class="responses flow" aria-labelledby="responses">
 			<h2 id="responses">Responses</h2>
+			{reactions.map(({ label, people }) => {
+				// The avatar and name in one inline-flex box (.responses-person),
+				// a link when the person has a URL and `linked` isn't false.
+				const person = (item: (typeof people)[number], linked = true) => {
+					const Tag = linked && item.url ? 'a' : 'span';
+					return (
+						<Tag
+							class="responses-person"
+							href={Tag === 'a' ? item.url : undefined}
+						>
+							{item.photo && (
+								<img
+									class="responses-avatar"
+									src={item.photo}
+									alt=""
+									width="20"
+									height="20"
+									loading="lazy"
+									decoding="async"
+								/>
+							)}
+							<span class="responses-name">{item.name}</span>
+						</Tag>
+					);
+				};
+				const names = listParts(people).map((part) =>
+					'literal' in part ? part.literal : person(part.item),
+				);
+				return people.length > MAX_NAMES ? (
+					<details>
+						<summary>
+							<span class="responses-label">{label}</span>{' '}
+							{listParts([
+								...people.slice(0, SUMMARY_NAMES),
+								`${people.length - SUMMARY_NAMES} more`,
+							]).map((part) =>
+								'literal' in part
+									? part.literal
+									: typeof part.item === 'string'
+										? part.item
+										: person(part.item, false),
+							)}
+						</summary>
+						<ul class="responses-names multi-col" role="list">
+							{people.map((item) => (
+								<li>{person(item)}</li>
+							))}
+						</ul>
+					</details>
+				) : (
+					<p>
+						<span class="responses-label">{label}</span> {names}
+					</p>
+				);
+			})}
 			{replies.length > 0 && (
 				<ol class="responses-replies flow" role="list">
 					{replies.map((reply) => (
@@ -74,67 +129,6 @@ const hasAny = reactions.length > 0 || replies.length > 0;
 					))}
 				</ol>
 			)}
-			{reactions.map(({ label, people }) => {
-				const face = (person: (typeof people)[number]) =>
-					person.photo && (
-						<img
-							class="responses-avatar"
-							data-inline
-							src={person.photo}
-							alt=""
-							width="20"
-							height="20"
-							loading="lazy"
-							decoding="async"
-						/>
-					);
-				const person = (item: (typeof people)[number]) =>
-					item.url ? (
-						<a href={item.url}>
-							{face(item)}
-							{item.name}
-						</a>
-					) : (
-						<>
-							{face(item)}
-							{item.name}
-						</>
-					);
-				const names = listParts(people).map((part) =>
-					'literal' in part ? part.literal : person(part.item),
-				);
-				return people.length > MAX_NAMES ? (
-					<details>
-						<summary>
-							<span class="responses-label">{label}</span>{' '}
-							{listParts([
-								...people.slice(0, SUMMARY_NAMES),
-								`${people.length - SUMMARY_NAMES} more`,
-							]).map((part) =>
-								'literal' in part ? (
-									part.literal
-								) : typeof part.item === 'string' ? (
-									part.item
-								) : (
-									<>
-										{face(part.item)}
-										{part.item.name}
-									</>
-								),
-							)}
-						</summary>
-						<ul class="responses-names multi-col" role="list">
-							{people.map((item) => (
-								<li>{person(item)}</li>
-							))}
-						</ul>
-					</details>
-				) : (
-					<p>
-						<span class="responses-label">{label}</span> {names}
-					</p>
-				);
-			})}
 		</section>
 	)
 }

@@ -17,7 +17,7 @@
 	}
 
 	h3 {
-		--cluster-gap: var(--space-2xs);
+		--cluster-gap: var(--space-3xs);
 		--cluster-wrap: nowrap;
 		text-box: trim-start cap alphabetic;
 	}
@@ -36,9 +36,6 @@
 		position: relative;
 		padding-block: var(--space-4xs);
 		break-inside: avoid;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
 	}
 
 	a:after {
@@ -56,11 +53,30 @@
 	block-size: var(--avatar-size);
 	border-radius: 50%;
 	object-fit: cover;
+}
 
-	/* Before a name in running text: a line's height, sat on the text. */
-	&[data-inline] {
-		display: inline-block;
-		margin-inline-end: 0.25em;
-		vertical-align: middle;
+/* A reacting person's avatar and name, kept together in running text and
+   in the columns. The name sits on the line's baseline; the avatar is
+   centred on it. */
+.responses-person {
+	display: inline-flex;
+	align-items: baseline;
+	gap: var(--space-3xs);
+	max-inline-size: 100%;
+
+	.responses-avatar {
+		align-self: center;
 	}
+}
+
+.responses-names {
+	padding-inline-start: var(--summary-padding-inline-start, 1rem);
+}
+
+/* Cut short with an ellipsis when a column is too narrow for it. */
+.responses-name {
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
