@@ -30,7 +30,7 @@
 /* Everyone who reacted, once the <details> is open: one name a line, in as
    many columns as fit. */
 .responses-names {
-	--multi-col-width: 14ch;
+	--multi-col-width: 13ch;
 
 	li {
 		position: relative;

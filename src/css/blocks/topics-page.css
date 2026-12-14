@@ -5,7 +5,7 @@
 
 .topic-list {
 	--cluster-gap: var(--space-4xs) var(--space-xs);
-	--multi-col-width: 15ch;
+	--multi-col-width: 22ch;
 
 	&[data-size='large'] {
 		font-size: var(--font-size-section);

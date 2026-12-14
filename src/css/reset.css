@@ -589,6 +589,7 @@ summary {
 	display: block;
 	inline-size: fit-content;
 	padding-inline-start: var(--summary-padding-inline-start, 1rem);
+	text-wrap: pretty;
 
 	&::before {
 		content: '';
