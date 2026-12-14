@@ -50,14 +50,6 @@
 	}
 }
 
-.responses-avatar {
-	flex-shrink: 0;
-	inline-size: var(--avatar-size);
-	block-size: var(--avatar-size);
-	border-radius: 50%;
-	object-fit: cover;
-}
-
 /* A reacting person's avatar and name, kept together in running text and
    in the columns. The name sits on the line's baseline; the avatar is
    centred on it. */
@@ -70,6 +62,14 @@
 	.responses-avatar {
 		align-self: center;
 	}
+}
+
+.responses-avatar {
+	flex-shrink: 0;
+	inline-size: var(--avatar-size);
+	block-size: var(--avatar-size);
+	border-radius: 50%;
+	object-fit: cover;
 }
 
 /* Cut short with an ellipsis when a column is too narrow for it. */
