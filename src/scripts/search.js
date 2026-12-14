@@ -55,7 +55,7 @@ class Search {
 		const title = this.escapeHTML(result.meta.title || result.url);
 		// Links carry their site, e.g. "(web.dev)", for the bracket.
 		const site = result.meta.site
-			? ` <span class="entry-title-source">${this.escapeHTML(result.meta.site)}</span>`
+			? ` <span class="entry-title-source">(${this.escapeHTML(result.meta.site)})</span>`
 			: '';
 		// Escape all `<`, then restore Pagefind's <mark> highlights.
 		const excerpt = result.excerpt
