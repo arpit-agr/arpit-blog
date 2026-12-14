@@ -13,8 +13,8 @@
  * Leave one unset to skip that platform.
  * - SYNDICATION_BUILD_HOOK: after posting anything, this rebuilds the site
  *   once, so the new entry's "Join the conversation" links (found at build
- *   time by src/utils/syndication.ts) appear. That build posts nothing new,
- *   so it ends there.
+ *   time by src/utils/syndicationLinks.ts) appear. That build posts nothing
+ *   new, so it ends there.
  */
 import { getStore } from '@netlify/blobs';
 

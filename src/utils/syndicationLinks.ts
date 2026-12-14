@@ -18,7 +18,7 @@ const MASTODON = { instance: 'https://indieweb.social', acct: 'arpit' };
 const BLUESKY = { handle: 'arpit.codes', api: 'https://public.api.bsky.app' };
 const MAX_PAGES = 5;
 
-export interface Syndication {
+export interface SyndicationLinks {
 	mastodon?: string;
 	bluesky?: string;
 }
@@ -118,7 +118,7 @@ async function settle(name: string, task: Promise<Found>): Promise<Found> {
 let cached: Promise<[Found, Found]> | undefined;
 
 /** The Mastodon and Bluesky posts of the page at `url`. */
-export async function getSyndication(url: string): Promise<Syndication> {
+export async function getSyndicationLinks(url: string): Promise<SyndicationLinks> {
 	cached ??= Promise.all([
 		settle('Mastodon', mastodonPosts()),
 		settle('Bluesky', blueskyPosts()),
