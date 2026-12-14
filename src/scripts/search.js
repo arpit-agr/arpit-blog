@@ -1,3 +1,5 @@
+import { searchExcerpt } from '@utils/searchExcerpt';
+
 /**
  * Utility: Debounce
  * https://github.com/antonmedv/textarea/blob/7ab14e5df775a4f5e2d53465c1842889c16f91e4/index.html#L121C3-L127C4
@@ -73,18 +75,17 @@ class Search {
 		const site = result.meta.site
 			? ` <span class="entry-title-source">(${this.escapeHTML(result.meta.site)})</span>`
 			: '';
-		// Escape all `<`, then restore Pagefind's <mark> highlights.
-		const excerpt = result.excerpt
-			.replace(/</g, '&lt;')
-			.replace(/&lt;mark>/g, '<mark>')
-			.replace(/&lt;\/mark>/g, '</mark>');
+		// Escaped, with the matches in <mark> and without the topics.
+		const excerpt = searchExcerpt({
+			content: result.content,
+			locations: result.weighted_locations,
+			tags: result.filters.tag,
+		});
 
 		return `
 			<li class="search-result flow">
 				<h3 class="entry-title"><a href="${url}">${title}</a>${site}</h3>
-				<p>${result.locations[0] > 35 ? '…' : ''}${excerpt}${
-					result.word_count > result.excerpt.split(' ').length ? '…' : ''
-				}</p>
+				<p>${excerpt}</p>
 				<p class="entry-footer">${KINDS[kind] ?? ''} · <time datetime="${this.escapeHTML(result.meta.date)}">${date}</time></p>
 			</li>
 		`;

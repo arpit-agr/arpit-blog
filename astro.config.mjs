@@ -9,6 +9,8 @@ import htmlMinifierNext from 'astro-html-minifier-next';
 // it and adds a copy button once src/scripts/micro-lighter.js loads it.
 // The pre is what scrolls, so it takes focus: the arrow keys only scroll the
 // focused element (Shiki used to add this).
+// Pagefind skips code blocks: as search text they matched prose queries
+// by accident and filled excerpts with code. Inline code still counts.
 /** @type {import('satteri').HastPluginDefinition} */
 const microLighter = {
 	name: 'micro-lighter',
@@ -24,7 +26,7 @@ const microLighter = {
 			ctx.wrapNode(node, {
 				type: 'element',
 				tagName: 'micro-lighter',
-				properties: { controls: 'copy' },
+				properties: { controls: 'copy', 'data-pagefind-ignore': 'all' },
 				children: [],
 			});
 		},
