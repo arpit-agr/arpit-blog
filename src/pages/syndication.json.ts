@@ -12,6 +12,9 @@ import { plainText } from '@utils/entryName';
  *
  * Every post links back to the entry on this site, so Bridgy can later
  * send responses back here as webmentions.
+ *
+ * The 10 is only a window: the function's 7-day cutoff and its record in
+ * Netlify Blobs decide what actually gets posted.
  */
 export async function GET(context: APIContext) {
 	const origin = context.site!.origin;
