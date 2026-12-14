@@ -84,10 +84,22 @@ function trim(text: string): string {
 	return cut.replace(/[\s,;:.]+$/, '') + '…';
 }
 
+/** The host of `url`, or undefined when it doesn't parse. */
+function hostname(url: string | undefined): string | undefined {
+	if (!url) return undefined;
+	try {
+		return new URL(url).hostname;
+	} catch {
+		return undefined;
+	}
+}
+
 function person(entry: JF2Entry): Person {
 	const { name, url, photo } = entry.author ?? {};
 	return {
-		name: name?.trim() || (url ? new URL(url).hostname : 'Someone'),
+		// webmention.io accepts author URLs that don't parse (e.g. with spaces);
+		// one of those must not throw and empty every entry's responses.
+		name: name?.trim() || hostname(url) || 'Someone',
 		url: url || undefined,
 		photo: photo?.startsWith('https://') ? photo : undefined,
 	};
