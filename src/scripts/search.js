@@ -1,4 +1,5 @@
 import { searchExcerpt } from '@utils/searchExcerpt';
+import { matchPages } from '@utils/searchPages';
 
 /**
  * Utility: Debounce
@@ -36,6 +37,8 @@ class Search {
 		this.searchControls = null;
 		this.kindButtons = [];
 		this.sortButton = null;
+		this.searchPages = null;
+		this.pages = null;
 
 		this.debouncedSearch = debounce(this.performSearch, 300);
 	}
@@ -131,6 +134,43 @@ class Search {
 		return this.pagefind;
 	}
 
+	// The topic and person pages (src/pages/search/pages.json.ts), fetched
+	// once. If they can't be had, search goes on with entries alone.
+	getPages() {
+		this.pages ??= fetch('/search/pages.json')
+			.then((response) => response.json())
+			.catch((error) => {
+				console.error('Error loading topic and person pages:', error);
+				return { topics: [], people: [] };
+			});
+		return this.pages;
+	}
+
+	// Each group lists its matches as links with their entry counts, and
+	// hides when it has none; the block hides when both do.
+	renderPages(pages, query) {
+		let any = false;
+		for (const section of this.searchPages.querySelectorAll('[data-pages]')) {
+			const matches = matchPages(pages[section.dataset.pages] ?? [], query);
+			section.querySelector('ul').replaceChildren(
+				...matches.map(({ name, url, count }) => {
+					const item = document.createElement('li');
+					const link = document.createElement('a');
+					link.href = url;
+					link.textContent = name;
+					const total = document.createElement('span');
+					total.className = 'count';
+					total.textContent = `(${count})`;
+					item.append(link, ' ', total);
+					return item;
+				}),
+			);
+			section.hidden = matches.length === 0;
+			any ||= matches.length > 0;
+		}
+		this.searchPages.hidden = !any;
+	}
+
 	async performSearch(value) {
 		const searchId = ++this.latestSearch;
 		const isStale = () => searchId !== this.latestSearch;
@@ -140,7 +180,10 @@ class Search {
 			this.updateUI(0, value, true);
 			this.searchResults.classList.remove('hidden');
 
-			const pagefind = await this.getLibrary();
+			const [pagefind, pages] = await Promise.all([
+				this.getLibrary(),
+				this.getPages(),
+			]);
 			if (!pagefind || isStale()) return;
 
 			const kinds = this.pressedKinds();
@@ -156,6 +199,7 @@ class Search {
 			const results = await Promise.all(search.results.map((r) => r.data()));
 			if (isStale()) return;
 
+			this.renderPages(pages, expandAliases(value));
 			this.searchResultsList.innerHTML = results
 				.map((result) => this.createResultHTML(result))
 				.join('');
@@ -216,6 +260,7 @@ class Search {
 		this.searchResultsList = document.getElementById('search-results-list');
 		this.searchResultsCount = document.getElementById('search-results-count');
 		this.searchControls = document.querySelector('.search-controls');
+		this.searchPages = document.querySelector('.search-pages');
 
 		const toolbar = this.searchControls?.querySelector('[role="toolbar"]');
 		this.kindButtons = Array.from(toolbar?.querySelectorAll('button') ?? []);

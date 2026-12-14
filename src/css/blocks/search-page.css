@@ -26,6 +26,12 @@
 	--flow-space: var(--space-l);
 }
 
+/* Topic and person pages matching the query (search.js), above the
+   entries: a line of links each, like the sidebar's Topics. */
+.search-pages {
+	--cluster-gap: var(--space-3xs) var(--space-s);
+}
+
 /* The kind filter and the sort toggle (search.js), above the count. */
 .search-controls {
 	--repel-gap: var(--space-xs);

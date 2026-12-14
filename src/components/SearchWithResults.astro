@@ -7,6 +7,10 @@
 // (focusgroup). None pressed shows every kind. search.js fills in the
 // counts for the current query. The values are Pagefind's collection
 // filter (data-pagefind-filter in EntryPage.astro).
+//
+// Above them, the topic and person pages whose names match the query
+// (search.js fills them in from /search/pages.json). The kind filter
+// is for entries, so it doesn't apply to these.
 const kinds = [
 	{ value: 'notes', label: 'Notes' },
 	{ value: 'links', label: 'Links' },
@@ -38,7 +42,27 @@ const kinds = [
 		</form>
 	</search>
 	<div id="search-results" class="hidden">
-		<div class="search-controls repel">
+		<div class="search-pages flow flow-space-s" hidden>
+			<section
+				class="flow flow-space-2xs"
+				data-pages="topics"
+				aria-labelledby="search-topics"
+				hidden
+			>
+				<h2 id="search-topics" class="heading-5">Topics</h2>
+				<ul class="cluster" role="list"></ul>
+			</section>
+			<section
+				class="flow flow-space-2xs"
+				data-pages="people"
+				aria-labelledby="search-people"
+				hidden
+			>
+				<h2 id="search-people" class="heading-5">People</h2>
+				<ul class="cluster" role="list"></ul>
+			</section>
+		</div>
+		<div class="search-controls repel mbs-space-m">
 			<div
 				class="cluster"
 				role="toolbar"
