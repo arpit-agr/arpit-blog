@@ -11,7 +11,8 @@ import { listParts } from '@utils/list';
 // line becomes a <details>, as Jeremy Keith does for a tune's alternative
 // names on The Session (https://adactio.com/journal/20083): the summary
 // names the first SUMMARY_NAMES people and counts the rest ("Liked by A, B,
-// C and 11 more"); opening it lists everyone. The summary's names aren't
+// C and 11 more"); opening it lists everyone, one per line in as many
+// columns as fit (.responses-names). The summary's names aren't
 // links, as a link inside the toggle would compete with it.
 // Replies and mentions are listed oldest first, each linking to the original.
 // Each name, in replies and reactions alike, comes after the person's avatar
@@ -23,7 +24,7 @@ interface Props {
 
 const responses = await getResponses(Astro.props.url);
 const MAX_NAMES = 3;
-const SUMMARY_NAMES = 3;
+const SUMMARY_NAMES = 1;
 
 const reactions = responses
 	? [
@@ -87,20 +88,20 @@ const hasAny = reactions.length > 0 || replies.length > 0;
 							decoding="async"
 						/>
 					);
-				const names = listParts(people).map((part) =>
-					'literal' in part ? (
-						part.literal
-					) : part.item.url ? (
-						<a href={part.item.url}>
-							{face(part.item)}
-							{part.item.name}
+				const person = (item: (typeof people)[number]) =>
+					item.url ? (
+						<a href={item.url}>
+							{face(item)}
+							{item.name}
 						</a>
 					) : (
 						<>
-							{face(part.item)}
-							{part.item.name}
+							{face(item)}
+							{item.name}
 						</>
-					),
+					);
+				const names = listParts(people).map((part) =>
+					'literal' in part ? part.literal : person(part.item),
 				);
 				return people.length > MAX_NAMES ? (
 					<details>
@@ -122,7 +123,11 @@ const hasAny = reactions.length > 0 || replies.length > 0;
 								),
 							)}
 						</summary>
-						<p>{names}</p>
+						<ul class="responses-names multi-col" role="list">
+							{people.map((item) => (
+								<li>{person(item)}</li>
+							))}
+						</ul>
 					</details>
 				) : (
 					<p>

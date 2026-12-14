@@ -27,6 +27,28 @@
 	}
 }
 
+/* Everyone who reacted, once the <details> is open: one name a line, in as
+   many columns as fit. */
+.responses-names {
+	--multi-col-width: 14ch;
+
+	li {
+		position: relative;
+		padding-block: var(--space-4xs);
+		break-inside: avoid;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	a:after {
+		content: '';
+		position: absolute;
+		inset-block: calc(-1 * var(--space-4xs));
+		inset-inline: 0;
+	}
+}
+
 .responses-avatar {
 	--avatar-size: 1lh;
 	flex-shrink: 0;
