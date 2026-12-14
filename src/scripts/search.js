@@ -23,7 +23,7 @@ class Search {
 	}
 
 	clearResults() {
-		this.searchResultsCount.innerHTML = 'Results';
+		this.searchResultsCount.textContent = 'Results';
 		this.searchResultsList.innerHTML = '';
 	}
 
@@ -94,7 +94,7 @@ class Search {
 			titleText = `${statusText} - Search`;
 		}
 
-		this.searchResultsCount.innerHTML = statusText;
+		this.searchResultsCount.textContent = statusText;
 		document.title = `${titleText} | Arpit's Blog`;
 	}
 
@@ -122,7 +122,7 @@ class Search {
 			const search = await pagefind.search(value);
 
 			// If user cleared the input while we were waiting for Pagefind, abort
-			if (!this.searchResultsCount.innerHTML.includes('Searching')) return;
+			if (!this.searchResultsCount.textContent.includes('Searching')) return;
 
 			const results = await Promise.all(search.results.map((r) => r.data()));
 
