@@ -11,7 +11,7 @@
  * - MASTODON_TOKEN: access token of an app on indieweb.social with write:statuses
  * - BLUESKY_APP_PASSWORD: an app password from Bluesky → Settings → App passwords
  * Leave one unset to skip that platform.
- * - WEBMENTION_BUILD_HOOK: after posting anything, this rebuilds the site
+ * - SYNDICATION_BUILD_HOOK: after posting anything, this rebuilds the site
  *   once, so the new entry's "Join the conversation" links (found at build
  *   time by src/utils/syndication.ts) appear. That build posts nothing new,
  *   so it ends there.
@@ -201,7 +201,7 @@ export default async (req: Request) => {
 		await store.setJSON(item.url, record);
 	}
 
-	const hook = process.env.WEBMENTION_BUILD_HOOK;
+	const hook = process.env.SYNDICATION_BUILD_HOOK;
 	if (posted && hook) {
 		try {
 			const res = await fetch(hook, { method: 'POST', body: '{}' });
