@@ -232,8 +232,11 @@ class Search {
 			// stay, or there'd be no way to unpress it.
 			const totals = search.totalFilters?.collection ?? {};
 			for (const button of this.kindButtons) {
-				button.querySelector('.count').textContent =
-					`(${totals[button.value] ?? 0})`;
+				const total = totals[button.value] ?? 0;
+				button.querySelector('.count').textContent = `(${total})`;
+				// Dimmed, not disabled: a pressed kind can reach 0 as the
+				// query changes, and it still has to be unpressable.
+				button.toggleAttribute('data-empty', total === 0);
 			}
 			this.searchControls.hidden =
 				search.unfilteredResultCount === 0 && kinds.length === 0;

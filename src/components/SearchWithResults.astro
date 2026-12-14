@@ -60,8 +60,8 @@ const kinds = [
 			</div>
 		</form>
 	</search>
-	<div id="search-results" class="hidden">
-		<div class="search-pages flow flow-space-s" hidden>
+	<div id="search-results" class="flow hidden">
+		<div class="search-pages flow flow-space-l" hidden>
 			<section
 				class="flow"
 				data-pages="topics"
@@ -81,7 +81,9 @@ const kinds = [
 				<ul class="cluster flow-space-2xs" role="list"></ul>
 			</section>
 		</div>
-		<div class="search-controls repel mbs-space-m">
+		<hr />
+		<h2 id="search-results-count" class="heading-5">Results</h2>
+		<div class="search-controls repel flow-space-s">
 			<div
 				class="cluster"
 				role="toolbar"
@@ -112,7 +114,7 @@ const kinds = [
 				Newest first
 			</button>
 		</div>
-		<h2 id="search-results-count" class="mbs-space-m">Results</h2>
+
 		<ol id="search-results-list" class="flow" role="list"></ol>
 		<button
 			type="button"

@@ -26,6 +26,12 @@
 	--flow-space: var(--space-l);
 }
 
+/* The rule under the topic and person pages separates them from the
+   entries; with none to show, there's nothing to separate. */
+.search-pages[hidden] + hr {
+	display: none;
+}
+
 /* Topic and person pages matching the query (search.js), above the
    entries, and before a search, suggested searches: a line of links
    each, like the sidebar's Topics. */
@@ -43,13 +49,13 @@
 	[aria-pressed='true'] .count {
 		color: inherit;
 	}
-}
 
-#search-results-count {
-	margin-block-end: var(--space-m);
-	font-size: var(--font-size-meta);
-	font-weight: var(--font-weight-heavy);
-	letter-spacing: normal;
+	/* A kind with no results for the query: pressing it finds nothing,
+	   so it steps back. Pressed, it keeps its fill: it's still in use. */
+	[data-empty][aria-pressed='false'] {
+		--btn-color-text: var(--color-text-soft);
+		--btn-color-text-hover: var(--color-text-soft);
+	}
 }
 
 #search-results-list {
