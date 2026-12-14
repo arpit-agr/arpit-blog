@@ -87,14 +87,30 @@ function trim(text: string): string {
 	return cut.replace(/[\s,;:.]+$/, '') + '…';
 }
 
-/** The host of `url`, or undefined when it doesn't parse. */
-function hostname(url: string | undefined): string | undefined {
+/**
+ * A name for someone who left theirs blank, from their profile URL: the
+ * handle on Bluesky (bsky.app/profile/jane.bsky.social → jane.bsky.social)
+ * or a Mastodon-style server (mastodon.social/@jane → @jane@mastodon.social),
+ * otherwise the host, which for a personal site is the person. Undefined when
+ * the URL doesn't parse.
+ */
+export function nameFromUrl(url: string | undefined): string | undefined {
 	if (!url) return undefined;
+	let u: URL;
+	let segments: string[];
 	try {
-		return new URL(url).hostname;
+		u = new URL(url);
+		segments = u.pathname.split('/').filter(Boolean).map(decodeURIComponent);
 	} catch {
 		return undefined;
 	}
+	if (u.hostname === 'bsky.app' && segments[0] === 'profile' && segments[1]) {
+		return segments[1];
+	}
+	if (segments.length === 1 && /^@[^@]+$/.test(segments[0])) {
+		return `${segments[0]}@${u.hostname}`;
+	}
+	return u.hostname;
 }
 
 function person(entry: JF2Entry): Person {
@@ -102,7 +118,7 @@ function person(entry: JF2Entry): Person {
 	return {
 		// webmention.io accepts author URLs that don't parse (e.g. with spaces);
 		// one of those must not throw and empty every entry's responses.
-		name: name?.trim() || hostname(url) || 'Someone',
+		name: name?.trim() || nameFromUrl(url) || 'Someone',
 		url: url || undefined,
 		photo: photo?.startsWith('https://') ? photo : undefined,
 	};
