@@ -12,6 +12,10 @@
 		font-size: inherit;
 	}
 
+	h3 {
+		line-height: var(--leading-tight);
+	}
+
 	/* The slash steps back; the other page is an ordinary link. */
 	span {
 		color: var(--color-text-soft);
