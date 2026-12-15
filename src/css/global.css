@@ -1,4 +1,7 @@
+/* A column, so a short page's footer sits at the bottom of the viewport. */
 body {
+	display: flex;
+	flex-direction: column;
 	position: relative;
 	accent-color: var(--color-accent);
 	-webkit-font-smoothing: auto;
