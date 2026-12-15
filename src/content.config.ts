@@ -22,9 +22,17 @@ const names = z
 	})
 	.transform((value) => (typeof value === 'string' ? [value] : value));
 
+// Lowercase words joined by hyphens: 'keyboard-navigation'.
+const tag = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, {
+	error:
+		"Use a lowercase tag with words joined by hyphens, like 'keyboard-navigation'",
+});
+
+// Collections are .strict(): an unknown or misspelt key fails the build
+// instead of being dropped without a word.
 const baseCollectionFields = {
 	pubDate: timestamp,
-	tags: z.array(z.string()),
+	tags: z.array(tag).min(1),
 	draft: z.boolean().optional(),
 	// People named in the post. Optional; feeds Sources as "mentioned".
 	mentions: names.optional(),
@@ -32,10 +40,13 @@ const baseCollectionFields = {
 
 const notes = defineCollection({
 	loader: glob({ base: './src/data/notes', pattern: '**/*.{md,mdx}' }),
-	schema: rssSchema.extend(baseCollectionFields).transform((entry) => ({
-		...entry,
-		categories: entry.tags ?? [],
-	})),
+	schema: rssSchema
+		.extend(baseCollectionFields)
+		.strict()
+		.transform((entry) => ({
+			...entry,
+			categories: entry.tags ?? [],
+		})),
 });
 
 const articles = defineCollection({
@@ -45,7 +56,10 @@ const articles = defineCollection({
 			...baseCollectionFields,
 			title: z.string(),
 			updatedDate: timestamp.optional(),
+			// Only why-is-grid-row-1--1-not-working has one; nothing renders it yet.
+			summary: z.string().optional(),
 		})
+		.strict()
 		.transform((entry) => ({
 			...entry,
 			categories: entry.tags ?? [],
@@ -63,8 +77,9 @@ const links = defineCollection({
 			byline: names.optional(),
 			// Who sent me to the linked piece. Feeds Sources as "sent me".
 			// label: the name or names of whoever wrote what sent me.
-			via: z.object({ url: z.url(), label: names }).optional(),
+			via: z.object({ url: z.url(), label: names }).strict().optional(),
 		})
+		.strict()
 		.transform((entry) => ({
 			...entry,
 			categories: entry.tags ?? [],
