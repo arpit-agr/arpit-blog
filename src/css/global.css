@@ -29,7 +29,7 @@ h1,
 	font-size: var(--font-size-page-title);
 	font-weight: var(--font-weight-heavy);
 	line-height: var(--leading-tight);
-	letter-spacing: -0.015em;
+	letter-spacing: var(--tracking-tight);
 }
 
 h2,
