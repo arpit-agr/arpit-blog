@@ -6,8 +6,6 @@
 }
 
 .collection-header {
-	--flow-space: var(--space-2xs);
-
 	h1 {
 		font-size: var(--font-size-page-title);
 		font-weight: var(--font-weight-heavy);
@@ -23,9 +21,7 @@
 }
 
 .collection-intro {
-	font-size: var(--font-size-section);
-	line-height: var(--leading-snug);
-	color: var(--color-text);
+	color: var(--color-text-soft);
 	text-wrap: pretty;
 }
 

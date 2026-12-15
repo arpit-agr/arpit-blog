@@ -12,10 +12,10 @@ const hasDesc = !!sectionDesc || Astro.slots.has('default');
 const hasCrumb = Astro.slots.has('crumb');
 ---
 
-<div class="feed-header p-space-gutter">
+<div class="feed-header pbs-space-gutter pi-space-gutter">
 	{
 		!!sectionTitle && hasDesc ? (
-			<hgroup class="stack align-self-stretch">
+			<hgroup class="stack">
 				{hasCrumb && (
 					<p class="feed-header-crumb">
 						<slot name="crumb" />
@@ -30,7 +30,7 @@ const hasCrumb = Astro.slots.has('crumb');
 		) : !!sectionTitle ? (
 			<h1>{sectionTitle}</h1>
 		) : (
-			<p class="align-self-stretch">
+			<p>
 				{sectionDesc}
 				<slot />
 			</p>

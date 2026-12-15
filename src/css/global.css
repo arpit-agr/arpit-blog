@@ -176,6 +176,7 @@ ins {
 sub,
 sup {
 	font-size: var(--font-size-fine);
+	white-space-trim: discard-before;
 }
 
 :target {

@@ -5,6 +5,9 @@
 .ruled-heading {
 	padding-block-end: var(--ruled-heading-space, var(--space-2xs));
 	border-block-end: var(--border-width-s) solid var(--color-rule);
+	font-size: var(--font-size-meta);
+	font-weight: var(--font-weight-heavy);
+	letter-spacing: normal;
 
 	&[data-tick]::before {
 		content: '';

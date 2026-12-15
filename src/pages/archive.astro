@@ -45,13 +45,15 @@ const archiveByYear = Array.from(archive.keys())
 					sectionTitle="Archive"
 					sectionDesc="Browse all entries grouped by year and month."
 				/>
-				<div
-					class="archive-index flow flow-space-xl pbe-space-gutter pi-space-gutter"
-				>
+				<div class="archive-index flow flow-space-xl p-space-gutter">
 					{
 						archiveByYear.map(({ year, months }) => (
 							<section class="flow" aria-labelledby={`archive-${year}`}>
-								<h2 id={`archive-${year}`} class="cluster ruled-heading" data-tick>
+								<h2
+									id={`archive-${year}`}
+									class="cluster ruled-heading"
+									data-tick
+								>
 									{year}
 								</h2>
 								<ul class="archive-months multi-col flow-space-2xs" role="list">
