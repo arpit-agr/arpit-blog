@@ -22,8 +22,18 @@
 
 	/* The current section: aria-current="page" on its first page,
 	   "true" on its later pages and entries. */
-	[aria-current] {
-		--link-color-decoration: var(--color-text);
+	[aria-current]:not(:hover) {
+		@media (prefers-color-scheme: light) {
+			--link-color-decoration: var(--color-accent);
+			--link-decoration-thickness: 0.5em;
+			--link-underline-offset: -0.3ex;
+
+			text-decoration-skip-ink: none;
+		}
+
+		@media (prefers-color-scheme: dark) {
+			--link-color-decoration: var(--color-text);
+		}
 	}
 
 	@media (hover: hover) {

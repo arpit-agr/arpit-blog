@@ -1,4 +1,5 @@
 :root {
+	--tracking-tighter: -0.025em;
 	--tracking-tight: -0.015em;
 	--tracking-normal: 0em;
 	--tracking-wide: 0.0125em;

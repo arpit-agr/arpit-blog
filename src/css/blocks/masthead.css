@@ -7,8 +7,9 @@
 		--link-color-decoration: transparent;
 
 		display: inline-block;
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-heavy);
 		font-size: var(--step-3);
+		letter-spacing: var(--tracking-tighter);
 		text-box: trim-both cap alphabetic;
 	}
 
