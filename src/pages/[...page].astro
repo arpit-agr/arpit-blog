@@ -3,6 +3,8 @@ import type { GetStaticPaths } from 'astro';
 
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
+import { Image } from 'astro:assets';
+import myImage from '@images/arpit.jpg';
 import SiteFooter from '@components/SiteFooter.astro';
 import PaginatedEntries from '@components/PaginatedEntries.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
@@ -33,11 +35,31 @@ const pageTitle =
 	<div class="page wrapper" data-wrapper-type="no-padding">
 		<div>
 			<main id="main">
-				<h1 class="visually-hidden">
-					Latest notes, links and articles{
-						page.currentPage > 1 && `, page ${page.currentPage}`
-					}
-				</h1>
+				{
+					page.currentPage === 1 ? (
+						<header class="home-intro flow flow-space-xs pbs-space-gutter pi-space-gutter">
+							<Image
+								src={myImage}
+								alt=""
+								widths={[88, 176, 264]}
+								sizes="88px"
+								width={88}
+								height={88}
+							/>
+							<h1 class="greeting">
+								Hi, I’m <a href="https://arpit.codes/">Arpit Agrawal</a>.
+							</h1>
+							<p class="text-balance">
+								This is my online home, where I keep notes on what I’m reading
+								and learning, mostly about CSS, HTML and accessibility.
+							</p>
+						</header>
+					) : (
+						<h1 class="visually-hidden">
+							Latest notes, links and articles, page {page.currentPage}
+						</h1>
+					)
+				}
 				<PaginatedEntries page={page} entries={entries} />
 			</main>
 		</div>

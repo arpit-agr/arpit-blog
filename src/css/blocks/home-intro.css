@@ -1,0 +1,22 @@
+/* The introduction at the top of the homepage's first page. */
+.home-intro {
+	img {
+		float: inline-start;
+		shape-outside: circle(50%) border-box;
+		shape-margin: 1ch;
+		margin-inline-end: 1ch;
+		margin-block-start: 0.5ex;
+		inline-size: 3lh;
+		block-size: 3lh;
+		border-radius: 50%;
+	}
+
+	/* The page's h1: level with the photo's top, and the same size as an
+	   article's title on its own page. Weight, leading and tracking come
+	   from h1. */
+	.greeting {
+		--flow-space: 0;
+
+		font-size: var(--font-size-display);
+	}
+}

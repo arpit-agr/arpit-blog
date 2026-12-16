@@ -1,27 +1,10 @@
 ---
-import { Image } from 'astro:assets';
-import myImage from '@images/arpit.jpg';
 import topics from '../data/topics.json';
 import { loadAllEntries } from '@utils/loadAllEntries';
 import { getSources } from '@utils/loadSources';
 import { countTopics, type Topic } from '@utils/topics';
 import { getCollections } from '@utils/loadCollections';
 import { listParts } from '@utils/list';
-
-// The sidebar is for exploring. No link here is repeated in the navigation
-// or the footer.
-//
-// variant="entry", on an entry's own page, keeps only About, Elsewhere and
-// Subscribe: a short introduction for readers who land on the entry, and
-// ways to follow along. The entry's footer already links its own topics,
-// collection and sources, which beat the site-wide ones here.
-
-type Props = {
-	variant?: 'default' | 'entry';
-};
-
-const { variant = 'default' } = Astro.props;
-const explore = variant !== 'entry';
 
 const allTopics = countTopics(await loadAllEntries());
 const featuredTopics = topics.featured.map(
@@ -42,11 +25,12 @@ const topPeople = sources.people.filter((person) => person.url).slice(0, 3);
 const collections = await getCollections();
 
 const elsewhere = [
+	{ label: 'Email', href: 'mailto:hello@arpit.codes' },
 	{ label: 'Bluesky', href: 'https://bsky.app/profile/arpit.codes' },
 	{ label: 'Mastodon', href: 'https://indieweb.social/@arpit' },
+	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/arpit-codes/' },
 	{ label: 'GitHub', href: 'https://github.com/arpit-agr' },
 	{ label: 'CodePen', href: 'https://codepen.io/arpit-codes' },
-	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/arpit-codes/' },
 ];
 
 const feeds = [
@@ -58,97 +42,67 @@ const feeds = [
 ---
 
 <div class="site-sidebar sidebar">
-	<aside id="aside" aria-label={explore ? 'Explore' : 'About this site'}>
+	<aside id="aside" aria-label="Explore">
 		<div class="site-sidebar-sections grid p-space-gutter">
-			<!-- About -->
-			<section class="flow flow-space-2xs" aria-labelledby="sidebar-about">
-				<h2 id="sidebar-about" class="heading-5">About</h2>
-				<div class="site-sidebar-me flow flow-space-2xs">
-					<Image
-						src={myImage}
-						alt=""
-						widths={[56, 112, 168]}
-						sizes="56px"
-						width={56}
-						height={56}
-					/>
-					<p class="site-sidebar-tagline">
-						The online home of <a href="https://arpit.codes/">Arpit Agrawal</a>,
-						a web designer-developer from India.
-					</p>
-					<p>
-						<a href="mailto:hello@arpit.codes">hello@arpit.codes</a>
-					</p>
-				</div>
+			<!-- Topics -->
+			<section class="flow flow-space-2xs" aria-labelledby="sidebar-topics">
+				<h2 id="sidebar-topics" class="heading-5">Topics</h2>
+				<p class="text-balance">
+					{
+						listParts(topicItems).map((part) =>
+							'literal' in part ? (
+								part.literal
+							) : typeof part.item === 'string' ? (
+								<span class="text-nowrap">{part.item}</span>
+							) : (
+								<span class="text-nowrap">
+									<a href={`/tags/${part.item.tag}/`}>{part.item.tag}</a>{' '}
+									<span class="count">({part.item.count})</span>
+								</span>
+							),
+						)
+					}.
+				</p>
+				<p class="site-sidebar-more"><a href="/tags/">All topics</a></p>
 			</section>
 
-			{
-				explore && (
-					<>
-					<!-- Topics -->
-					<section class="flow flow-space-2xs" aria-labelledby="sidebar-topics">
-						<h2 id="sidebar-topics" class="heading-5">Topics</h2>
-						<p class="text-balance">
-							{
-								listParts(topicItems).map((part) =>
-									'literal' in part ? (
-										part.literal
-									) : typeof part.item === 'string' ? (
-										<span class="text-nowrap">{part.item}</span>
-									) : (
-										<span class="text-nowrap">
-											<a href={`/tags/${part.item.tag}/`}>{part.item.tag}</a>{' '}
-											<span class="count">({part.item.count})</span>
-										</span>
-									),
-								)
-							}.
-						</p>
-						<p class="site-sidebar-more"><a href="/tags/">All topics</a></p>
-					</section>
+			<!-- Collections -->
+			<section
+				class="flow flow-space-2xs"
+				aria-labelledby="sidebar-collections"
+			>
+				<h2 id="sidebar-collections" class="heading-5">Collections</h2>
+				<ul role="list">
+					{
+						collections.map((collection) => (
+							<li>
+								<a href={collection.url}>{collection.title}</a>{' '}
+								<span class="count">({collection.sequence.length})</span>
+							</li>
+						))
+					}
+				</ul>
+			</section>
 
-					<!-- Collections -->
-					<section
-						class="flow flow-space-2xs"
-						aria-labelledby="sidebar-collections"
-					>
-						<h2 id="sidebar-collections" class="heading-5">Collections</h2>
-						<ul role="list">
-							{
-								collections.map((collection) => (
-									<li>
-										<a href={collection.url}>{collection.title}</a>{' '}
-										<span class="count">
-											({collection.sequence.length})
-										</span>
-									</li>
-								))
-							}
-						</ul>
-					</section>
-
-					<!-- Sources -->
-					<section class="flow flow-space-2xs" aria-labelledby="sidebar-sources">
-						<h2 id="sidebar-sources" class="heading-5">Sources</h2>
-						<p>
-							Whose work I read, share and mention: most often{' '}
-							{
-								listParts(topPeople).map((part) =>
-									'literal' in part ? (
-										part.literal
-									) : (
-										<a href={part.item.url}>{part.item.name}</a>
-									),
-								)
-							}.
-						</p>
-						<p class="site-sidebar-more">
-							<a href="/sources/">All {sources.people.length} people</a>
-						</p>
-					</section>
-					</>
-				)
-			}
+			<!-- Sources -->
+			<section class="flow flow-space-2xs" aria-labelledby="sidebar-sources">
+				<h2 id="sidebar-sources" class="heading-5">Sources</h2>
+				<p>
+					Whose work I read, share and mention: most often{' '}
+					{
+						listParts(topPeople).map((part) =>
+							'literal' in part ? (
+								part.literal
+							) : (
+								<a href={part.item.url}>{part.item.name}</a>
+							),
+						)
+					}.
+				</p>
+				<p class="site-sidebar-more">
+					<a href="/sources/">All {sources.people.length} people</a>
+				</p>
+			</section>
 
 			<!-- Elsewhere -->
 			<section class="flow flow-space-2xs" aria-labelledby="sidebar-elsewhere">
