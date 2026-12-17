@@ -485,6 +485,7 @@ button,
 		--btn-shadow,
 		0 var(--border-width-thick, 1px) 0 var(--color-text, canvasText)
 	);
+	font-weight: var(--btn-font-weight, var(--font-weight-medium, 500));
 
 	transition-property: background, scale;
 	transition-duration: var(--transition-fast, 75ms);

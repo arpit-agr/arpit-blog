@@ -19,7 +19,7 @@ button,
 	--btn-padding-inline: 0.5em;
 	--btn-color-border: var(--color-ink);
 	--btn-color-border-focus: var(--color-midnight);
-	--btn-radius: var(--radius);
+	--btn-radius: 100vmax;
 	--btn-color-bg: var(--color-ink);
 	--btn-color-text: var(--color-paper);
 	--btn-color-bg-hover: var(--color-marigold);
