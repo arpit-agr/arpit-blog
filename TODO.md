@@ -8,6 +8,7 @@
 ## Someday/Maybe
 
 - [ ] Reply to Mastodon/Bluesky posts from this site (see [docs/reply-posts.md](docs/reply-posts.md))
+- [ ] Post notes from apps like Quill through a Micropub endpoint (built and parked on the `micropub` branch; see [docs/micropub.md](docs/micropub.md))
 - [ ] Keep old "Join the conversation" links: the build only searches the newest 200 Mastodon / 500 Bluesky posts (`MAX_PAGES` in `syndicationLinks.ts`), so older entries lose them. Add a local build plugin that reads the `syndication` Blobs store (plugins can; the build command can't) into a file for `syndicationLinks.ts`, and keep the live search for posts made by hand
 - [ ] Add [microdata](https://schema.org/docs/gs.html) (entries already carry `h-entry` microformats)
 - [ ] Show preview cards for external links
