@@ -1,7 +1,7 @@
 /**
  * Posts new entries to Mastodon and Bluesky after each production deploy.
  *
- * Netlify runs a function with this file name whenever a deploy succeeds.
+ * Netlify calls its deploySucceeded handler whenever a deploy succeeds.
  * It reads /syndication.json from the deploy, skips anything already posted
  * (remembered in Netlify Blobs) or older than a week, and posts the rest.
  * Each platform is tracked separately, so if one fails it is retried on the
@@ -17,6 +17,7 @@
  *   new, so it ends there.
  */
 import { getStore } from '@netlify/blobs';
+import type { DeploySucceededEvent } from '@netlify/functions';
 import {
 	blueskyText,
 	fit,
@@ -24,7 +25,6 @@ import {
 	type Item,
 } from '../../src/utils/syndicationText.ts';
 
-const SITE = 'https://arpit.blog';
 const MASTODON_INSTANCE = 'https://indieweb.social';
 const BLUESKY_HANDLE = 'arpit.codes';
 const BLUESKY_SERVICE = 'https://bsky.social';
@@ -107,16 +107,13 @@ async function postToBluesky(
 	return `https://bsky.app/profile/${BLUESKY_HANDLE}/post/${uri.split('/').pop()}`;
 }
 
-export default async (req: Request) => {
-	const { payload } = await req.json();
-
+async function postNewEntries(event: DeploySucceededEvent): Promise<string> {
 	// Deploy previews and branch deploys trigger this too; only production posts.
-	if (payload?.context !== 'production') {
-		return new Response(`Skipped: ${payload?.context} deploy`);
+	if (event.deploy.context !== 'production') {
+		return `Skipped: ${event.deploy.context} deploy`;
 	}
 
-	const base = payload.deploy_ssl_url ?? SITE;
-	const res = await fetch(`${base}/syndication.json`);
+	const res = await fetch(`${event.deploy.sslUrl}/syndication.json`);
 	if (!res.ok) throw new Error(`syndication.json ${res.status}`);
 	const { items } = (await res.json()) as { items: Item[] };
 
@@ -168,7 +165,11 @@ export default async (req: Request) => {
 		}
 	}
 
-	const summary = log.length ? log.join('\n') : 'Nothing new to post';
-	console.log(summary);
-	return new Response(summary);
+	return log.length ? log.join('\n') : 'Nothing new to post';
+}
+
+export default {
+	async deploySucceeded(event: DeploySucceededEvent) {
+		console.log(await postNewEntries(event));
+	},
 };

@@ -5,7 +5,7 @@ import type { Item } from '@utils/syndicationText';
 
 /**
  * The newest entries, ready to post to Mastodon and Bluesky. Read by
- * netlify/functions/deploy-succeeded.mts after each production deploy.
+ * netlify/functions/post-to-socials.mts after each production deploy.
  *
  * - notes: the whole note as plain text (the function trims it to fit),
  *   with where its links are, for Bluesky's link facets

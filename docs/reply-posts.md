@@ -10,7 +10,7 @@ Nothing below is built.
 
 ## What already exists
 
-- `netlify/functions/deploy-succeeded.mts` posts each new entry to Mastodon
+- `netlify/functions/post-to-socials.mts` posts each new entry to Mastodon
   and Bluesky after a production deploy.
 - `src/utils/syndicationLinks.ts` finds those posts at build time for the
   "Join the conversation" links (`u-syndication`).
@@ -43,7 +43,7 @@ nothing. Show the same line in feed lists so a reply has its context.
 ## 3. Syndicate as a reply
 
 `src/pages/syndication.json.ts` passes `inReplyTo` through, and
-`deploy-succeeded.mts` decides by the URL:
+`post-to-socials.mts` decides by the URL:
 
 | `inReplyTo` is | Then |
 |---|---|

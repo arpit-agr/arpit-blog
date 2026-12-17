@@ -5,7 +5,7 @@
  * - Other sites send webmentions to the endpoint in BaseHead.astro.
  * - Bridgy (brid.gy) watches the Mastodon and Bluesky accounts. When someone
  *   replies to, likes or reposts a post that links to an entry (every post
- *   deploy-succeeded.mts makes does), Bridgy sends a webmention for it.
+ *   post-to-socials.mts makes does), Bridgy sends a webmention for it.
  *   It only checks recent posts, though, and never went back over the ones
  *   from before it was set up (December 2026). For an older post, paste its
  *   URL into "Resend for post" on the account's brid.gy page.

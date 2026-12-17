@@ -2,10 +2,10 @@
  * Where each entry was posted on Mastodon and Bluesky, found at build time
  * from the accounts' public posts, for "Join the conversation" links.
  *
- * deploy-succeeded.mts posts new entries after a deploy and keeps the post
+ * post-to-socials.mts posts new entries after a deploy and keeps the post
  * URLs in Netlify Blobs, but a build can't read those without credentials.
  * Asking the networks instead needs none and works locally too. It also finds
- * posts written by hand, not just the ones deploy-succeeded made, since any
+ * posts written by hand, not just the ones post-to-socials.mts made, since any
  * post that links to an entry counts. If several do, the earliest wins, as
  * that is where replies have gathered.
  *

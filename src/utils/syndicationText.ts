@@ -1,6 +1,6 @@
 /**
  * The text of the Mastodon and Bluesky posts that netlify/functions/
- * deploy-succeeded.mts makes for each new entry. Pure, so it's tested with
+ * post-to-socials.mts makes for each new entry. Pure, so it's tested with
  * the rest of src/utils (a test file in netlify/functions would be deployed
  * as a function).
  */
