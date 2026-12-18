@@ -92,9 +92,92 @@ Watch out for:
   "Join the conversation" links show up. A capture changes nothing on the
   page, at least until there's an "archived copy" link (see below).
 
+## Showing the archived copy
+
+Saving copies is only half of it: readers also need a way to get to them
+once the original dies. There are two ways to do that.
+
+### An "archived copy" link
+
+Next to the link, show a second link to
+`https://web.archive.org/web/<timestamp>/<url>`. Build it from the confirmed
+timestamp only, never a claimed one. It's static, needs no function, and
+readers can see where it goes. But they have to notice the original is dead
+and pick the other link themselves.
+
+### A redirect that checks first (what adactio.com does)
+
+Jeremy built this at Indie Web Camp Nuremberg and wrote it up in
+["Indie Web Camp Nuremberg"](https://adactio.com/journal/20589) (October
+2023). He took the design from Remy Sharp's post on fixing link rot on his
+own site: a client-side script reroutes outbound links, as a progressive
+enhancement, to a server-side script that redirects to the Internet Archive
+if the link is broken. Jeremy's addition is passing the post's date along.
+
+**The client side.** His pages link straight to the linked page. A click
+handler in his `global.js` swaps the link's `href` the moment it's clicked,
+in the capture phase, for his own endpoint, adding the linked URL and the
+date from the h-entry's `time.dt-published`:
+
+```
+/redirect?url=https%3A%2F%2Ffull-stack.netlify.com%2F&date=2019-08-01T10%3A29%3A10Z
+```
+
+The handler skips Cmd/Ctrl-clicks, links with a `target`, and links to
+archive.org. Without JS, links simply go to the page, and hovering always
+shows the real destination. After a click the swapped `href` stays in the
+page, so a link you've already clicked shows the `/redirect` URL and the
+others don't.
+
+**The server side** (a PHP script; the steps are from his post):
+
+1. Refuse requests that don't come from his own site, or that have no URL.
+2. Request only the URL's response headers, with a **1-second** time limit.
+3. On any error, a timeout included, give up and go to the URL.
+4. If the status is OK, go to the URL.
+5. If it's a redirect, check again with the URL it points to.
+6. Otherwise ask archive.org's search for a snapshot near the post's date,
+   or the latest one if there's no date. This request has **no** time limit.
+7. If there's an archived copy, go to it. If not, go to the URL anyway.
+
+So only a page that answers with an error status leads to the archive. A
+site that's slow, down or gone from DNS sends readers to the original.
+
+When I tried the endpoint in December 2026, each link twice:
+
+| Link | Sent to | Time |
+|---|---|---|
+| full-stack.netlify.com (now `404`) | `web.archive.org/web/20190801003237/…` | 4.3s, 5.6s |
+| developer.mozilla.org (live) | the original | 1.7s, 3.8s |
+| a domain that doesn't exist | the original | 0.4s, 0.4s |
+
+The second tries were no faster, so nothing seems to be cached. The capture
+it picked is the closest real one to the post's date (`20190801102910`), as
+the archive.org lookup would give. That lookup is the slow part.
+
+It needs no stored timestamp. Asking archive.org for the snapshot nearest a
+date, or opening `/web/<date>/<url>`, which redirects to the closest capture
+too, reaches the copy made around the post's date, whether or not SPN2 told
+the truth about it. The CDX check still matters for knowing a copy exists at
+all, but not for linking to it.
+
+Costs:
+
+- **A check on every outbound click**, a second or more for live links and
+  several for dead ones. Caching the answer for each URL, say for a day,
+  would spare most clicks.
+- **"Still works" is hard to judge.** A domain that's been taken over or
+  parked answers `200` with different content and passes the check. Jeremy
+  says there will always be false positives and false negatives.
+- **New-tab clicks miss out.** Cmd/Ctrl-clicks go straight to the original,
+  dead or not.
+- **It's an open redirect** unless the endpoint refuses outside requests.
+  Jeremy checks the request comes from his site; a reader later reported a
+  `403` from the redirector in Safari Technology Preview, which a strict
+  check could cause. Accepting only URLs that appear in an entry would be
+  sturdier.
+
 ## Later
 
-- Show an "archived copy" link on link posts, built from the confirmed
-  timestamp only, never a claimed one.
 - Archive the links inside notes and articles too, and this site's own
   entry pages.
