@@ -1,0 +1,36 @@
+---
+import type { AnyEntry } from '@appTypes/entries';
+import { entryName } from '@utils/entryName';
+import { formatShortDay, toISO } from '@utils/date';
+
+// Entries named, not shown: each one's title (a note's first sentence),
+// then what kind it is and the day. Collections and Sources list entries
+// this way; search results (src/scripts/search.js) match it.
+
+interface Props {
+	entries: AnyEntry[];
+	class?: string;
+}
+
+const { entries, class: className } = Astro.props;
+
+const KINDS = { notes: 'Note', links: 'Link', articles: 'Article' };
+---
+
+<ul class:list={['compact-entry-list flow flow-space-s', className]} role="list">
+	{
+		entries.map((entry) => (
+			<li class="flow">
+				<p class="text-balance">
+					<a href={entry.absoluteURL}>{entryName(entry)}</a>
+				</p>
+				<p class="compact-entry-meta flow-space-3xs">
+					{KINDS[entry.collection]} ·{' '}
+					<time datetime={toISO(entry.data.pubDate)}>
+						{formatShortDay(entry.data.pubDate)}
+					</time>
+				</p>
+			</li>
+		))
+	}
+</ul>

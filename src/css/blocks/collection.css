@@ -14,8 +14,7 @@
 
 .collection-label,
 .collection-gloss,
-.collection-empty,
-.collection-meta {
+.collection-empty {
 	font-size: var(--font-size-meta);
 	color: var(--color-text-soft);
 }
@@ -64,10 +63,6 @@
 	a {
 		font-weight: var(--font-weight-medium);
 	}
-}
-
-.collection-meta {
-	display: block;
 }
 
 /* Where a stage has nothing placed yet; spaced like a list of entries. */

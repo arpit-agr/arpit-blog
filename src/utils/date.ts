@@ -101,3 +101,18 @@ export function formatDay(date: Date): string {
 export function formatTime(date: Date): string {
 	return timeFormatter.format(date);
 }
+
+const shortDayFormatter = new Intl.DateTimeFormat('en-IN', {
+	day: 'numeric',
+	month: 'short',
+	year: 'numeric',
+	timeZone: SITE_TIME_ZONE,
+});
+
+/**
+ * A day in a compact list or a search result, e.g. "13 May 2026". No
+ * Temporal, so search.js can use it in the browser.
+ */
+export function formatShortDay(date: Date): string {
+	return shortDayFormatter.format(date);
+}

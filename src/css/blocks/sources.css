@@ -20,14 +20,9 @@
 	}
 }
 
-.sources-note,
-.source-meta {
+.sources-note {
 	font-size: var(--font-size-meta);
 	color: var(--color-text-soft);
-}
-
-.source-meta {
-	display: block;
 }
 
 /* The key: a swatch per relationship, the same marks as the bars. */

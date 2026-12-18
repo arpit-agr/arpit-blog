@@ -1,14 +1,11 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import type { AnyEntry } from '@appTypes/entries';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
+import CompactEntryList from '@components/CompactEntryList.astro';
 import { getCollections } from '@utils/loadCollections';
-import { entryName } from '@utils/entryName';
-import { host } from '@utils/sources';
-import { toISO } from '@utils/date';
 
 // A collection is an index, not a feed: its map entry, then each stage
 // with its gloss and the entries placed in it. Every stage of the map is
@@ -22,20 +19,6 @@ export const getStaticPaths = (async () =>
 	}))) satisfies GetStaticPaths;
 
 const { collection } = Astro.props;
-
-const KINDS = { notes: 'Note', links: 'Link', articles: 'Article' };
-const shortDate = new Intl.DateTimeFormat('en-IN', {
-	day: 'numeric',
-	month: 'short',
-	year: 'numeric',
-	timeZone: 'Asia/Kolkata',
-});
-
-const meta = (entry: AnyEntry) =>
-	[
-		KINDS[entry.collection],
-		entry.collection === 'links' ? host(entry.data.link) : undefined,
-	].filter(Boolean);
 ---
 
 <BaseLayout
@@ -80,21 +63,7 @@ const meta = (entry: AnyEntry) =>
 								{entries.length === 0 ? (
 									<p class="collection-empty">Nothing here yet.</p>
 								) : (
-									<ul class="collection-items flow flow-space-xs" role="list">
-										{entries.map((entry) => (
-											<li class="flow flow-space-xs">
-												<p class="text-balance">
-													<a href={entry.absoluteURL}>{entryName(entry)}</a>
-												</p>
-												<span class="collection-meta flow-space-3xs">
-													{meta(entry).join(' · ')} ·{' '}
-													<time datetime={toISO(entry.data.pubDate)}>
-														{shortDate.format(entry.data.pubDate)}
-													</time>
-												</span>
-											</li>
-										))}
-									</ul>
+									<CompactEntryList class="collection-items" entries={entries} />
 								)}
 							</li>
 						))

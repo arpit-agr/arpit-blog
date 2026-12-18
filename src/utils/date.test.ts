@@ -4,6 +4,7 @@ import {
 	formatDate,
 	formatDay,
 	formatMonthName,
+	formatShortDay,
 	formatTime,
 	getYearMonth,
 	newestFirst,
@@ -38,4 +39,9 @@ test('toISO is a UTC timestamp', () => {
 test('newestFirst sorts newest first', () => {
 	const sorted = [LATE_UTC, AFTERNOON].sort(newestFirst);
 	assert.deepEqual(sorted, [AFTERNOON, LATE_UTC]);
+});
+
+test('formatShortDay: day, short month and year, in India time', () => {
+	assert.equal(formatShortDay(AFTERNOON), '13 May 2026');
+	assert.equal(formatShortDay(LATE_UTC), '1 Feb 2026');
 });

@@ -41,6 +41,7 @@
 @import url(/src/css/blocks/topics-page.css) layer(blocks);
 @import url(/src/css/blocks/sources.css) layer(blocks);
 @import url(/src/css/blocks/blogroll.css) layer(blocks);
+@import url(/src/css/blocks/compact-entry-list.css) layer(blocks);
 @import url(/src/css/blocks/collection.css) layer(blocks);
 @import url(/src/css/blocks/entry-log.css) layer(blocks);
 @import url(/src/css/blocks/entry-title.css) layer(blocks);

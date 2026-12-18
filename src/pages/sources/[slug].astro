@@ -6,9 +6,8 @@ import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import SourceBar from '@components/SourceBar.astro';
+import CompactEntryList from '@components/CompactEntryList.astro';
 import { getSources } from '@utils/loadSources';
-import { entryName } from '@utils/entryName';
-import { formatDay, toISO } from '@utils/date';
 import { breakdown, RELATIONSHIPS, type Relationship } from '@utils/sources';
 import { booksBy } from '@utils/shelf';
 
@@ -35,8 +34,6 @@ const SHELF_STATUS = {
 	read: ['read', '/library/'],
 	unread: ['not yet read', '/antilibrary/'],
 } as const;
-
-const KINDS = { notes: 'Note', links: 'Link', articles: 'Article' };
 
 const HEADINGS: Record<Relationship, string> = {
 	linked: 'Their work I linked to',
@@ -100,23 +97,7 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 										{heading} <span class="count">({refs.length})</span>
 									</h2>
 								</div>
-								<ul class="source-list flow flow-space-s" role="list">
-									{refs.map(({ entry }) => (
-										<li class="flow">
-											<p class="text-balance">
-												<a href={entry.source.absoluteURL}>
-													{entryName(entry.source)}
-												</a>
-											</p>
-											<p class="source-meta flow-space-3xs">
-												{KINDS[entry.source.collection]} ·{' '}
-												<time datetime={toISO(entry.date)}>
-													{formatDay(entry.date)}
-												</time>
-											</p>
-										</li>
-									))}
-								</ul>
+								<CompactEntryList entries={refs.map(({ entry }) => entry.source)} />
 							</section>
 						))
 					}

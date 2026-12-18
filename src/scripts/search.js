@@ -1,5 +1,6 @@
 import { searchExcerpt } from '@utils/searchExcerpt';
 import { matchPages } from '@utils/searchPages';
+import { formatShortDay } from '@utils/date';
 
 /**
  * Utility: Debounce
@@ -77,12 +78,8 @@ class Search {
 
 	createResultHTML(result) {
 		const kind = result.filters.collection?.[0];
-		const date = new Intl.DateTimeFormat('en-IN', {
-			year: 'numeric',
-			month: 'long',
-			day: 'numeric',
-			timeZone: 'Asia/Kolkata',
-		}).format(new Date(result.meta.date));
+		// The same short day as CompactEntryList, e.g. "13 May 2026".
+		const date = formatShortDay(new Date(result.meta.date));
 
 		const url = this.escapeHTML(result.url);
 		const title = this.escapeHTML(result.meta.title || result.url);
