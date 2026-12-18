@@ -185,9 +185,3 @@
 		inline-size: 8rem;
 	}
 }
-
-.source-date {
-	font-size: var(--font-size-meta);
-	font-weight: var(--font-weight-bold);
-	color: var(--color-text-soft);
-}

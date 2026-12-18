@@ -6,15 +6,15 @@ import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import SourceBar from '@components/SourceBar.astro';
-import EntryItem from '@components/EntryItem.astro';
 import { getSources } from '@utils/loadSources';
 import { entryName } from '@utils/entryName';
 import { formatDay, toISO } from '@utils/date';
 import { breakdown, RELATIONSHIPS, type Relationship } from '@utils/sources';
 import { booksBy } from '@utils/shelf';
 
-// One person's entries, grouped by relationship: the links in full, the
-// mentions as a compact list.
+// One person's entries, grouped by relationship, each a compact list of
+// titles and dates: the page shows how I'm connected to them, and the
+// entries themselves are a click away.
 
 export const getStaticPaths = (async () => {
 	const { people } = await getSources();
@@ -47,7 +47,6 @@ const HEADINGS: Record<Relationship, string> = {
 const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 	relationship: r,
 	heading: HEADINGS[r],
-	compact: r === 'mentioned',
 	refs: person.entries.filter((ref) => ref.relationship === r),
 }));
 ---
@@ -90,7 +89,7 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 						)
 					}
 					{
-						groups.map(({ relationship, heading, compact, refs }) => (
+						groups.map(({ relationship, heading, refs }) => (
 							<section
 								class="source-group flow flow-space-l"
 								aria-labelledby={`group-${relationship}`}
@@ -101,38 +100,23 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 										{heading} <span class="count">({refs.length})</span>
 									</h2>
 								</div>
-								{compact ? (
-									<ul class="source-mentions flow flow-space-s" role="list">
-										{refs.map(({ entry }) => (
-											<li>
-												<p class="text-balance">
-													<a href={entry.source.absoluteURL}>
-														{entryName(entry.source)}
-													</a>
-												</p>
-												<p class="source-meta">
-													{KINDS[entry.source.collection]} ·{' '}
-													<time datetime={toISO(entry.date)}>
-														{formatDay(entry.date)}
-													</time>
-												</p>
-											</li>
-										))}
-									</ul>
-								) : (
-									<ul class="source-entries flow flow-space-gutter" role="list">
-										{refs.map(({ entry }) => (
-											<li class="entry-item flow flow-space-gutter">
-												<p class="source-date">
-													<time datetime={toISO(entry.date)}>
-														{formatDay(entry.date)}
-													</time>
-												</p>
-												<EntryItem entry={entry.source} />
-											</li>
-										))}
-									</ul>
-								)}
+								<ul class="source-list flow flow-space-s" role="list">
+									{refs.map(({ entry }) => (
+										<li class="flow">
+											<p class="text-balance">
+												<a href={entry.source.absoluteURL}>
+													{entryName(entry.source)}
+												</a>
+											</p>
+											<p class="source-meta flow-space-3xs">
+												{KINDS[entry.source.collection]} ·{' '}
+												<time datetime={toISO(entry.date)}>
+													{formatDay(entry.date)}
+												</time>
+											</p>
+										</li>
+									))}
+								</ul>
 							</section>
 						))
 					}
