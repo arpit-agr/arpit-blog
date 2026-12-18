@@ -19,6 +19,11 @@
 	color: var(--color-text-soft);
 }
 
+.collection-label,
+.collection-intro {
+	text-box: trim-both cap alphabetic;
+}
+
 .collection-intro {
 	color: var(--color-text-soft);
 	text-wrap: pretty;

@@ -68,7 +68,7 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 						</span>
 					</p>
 				</div>
-				<div class="flow flow-space-m">
+				<div class="flow flow-space-l">
 					{
 						shelf.length > 0 && (
 							<p class="source-shelf">
@@ -97,7 +97,9 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 										{heading} <span class="count">({refs.length})</span>
 									</h2>
 								</div>
-								<CompactEntryList entries={refs.map(({ entry }) => entry.source)} />
+								<CompactEntryList
+									entries={refs.map(({ entry }) => entry.source)}
+								/>
 							</section>
 						))
 					}

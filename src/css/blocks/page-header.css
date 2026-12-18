@@ -7,6 +7,7 @@
 .page-header-crumb {
 	font-size: var(--font-size-meta);
 	color: var(--color-text-soft);
+	text-box: trim-both cap alphabetic;
 }
 
 /* Under the h1, and quieter than it. */

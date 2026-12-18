@@ -5,15 +5,22 @@
 // text with links, several paragraphs, a list. A <header>, not an
 // <hgroup>, so the description can be any flow content.
 //
+// `count` goes in brackets after the title, quiet like every count on
+// the site: "css (34)", "Notes (page 2 of 9)". `countLabel` says what it
+// counts to screen readers only ("entries"), when the brackets alone
+// wouldn't.
+//
 // The header pads all four sides by a gutter. The content after it pads
 // itself too, so every page has the same gap between the two.
 interface Props {
 	title: string;
 	crumb?: { label: string; href: string };
 	description?: string;
+	count?: string | number;
+	countLabel?: string;
 }
 
-const { title, crumb, description } = Astro.props;
+const { title, crumb, description, count, countLabel } = Astro.props;
 const hasDescription = !!description || Astro.slots.has('default');
 ---
 
@@ -25,7 +32,20 @@ const hasDescription = !!description || Astro.slots.has('default');
 			</p>
 		)
 	}
-	<h1>{title}</h1>
+	<h1>
+		{title}
+		{
+			count !== undefined && (
+				<>
+					{' '}
+					<span class="count">
+						({count}
+						{countLabel && <span class="visually-hidden"> {countLabel}</span>})
+					</span>
+				</>
+			)
+		}
+	</h1>
 	{
 		hasDescription && (
 			<div class="page-header-description flow text-box-trim">

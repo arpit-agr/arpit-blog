@@ -31,7 +31,6 @@ const { entries } = Astro.props;
 
 // B2: "Topics" above the topic's name, then how many entries it has.
 const pageTitle = `${tag} - Topics | ${SITE_TITLE}`;
-const count = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}.`;
 ---
 
 <BaseLayout {pageTitle}>
@@ -42,7 +41,8 @@ const count = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}.`
 				<PageHeader
 					crumb={{ label: 'Topics', href: '/tags/' }}
 					title={tag}
-					description={count}
+					count={entries.length}
+					countLabel={entries.length === 1 ? 'entry' : 'entries'}
 				/>
 				<EntryList entries={entries} />
 			</main>

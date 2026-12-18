@@ -26,7 +26,11 @@ const entries = page.data;
 
 const pageTitle =
 	page.currentPage > 1 ? `Page ${page.currentPage} - ${title}` : title;
-const sectionDesc = page.currentPage > 1 ? `Page ${page.currentPage}` : '';
+// Page 2 on: "Notes (page 2 of 9)".
+const pageCount =
+	page.currentPage > 1
+		? `page ${page.currentPage} of ${page.lastPage}`
+		: undefined;
 ---
 
 <BaseLayout
@@ -38,7 +42,7 @@ const sectionDesc = page.currentPage > 1 ? `Page ${page.currentPage}` : '';
 	<div class="page wrapper" data-wrapper-type="no-padding">
 		<div>
 			<main id="main">
-				<PageHeader title={sectionTitle} description={sectionDesc} />
+				<PageHeader title={sectionTitle} count={pageCount} />
 				<PaginatedEntries page={page} entries={entries} />
 			</main>
 		</div>

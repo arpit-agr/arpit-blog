@@ -36,7 +36,6 @@ const monthName = formatMonthName(Number(year), Number(month));
 
 // As on topic pages: "Archive" above the month, then how many entries.
 const pageTitle = `${monthName} ${year} - Archive | ${SITE_TITLE}`;
-const count = `${filtered.length} ${filtered.length === 1 ? 'entry' : 'entries'}.`;
 const pageDescription = `All notes, articles, and links published in ${monthName} ${year} by Arpit Agrawal.`;
 ---
 
@@ -48,7 +47,8 @@ const pageDescription = `All notes, articles, and links published in ${monthName
 				<PageHeader
 					crumb={{ label: 'Archive', href: '/archive/' }}
 					title={`${monthName} ${year}`}
-					description={count}
+					count={filtered.length}
+					countLabel={filtered.length === 1 ? 'entry' : 'entries'}
 				/>
 				<EntryList entries={filtered} />
 			</main>
