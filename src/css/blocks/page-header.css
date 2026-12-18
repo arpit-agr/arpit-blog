@@ -3,13 +3,6 @@
 	--stack-gap: var(--space-s);
 }
 
-/* Above the h1: the way up, e.g. a topic's page to Topics. */
-.page-header-crumb {
-	font-size: var(--font-size-meta);
-	color: var(--color-text-soft);
-	text-box: trim-both cap alphabetic;
-}
-
 /* Under the h1, and quieter than it. */
 .page-header-description {
 	color: var(--color-text-soft);

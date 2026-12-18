@@ -8,7 +8,6 @@ import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
 import EntryHeading from '@components/EntryHeading.astro';
 import EntryFooter from '@components/EntryFooter.astro';
-import BackLink from '@components/BackLink.astro';
 import EntryActions from '@components/EntryActions.astro';
 import LinkedFrom from '@components/LinkedFrom.astro';
 import Responses from '@components/Responses.astro';
@@ -118,7 +117,6 @@ const syndication = await getSyndicationLinks(permalink);
 				<Responses url={permalink} />
 				<EntryActions entryTitle={name} syndication={syndication} />
 			</main>
-			<BackLink />
 		</div>
 		<SiteSidebar />
 	</div>

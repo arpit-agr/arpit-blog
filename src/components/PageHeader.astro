@@ -1,4 +1,6 @@
 ---
+import Crumb from '@components/Crumb.astro';
+
 // A page's header: an optional way up (`crumb`, e.g. a topic's page goes
 // up to Topics), the h1, then an optional description. The description is
 // `description` for plain text, or the default slot for anything else:
@@ -25,13 +27,7 @@ const hasDescription = !!description || Astro.slots.has('default');
 ---
 
 <header class="page-header stack p-space-gutter">
-	{
-		crumb && (
-			<p class="page-header-crumb">
-				<a href={crumb.href}>{crumb.label}</a>
-			</p>
-		)
-	}
+	{crumb && <Crumb {...crumb} />}
 	<h1>
 		{title}
 		{

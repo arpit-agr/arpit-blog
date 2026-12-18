@@ -34,6 +34,7 @@
 @import url(/src/css/blocks/search-page.css) layer(blocks);
 @import url(/src/css/blocks/site-sidebar.css) layer(blocks);
 @import url(/src/css/blocks/site-footer.css) layer(blocks);
+@import url(/src/css/blocks/crumb.css) layer(blocks);
 @import url(/src/css/blocks/page-header.css) layer(blocks);
 @import url(/src/css/blocks/home-intro.css) layer(blocks);
 @import url(/src/css/blocks/ruled-heading.css) layer(blocks);
@@ -52,7 +53,6 @@
 @import url(/src/css/blocks/entry-actions.css) layer(blocks);
 @import url(/src/css/blocks/pagination-control.css) layer(blocks);
 /*@import url(/src/css/blocks/copy-to-clipboard.css) layer(blocks);*/
-@import url(/src/css/blocks/back-link.css) layer(blocks);
 @import url(/src/css/blocks/book-gallery.css) layer(blocks);
 @import url(/src/css/blocks/book-list.css) layer(blocks);
 @import url(/src/css/blocks/book-filters.css) layer(blocks);

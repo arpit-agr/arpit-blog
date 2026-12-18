@@ -6,6 +6,7 @@ import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import SourceBar from '@components/SourceBar.astro';
+import Crumb from '@components/Crumb.astro';
 import CompactEntryList from '@components/CompactEntryList.astro';
 import { getSources } from '@utils/loadSources';
 import { breakdown, RELATIONSHIPS, type Relationship } from '@utils/sources';
@@ -57,9 +58,7 @@ const groups = RELATIONSHIPS.filter((r) => person.counts[r] > 0).map((r) => ({
 		<div class="p-space-gutter">
 			<main class="flow" id="main">
 				<div class="source-header stack">
-					<p class="source-crumb">
-						<a href="/sources/">Sources</a>
-					</p>
+					<Crumb label="Sources" href="/sources/" />
 					<h1>{person.name}</h1>
 					<p class="source-summary cluster">
 						<SourceBar counts={person.counts} scale={person.total} />

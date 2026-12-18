@@ -1,0 +1,6 @@
+/* The way up from a page, above its title (Crumb.astro). */
+.crumb {
+	font-size: var(--font-size-meta);
+	color: var(--color-text-soft);
+	text-box: trim-both cap alphabetic;
+}

@@ -1,0 +1,14 @@
+---
+// The way up from a page, above its title: a topic's page goes up to
+// Topics, a person's up to Sources. PageHeader and source pages use it.
+// Not entry pages: an entry is reached from anywhere, so its feed isn't
+// where the reader came from, and the browser's back button already is.
+interface Props {
+	label: string;
+	href: string;
+}
+
+const { label, href } = Astro.props;
+---
+
+<p class="crumb"><a {href}>{label}</a></p>
