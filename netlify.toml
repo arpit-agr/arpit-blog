@@ -101,3 +101,12 @@
 
   [headers.values]
     Cache-Control = "public, max-age=3600, must-revalidate"
+
+# The blogroll, as OPML for feed readers to import. Netlify has no MIME type
+# for .opml, so name it here; cached like the feeds above.
+[[headers]]
+  for = "/blogroll.opml"
+
+  [headers.values]
+    Content-Type = "text/x-opml; charset=utf-8"
+    Cache-Control = "public, max-age=3600, must-revalidate"

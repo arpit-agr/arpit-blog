@@ -1,0 +1,572 @@
+[
+	{
+		"id": "24-accessibility",
+		"title": "24 Accessibility",
+		"site": "https://www.24a11y.com/",
+		"feed": "https://www.24a11y.com/feed/"
+	},
+	{
+		"id": "aaron-gustafson",
+		"title": "Aaron Gustafson",
+		"site": "https://www.aaron-gustafson.com/",
+		"feed": "https://www.aaron-gustafson.com/feeds/all.xml"
+	},
+	{
+		"id": "adactio-journal",
+		"title": "Adactio: Journal",
+		"site": "https://adactio.com/journal/",
+		"feed": "https://adactio.com/journal/rss"
+	},
+	{
+		"id": "adactio-links",
+		"title": "Adactio: Links",
+		"site": "https://adactio.com/links/",
+		"feed": "https://adactio.com/links/rss"
+	},
+	{
+		"id": "adam-argyle",
+		"title": "Adam Argyle",
+		"site": "https://nerdy.dev/",
+		"feed": "https://nerdy.dev/rss.xml"
+	},
+	{
+		"id": "addy-osmani",
+		"title": "Addy Osmani",
+		"site": "https://addyosmani.com/",
+		"feed": "https://addyosmani.com/rss.xml"
+	},
+	{
+		"id": "adrian-roselli",
+		"title": "Adrian Roselli",
+		"site": "https://adrianroselli.com/",
+		"feed": "https://adrianroselli.com/feed"
+	},
+	{
+		"id": "ahmad-shadeed",
+		"title": "Ahmad Shadeed",
+		"site": "https://ishadeed.com/",
+		"feed": "https://ishadeed.com/feed.xml"
+	},
+	{
+		"id": "always-twisted",
+		"title": "Always Twisted",
+		"site": "https://www.alwaystwisted.com/",
+		"feed": "https://www.alwaystwisted.com/feed.xml"
+	},
+	{
+		"id": "aman-bhargava",
+		"title": "Aman Bhargava",
+		"site": "https://aman.bh/",
+		"feed": "https://aman.bh/rss.xml"
+	},
+	{
+		"id": "andy-bell",
+		"title": "Andy Bell",
+		"site": "https://bell.bz/",
+		"feed": "https://bell.bz/feed.xml"
+	},
+	{
+		"id": "anhvn",
+		"title": "anhvn",
+		"site": "https://anhvn.com/",
+		"feed": "https://anhvn.com/feed.xml"
+	},
+	{
+		"id": "ashur-cabrera-likes",
+		"title": "Ashur Cabrera: Likes",
+		"site": "https://ashur.cab/",
+		"feed": "https://ashur.cab/feeds/likes"
+	},
+	{
+		"id": "atbrakhi",
+		"title": "Atbrakhi’s Blog",
+		"site": "https://www.atbrakhi.dev/",
+		"feed": "https://www.atbrakhi.dev/feed.xml"
+	},
+	{
+		"id": "baseline-newly-available",
+		"title": "Baseline: Newly available features",
+		"site": "https://web-platform-dx.github.io/web-features-explorer/",
+		"feed": "https://web-platform-dx.github.io/web-features-explorer/newly-available.xml"
+	},
+	{
+		"id": "baseline-widely-available",
+		"title": "Baseline: Widely available features",
+		"site": "https://web-platform-dx.github.io/web-features-explorer/",
+		"feed": "https://web-platform-dx.github.io/web-features-explorer/widely-available.xml"
+	},
+	{
+		"id": "boost",
+		"title": "Boost by Frontend Masters",
+		"site": "https://frontendmasters.com/blog/",
+		"feed": "https://frontendmasters.com/blog/feed/"
+	},
+	{
+		"id": "bram-us",
+		"title": "Bram.us",
+		"site": "https://www.bram.us/",
+		"feed": "https://www.bram.us/feed/"
+	},
+	{
+		"id": "bruce-lawson",
+		"title": "Bruce Lawson",
+		"site": "https://brucelawson.co.uk/",
+		"feed": "https://brucelawson.co.uk/feed/"
+	},
+	{
+		"id": "chen-hui-jing",
+		"title": "Chen Hui Jing",
+		"site": "https://chenhuijing.com/",
+		"feed": "https://chenhuijing.com/feed.xml"
+	},
+	{
+		"id": "chris-coyier",
+		"title": "Chris Coyier",
+		"site": "https://chriscoyier.net/",
+		"feed": "https://chriscoyier.net/feed/"
+	},
+	{
+		"id": "chris-corner",
+		"title": "Chris’ Corner (CodePen)",
+		"site": "https://blog.codepen.io/",
+		"feed": "https://blog.codepen.io/feed/"
+	},
+	{
+		"id": "chriskirknielsen",
+		"title": "chriskirknielsen",
+		"site": "https://chriskirknielsen.com/",
+		"feed": "https://chriskirknielsen.com/rss.xml"
+	},
+	{
+		"id": "clagnut",
+		"title": "Clagnut",
+		"site": "https://clagnut.com/",
+		"feed": "https://clagnut.com/feeds/fullposts.xml"
+	},
+	{
+		"id": "cloud-four",
+		"title": "Cloud Four",
+		"site": "https://cloudfour.com/",
+		"feed": "https://cloudfour.com/thinks/feed/"
+	},
+	{
+		"id": "css-layout-news",
+		"title": "CSS Layout News",
+		"site": "https://csslayout.news/",
+		"feed": "https://csslayout.news/feed"
+	},
+	{
+		"id": "css-tip",
+		"title": "CSS Tip",
+		"site": "https://css-tip.com/",
+		"feed": "https://css-tip.com/feed/feed.xml"
+	},
+	{
+		"id": "dana-byerly",
+		"title": "Dana Byerly",
+		"site": "https://danabyerly.com/",
+		"feed": "https://danabyerly.com/feed.xml"
+	},
+	{
+		"id": "dave-rupert",
+		"title": "Dave Rupert",
+		"site": "https://daverupert.com/",
+		"feed": "https://daverupert.com/atom.xml"
+	},
+	{
+		"id": "david-bushell",
+		"title": "David Bushell",
+		"site": "https://dbushell.com/",
+		"feed": "https://dbushell.com/merge/rss.xml"
+	},
+	{
+		"id": "drew-breunig",
+		"title": "Drew Breunig",
+		"site": "https://www.dbreunig.com/",
+		"feed": "https://www.dbreunig.com/feed.xml"
+	},
+	{
+		"id": "email-is-good",
+		"title": "Email is good.",
+		"site": "https://email-is-good.com/",
+		"feed": "https://email-is-good.com/feed/"
+	},
+	{
+		"id": "eric-bailey",
+		"title": "Eric Bailey",
+		"site": "https://ericwbailey.website/",
+		"feed": "https://ericwbailey.website/feed/feed.xml"
+	},
+	{
+		"id": "eric-meyer",
+		"title": "Eric Meyer",
+		"site": "https://meyerweb.com/eric/thoughts/",
+		"feed": "https://meyerweb.com/eric/thoughts/rss2/full"
+	},
+	{
+		"id": "geoff-graham",
+		"title": "Geoff Graham",
+		"site": "https://geoffgraham.me/",
+		"feed": "https://geoffgraham.me/writing/posts/feed/"
+	},
+	{
+		"id": "go-make-things",
+		"title": "Go Make Things",
+		"site": "https://gomakethings.com/articles/",
+		"feed": "https://gomakethings.com/feed/index.xml"
+	},
+	{
+		"id": "henry-desroches",
+		"title": "Henry Desroches",
+		"site": "https://henry.codes/",
+		"feed": "https://henry.codes/rss/writing.xml"
+	},
+	{
+		"id": "henry-desroches-reading-list",
+		"title": "Henry Desroches: Reading list",
+		"site": "https://henry.codes/",
+		"feed": "https://henry.codes/rss/reading-list.xml"
+	},
+	{
+		"id": "heydonworks",
+		"title": "HeydonWorks",
+		"site": "https://heydonworks.com/",
+		"feed": "https://heydonworks.com/feed.xml"
+	},
+	{
+		"id": "hidde",
+		"title": "Hidde de Vries",
+		"site": "https://hidde.blog/",
+		"feed": "https://hidde.blog/feed.xml"
+	},
+	{
+		"id": "htmhell",
+		"title": "HTMHell",
+		"site": "https://www.htmhell.dev/",
+		"feed": "https://www.htmhell.dev/feed.xml"
+	},
+	{
+		"id": "html-css-tip-of-the-week",
+		"title": "HTML & CSS Tip of the Week",
+		"site": "https://html-css-tip-of-the-week.netlify.app/",
+		"feed": "https://html-css-tip-of-the-week.netlify.app/rss.xml"
+	},
+	{
+		"id": "infrequently-noted",
+		"title": "Infrequently Noted",
+		"site": "https://infrequently.org/",
+		"feed": "https://infrequently.org/feed/"
+	},
+	{
+		"id": "interconnected",
+		"title": "Interconnected",
+		"site": "https://interconnected.org/home/",
+		"feed": "https://interconnected.org/home/feed"
+	},
+	{
+		"id": "jake-archibald",
+		"title": "Jake Archibald",
+		"site": "https://jakearchibald.com/",
+		"feed": "https://jakearchibald.com/posts.rss"
+	},
+	{
+		"id": "jake-lazaroff",
+		"title": "Jake Lazaroff",
+		"site": "https://jakelazaroff.com/",
+		"feed": "https://jakelazaroff.com/rss.xml"
+	},
+	{
+		"id": "jake-lazaroff-til",
+		"title": "Jake Lazaroff: Today I Learned",
+		"site": "https://til.jakelazaroff.com/",
+		"feed": "https://til.jakelazaroff.com/rss.xml"
+	},
+	{
+		"id": "jim-nielsen-blog",
+		"title": "Jim Nielsen’s Blog",
+		"site": "https://blog.jim-nielsen.com/",
+		"feed": "https://blog.jim-nielsen.com/feed.xml"
+	},
+	{
+		"id": "jim-nielsen-notes",
+		"title": "Jim Nielsen’s Notes",
+		"site": "https://notes.jim-nielsen.com/",
+		"feed": "https://notes.jim-nielsen.com/feed.xml"
+	},
+	{
+		"id": "josh-collinsworth",
+		"title": "Josh Collinsworth",
+		"site": "https://joshcollinsworth.com/",
+		"feed": "https://joshcollinsworth.com/api/rss.xml"
+	},
+	{
+		"id": "josh-comeau",
+		"title": "Josh Comeau",
+		"site": "https://www.joshwcomeau.com/",
+		"feed": "https://www.joshwcomeau.com/rss.xml"
+	},
+	{
+		"id": "kevin-powell",
+		"title": "Kevin Powell (YouTube)",
+		"site": "https://www.youtube.com/@KevinPowell",
+		"feed": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFJZv4d5rbIKd4QHMPkcABCw"
+	},
+	{
+		"id": "maggie-appleton",
+		"title": "Maggie Appleton",
+		"site": "https://maggieappleton.com/",
+		"feed": "https://maggieappleton.com/rss.xml"
+	},
+	{
+		"id": "manuel-matuzovic",
+		"title": "Manuel Matuzović",
+		"site": "https://www.matuzo.at/",
+		"feed": "https://www.matuzo.at/feed_all.xml"
+	},
+	{
+		"id": "manuel-moreale",
+		"title": "Manuel Moreale",
+		"site": "https://manuelmoreale.com/",
+		"feed": "https://manuelmoreale.com/feed/rss"
+	},
+	{
+		"id": "matthias-ott",
+		"title": "Matthias Ott",
+		"site": "https://matthiasott.com/",
+		"feed": "https://matthiasott.com/rss"
+	},
+	{
+		"id": "mayank",
+		"title": "Mayank",
+		"site": "https://mayank.co/",
+		"feed": "https://mayank.co/blog/rss.xml"
+	},
+	{
+		"id": "modern-css-solutions",
+		"title": "Modern CSS Solutions",
+		"site": "https://moderncss.dev/",
+		"feed": "https://moderncss.dev/feed/"
+	},
+	{
+		"id": "nathan-knowler",
+		"title": "Nathan Knowler",
+		"site": "https://knowler.dev/",
+		"feed": "https://knowler.dev/feed.xml"
+	},
+	{
+		"id": "naz-hamid-journal",
+		"title": "Naz Hamid: Journal",
+		"site": "https://nazhamid.com/",
+		"feed": "https://nazhamid.com/feed.xml"
+	},
+	{
+		"id": "naz-hamid-links",
+		"title": "Naz Hamid: Links",
+		"site": "https://nazhamid.com/links/",
+		"feed": "https://nazhamid.com/links.xml"
+	},
+	{
+		"id": "nic-chan",
+		"title": "Nic Chan",
+		"site": "https://www.nicchan.me/",
+		"feed": "https://www.nicchan.me/feed.xml"
+	},
+	{
+		"id": "olivia-coumans",
+		"title": "Olivia Coumans",
+		"site": "https://oliviac.dev/",
+		"feed": "https://oliviac.dev/feed.xml"
+	},
+	{
+		"id": "own-your-web",
+		"title": "Own Your Web",
+		"site": "https://newsletter.ownyourweb.site/",
+		"feed": "https://buttondown.com/ownyourweb/rss"
+	},
+	{
+		"id": "people-and-blogs",
+		"title": "People and Blogs",
+		"site": "https://peopleandblogs.com/",
+		"feed": "https://peopleandblogs.com/assets/rss.xml"
+	},
+	{
+		"id": "piccalilli",
+		"title": "Piccalilli",
+		"site": "https://piccalil.li/",
+		"feed": "https://piccalil.li/feed.xml"
+	},
+	{
+		"id": "point-c",
+		"title": "Point C",
+		"site": "https://pointc.co/",
+		"feed": "https://pointc.co/rss/"
+	},
+	{
+		"id": "quirksblog",
+		"title": "QuirksBlog",
+		"site": "https://quirksmode.org/quirksblog/",
+		"feed": "https://quirksmode.org/quirksblog/rss.xml"
+	},
+	{
+		"id": "rach-smith",
+		"title": "Rach Smith",
+		"site": "https://rachsmith.com/",
+		"feed": "https://rachsmith.com/feed.xml"
+	},
+	{
+		"id": "rachel-andrew",
+		"title": "Rachel Andrew",
+		"site": "https://rachelandrew.co.uk/",
+		"feed": "https://rachelandrew.co.uk/feed/"
+	},
+	{
+		"id": "remy-sharp",
+		"title": "Remy Sharp",
+		"site": "https://remysharp.com/",
+		"feed": "https://remysharp.com/feed.xml"
+	},
+	{
+		"id": "robb-knight",
+		"title": "Robb Knight",
+		"site": "https://rknight.me/",
+		"feed": "https://rknight.me/subscribe/posts/rss.xml"
+	},
+	{
+		"id": "robin-rendle",
+		"title": "Robin Rendle",
+		"site": "https://robinrendle.com/",
+		"feed": "https://robinrendle.com/feed.xml"
+	},
+	{
+		"id": "roman-komarov",
+		"title": "Roman Komarov",
+		"site": "https://kizu.dev/",
+		"feed": "https://feeds.feedburner.com/kizuruen"
+	},
+	{
+		"id": "roman-komarov-unpolished",
+		"title": "Roman Komarov: Unpolished posts",
+		"site": "https://blog.kizu.dev/",
+		"feed": "https://blog.kizu.dev/rss.xml"
+	},
+	{
+		"id": "ryan-mulligan",
+		"title": "Ryan Mulligan",
+		"site": "https://ryanmulligan.dev/",
+		"feed": "https://ryanmulligan.dev/feed.xml"
+	},
+	{
+		"id": "scott-ohara",
+		"title": "Scott O’Hara",
+		"site": "https://www.scottohara.me/",
+		"feed": "https://www.scottohara.me/feed.xml"
+	},
+	{
+		"id": "sime-vidas",
+		"title": "Šime Vidas",
+		"site": "https://xn--ime-zza.eu/",
+		"feed": "https://xn--ime-zza.eu/feed.xml"
+	},
+	{
+		"id": "simon-willison",
+		"title": "Simon Willison",
+		"site": "https://simonwillison.net/",
+		"feed": "https://simonwillison.net/atom/everything/"
+	},
+	{
+		"id": "stefan-judis-til",
+		"title": "Stefan Judis: Today I Learned",
+		"site": "https://www.stefanjudis.com/today-i-learned/",
+		"feed": "https://www.stefanjudis.com/feeds/til.xml"
+	},
+	{
+		"id": "stephanie-walter",
+		"title": "Stéphanie Walter",
+		"site": "https://stephaniewalter.design/",
+		"feed": "https://stephaniewalter.design/feed/"
+	},
+	{
+		"id": "stuff-and-nonsense",
+		"title": "Stuff & Nonsense",
+		"site": "https://stuffandnonsense.co.uk/blog",
+		"feed": "https://stuffandnonsense.co.uk/blog/feed"
+	},
+	{
+		"id": "tempertemper",
+		"title": "tempertemper",
+		"site": "https://www.tempertemper.net/",
+		"feed": "https://www.tempertemper.net/feeds/main.xml"
+	},
+	{
+		"id": "the-cascade",
+		"title": "The Cascade",
+		"site": "https://csscade.com/",
+		"feed": "https://csscade.com/feed.xml"
+	},
+	{
+		"id": "the-craft-of-ui",
+		"title": "The Craft of UI",
+		"site": "https://craftofui.substack.com/",
+		"feed": "https://craftofui.substack.com/feed"
+	},
+	{
+		"id": "tim-brown",
+		"title": "Tim Brown",
+		"site": "https://tbrown.org/",
+		"feed": "https://tbrown.org/feed.xml"
+	},
+	{
+		"id": "trys-mudford",
+		"title": "Trys Mudford",
+		"site": "https://www.trysmudford.com/blog/",
+		"feed": "https://www.trysmudford.com/blog/index.xml"
+	},
+	{
+		"id": "tyler-sticka",
+		"title": "Tyler Sticka",
+		"site": "https://tylersticka.com/journal/",
+		"feed": "https://tylersticka.com/journal/feed.xml"
+	},
+	{
+		"id": "utilitybend",
+		"title": "utilitybend",
+		"site": "https://utilitybend.com/",
+		"feed": "https://utilitybend.com/rss.xml"
+	},
+	{
+		"id": "vale-rocks",
+		"title": "Vale.Rocks",
+		"site": "https://vale.rocks/posts",
+		"feed": "https://vale.rocks/posts/feed.xml"
+	},
+	{
+		"id": "web-dev",
+		"title": "web.dev: Blog",
+		"site": "https://web.dev/blog/",
+		"feed": "https://web.dev/static/blog/feed.xml"
+	},
+	{
+		"id": "web-performance-calendar",
+		"title": "Web Performance Calendar",
+		"site": "https://calendar.perfplanet.com/",
+		"feed": "https://calendar.perfplanet.com/feed/"
+	},
+	{
+		"id": "web-weekly",
+		"title": "Web Weekly",
+		"site": "https://webweekly.email/",
+		"feed": "https://webweekly.email/rss.xml"
+	},
+	{
+		"id": "wonders-of-web-weaving",
+		"title": "Wonders of Web Weaving",
+		"site": "https://web-weaving.jamesg.blog/",
+		"feed": "https://web-weaving.jamesg.blog/episodes.xml"
+	},
+	{
+		"id": "zach-leatherman",
+		"title": "Zach Leatherman",
+		"site": "https://www.zachleat.com/web/",
+		"feed": "https://www.zachleat.com/web/feed/"
+	}
+]

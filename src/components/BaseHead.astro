@@ -64,6 +64,14 @@ const {
      src/utils/webmentions.ts for how they come back onto the page. -->
 <link rel="webmention" href="https://webmention.io/arpit.blog/webmention" />
 
+<!-- The feeds I follow, as OPML: see /blogroll/. -->
+<link
+	rel="blogroll"
+	type="text/xml"
+	title="Arpit's Blogroll"
+	href={new URL('/blogroll.opml', Astro.site)}
+/>
+
 <meta name="robots" content="index,follow" />
 <meta name="generator" content={Astro.generator} />
 

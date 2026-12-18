@@ -36,3 +36,7 @@ export const TAGS_DESCRIPTION =
 export const ARCHIVE_TITLE = "Archive | Arpit's Blog";
 export const ARCHIVE_DESCRIPTION =
 	'Browse the complete archive of notes, articles, and links published by Arpit Agrawal, grouped by year and month.';
+
+export const BLOGROLL_TITLE = "Blogroll | Arpit's Blog";
+export const BLOGROLL_DESCRIPTION =
+	'The blogs, newsletters and other feeds Arpit Agrawal follows in his feed reader, with an OPML file to import them into yours.';

@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SiteMasthead from '@components/SiteMasthead.astro';
+import SiteFooter from '@components/SiteFooter.astro';
+import SiteSidebar from '@components/SiteSidebar.astro';
+import FeedHeader from '@components/FeedHeader.astro';
+import { byTitle } from '@utils/opml';
+import { BLOGROLL_TITLE, BLOGROLL_DESCRIPTION } from '@consts';
+
+// The feeds I follow (src/data/blogroll.json), A to Z, each linked to its
+// site and its feed. /blogroll.opml has the same list for feed readers.
+const feeds = byTitle(
+	(await getCollection('blogroll')).map((entry) => entry.data),
+);
+---
+
+<BaseLayout pageTitle={BLOGROLL_TITLE} pageDesc={BLOGROLL_DESCRIPTION}>
+	<SiteMasthead />
+	<div class="page wrapper" data-wrapper-type="no-padding">
+		<div>
+			<main id="main">
+				<FeedHeader sectionTitle="Blogroll">
+					The blogs, newsletters and other feeds I follow in my feed reader. To
+					follow them all in yours, import <a
+						href="/blogroll.opml"
+						type="text/x-opml"
+						download>the OPML file</a
+					>.
+				</FeedHeader>
+				<div class="blogroll-page flow p-space-gutter">
+					<h2 id="blogroll-all" class="heading-5">
+						All {feeds.length}, A to Z
+					</h2>
+					<ul class="blogroll-list multi-col flow-space-xs" role="list">
+						{
+							feeds.map(({ title, site, feed }) => (
+								<li>
+									<a href={site}>{title}</a>{' '}
+									<a class="blogroll-feed" href={feed}>
+										(feed<span class="visually-hidden">: {title}</span>)
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</main>
+		</div>
+		<SiteSidebar />
+	</div>
+	<SiteFooter />
+</BaseLayout>

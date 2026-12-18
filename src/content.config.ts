@@ -126,4 +126,18 @@ const books = defineCollection({
 	}),
 });
 
-export const collections = { notes, articles, links, books };
+// The feeds I follow in Reeder, for /blogroll/ and /blogroll.opml. `site`
+// is the page a reader visits, `feed` what a feed reader subscribes to.
+const blogroll = defineCollection({
+	loader: file('src/data/blogroll.json'),
+	schema: z
+		.object({
+			id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+			title: z.string().trim().min(1),
+			site: z.url({ protocol: /^https$/ }),
+			feed: z.url({ protocol: /^https$/ }),
+		})
+		.strict(),
+});
+
+export const collections = { notes, articles, links, books, blogroll };

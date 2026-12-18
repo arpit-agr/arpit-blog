@@ -1,0 +1,15 @@
+/* /blogroll/: every feed I follow A to Z, each with a quiet link to its
+   feed after its name. */
+.blogroll-list {
+	--multi-col-width: 20ch;
+
+	li {
+		break-inside: avoid;
+		padding-block: var(--space-3xs);
+	}
+}
+
+.blogroll-feed {
+	font-size: var(--font-size-fine);
+	color: var(--color-text-soft);
+}
