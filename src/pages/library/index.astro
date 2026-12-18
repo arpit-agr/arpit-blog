@@ -7,8 +7,12 @@ import { LIBRARY_TITLE, LIBRARY_DESCRIPTION } from '@consts';
 <BookGallery
 	pageTitle={LIBRARY_TITLE}
 	pageDesc={LIBRARY_DESCRIPTION}
-	sectionDesc="Books I own and have read"
+	title="Library"
 	filterStatuses={['read']}
 >
+	<p slot="description">
+		Books I own and have read. For the ones I haven’t read yet, see
+		the <a href="/antilibrary/">Antilibrary</a>.
+	</p>
 	<CurrentlyReading />
 </BookGallery>

@@ -4,22 +4,24 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
 import BookCover from '@components/BookCover.astro';
+import PageHeader from '@components/PageHeader.astro';
 
 // /library/ and /antilibrary/: the same gallery, filtered by status.
 // The tag filter is a multi-select toggle button group: one tab stop,
 // arrow keys between the buttons (focusgroup). book-filters.js runs it;
 // without JavaScript it is hidden and every book shows.
+//
+// Each page's `description` slot says what's on it and links to the
+// other, as Topics and Sources link to each other.
 
 type Props = {
 	pageTitle: string;
 	pageDesc: string;
-	sectionDesc: string;
+	title: string;
 	filterStatuses: string[];
 };
 
-const { pageTitle, pageDesc, sectionDesc, filterStatuses } = Astro.props;
-
-const isLibraryPage = Astro.url.pathname.includes('/library/');
+const { pageTitle, pageDesc, title, filterStatuses } = Astro.props;
 
 const books = await getCollection('books', ({ data }) =>
 	filterStatuses.includes(data.status),
@@ -53,96 +55,80 @@ const coverSizes =
 <BaseLayout pageTitle={pageTitle} pageDesc={pageDesc}>
 	<SiteMasthead />
 	<div class="wrapper" data-wrapper-type="no-padding">
-		<main id="main" class="book-gallery flow flow-space-xl p-space-gutter">
-			<div class="book-gallery-header flow flow-space-xs">
-				<div class="cluster">
-					{
-						isLibraryPage ? (
-							<>
-								<h1 aria-describedby="section-desc">Library</h1>
-								<span aria-hidden="true">/</span>
-								<a href="/antilibrary/">Antilibrary</a>
-							</>
-						) : (
-							<>
-								<a href="/library/">Library</a>
-								<span aria-hidden="true">/</span>
-								<h1 aria-describedby="section-desc">Antilibrary</h1>
-							</>
-						)
-					}
-				</div>
-				<p id="section-desc">{sectionDesc}</p>
-			</div>
+		<main id="main">
+			<PageHeader {title}>
+				<slot name="description" />
+			</PageHeader>
+			<div class="book-gallery flow flow-space-xl p-space-gutter">
+				<slot />
 
-			<slot />
-
-			{
-				filterTags.length > 0 && (
-					<div class="book-filters flow">
-						<h2 id="book-filters-heading" class="heading-5">Filter by tag</h2>
-						<div
-							class="cluster flow-space-xs"
-							role="toolbar"
-							focusgroup="toolbar"
-							aria-labelledby="book-filters-heading"
-						>
-							{filterTags.map((tag) => (
-								<button
-									type="button"
-									data-variant="outline"
-									value={tag}
-									aria-pressed="false"
-								>
-									{tag}
-								</button>
-							))}
-						</div>
-					</div>
-				)
-			}
-
-			<h2 id="books-results-summary" class="book-results" aria-live="polite">
-				<strong>{books.length} books</strong>
-			</h2>
-			<ul class="book-list grid flow-space-s" role="list">
 				{
-					books.map((item, index) => {
-						const rotationAngle = `${Math.random() - 0.5}deg`;
-						return (
-							<li data-tags={item.data.tags.join(',')}>
-								<div class="book-caption">
-									<h2>{item.data.title}</h2>
-									<p>{item.data.author}</p>
-								</div>
-								<div
-									class="book-wrapper"
-									style={{
-										'--dominant-color': item.data.dominantColor,
-										rotate: rotationAngle,
-									}}
-								>
-									<div>
-										<div class="cover">
-											<BookCover
-												imagePath={item.data.cover}
-												widths={[160, 320, 480, 640]}
-												sizes={
-													index < eagerCovers
-														? coverSizes
-														: `auto, ${coverSizes}`
-												}
-												priority={index < 2}
-												loading={index < eagerCovers ? 'eager' : 'lazy'}
-											/>
+					filterTags.length > 0 && (
+						<div class="book-filters flow">
+							<h2 id="book-filters-heading" class="heading-5">Filter by tag</h2>
+							<div
+								class="cluster flow-space-xs"
+								role="toolbar"
+								focusgroup="toolbar"
+								aria-labelledby="book-filters-heading"
+							>
+								{filterTags.map((tag) => (
+									<button
+										type="button"
+										data-variant="outline"
+										value={tag}
+										aria-pressed="false"
+									>
+										{tag}
+									</button>
+								))}
+							</div>
+						</div>
+					)
+				}
+
+				<h2 id="books-results-summary" class="book-results" aria-live="polite">
+					<strong>{books.length} books</strong>
+				</h2>
+				<ul class="book-list grid flow-space-s" role="list">
+					{
+						books.map((item, index) => {
+							const rotationAngle = `${Math.random() - 0.5}deg`;
+							return (
+								<li data-tags={item.data.tags.join(',')}>
+									<div class="book-caption">
+										<h2>{item.data.title}</h2>
+										<p>{item.data.author}</p>
+									</div>
+									<div
+										class="book-wrapper"
+										style={{
+											'--dominant-color': item.data.dominantColor,
+											rotate: rotationAngle,
+										}}
+									>
+										<div>
+											<div class="cover">
+												<BookCover
+													imagePath={item.data.cover}
+													widths={[160, 320, 480, 640]}
+													sizes={
+														index < eagerCovers
+															? coverSizes
+															: `auto, ${coverSizes}`
+													}
+													priority={index < 2}
+													loading={index < eagerCovers ? 'eager' : 'lazy'}
+												/>
+											</div>
 										</div>
 									</div>
-								</div>
-							</li>
-						);
-					})
-				}
-			</ul>
+								</li>
+							);
+						})
+					}
+				</ul>
+			</div>
 		</main>
 	</div>
 	<SiteFooter />
