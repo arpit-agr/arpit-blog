@@ -3,7 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
-import FeedHeader from '@components/FeedHeader.astro';
+import PageHeader from '@components/PageHeader.astro';
 import SourceBar from '@components/SourceBar.astro';
 import { getSources } from '@utils/loadSources';
 import { entryName } from '@utils/entryName';
@@ -41,32 +41,30 @@ const once = Object.entries(onceLabels)
 	<div class="sources-page page wrapper" data-wrapper-type="no-padding">
 		<div>
 			<main id="main">
-				<FeedHeader sectionTitle="Sources">
-					The people behind the things I link to, the people who sent me there,
-					and the ones I mention in my own writing. For what I write about, see <a
-						href="/tags/">Topics</a
-					>.
-				</FeedHeader>
+				<PageHeader title="Sources">
+					<p>
+						The people behind the things I link to, the people who sent me
+						there, and the ones I mention in my own writing. For what I write
+						about, see{' '}
+						<a href="/tags/">Topics</a>.
+					</p>
+					<ul class="source-key cluster" aria-label="Key" role="list">
+						<li>
+							<i data-relationship="linked" aria-hidden="true"></i><b>linked</b
+							>: I linked to their work
+						</li>
+						<li>
+							<i data-relationship="via" aria-hidden="true"></i><b>sent me</b>:
+							they sent me there
+						</li>
+						<li>
+							<i data-relationship="mentioned" aria-hidden="true"></i><b
+								>mentioned</b
+							>: I mention them in my own writing
+						</li>
+					</ul>
+				</PageHeader>
 				<div class="flow flow-space-xl p-space-gutter">
-					<div class="sources-intro flow">
-						<ul class="source-key cluster" aria-label="Key" role="list">
-							<li>
-								<i data-relationship="linked" aria-hidden="true"></i><b
-									>linked</b
-								>: I linked to their work
-							</li>
-							<li>
-								<i data-relationship="via" aria-hidden="true"></i><b>sent me</b
-								>: they sent me there
-							</li>
-							<li>
-								<i data-relationship="mentioned" aria-hidden="true"></i><b
-									>mentioned</b
-								>: I mention them in my own writing
-							</li>
-						</ul>
-					</div>
-
 					<section class="flow" aria-labelledby="people">
 						<div class="container-type-inline">
 							<div class="sources-heading-group ruled-heading">

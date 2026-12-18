@@ -4,7 +4,7 @@ import type { AnyEntry } from '@appTypes/entries';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
-import FeedHeader from '@components/FeedHeader.astro';
+import PageHeader from '@components/PageHeader.astro';
 import PaginatedEntries from '@components/PaginatedEntries.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 
@@ -38,7 +38,7 @@ const sectionDesc = page.currentPage > 1 ? `Page ${page.currentPage}` : '';
 	<div class="page wrapper" data-wrapper-type="no-padding">
 		<div>
 			<main id="main">
-				<FeedHeader {sectionTitle} {sectionDesc} />
+				<PageHeader title={sectionTitle} description={sectionDesc} />
 				<PaginatedEntries page={page} entries={entries} />
 			</main>
 		</div>

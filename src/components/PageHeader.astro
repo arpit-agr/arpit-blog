@@ -1,0 +1,37 @@
+---
+// A page's header: an optional way up (`crumb`, e.g. a topic's page goes
+// up to Topics), the h1, then an optional description. The description is
+// `description` for plain text, or the default slot for anything else:
+// text with links, several paragraphs, a list. A <header>, not an
+// <hgroup>, so the description can be any flow content.
+//
+// The header pads all four sides by a gutter. The content after it pads
+// itself too, so every page has the same gap between the two.
+interface Props {
+	title: string;
+	crumb?: { label: string; href: string };
+	description?: string;
+}
+
+const { title, crumb, description } = Astro.props;
+const hasDescription = !!description || Astro.slots.has('default');
+---
+
+<header class="page-header stack p-space-gutter">
+	{
+		crumb && (
+			<p class="page-header-crumb">
+				<a href={crumb.href}>{crumb.label}</a>
+			</p>
+		)
+	}
+	<h1>{title}</h1>
+	{
+		hasDescription && (
+			<div class="page-header-description flow text-box-trim">
+				{description && <p>{description}</p>}
+				<slot />
+			</div>
+		)
+	}
+</header>

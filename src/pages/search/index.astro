@@ -3,7 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
-import FeedHeader from '@components/FeedHeader.astro';
+import PageHeader from '@components/PageHeader.astro';
 import SearchWithResults from '@components/SearchWithResults.astro';
 
 import { SEARCH_TITLE, SEARCH_DESCRIPTION } from '@consts';
@@ -16,12 +16,12 @@ import { SEARCH_TITLE, SEARCH_DESCRIPTION } from '@consts';
 			<main id="main">
 				{
 					import.meta.env.DEV ? (
-						<FeedHeader sectionTitle="Search is disabled in Dev mode." />
+						<PageHeader title="Search is disabled in Dev mode." />
 					) : (
 						<Fragment>
-							<FeedHeader
-								sectionTitle="Search"
-								sectionDesc="Search across all my notes, articles and links"
+							<PageHeader
+								title="Search"
+								description="Search across all my notes, articles and links"
 							/>
 							<SearchWithResults />
 							<script src="/src/scripts/search.js" />

@@ -34,7 +34,7 @@
 @import url(/src/css/blocks/search-page.css) layer(blocks);
 @import url(/src/css/blocks/site-sidebar.css) layer(blocks);
 @import url(/src/css/blocks/site-footer.css) layer(blocks);
-@import url(/src/css/blocks/feed-header.css) layer(blocks);
+@import url(/src/css/blocks/page-header.css) layer(blocks);
 @import url(/src/css/blocks/home-intro.css) layer(blocks);
 @import url(/src/css/blocks/ruled-heading.css) layer(blocks);
 @import url(/src/css/blocks/count.css) layer(blocks);

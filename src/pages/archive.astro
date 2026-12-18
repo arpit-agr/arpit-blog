@@ -2,7 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
-import FeedHeader from '@components/FeedHeader.astro';
+import PageHeader from '@components/PageHeader.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import { loadAllEntries } from '@utils/loadAllEntries';
 import { formatMonthName, getYearMonth } from '@utils/date';
@@ -41,9 +41,9 @@ const archiveByYear = Array.from(archive.keys())
 	<div class="page wrapper" data-wrapper-type="no-padding">
 		<div>
 			<main id="main">
-				<FeedHeader
-					sectionTitle="Archive"
-					sectionDesc="Browse all entries grouped by year and month."
+				<PageHeader
+					title="Archive"
+					description="Browse all entries grouped by year and month."
 				/>
 				<div class="archive-index flow flow-space-xl p-space-gutter">
 					{

@@ -27,7 +27,7 @@
 
 /* The key: a swatch per relationship, the same marks as the bars. */
 .source-key {
-	--cluster-gap: var(--space-3xs) var(--space-l);
+	--cluster-gap: var(--space-2xs) var(--space-l);
 	font-size: var(--font-size-meta);
 
 	b {

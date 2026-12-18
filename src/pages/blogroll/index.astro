@@ -4,7 +4,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
-import FeedHeader from '@components/FeedHeader.astro';
+import PageHeader from '@components/PageHeader.astro';
 import { byTitle } from '@utils/opml';
 import { BLOGROLL_TITLE, BLOGROLL_DESCRIPTION } from '@consts';
 
@@ -20,14 +20,14 @@ const feeds = byTitle(
 	<div class="page wrapper" data-wrapper-type="no-padding">
 		<div>
 			<main id="main">
-				<FeedHeader sectionTitle="Blogroll" padEnd>
+				<PageHeader title="Blogroll">
 					The blogs, newsletters and other feeds I follow in my feed reader. To
 					follow them all in yours, import <a
 						href="/blogroll.opml"
 						type="text/x-opml"
 						download>the OPML file</a
 					>.
-				</FeedHeader>
+				</PageHeader>
 				<div class="blogroll-page flow p-space-gutter">
 					<h2 id="blogroll-all" class="heading-5">
 						All {feeds.length}, A to Z

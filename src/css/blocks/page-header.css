@@ -1,0 +1,16 @@
+/* A page's header (PageHeader.astro): a crumb, the h1, a description. */
+.page-header {
+	--stack-gap: var(--space-s);
+}
+
+/* Above the h1: the way up, e.g. a topic's page to Topics. */
+.page-header-crumb {
+	font-size: var(--font-size-meta);
+	color: var(--color-text-soft);
+}
+
+/* Under the h1, and quieter than it. */
+.page-header-description {
+	color: var(--color-text-soft);
+	text-wrap: balance;
+}
