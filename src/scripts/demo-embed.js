@@ -29,11 +29,6 @@ class DemoEmbed extends HTMLElement {
 		if (this.stage) return;
 		this.label = this.dataset.title ?? 'Demo';
 		this.stage = this.querySelector('[data-demo-stage]');
-		// Where the stage goes back to after Pop out.
-		this.home = {
-			parent: this.stage.parentElement,
-			next: this.stage.nextElementSibling,
-		};
 		this.iframe = this.stage.querySelector('iframe');
 		this.video = this.stage.querySelector('video');
 
@@ -117,26 +112,37 @@ class DemoEmbed extends HTMLElement {
 		this.popOutButton = popOut;
 	}
 
-	// The stage (the iframe, and the recording) moves into a dialog that
-	// fills the window, and back when it closes.
+	// The iframe (and the recording) move into a dialog that fills the
+	// window, and back when it closes. The stage they leave keeps its
+	// height meanwhile, so the page behind the dialog doesn't move.
 	popOut() {
 		this.dialog ??= this.makeDialog();
 		this.closing = null;
+		if (!this.stage.style.blockSize) {
+			this.stage.style.blockSize = `${this.stage.offsetHeight}px`;
+		}
 		this.dialog.showModal();
-		move(this.dialog.querySelector('[data-demo-dialog-stage]'), this.stage);
+		const holder = this.dialog.querySelector('[data-demo-dialog-stage]');
+		for (const media of this.media) move(holder, media);
 	}
 
-	// The stage stays in the dialog while it fades out (reset.css), then
-	// goes home, unless the dialog opened again in the meantime.
+	get media() {
+		return [this.iframe, this.video].filter(Boolean);
+	}
+
+	// They stay in the dialog while it fades out (reset.css), then go back,
+	// unless the dialog opened again in the meantime.
 	async popBackIn() {
 		this.popOutButton.focus({ preventScroll: true });
 		const closing = (this.closing = {});
-		await new Promise(requestAnimationFrame);
+		// Reading a style starts the fade's transitions, so they can be waited on.
+		void getComputedStyle(this.dialog).opacity;
 		await Promise.allSettled(
 			this.dialog.getAnimations({ subtree: true }).map((a) => a.finished),
 		);
 		if (this.closing !== closing || this.dialog.open) return;
-		move(this.home.parent, this.stage, this.home.next);
+		for (const media of this.media) move(this.stage, media);
+		this.stage.style.blockSize = '';
 	}
 
 	makeDialog() {
@@ -154,6 +160,7 @@ class DemoEmbed extends HTMLElement {
 		bar.append(heading, close);
 
 		const holder = document.createElement('div');
+		holder.className = 'demo-stage';
 		holder.dataset.demoDialogStage = '';
 
 		dialog.append(bar, holder);
