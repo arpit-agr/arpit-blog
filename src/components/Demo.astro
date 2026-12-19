@@ -1,0 +1,100 @@
+---
+import type { DemoProps } from '@utils/loadDemos';
+import { loadDemo } from '@utils/loadDemos';
+
+// A live demo kept beside its post in a demo/ folder, laid out as a CodePen
+// 2.0 Pen. The build publishes the folder at /demos/<collection>/<post>/
+// (src/pages/demos), and the demo runs from there in an iframe, so it needs
+// nothing from CodePen. cdpn keeps demo/ in sync with a Pen, and its
+// demo/.cdpn.json gives the "Edit on CodePen" link. Feeds get FeedDemo.astro instead.
+//
+// What's written inside <Demo>…</Demo> is the caption: say how to use the
+// demo. Without one, the caption is the title.
+//
+// A recording.mp4 (or .webm, with a recording.avif poster) beside the post
+// gives readers a Live / Recording switch. Browsers that fail `supports`
+// get a notice and start on the recording. demo-embed.js adds the switch
+// and the Pop out button, and shows the notice, so pages without
+// JavaScript get none of them.
+//
+// Built, the iframe is sandboxed to scripts only: the demo runs with an
+// opaque origin, so it can't reach this page, its storage or its cookies,
+// and a demo that needs storage, forms or popups needs another flag.
+// Not in development: the dev server refuses a sandboxed frame's requests
+// as cross-origin, so the demo would load without its stylesheet. To try
+// a demo sandboxed, build and preview the site in Chrome or Firefox (the
+// Claude app's browser pane blocks sandboxed frames altogether).
+type Props = DemoProps;
+
+const { title, height, supports } = Astro.props;
+
+const { src, files, recording, property, pen } = loadDemo(Astro.props);
+---
+
+<demo-embed
+	class="demo flow"
+	style={height && `--demo-height: ${height}`}
+	data-title={title}
+	data-supports={supports}
+>
+	<div class="demo-toolbar repel">
+		<div class="cluster" data-demo-modes></div>
+		<div class="cluster" data-demo-actions>
+			{pen && <a href={pen}>Edit on CodePen</a>}
+		</div>
+	</div>
+	<figure class="flow">
+		<div class="demo-stage" data-demo-stage>
+			<iframe
+				src={src}
+				title={`Demo: ${title}`}
+				loading="lazy"
+				sandbox={import.meta.env.PROD ? 'allow-scripts' : undefined}
+			></iframe>
+			{
+				recording && (
+					<video
+						controls
+						muted
+						loop
+						playsinline
+						preload="none"
+						poster={recording.poster}
+						aria-label={`Recording of the demo: ${title}`}
+						hidden
+					>
+						{recording.sources.map(({ src, type }) => (
+							<source src={src} type={type} />
+						))}
+					</video>
+				)
+			}
+		</div>
+		{
+			property && (
+				<p class="demo-notice" data-demo-notice hidden>
+					Your browser doesn’t support <code>{property}</code> yet,{' '}
+					{recording
+						? 'so this shows a recording of the demo.'
+						: 'so the demo won’t do what it says.'}
+				</p>
+			)
+		}
+		<figcaption><slot>{title}</slot></figcaption>
+	</figure>
+	<details class="flow">
+		<summary>The code</summary>
+		{
+			files.map(({ name, language, code }) => (
+				<>
+					<p class="demo-file">{name}</p>
+					<micro-lighter controls="copy" data-pagefind-ignore="all">
+						<pre tabindex="0"><code class={`language-${language}`}>{code}</code></pre>
+					</micro-lighter>
+				</>
+			))
+		}
+	</details>
+</demo-embed>
+
+<script src="/src/scripts/demo-embed.js"></script>

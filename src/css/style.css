@@ -58,6 +58,7 @@
 @import url(/src/css/blocks/book-filters.css) layer(blocks);
 @import url(/src/css/blocks/currently-reading.css) layer(blocks);
 @import url(/src/css/blocks/micro-lighter.css) layer(blocks);
+@import url(/src/css/blocks/demo.css) layer(blocks);
 @import url(/src/css/blocks/archive-index.css) layer(blocks);
 @import url(/src/css/utilities/region.css) layer(utilities);
 @import url(/src/css/utilities/visually-hidden.css) layer(utilities);

@@ -1,0 +1,4 @@
+# The demos under /demos/ are pages posts load in iframes (Demo.astro):
+# on their own they are bare, untitled pages, so search engines skip them.
+User-agent: *
+Disallow: /demos/

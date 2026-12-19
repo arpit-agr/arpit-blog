@@ -1,0 +1,106 @@
+/* A live demo (src/components/Demo.astro): a toolbar (the Live / Recording
+   switch, Edit on CodePen, Pop out), the iframe framed like a code block,
+   a caption saying how to use it, and the code folded away below. */
+
+demo-embed {
+	display: block;
+}
+
+.demo {
+	--repel-gap: var(--space-2xs);
+	--cluster-gap: var(--space-3xs);
+
+	/* On the children, so a post's spacing around the demo stays its own. */
+	> *,
+	> figure > * {
+		--flow-space: var(--space-2xs);
+	}
+
+	figcaption,
+	.demo-notice {
+		font-family: var(--font-sans-serif);
+		font-size: var(--font-size-meta);
+		color: var(--color-text-soft);
+	}
+
+	/* Above the caption, which describes what this browser won't show. */
+	.demo-notice {
+		color: var(--color-text);
+	}
+
+	summary {
+		font-size: var(--font-size-meta);
+		cursor: pointer;
+	}
+}
+
+.demo-toolbar {
+	font-family: var(--font-sans-serif);
+	font-size: var(--font-size-meta);
+
+	/* Without JavaScript and a Pen link there's nothing in it. */
+	&:not(:has(a, button)) {
+		display: none;
+	}
+}
+
+.demo-stage {
+	> iframe,
+	> video {
+		display: block;
+		inline-size: 100%;
+		/* The demo shares the page's background, so the frame shows where it ends. */
+		border: var(--border-width-s) solid var(--color-rule);
+		border-radius: var(--code-radius);
+	}
+
+	> iframe {
+		block-size: var(--demo-height, 25rem);
+	}
+
+	> video {
+		block-size: auto;
+		background: var(--color-bg-tint);
+	}
+}
+
+/* Pop out: the stage moves into this dialog, which fills the window. */
+.demo-dialog {
+	--dialog-max-width: none;
+	--dialog-color-bg: var(--color-bg);
+	--dialog-color-border: var(--color-rule);
+	--repel-gap: var(--space-2xs);
+
+	inline-size: calc(100vi - 2 * var(--space-s-m));
+	block-size: calc(100vb - 2 * var(--space-s-m));
+	padding: var(--space-xs);
+	color: var(--color-text);
+
+	&[open] {
+		display: grid;
+		grid-template-rows: auto 1fr;
+		gap: var(--space-2xs);
+	}
+
+	.demo-stage,
+	.demo-stage > iframe {
+		block-size: 100%;
+	}
+
+	.demo-stage > video {
+		block-size: 100%;
+		object-fit: contain;
+	}
+}
+
+/* A file's name sits on its code; entry-content.css spaces code blocks a
+   line apart, so this comes after it. */
+.demo-file + micro-lighter {
+	--flow-space: var(--space-3xs);
+}
+
+.demo-file {
+	font-family: var(--font-mono, monospace);
+	font-size: var(--font-size-fine);
+	color: var(--color-text-soft);
+}

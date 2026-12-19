@@ -1,0 +1,55 @@
+---
+import type { DemoProps } from '@utils/loadDemos';
+import { loadDemo } from '@utils/loadDemos';
+
+// <Demo> as feeds get it (utils/rss.ts swaps it in). Feed readers strip
+// iframes and scripts and ignore `hidden`, so this has none of them: the
+// recording if there is one, a link to the live demo, the caption and
+// the code. Its checks are Demo's, so a demo that fails one fails both.
+type Props = DemoProps;
+
+const { title } = Astro.props;
+
+const { src, files, recording, pen } = loadDemo(Astro.props);
+---
+
+<figure>
+	{
+		recording && (
+			<video
+				controls
+				muted
+				loop
+				playsinline
+				preload="none"
+				poster={recording.poster}
+				aria-label={`Recording of the demo: ${title}`}
+			>
+				{recording.sources.map(({ src, type }) => (
+					<source src={src} type={type} />
+				))}
+			</video>
+		)
+	}
+	<figcaption><slot>{title}</slot></figcaption>
+</figure>
+<p>
+	<a href={src}>Open the live demo: {title}</a>{
+		pen && (
+			<>
+				{' '}
+				(or <a href={pen}>edit it on CodePen</a>)
+			</>
+		)
+	}
+</p>
+{
+	files.map(({ name, code }) => (
+		<>
+			<p>
+				<code>{name}</code>
+			</p>
+			<pre><code>{code}</code></pre>
+		</>
+	))
+}
