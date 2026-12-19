@@ -1,0 +1,22 @@
+{
+  "blocks": {
+    "fingerprint-1": {
+      "createdAt": "2026-03-06T06:37:15.08204552Z",
+      "disabled": false,
+      "name": "fingerprint-1",
+      "version": "latest"
+    },
+    "prettier-3": {
+      "createdAt": "2026-03-09T05:47:02.747138994Z",
+      "disabled": false,
+      "name": "prettier-3",
+      "version": "latest"
+    },
+    "validate-1": {
+      "createdAt": "2026-03-06T06:37:15.08204552Z",
+      "disabled": false,
+      "name": "validate-1",
+      "version": "latest"
+    }
+  }
+}
