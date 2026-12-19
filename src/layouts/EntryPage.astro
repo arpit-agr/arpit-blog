@@ -14,6 +14,7 @@ import Responses from '@components/Responses.astro';
 import { getSyndicationLinks } from '@utils/syndicationLinks';
 import CollectionNav from '@components/CollectionNav.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
+import { mdxComponents } from '@components/mdxComponents';
 
 import {
 	SITE_DESCRIPTION,
@@ -78,7 +79,7 @@ const syndication = await getSyndicationLinks(permalink);
 						)
 					}
 					<div class="entry-content e-content flow">
-						<Content />
+						<Content components={mdxComponents} />
 					</div>
 					<EntryFooter entry={entry} single />
 					{
