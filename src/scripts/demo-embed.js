@@ -117,7 +117,6 @@ class DemoEmbed extends HTMLElement {
 	// height meanwhile, so the page behind the dialog doesn't move.
 	popOut() {
 		this.dialog ??= this.makeDialog();
-		this.closing = null;
 		if (!this.stage.style.blockSize) {
 			this.stage.style.blockSize = `${this.stage.offsetHeight}px`;
 		}
@@ -130,19 +129,12 @@ class DemoEmbed extends HTMLElement {
 		return [this.iframe, this.video].filter(Boolean);
 	}
 
-	// They stay in the dialog while it fades out (reset.css), then go back,
-	// unless the dialog opened again in the meantime.
-	async popBackIn() {
-		this.popOutButton.focus({ preventScroll: true });
-		const closing = (this.closing = {});
-		// Reading a style starts the fade's transitions, so they can be waited on.
-		void getComputedStyle(this.dialog).opacity;
-		await Promise.allSettled(
-			this.dialog.getAnimations({ subtree: true }).map((a) => a.finished),
-		);
-		if (this.closing !== closing || this.dialog.open) return;
+	// They go straight back when the dialog closes, which it does without
+	// fading (demo.css): a fade would show the dialog or the page empty.
+	popBackIn() {
 		for (const media of this.media) move(this.stage, media);
 		this.stage.style.blockSize = '';
+		this.popOutButton.focus({ preventScroll: true });
 	}
 
 	makeDialog() {

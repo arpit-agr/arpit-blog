@@ -76,6 +76,14 @@ demo-embed {
 	padding: var(--space-xs);
 	color: var(--color-text);
 
+	/* Closing is instant: the demo goes back to the page as the dialog
+	   closes, and a fade-out would show the dialog empty. Opening still
+	   fades in (reset.css). */
+	&:not([open]),
+	&:not([open])::backdrop {
+		transition: none;
+	}
+
 	&[open] {
 		display: grid;
 		grid-template-rows: auto 1fr;
