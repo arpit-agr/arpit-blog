@@ -51,7 +51,7 @@ micro-lighter::part(copy-button) {
 	font-variant-caps: all-small-caps;
 	letter-spacing: var(--tracking-wider);
 	line-height: var(--leading-flat);
-	text-box: cap alphabetic;
+	text-box: ex alphabetic;
 	cursor: copy;
 }
 
