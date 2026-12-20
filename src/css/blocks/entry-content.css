@@ -3,22 +3,27 @@
 		--flow-space: initial;
 	}
 
-	h1,
-	h2,
-	h2 + *,
-	h3,
-	h3 + *,
-	h4,
-	h4 + *,
-	micro-lighter,
-	micro-lighter + *,
-	.demo,
-	.demo + * {
+	:is(
+		h1,
+		h2,
+		h3,
+		h4,
+		p:has(> img:only-child),
+		p:has(> img:only-child) + *,
+		micro-lighter,
+		micro-lighter + *,
+		.demo,
+		.demo + script + *
+	) {
 		--flow-space: 1lh;
 	}
 
 	blockquote ul {
 		padding-inline-start: var(--space-s);
+	}
+
+	demo-embed figcaption p {
+		--measure: none;
 	}
 
 	/* B2: footnotes are quiet, under a hairline. */
