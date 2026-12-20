@@ -110,3 +110,19 @@
   [headers.values]
     Content-Type = "text/x-opml; charset=utf-8"
     Cache-Control = "public, max-age=3600, must-revalidate"
+
+# ---------------------------------------------------------------------------
+# Live demos (src/pages/demos), embedded in posts and opened by <Demo>'s
+# "Open live demo" link. Sandboxed as the embed's iframe is, so a demo runs as if
+# from nowhere: its scripts run, but it can't read the site's cookies or
+# storage or act as the site, however it's opened. A demo that needs more
+# (storage, forms, popups) needs the flag here and on the iframe.
+#
+# No Cache-Control: demo files keep stable names, so Netlify's max-age=0
+# default is right for them.
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/demos/*"
+
+  [headers.values]
+    Content-Security-Policy = "sandbox allow-scripts"

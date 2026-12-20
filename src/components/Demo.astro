@@ -28,6 +28,8 @@ import { loadDemo } from '@utils/loadDemos';
 // The toolbar links to the Pen and to the demo's own page, "Open live
 // demo": the live one even in Recording mode, whose video has its own
 // full-screen button.
+// Netlify sandboxes that page too (netlify.toml's /demos/* rule), as the
+// iframe below is, so the demo is a stranger to the site however it's opened.
 //
 // Built, the iframe is sandboxed to scripts only: the demo runs with an
 // opaque origin, so it can't reach this page, its storage or its cookies,
