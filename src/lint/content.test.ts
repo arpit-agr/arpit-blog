@@ -162,3 +162,76 @@ test("content: link titles don't carry the site's name", () => {
 		.map((e) => `${e.path}: ${e.data.title}`);
 	assert.deepEqual(bad, []);
 });
+
+test('content: no TKTK placeholders left in an entry or its demo', () => {
+	// TKTK marks text still to write. The build would publish it as it is.
+	const text = /\.(mdx?|html|css|js|json)$/;
+	const bad = ['notes', 'articles', 'links'].flatMap((kind) =>
+		walk(join(root, kind))
+			.filter((f) => text.test(f))
+			.flatMap((f) =>
+				readFileSync(f, 'utf8')
+					.split('\n')
+					.flatMap((line, i) =>
+						line.includes('TKTK') ? [`${relative(root, f)}:${i + 1}`] : [],
+					),
+			),
+	);
+	assert.deepEqual(bad, [], 'Replace the TKTK placeholders before publishing');
+});
+
+test('content: each demo folder is embedded once, and each <Demo> has a folder', () => {
+	// A post's demos are demo/ and demo-<name>/ beside its index.mdx (see
+	// src/utils/demoPath.ts). The build stops on a <Demo> without one; this
+	// also catches a demo that's embedded twice, or not at all.
+	const demoFolder = /^demo(?:-([a-z0-9]+(?:-[a-z0-9]+)*))?$/;
+	const bad: string[] = [];
+	for (const kind of ['notes', 'articles', 'links']) {
+		for (const file of walk(join(root, kind))) {
+			const path = relative(root, file);
+			const folders = path.split('/').slice(0, -1);
+			// demoPath reads any demo-* folder as a demo, so a post can't live in one.
+			if (/\.mdx?$/.test(path) && folders.some((f) => /^demo(-|$)/.test(f))) {
+				bad.push(
+					`${path}: a post in a folder named demo or demo-*, which the build reads as a demo`,
+				);
+			}
+			if (!path.endsWith('/index.mdx')) continue;
+			const dir = file.slice(0, -'/index.mdx'.length);
+			const post = path.slice(0, -'/index.mdx'.length);
+			const folderKeys = readdirSync(dir, { withFileTypes: true })
+				.filter((d) => d.isDirectory() && /^demo(-|$)/.test(d.name))
+				.map((d) => {
+					const match = d.name.match(demoFolder);
+					if (!match)
+						bad.push(
+							`${post}/${d.name}/: name a demo folder demo-<lowercase-words>`,
+						);
+					return match ? (match[1] ?? '') : undefined;
+				})
+				.filter((key) => key !== undefined);
+			// <Demo …> tags, outside code fences, with their name="…" if any.
+			const mdx = readFileSync(file, 'utf8').replace(/^```[\s\S]*?^```/gm, '');
+			const used = [
+				...mdx.matchAll(/<Demo\b((?:[^>"']|"[^"]*"|'[^']*')*)>/g),
+			].map(
+				([, attributes]) => attributes.match(/\bname="([^"]*)"/)?.[1] ?? '',
+			);
+			const label = (key: string) => (key ? `demo-${key}/` : 'demo/');
+			for (const key of new Set(used.filter((k, i) => used.indexOf(k) !== i))) {
+				bad.push(`${post}: embeds ${label(key)} more than once`);
+			}
+			for (const key of new Set(used)) {
+				if (!folderKeys.includes(key))
+					bad.push(
+						`${post}: <Demo${key ? ` name="${key}"` : ''}> has no ${label(key)}`,
+					);
+			}
+			for (const key of folderKeys) {
+				if (!used.includes(key))
+					bad.push(`${post}: ${label(key)} isn't embedded by any <Demo>`);
+			}
+		}
+	}
+	assert.deepEqual(bad, []);
+});

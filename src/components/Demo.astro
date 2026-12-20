@@ -1,0 +1,93 @@
+---
+import type { DemoProps } from '@utils/loadDemos';
+import { loadDemo } from '@utils/loadDemos';
+import { icons } from '../scripts/demo-icons.js';
+
+// A live demo kept beside its post in a demo/ folder, laid out as a CodePen
+// 2.0 Pen. The build publishes the folder at /demos/<collection>/<post>/
+// (src/pages/demos), and the demo runs from there in an iframe, so it needs
+// nothing from CodePen. cdpn keeps demo/ in sync with a Pen, and its
+// demo/.cdpn.json gives the "Edit on CodePen" link. Feeds get FeedDemo.astro instead.
+//
+// A second demo goes in demo-<name>/ beside demo/, with its own Pen, and
+// is embedded as <Demo name="<name>" …>. It's served under its name, at
+// /demos/<collection>/<post>/<name>/, and its recording is recording-<name>.
+//
+// What's written inside <Demo>…</Demo> is the caption: say how to use the
+// demo. Without one, the caption is the title. To show the demo's code,
+// put <DemoCode file="…" /> where the prose talks about it.
+//
+// A recording.mp4 (or .webm, with a recording.avif poster) beside the post
+// gives readers a Live / Recording switch, and browsers that fail
+// `supports` start on the recording. Telling readers their browser falls
+// short is the demo's job, so it shows on CodePen too: a notice in the
+// demo, styled in its @layer setup. demo-embed.js adds the switch and the
+// Pop out button, so pages without JavaScript get neither.
+//
+// Built, the iframe is sandboxed to scripts only: the demo runs with an
+// opaque origin, so it can't reach this page, its storage or its cookies,
+// and a demo that needs storage, forms or popups needs another flag.
+// Not in development: the dev server refuses a sandboxed frame's requests
+// as cross-origin, so the demo would load without its stylesheet. To try
+// a demo sandboxed, build and preview the site in Chrome or Firefox (the
+// Claude app's browser pane blocks sandboxed frames altogether).
+type Props = DemoProps;
+
+const { title, height, supports } = Astro.props;
+
+const { src, recording, pen } = loadDemo(Astro.props);
+---
+
+<demo-embed
+	class="demo"
+	style={height && `--demo-height: ${height}`}
+	data-title={title}
+	data-supports={supports}
+>
+	<figure class="flow">
+		{/* One frame: the toolbar on top, the demo under it. */}
+		<div class="demo-frame">
+			<div class="demo-toolbar repel">
+				<div class="cluster" data-demo-modes></div>
+				<div class="cluster" data-demo-actions>
+					{
+						pen && (
+							<a class="demo-action" href={pen}>
+								<Fragment set:html={icons.edit} />
+								Edit on CodePen
+							</a>
+						)
+					}
+				</div>
+			</div>
+			<div class="demo-stage" data-demo-stage>
+				<iframe
+					src={src}
+					title={`Demo: ${title}`}
+					loading="lazy"
+					sandbox={import.meta.env.PROD ? 'allow-scripts' : undefined}></iframe>
+				{
+					recording && (
+						<video
+							controls
+							muted
+							loop
+							playsinline
+							preload="none"
+							poster={recording.poster}
+							aria-label={`Recording of the demo: ${title}`}
+							hidden
+						>
+							{recording.sources.map(({ src, type }) => (
+								<source src={src} type={type} />
+							))}
+						</video>
+					)
+				}
+			</div>
+		</div>
+		<figcaption><slot>{title}</slot></figcaption>
+	</figure>
+</demo-embed>
+
+<script src="/src/scripts/demo-embed.js"></script>

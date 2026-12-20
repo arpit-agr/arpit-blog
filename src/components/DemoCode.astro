@@ -1,0 +1,20 @@
+---
+import type { DemoCodeProps } from '@utils/loadDemos';
+import { loadDemoFile } from '@utils/loadDemos';
+
+// One file from the post's demo/ folder, shown as an ordinary code block,
+// wherever the prose wants it: <DemoCode file="style.css" />. It reads the
+// file the demo runs, so the two can't drift apart. For index.html it
+// shows what's inside <body>. The folder is filled in like <Demo>'s.
+// The markup is what astro.config.mjs gives a Markdown code block, so it
+// looks, spaces and copies the same, feeds included.
+type Props = DemoCodeProps;
+
+const { code, language } = loadDemoFile(Astro.props);
+---
+
+<micro-lighter controls="copy" data-pagefind-ignore="all">
+	{/* On one line: a <pre> keeps whitespace, so indentation in it shows as blank lines. */}
+	<!-- prettier-ignore -->
+	<pre tabindex="0"><code class={`language-${language}`}>{code}</code></pre>
+</micro-lighter>

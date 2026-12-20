@@ -1,0 +1,47 @@
+{
+  "url": "https://codepen.io/editor/arpit-codes/pen/019cd1ee-29b1-717f-8a27-9a37ba5f2c26",
+  "pen_id": "019cd1ee-29b1-717f-8a27-9a37ba5f2c26",
+  "profile": "arpit-codes",
+  "last_synced_version_id": "019cd37a-839a-701a-88b4-d46ea4971039",
+  "last_synced_info_hash": "954b4c66b71724217863eccb9b7d45eba586903e25f2725a82c6496d002ca94a",
+  "editor": "V2",
+  "info": {
+    "title": "Sticky header slides in (scroll-triggered)",
+    "description": "",
+    "tags": [],
+    "access": "Public",
+    "template": false
+  },
+  "files": {
+    "/.codepen/pen.config.json": {
+      "id": "019cd1ee-2a8f-75d5-99e4-1780289f23d9",
+      "content_hash": "2625313b13eed64560f30e082feacfc983c23a0167f7946efd00236f4708f789",
+      "local_sha256": "2625313b13eed64560f30e082feacfc983c23a0167f7946efd00236f4708f789",
+      "is_binary": false
+    },
+    "/index.html": {
+      "id": "019cd1ee-2a8f-75d6-9f31-59d71acc7d07",
+      "content_hash": "914d2dad8c742adc4627125533b3f0ae71f24b4bb7e2bc99a7d9d60d12fbec22",
+      "local_sha256": "914d2dad8c742adc4627125533b3f0ae71f24b4bb7e2bc99a7d9d60d12fbec22",
+      "is_binary": false
+    },
+    "/prettier.config.json": {
+      "id": "019cd1ee-2a8f-75d7-ab00-eb419b45052f",
+      "content_hash": "118c829a96407cac94d7ab38d9c71a627da5934fad4986b4d20b511dcec0ad01",
+      "local_sha256": "118c829a96407cac94d7ab38d9c71a627da5934fad4986b4d20b511dcec0ad01",
+      "is_binary": false
+    },
+    "/script.js": {
+      "id": "019cd1ee-2a8f-75d8-8060-fca787c182e6",
+      "content_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "is_binary": false
+    },
+    "/style.css": {
+      "id": "019cd1ee-2a8f-75d9-915d-b1e37a4ca685",
+      "content_hash": "e8f2bfb3f30db1b4b06a074d0cd8c3589c6da9e9661881cd02ccbbe08e991a27",
+      "local_sha256": "e8f2bfb3f30db1b4b06a074d0cd8c3589c6da9e9661881cd02ccbbe08e991a27",
+      "is_binary": false
+    }
+  }
+}

@@ -1,0 +1,28 @@
+.no-border-btn {
+	border: none;
+
+	&:hover,
+	&:focus-visible {
+		border: 2px solid red;
+	}
+}
+
+.transparent-border-btn {
+	border: 2px solid transparent;
+
+	&:hover,
+	&:focus-visible {
+		border-color: red;
+	}
+}
+@layer setup {
+	body {
+		font-family: system-ui;
+		font-size: 1.25rem;
+	}
+
+	button {
+		font: inherit;
+		padding: 0.25em;
+	}
+}

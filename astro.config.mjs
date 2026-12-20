@@ -4,6 +4,7 @@ import mdx from '@astrojs/mdx';
 import { satteri } from '@astrojs/markdown-satteri';
 import pagefind from 'astro-pagefind';
 import htmlMinifierNext from 'astro-html-minifier-next';
+import { demoFolderPlugin } from './src/utils/demoFolderPlugin.ts';
 
 // Wraps each code block in <micro-lighter controls="copy">, which highlights
 // it and adds a copy button once src/scripts/micro-lighter.js loads it.
@@ -57,7 +58,11 @@ export default defineConfig({
 	markdown: {
 		// Code is highlighted in the browser by <micro-lighter>, not at build time.
 		syntaxHighlight: false,
-		processor: satteri({ hastPlugins: [microLighter] }),
+		processor: satteri({
+			// Fills in <Demo>'s folder (src/utils/demoFolderPlugin.ts).
+			mdastPlugins: [demoFolderPlugin],
+			hastPlugins: [microLighter],
+		}),
 	},
 	integrations: [
 		mdx(),
