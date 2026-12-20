@@ -1,0 +1,35 @@
+{
+  "url": "https://codepen.io/editor/arpit-codes/pen/01a2922f-93c1-7ba5-8085-e5f714a80378",
+  "pen_id": "01a2922f-93c1-7ba5-8085-e5f714a80378",
+  "profile": "arpit-codes",
+  "last_synced_version_id": "01a2922f-93c1-7ba6-972f-31a58d376f41",
+  "last_synced_info_hash": "9dd6b383a6dce6afbbd7af4d83126bf72c936742c841dcbb4e7239e6179df041",
+  "editor": "V2",
+  "info": {
+    "title": "Transparent borders keep a button's size on hover",
+    "description": "",
+    "tags": [],
+    "access": "Public",
+    "template": false
+  },
+  "files": {
+    "/.codepen/pen.config.json": {
+      "id": "01a2922f-93c0-7ba2-b124-dbc51997b962",
+      "content_hash": "0f034ff0edea817c548964838026d2d71c7c903bc64ee08236a0bad28b4e0ccc",
+      "local_sha256": "0f034ff0edea817c548964838026d2d71c7c903bc64ee08236a0bad28b4e0ccc",
+      "is_binary": false
+    },
+    "/index.html": {
+      "id": "01a2922f-93c1-7ba2-86f0-d87608fd9571",
+      "content_hash": "4cd3aa96df15c21b493746e23494cfa5cf7ff7026944c36aeeb53a5dff5b06b8",
+      "local_sha256": "4cd3aa96df15c21b493746e23494cfa5cf7ff7026944c36aeeb53a5dff5b06b8",
+      "is_binary": false
+    },
+    "/style.css": {
+      "id": "01a2922f-93c1-7ba3-8f27-9ebe6a67cbcd",
+      "content_hash": "aeebccbf7e318e9021e7e88f8b39b8b84a43f1d4e0b9b540047b64b3c2478870",
+      "local_sha256": "aeebccbf7e318e9021e7e88f8b39b8b84a43f1d4e0b9b540047b64b3c2478870",
+      "is_binary": false
+    }
+  }
+}

@@ -1,6 +1,7 @@
 ---
 title: Transparent borders
 pubDate: '2024-05-12T05:30:00+05:30'
+updatedDate: '2026-12-19T13:55:00+05:30'
 tags:
   - 'css'
   - 'accessibility'
@@ -56,30 +57,15 @@ In such situations, applying a visible border on hover can inadvertently change 
 
 By setting a transparent border in the default state, we ensure smooth transitions and consistent element sizes across different states.
 
-```html
-<div>
-	<button class="no-border-btn">Button with no border</button>
-	<button class="transparent-border-btn">Button with transparent border</button>
-</div>
-```
+<Demo
+	title="A visible border on hover, with and without a transparent one first"
+	height="11rem"
+>
+	Hover the first button and watch the second one move. Then hover the second:
+	nothing moves.
+</Demo>
 
-```css
-.no-border-btn {
-	border: none;
-
-	&:hover {
-		border: 2px solid navy;
-	}
-}
-
-.transparent-border-btn {
-	border: 2px solid transparent;
-
-	&:hover {
-		border-color: navy;
-	}
-}
-```
+<DemoCode file="style.css" />
 
 ## Implications for design systems
 
