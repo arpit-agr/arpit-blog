@@ -45,9 +45,9 @@ demo-embed {
 	}
 }
 
-/* The toolbar's buttons, and the CodePen link dressed as one: outline
-   pills on the page's background, so they stand off the toolbar's tint. */
-.demo-toolbar :is(button, .demo-action) {
+/* The toolbar's buttons: outline pills on the page's background, so they
+   stand off the toolbar's tint. */
+.demo-toolbar button {
 	&:not([aria-pressed='true']) {
 		--btn-color-border: var(--color-rule-strong);
 		--btn-color-bg: var(--color-bg);
@@ -57,9 +57,12 @@ demo-embed {
 	&:hover {
 		--btn-color-border: var(--color-text);
 	}
+}
 
+/* Icons, on the buttons and the CodePen link alike. */
+.demo-toolbar :is(button, a) {
 	/* Inline, not flex: a flex item's text isn't trimmed to its cap
-	   height (reset.css), so the pill would grow a line taller. */
+	   height (reset.css), so a pill would grow a line taller. */
 	> svg {
 		display: inline-block;
 		inline-size: 0.9em;
@@ -69,20 +72,10 @@ demo-embed {
 	}
 }
 
-/* reset.css styles buttons, not links: this is the outline button again. */
+/* Edit on CodePen goes to another page, so it looks like the link it is,
+   not like Pop out beside it. */
 .demo-action {
-	padding: var(--space-2xs);
-	border: var(--btn-border-width, 1px) solid var(--btn-color-border);
-	border-radius: 100vmax;
-	background: var(--btn-color-bg);
-	color: var(--color-text);
 	font-weight: var(--font-weight-medium);
-	text-decoration: none;
-	text-box: trim-both cap alphabetic;
-
-	&:visited {
-		color: var(--color-text);
-	}
 }
 
 /* Live / Recording: one pill holding both, the current one filled. */
