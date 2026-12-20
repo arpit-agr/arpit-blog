@@ -2,7 +2,7 @@
   "url": "https://codepen.io/editor/arpit-codes/pen/019cd1ee-29b1-717f-8a27-9a37ba5f2c26",
   "pen_id": "019cd1ee-29b1-717f-8a27-9a37ba5f2c26",
   "profile": "arpit-codes",
-  "last_synced_version_id": "019cd37a-839a-701a-88b4-d46ea4971039",
+  "last_synced_version_id": "01a29242-7442-735a-a4f1-454934f8403d",
   "last_synced_info_hash": "954b4c66b71724217863eccb9b7d45eba586903e25f2725a82c6496d002ca94a",
   "editor": "V2",
   "info": {
@@ -39,8 +39,8 @@
     },
     "/style.css": {
       "id": "019cd1ee-2a8f-75d9-915d-b1e37a4ca685",
-      "content_hash": "e8f2bfb3f30db1b4b06a074d0cd8c3589c6da9e9661881cd02ccbbe08e991a27",
-      "local_sha256": "e8f2bfb3f30db1b4b06a074d0cd8c3589c6da9e9661881cd02ccbbe08e991a27",
+      "content_hash": "cd5617cc13fb2a7dbd4c70568c311805db8adf2b815dce10860b59c11cd96de7",
+      "local_sha256": "cd5617cc13fb2a7dbd4c70568c311805db8adf2b815dce10860b59c11cd96de7",
       "is_binary": false
     }
   }
