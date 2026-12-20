@@ -1,6 +1,7 @@
-// <demo-embed>, from src/components/Demo.astro: adds the Live / Recording
-// switch when the demo has a recording, so a page without JavaScript gets
-// the live demo alone. The toolbar's links are in the page itself.
+// <demo-embed>, from src/components/Demo.astro: swaps the toolbar's Live
+// demo label for a Live demo / Recording switch when the demo has a
+// recording, so a page without JavaScript gets the live demo alone. The
+// toolbar's links are in the page itself.
 // Modelled on CSS Wrapped 2026's demos (chrome.dev/css-wrapped-2026).
 
 import { icons } from './demo-icons.js';
@@ -35,16 +36,17 @@ class DemoEmbed extends HTMLElement {
 		if (this.video && needs && !CSS.supports(needs)) this.show('recording');
 	}
 
-	// Live / Recording: switching one switches every demo in the same post,
-	// as a reader who wants one recording likely wants them all. Only the
-	// post: a list page's other posts are other demos altogether.
+	// Live demo / Recording, in place of the page's Live demo label: switching
+	// one switches every demo in the same post, as a reader who wants one
+	// recording likely wants them all. Only the post: a list page's other
+	// posts are other demos altogether.
 	addSwitch() {
 		const group = document.createElement('div');
 		group.className = 'demo-modes';
 		group.setAttribute('role', 'group');
 		group.setAttribute('aria-label', `Show the demo: ${this.label}`);
-		this.modeButtons = ['Live', 'Recording'].map((label) => {
-			const mode = label.toLowerCase();
+		const labels = { live: 'Live demo', recording: 'Recording' };
+		this.modeButtons = Object.entries(labels).map(([mode, label]) => {
 			const option = button(label, mode, {
 				'data-mode': mode,
 				'aria-pressed': String(mode === 'live'),
@@ -58,7 +60,7 @@ class DemoEmbed extends HTMLElement {
 		this.status.className = 'visually-hidden';
 		this.status.setAttribute('role', 'status');
 		group.append(...this.modeButtons, this.status);
-		this.querySelector('[data-demo-modes]').append(group);
+		this.querySelector('[data-demo-modes]').replaceChildren(group);
 	}
 
 	showEverywhere(mode) {

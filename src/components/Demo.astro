@@ -1,6 +1,7 @@
 ---
 import type { DemoProps } from '@utils/loadDemos';
 import { loadDemo } from '@utils/loadDemos';
+import { icons } from '../scripts/demo-icons.js';
 
 // A live demo kept beside its post in a demo/ folder, laid out as a CodePen
 // 2.0 Pen. The build publishes the folder at /demos/<collection>/<post>/
@@ -17,7 +18,7 @@ import { loadDemo } from '@utils/loadDemos';
 // put <DemoCode file="…" /> where the prose talks about it.
 //
 // A recording.mp4 (or .webm, with a recording.avif poster) beside the post
-// gives readers a Live / Recording switch. Nothing of it loads until a
+// gives readers a Live demo / Recording switch. Nothing of it loads until a
 // reader picks Recording: the video has preload="none", and demo-embed.js
 // sets its poster only then, as the video is hidden until it's chosen.
 // Browsers that fail `supports` start on the recording. Telling readers
@@ -55,7 +56,14 @@ const { src, recording, pen } = loadDemo(Astro.props);
 		{/* One frame: the toolbar on top, the demo under it. */}
 		<div class="demo-frame">
 			<div class="demo-toolbar repel">
-				<div class="cluster" data-demo-modes></div>
+				{/* Says what the frame shows. With a recording, demo-embed.js
+				    turns it into the Live demo / Recording switch. */}
+				<div class="cluster" data-demo-modes>
+					<p class="demo-mode">
+						<Fragment set:html={icons.live} />
+						Live demo
+					</p>
+				</div>
 				<div class="cluster" data-demo-actions>
 					{
 						pen && (
