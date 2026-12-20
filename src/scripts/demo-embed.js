@@ -1,18 +1,11 @@
 // <demo-embed>, from src/components/Demo.astro: adds the Live / Recording
-// switch (when the demo has a recording) and the Pop out button, both made
-// here, so a page without JavaScript gets neither.
+// switch when the demo has a recording, so a page without JavaScript gets
+// the live demo alone. The toolbar's links are in the page itself.
 // Modelled on CSS Wrapped 2026's demos (chrome.dev/css-wrapped-2026).
 
 import { icons } from './demo-icons.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-
-// moveBefore keeps the iframe running as it moves into the dialog and
-// back; without it, the move reloads the demo, which is fine.
-function move(parent, node, before = null) {
-	if (parent.moveBefore) parent.moveBefore(node, before);
-	else parent.insertBefore(node, before);
-}
 
 function button(label, icon, attributes = {}) {
 	const element = document.createElement('button');
@@ -35,7 +28,6 @@ class DemoEmbed extends HTMLElement {
 		this.video = this.stage.querySelector('video');
 
 		if (this.video) this.addSwitch();
-		this.addPopOut();
 
 		// A browser without what the demo needs starts on the recording.
 		// Saying so is the demo's job, so CodePen shows it too.
@@ -105,63 +97,6 @@ class DemoEmbed extends HTMLElement {
 		} else {
 			this.video.pause();
 		}
-	}
-
-	addPopOut() {
-		const popOut = button('Pop out', 'popOut', { 'aria-haspopup': 'dialog' });
-		popOut.addEventListener('click', () => this.popOut());
-		this.querySelector('[data-demo-actions]').append(popOut);
-		this.popOutButton = popOut;
-	}
-
-	// The iframe (and the recording) move into a dialog that fills the
-	// window, and back when it closes. The stage they leave keeps its
-	// height meanwhile, so the page behind the dialog doesn't move.
-	popOut() {
-		this.dialog ??= this.makeDialog();
-		if (!this.stage.style.blockSize) {
-			this.stage.style.blockSize = `${this.stage.offsetHeight}px`;
-		}
-		this.dialog.showModal();
-		const holder = this.dialog.querySelector('[data-demo-dialog-stage]');
-		for (const media of this.media) move(holder, media);
-	}
-
-	get media() {
-		return [this.iframe, this.video].filter(Boolean);
-	}
-
-	// They go straight back when the dialog closes, which it does without
-	// fading (demo.css): a fade would show the dialog or the page empty.
-	popBackIn() {
-		for (const media of this.media) move(this.stage, media);
-		this.stage.style.blockSize = '';
-		this.popOutButton.focus({ preventScroll: true });
-	}
-
-	makeDialog() {
-		const dialog = document.createElement('dialog');
-		dialog.className = 'demo-dialog';
-		dialog.setAttribute('closedby', 'any');
-		dialog.setAttribute('aria-label', this.label);
-
-		const bar = document.createElement('div');
-		bar.className = 'demo-toolbar repel';
-		const heading = document.createElement('p');
-		heading.textContent = this.label;
-		const close = button('Pop back in', 'popIn');
-		close.addEventListener('click', () => dialog.close());
-		bar.append(heading, close);
-
-		const holder = document.createElement('div');
-		holder.className = 'demo-stage';
-		holder.dataset.demoDialogStage = '';
-
-		dialog.append(bar, holder);
-		dialog.addEventListener('close', () => this.popBackIn());
-		// In <body>, not in the post, so the post's styles don't reach it.
-		document.body.append(dialog);
-		return dialog;
 	}
 }
 

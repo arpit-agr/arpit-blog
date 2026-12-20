@@ -1,7 +1,6 @@
 ---
 import type { DemoProps } from '@utils/loadDemos';
 import { loadDemo } from '@utils/loadDemos';
-import { icons } from '../scripts/demo-icons.js';
 
 // A live demo kept beside its post in a demo/ folder, laid out as a CodePen
 // 2.0 Pen. The build publishes the folder at /demos/<collection>/<post>/
@@ -24,7 +23,11 @@ import { icons } from '../scripts/demo-icons.js';
 // Browsers that fail `supports` start on the recording. Telling readers
 // their browser falls short is the demo's job, so it shows on CodePen too:
 // a notice in the demo, styled in its @layer setup. demo-embed.js adds the
-// switch and the Pop out button, so pages without JavaScript get neither.
+// switch, so pages without JavaScript get the live demo alone.
+//
+// The toolbar links to the Pen and to the demo's own page, "Open live
+// demo": the live one even in Recording mode, whose video has its own
+// full-screen button.
 //
 // Built, the iframe is sandboxed to scripts only: the demo runs with an
 // opaque origin, so it can't reach this page, its storage or its cookies,
@@ -55,11 +58,14 @@ const { src, recording, pen } = loadDemo(Astro.props);
 					{
 						pen && (
 							<a class="demo-action" href={pen}>
-								<Fragment set:html={icons.edit} />
 								Edit on CodePen
 							</a>
 						)
 					}
+					{/* The demo on a page of its own, filling the window. */}
+					<a class="demo-action" href={src}>
+						Open live demo
+					</a>
 				</div>
 			</div>
 			<div class="demo-stage" data-demo-stage>
