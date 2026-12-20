@@ -10,7 +10,7 @@ demo-embed {
 
 .demo {
 	--repel-gap: var(--space-2xs);
-	--cluster-gap: var(--space-2xs);
+	--cluster-gap: var(--space-s);
 
 	/* On the children, so a post's spacing around the demo stays its own.
 	   The caption sits close to the frame it describes. */
