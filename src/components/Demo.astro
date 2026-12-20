@@ -18,11 +18,19 @@ import { icons } from '../scripts/demo-icons.js';
 // put <DemoCode file="…" /> where the prose talks about it.
 //
 // A recording.mp4 (or .webm, with a recording.avif poster) beside the post
-// gives readers a Live / Recording switch, and browsers that fail
-// `supports` start on the recording. Telling readers their browser falls
-// short is the demo's job, so it shows on CodePen too: a notice in the
-// demo, styled in its @layer setup. demo-embed.js adds the switch and the
-// Pop out button, so pages without JavaScript get neither.
+// gives readers a Live demo / Recording switch. Nothing of it loads until a
+// reader picks Recording: the video has preload="none", and demo-embed.js
+// sets its poster only then, as the video is hidden until it's chosen.
+// Browsers that fail `supports` start on the recording. Telling readers
+// their browser falls short is the demo's job, so it shows on CodePen too:
+// a notice in the demo, styled in its @layer setup. demo-embed.js adds the
+// switch, so pages without JavaScript get the live demo alone.
+//
+// The toolbar links to the Pen and to the demo's own page, "Open live
+// demo": the live one even in Recording mode, whose video has its own
+// full-screen button.
+// Netlify sandboxes that page too (netlify.toml's /demos/* rule), as the
+// iframe below is, so the demo is a stranger to the site however it's opened.
 //
 // Built, the iframe is sandboxed to scripts only: the demo runs with an
 // opaque origin, so it can't reach this page, its storage or its cookies,
@@ -48,16 +56,26 @@ const { src, recording, pen } = loadDemo(Astro.props);
 		{/* One frame: the toolbar on top, the demo under it. */}
 		<div class="demo-frame">
 			<div class="demo-toolbar repel">
-				<div class="cluster" data-demo-modes></div>
+				{/* Says what the frame shows. With a recording, demo-embed.js
+				    turns it into the Live demo / Recording switch. */}
+				<div class="cluster" data-demo-modes>
+					<p class="demo-mode">
+						<Fragment set:html={icons.live} />
+						Live demo
+					</p>
+				</div>
 				<div class="cluster" data-demo-actions>
 					{
 						pen && (
 							<a class="demo-action" href={pen}>
-								<Fragment set:html={icons.edit} />
 								Edit on CodePen
 							</a>
 						)
 					}
+					{/* The demo on a page of its own, filling the window. */}
+					<a class="demo-action" href={src}>
+						Open live demo
+					</a>
 				</div>
 			</div>
 			<div class="demo-stage" data-demo-stage>
@@ -74,7 +92,7 @@ const { src, recording, pen } = loadDemo(Astro.props);
 							loop
 							playsinline
 							preload="none"
-							poster={recording.poster}
+							data-poster={recording.poster}
 							aria-label={`Recording of the demo: ${title}`}
 							hidden
 						>

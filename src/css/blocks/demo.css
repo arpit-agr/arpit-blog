@@ -1,7 +1,8 @@
 /* A live demo (src/components/Demo.astro), laid out like CSS Wrapped 2026's:
-   one frame holding a toolbar (the Live / Recording switch on the left,
-   Edit on CodePen and Pop out on the right) over the demo, a caption
-   saying how to use it. Its code is DemoCode.astro, an ordinary code block. */
+   one frame holding a toolbar (Live demo, or the Live demo / Recording
+   switch, on the left; the Edit on CodePen and Open live demo links on the
+   right) over the demo, a caption saying how to use it. Its code is
+   DemoCode.astro, an ordinary code block. */
 
 demo-embed {
 	display: block;
@@ -9,7 +10,7 @@ demo-embed {
 
 .demo {
 	--repel-gap: var(--space-2xs);
-	--cluster-gap: var(--space-2xs);
+	--cluster-gap: var(--space-s);
 
 	/* On the children, so a post's spacing around the demo stays its own.
 	   The caption sits close to the frame it describes. */
@@ -38,11 +39,6 @@ demo-embed {
 	background: var(--color-bg-tint);
 	font-family: var(--font-sans-serif);
 	font-size: var(--font-size-meta);
-
-	/* Without JavaScript and a Pen link there's nothing in it. */
-	&:not(:has(a, button)) {
-		display: none;
-	}
 }
 
 /* The toolbar's buttons: outline pills on the page's background, so they
@@ -59,8 +55,19 @@ demo-embed {
 	}
 }
 
-/* Icons, on the buttons and the CodePen link alike. */
-.demo-toolbar :is(button, a) {
+/* What the frame shows, when there's no recording to switch to. It's as
+   tall as the switch: a button's padding inside the pill's padding, and
+   both their 1px borders. So every toolbar is one height, and on a post
+   with a recording the toolbar keeps its height as demo-embed.js swaps in
+   the switch. Flush with the toolbar's edge, where the switch's pill is. */
+.demo-mode {
+	padding-block: calc(var(--space-2xs) + var(--space-4xs) + 2px);
+	font-weight: var(--font-weight-medium);
+	text-box: trim-both cap alphabetic;
+}
+
+/* The icons on the label and the Live demo / Recording buttons. */
+.demo-toolbar :is(button, .demo-mode) {
 	/* Inline, not flex: a flex item's text isn't trimmed to its cap
 	   height (reset.css), so a pill would grow a line taller. */
 	> svg {
@@ -72,13 +79,13 @@ demo-embed {
 	}
 }
 
-/* Edit on CodePen goes to another page, so it looks like the link it is,
-   not like Pop out beside it. */
+/* Edit on CodePen and Open live demo go to other pages, so they look like the
+   links they are, not like the Live demo / Recording buttons. */
 .demo-action {
 	font-weight: var(--font-weight-medium);
 }
 
-/* Live / Recording: one pill holding both, the current one filled. */
+/* Live demo / Recording: one pill holding both, the current one filled. */
 .demo-modes {
 	display: flex;
 	padding: var(--space-4xs);
@@ -112,42 +119,5 @@ demo-embed {
 	> video {
 		block-size: auto;
 		background: var(--color-bg-tint);
-	}
-}
-
-/* Pop out: the stage moves into this dialog, which fills the window. */
-.demo-dialog {
-	--dialog-max-width: none;
-	--dialog-color-bg: var(--color-bg);
-	--dialog-color-border: var(--color-rule);
-	--repel-gap: var(--space-2xs);
-
-	inline-size: calc(100vi - 2 * var(--space-s-m));
-	block-size: calc(100vb - 2 * var(--space-s-m));
-	padding: 0px;
-	color: var(--color-text);
-
-	/* Closing is instant: the demo goes back to the page as the dialog
-	   closes, and a fade-out would show the dialog empty. Opening still
-	   fades in (reset.css). */
-	&:not([open]),
-	&:not([open])::backdrop {
-		transition: none;
-	}
-
-	&[open] {
-		display: grid;
-		grid-template-rows: auto 1fr;
-		gap: 0px;
-	}
-
-	.demo-stage,
-	.demo-stage > iframe {
-		block-size: 100%;
-	}
-
-	.demo-stage > video {
-		block-size: 100%;
-		object-fit: contain;
 	}
 }
