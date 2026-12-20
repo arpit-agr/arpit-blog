@@ -96,6 +96,10 @@ class DemoEmbed extends HTMLElement {
 		}
 		this.iframe.hidden = recording;
 		this.video.hidden = !recording;
+		// Not until it's shown: most readers never switch to the recording.
+		if (recording && this.video.dataset.poster && !this.video.poster) {
+			this.video.poster = this.video.dataset.poster;
+		}
 		if (recording && play && !reducedMotion.matches) {
 			this.video.play().catch(() => {});
 		} else {

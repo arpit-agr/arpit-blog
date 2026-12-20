@@ -18,11 +18,13 @@ import { icons } from '../scripts/demo-icons.js';
 // put <DemoCode file="…" /> where the prose talks about it.
 //
 // A recording.mp4 (or .webm, with a recording.avif poster) beside the post
-// gives readers a Live / Recording switch, and browsers that fail
-// `supports` start on the recording. Telling readers their browser falls
-// short is the demo's job, so it shows on CodePen too: a notice in the
-// demo, styled in its @layer setup. demo-embed.js adds the switch and the
-// Pop out button, so pages without JavaScript get neither.
+// gives readers a Live / Recording switch. Nothing of it loads until a
+// reader picks Recording: the video has preload="none", and demo-embed.js
+// sets its poster only then, as the video is hidden until it's chosen.
+// Browsers that fail `supports` start on the recording. Telling readers
+// their browser falls short is the demo's job, so it shows on CodePen too:
+// a notice in the demo, styled in its @layer setup. demo-embed.js adds the
+// switch and the Pop out button, so pages without JavaScript get neither.
 //
 // Built, the iframe is sandboxed to scripts only: the demo runs with an
 // opaque origin, so it can't reach this page, its storage or its cookies,
@@ -74,7 +76,7 @@ const { src, recording, pen } = loadDemo(Astro.props);
 							loop
 							playsinline
 							preload="none"
-							poster={recording.poster}
+							data-poster={recording.poster}
 							aria-label={`Recording of the demo: ${title}`}
 							hidden
 						>
