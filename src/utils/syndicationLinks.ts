@@ -1,6 +1,6 @@
 /**
  * Where each entry was posted on Mastodon and Bluesky, found at build time
- * from the accounts' public posts, for "Join the conversation" links.
+ * from the accounts' public posts, for the "Reply on…" links.
  *
  * post-to-socials.mts posts new entries after a deploy and keeps the post
  * URLs in Netlify Blobs, but a build can't read those without credentials.

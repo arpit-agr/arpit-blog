@@ -20,35 +20,30 @@ const { entryTitle, syndication } = Astro.props;
 const pageURL = `${new URL(Astro.url.pathname, Astro.site)}`;
 const mailtoLink = `mailto:hello@arpit.codes?subject=${encodeURIComponent('Re: ' + entryTitle)}&body=${encodeURIComponent(pageURL)}`;
 
-const networks = [
-	{ label: 'Bluesky', href: syndication.bluesky },
-	{ label: 'Mastodon', href: syndication.mastodon },
+// "Reply on Bluesky, on Mastodon or by email": each way the entry has.
+const ways = [
+	{ via: 'on', label: 'Bluesky', href: syndication.bluesky },
+	{ via: 'on', label: 'Mastodon', href: syndication.mastodon },
+	{ via: 'by', label: 'email', href: mailtoLink },
 ].filter(
-	(network): network is { label: string; href: string } => !!network.href,
+	(way): way is { via: string; label: string; href: string } => !!way.href,
 );
 ---
 
 <section class="entry-actions flow" aria-label="Reply">
 	<p>
+		Reply{' '}
 		{
-			networks.length > 0 ? (
-				<>
-					Join the conversation on{' '}
-					{listParts(networks).map((part) =>
-						'literal' in part ? (
-							part.literal
-						) : (
-							<a href={part.item.href}>{part.item.label}</a>
-						),
-					)}
-					, or <a href={mailtoLink}>reply by email</a>.
-				</>
-			) : (
-				<>
-					<a href={mailtoLink}>Reply by email</a>.
-				</>
+			listParts(ways, 'disjunction').map((part) =>
+				'literal' in part ? (
+					part.literal
+				) : (
+					<>
+						{part.item.via} <a href={part.item.href}>{part.item.label}</a>
+					</>
+				),
 			)
-		}
+		}.
 	</p>
 	<form
 		class="flow"

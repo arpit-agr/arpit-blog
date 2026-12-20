@@ -41,10 +41,7 @@ const archiveByYear = Array.from(archive.keys())
 	<div class="page wrapper" data-wrapper-type="no-padding">
 		<div>
 			<main id="main">
-				<PageHeader
-					title="Archive"
-					description="Browse all entries grouped by year and month."
-				/>
+				<PageHeader title="Archive" />
 				<div class="archive-index flow flow-space-xl p-space-gutter">
 					{
 						archiveByYear.map(({ year, months }) => (
