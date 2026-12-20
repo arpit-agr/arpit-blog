@@ -2,7 +2,7 @@
   "url": "https://codepen.io/editor/arpit-codes/pen/019cd1ee-29b1-717f-8a27-9a37ba5f2c26",
   "pen_id": "019cd1ee-29b1-717f-8a27-9a37ba5f2c26",
   "profile": "arpit-codes",
-  "last_synced_version_id": "01a29242-7442-735a-a4f1-454934f8403d",
+  "last_synced_version_id": "01a292a5-9136-7b91-8a9d-5790bce5a817",
   "last_synced_info_hash": "954b4c66b71724217863eccb9b7d45eba586903e25f2725a82c6496d002ca94a",
   "editor": "V2",
   "info": {
@@ -21,8 +21,8 @@
     },
     "/index.html": {
       "id": "019cd1ee-2a8f-75d6-9f31-59d71acc7d07",
-      "content_hash": "914d2dad8c742adc4627125533b3f0ae71f24b4bb7e2bc99a7d9d60d12fbec22",
-      "local_sha256": "914d2dad8c742adc4627125533b3f0ae71f24b4bb7e2bc99a7d9d60d12fbec22",
+      "content_hash": "eac51e1d0f46965673532461655cbff01227590f0e9b550d5a9105cf005fb371",
+      "local_sha256": "eac51e1d0f46965673532461655cbff01227590f0e9b550d5a9105cf005fb371",
       "is_binary": false
     },
     "/prettier.config.json": {
