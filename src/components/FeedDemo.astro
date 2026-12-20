@@ -4,13 +4,13 @@ import { loadDemo } from '@utils/loadDemos';
 
 // <Demo> as feeds get it (utils/rss.ts swaps it in). Feed readers strip
 // iframes and scripts and ignore `hidden`, so this has none of them: the
-// recording if there is one, a link to the live demo, the caption and
-// the code. Its checks are Demo's, so a demo that fails one fails both.
+// recording if there is one, a link to the live demo and the caption.
+// The code is the post's <DemoCode> blocks. Its checks are Demo's, so a demo that fails one fails both.
 type Props = DemoProps;
 
 const { title } = Astro.props;
 
-const { src, files, recording, pen } = loadDemo(Astro.props);
+const { src, recording, pen } = loadDemo(Astro.props);
 ---
 
 <figure>
@@ -43,13 +43,3 @@ const { src, files, recording, pen } = loadDemo(Astro.props);
 		)
 	}
 </p>
-{
-	files.map(({ name, code }) => (
-		<>
-			<p>
-				<code>{name}</code>
-			</p>
-			<pre><code>{code}</code></pre>
-		</>
-	))
-}

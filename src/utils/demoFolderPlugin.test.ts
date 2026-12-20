@@ -38,6 +38,12 @@ test('fillDemoFolder: a <Demo> gets its post’s folder', () => {
 	assert.deepEqual(set, [['demo', 'notes/my-post']]);
 });
 
+test('fillDemoFolder: a <DemoCode> gets it too', () => {
+	const { set, ctx } = context();
+	fillDemoFolder(element('DemoCode', ['file']), ctx as never);
+	assert.deepEqual(set, [['demo', 'notes/my-post']]);
+});
+
 test('fillDemoFolder: leaves alone a folder the post names', () => {
 	const { set, ctx } = context();
 	fillDemoFolder(element('Demo', ['demo', 'title']), ctx as never);
@@ -54,11 +60,15 @@ test('fillDemoFolder: leaves alone other components and single-file posts', () =
 	assert.deepEqual([...set, ...single.set], []);
 });
 
-test('refuseInlineDemo: a <Demo> inside a paragraph stops the build', () => {
+test('refuseInlineDemo: a <Demo> or <DemoCode> inside a paragraph stops the build', () => {
 	const { ctx } = context();
 	assert.throws(
 		() => refuseInlineDemo(element('Demo'), ctx as never),
 		/my-post\/index\.mdx: put <Demo> on a line of its own/,
+	);
+	assert.throws(
+		() => refuseInlineDemo(element('DemoCode'), ctx as never),
+		/put <DemoCode> on a line of its own/,
 	);
 	assert.doesNotThrow(() => refuseInlineDemo(element('kbd'), ctx as never));
 });

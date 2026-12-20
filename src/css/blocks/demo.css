@@ -1,6 +1,7 @@
-/* A live demo (src/components/Demo.astro): a toolbar (the Live / Recording
-   switch, Edit on CodePen, Pop out), the iframe framed like a code block,
-   a caption saying how to use it, and the code folded away below. */
+/* A live demo (src/components/Demo.astro), laid out like CSS Wrapped 2026's:
+   one frame holding a toolbar (the Live / Recording switch on the left,
+   Edit on CodePen and Pop out on the right) over the demo, a caption
+   saying how to use it. Its code is DemoCode.astro, an ordinary code block. */
 
 demo-embed {
 	display: block;
@@ -8,33 +9,33 @@ demo-embed {
 
 .demo {
 	--repel-gap: var(--space-2xs);
-	--cluster-gap: var(--space-3xs);
+	--cluster-gap: var(--space-2xs);
 
-	/* On the children, so a post's spacing around the demo stays its own. */
-	> *,
+	/* On the children, so a post's spacing around the demo stays its own.
+	   The caption sits close to the frame it describes. */
 	> figure > * {
 		--flow-space: var(--space-2xs);
 	}
 
-	figcaption,
-	.demo-notice {
+	figcaption {
 		font-family: var(--font-sans-serif);
 		font-size: var(--font-size-meta);
 		color: var(--color-text-soft);
-	}
-
-	/* Above the caption, which describes what this browser won't show. */
-	.demo-notice {
-		color: var(--color-text);
-	}
-
-	summary {
-		font-size: var(--font-size-meta);
-		cursor: pointer;
+		text-align: center;
+		text-wrap: balance;
 	}
 }
 
+.demo-frame {
+	overflow: clip;
+	border: var(--border-width-s) solid var(--color-rule);
+	border-radius: calc(1.5 * var(--border-width-l));
+}
+
 .demo-toolbar {
+	padding: var(--space-2xs);
+	border-block-end: var(--border-width-s) solid var(--color-rule);
+	background: var(--color-bg-tint);
 	font-family: var(--font-sans-serif);
 	font-size: var(--font-size-meta);
 
@@ -44,14 +45,71 @@ demo-embed {
 	}
 }
 
+/* The toolbar's buttons, and the CodePen link dressed as one: outline
+   pills on the page's background, so they stand off the toolbar's tint. */
+.demo-toolbar :is(button, .demo-action) {
+	&:not([aria-pressed='true']) {
+		--btn-color-border: var(--color-rule-strong);
+		--btn-color-bg: var(--color-bg);
+		--btn-color-bg-hover: var(--color-bg);
+	}
+
+	&:hover {
+		--btn-color-border: var(--color-text);
+	}
+
+	/* Inline, not flex: a flex item's text isn't trimmed to its cap
+	   height (reset.css), so the pill would grow a line taller. */
+	> svg {
+		display: inline-block;
+		inline-size: 0.9em;
+		block-size: 0.9em;
+		margin-inline-end: var(--space-3xs);
+		vertical-align: -0.1em;
+	}
+}
+
+/* reset.css styles buttons, not links: this is the outline button again. */
+.demo-action {
+	padding: var(--space-2xs);
+	border: var(--btn-border-width, 1px) solid var(--btn-color-border);
+	border-radius: 100vmax;
+	background: var(--btn-color-bg);
+	color: var(--color-text);
+	font-weight: var(--font-weight-medium);
+	text-decoration: none;
+	text-box: trim-both cap alphabetic;
+
+	&:visited {
+		color: var(--color-text);
+	}
+}
+
+/* Live / Recording: one pill holding both, the current one filled. */
+.demo-modes {
+	display: flex;
+	padding: var(--space-4xs);
+	border: 1px solid var(--color-rule-strong);
+	border-radius: 100vmax;
+	background: var(--color-bg);
+}
+
+/* Inside the pill, only the current one has an outline: this out-ranks the
+   toolbar's buttons above. */
+.demo-toolbar .demo-modes button:not([aria-pressed='true']) {
+	--btn-color-border: transparent;
+	--btn-color-bg: transparent;
+	--btn-color-bg-hover: transparent;
+	--btn-color-text: var(--color-text-soft);
+	--btn-color-text-hover: var(--color-text);
+}
+
 .demo-stage {
 	> iframe,
 	> video {
 		display: block;
 		inline-size: 100%;
-		/* The demo shares the page's background, so the frame shows where it ends. */
-		border: var(--border-width-s) solid var(--color-rule);
-		border-radius: var(--code-radius);
+		border: 0;
 	}
 
 	> iframe {
@@ -73,7 +131,7 @@ demo-embed {
 
 	inline-size: calc(100vi - 2 * var(--space-s-m));
 	block-size: calc(100vb - 2 * var(--space-s-m));
-	padding: var(--space-xs);
+	padding: 0px;
 	color: var(--color-text);
 
 	/* Closing is instant: the demo goes back to the page as the dialog
@@ -87,7 +145,7 @@ demo-embed {
 	&[open] {
 		display: grid;
 		grid-template-rows: auto 1fr;
-		gap: var(--space-2xs);
+		gap: 0px;
 	}
 
 	.demo-stage,
@@ -99,16 +157,4 @@ demo-embed {
 		block-size: 100%;
 		object-fit: contain;
 	}
-}
-
-/* A file's name sits on its code; entry-content.css spaces code blocks a
-   line apart, so this comes after it. */
-.demo-file + micro-lighter {
-	--flow-space: var(--space-3xs);
-}
-
-.demo-file {
-	font-family: var(--font-mono, monospace);
-	font-size: var(--font-size-fine);
-	color: var(--color-text-soft);
 }

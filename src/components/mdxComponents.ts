@@ -1,4 +1,5 @@
 import Demo from '@components/Demo.astro';
+import DemoCode from '@components/DemoCode.astro';
 
 // Components every .mdx entry can use without importing them, passed to
 // <Content components={…}> wherever an entry is rendered: its page
@@ -7,4 +8,5 @@ import Demo from '@components/Demo.astro';
 // the component isn't defined.
 export const mdxComponents = {
 	Demo,
+	DemoCode,
 };

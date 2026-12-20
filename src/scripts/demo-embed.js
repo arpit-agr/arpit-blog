@@ -1,8 +1,9 @@
 // <demo-embed>, from src/components/Demo.astro: adds the Live / Recording
-// switch (when the demo has a recording) and the Pop out button, and shows
-// the notice for browsers the demo needs more of. All made or shown here,
-// so a page without JavaScript gets none of them.
+// switch (when the demo has a recording) and the Pop out button, both made
+// here, so a page without JavaScript gets neither.
 // Modelled on CSS Wrapped 2026's demos (chrome.dev/css-wrapped-2026).
+
+import { icons } from './demo-icons.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -13,11 +14,12 @@ function move(parent, node, before = null) {
 	else parent.insertBefore(node, before);
 }
 
-function button(label, attributes = {}) {
+function button(label, icon, attributes = {}) {
 	const element = document.createElement('button');
 	element.type = 'button';
 	element.dataset.variant = 'outline';
-	element.textContent = label;
+	element.innerHTML = icons[icon];
+	element.append(label);
 	for (const [name, value] of Object.entries(attributes)) {
 		element.setAttribute(name, value);
 	}
@@ -35,14 +37,10 @@ class DemoEmbed extends HTMLElement {
 		if (this.video) this.addSwitch();
 		this.addPopOut();
 
-		// A browser without what the demo needs is told so, and starts on
-		// the recording if there is one.
+		// A browser without what the demo needs starts on the recording.
+		// Saying so is the demo's job, so CodePen shows it too.
 		const needs = this.dataset.supports;
-		if (needs && !CSS.supports(needs)) {
-			const notice = this.querySelector('[data-demo-notice]');
-			if (notice) notice.hidden = false;
-			this.show('recording');
-		}
+		if (this.video && needs && !CSS.supports(needs)) this.show('recording');
 	}
 
 	// Live / Recording: switching one switches every demo in the same post,
@@ -50,12 +48,12 @@ class DemoEmbed extends HTMLElement {
 	// post: a list page's other posts are other demos altogether.
 	addSwitch() {
 		const group = document.createElement('div');
-		group.className = 'cluster';
+		group.className = 'demo-modes';
 		group.setAttribute('role', 'group');
 		group.setAttribute('aria-label', `Show the demo: ${this.label}`);
 		this.modeButtons = ['Live', 'Recording'].map((label) => {
 			const mode = label.toLowerCase();
-			const option = button(label, {
+			const option = button(label, mode, {
 				'data-mode': mode,
 				'aria-pressed': String(mode === 'live'),
 			});
@@ -106,7 +104,7 @@ class DemoEmbed extends HTMLElement {
 	}
 
 	addPopOut() {
-		const popOut = button('Pop out', { 'aria-haspopup': 'dialog' });
+		const popOut = button('Pop out', 'popOut', { 'aria-haspopup': 'dialog' });
 		popOut.addEventListener('click', () => this.popOut());
 		this.querySelector('[data-demo-actions]').append(popOut);
 		this.popOutButton = popOut;
@@ -147,7 +145,7 @@ class DemoEmbed extends HTMLElement {
 		bar.className = 'demo-toolbar repel';
 		const heading = document.createElement('p');
 		heading.textContent = this.label;
-		const close = button('Pop back in');
+		const close = button('Pop back in', 'popIn');
 		close.addEventListener('click', () => dialog.close());
 		bar.append(heading, close);
 
