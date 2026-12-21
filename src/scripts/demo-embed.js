@@ -69,12 +69,19 @@ class DemoEmbed extends HTMLElement {
 			(demo) => demo !== this && demo.video && demo.dataset.mode !== mode,
 		);
 		// Demos above this one change height too: keep this one in place.
-		const top = this.getBoundingClientRect().top;
+		// Measuring forces a layout mid-click, so only when one above changes:
+		// with none (a post with one demo, say) this one can't move.
+		const above = others.some(
+			(demo) => demo.compareDocumentPosition(this) & Node.DOCUMENT_POSITION_FOLLOWING,
+		);
+		const top = above ? this.getBoundingClientRect().top : 0;
 		this.show(mode, true);
 		for (const demo of others) demo.show(mode);
-		const shift = this.getBoundingClientRect().top - top;
-		if (Math.abs(shift) > 0.5)
-			window.scrollBy({ top: shift, behavior: 'instant' });
+		if (above) {
+			const shift = this.getBoundingClientRect().top - top;
+			if (Math.abs(shift) > 0.5)
+				window.scrollBy({ top: shift, behavior: 'instant' });
+		}
 		const count = others.length;
 		this.status.textContent = count
 			? `The post’s other ${count === 1 ? 'demo shows its' : `${count} demos show their`} ${mode === 'live' ? 'live demo' : 'recording'} too.`
