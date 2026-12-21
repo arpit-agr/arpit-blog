@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { blueskyText, fit, mastodonText, type Item } from './syndicationText.ts';
+import { blueskyText, fit, linkCredit, mastodonText, type Item } from './syndicationText.ts';
 
 const note = (text: string, links: Item['links'] = []): Item => ({
 	url: 'https://arpit.blog/notes/a/',
@@ -66,4 +66,11 @@ test('mastodonText: plain text and the entry URL', () => {
 		mastodonText(note('Read the spec.', [{ start: 9, end: 13, url: 'https://x.test/' }])),
 		'Read the spec.\n\nhttps://arpit.blog/notes/a/',
 	);
+});
+
+test('linkCredit: names who made the piece and its site', () => {
+	const url = 'https://www.simonwillison.net/2024/Dec/22/link-blog/';
+	assert.equal(linkCredit(url, ['Simon Willison']), 'by Simon Willison (simonwillison.net)');
+	assert.equal(linkCredit(url, ['Ada', 'Bob', 'Cleo']), 'by Ada, Bob and Cleo (simonwillison.net)');
+	assert.equal(linkCredit(url), '(simonwillison.net)');
 });

@@ -1,7 +1,7 @@
 import type { APIContext } from 'astro';
 import { loadAllEntries } from '@utils/loadAllEntries';
 import { parseOptions, plainTextWithLinks } from '@utils/entryName';
-import type { Item } from '@utils/syndicationText';
+import { linkCredit, type Item } from '@utils/syndicationText';
 
 /**
  * The newest entries, ready to post to Mastodon and Bluesky. Read by
@@ -10,7 +10,7 @@ import type { Item } from '@utils/syndicationText';
  * - notes: the whole note as plain text (the function trims it to fit),
  *   with where its links are, for Bluesky's link facets
  * - articles: the title
- * - links: the title of the linked piece
+ * - links: the title of the linked piece, who made it and where (linkCredit)
  *
  * Every post links back to the entry on this site, so Bridgy can later
  * send responses back here as webmentions.
@@ -29,6 +29,11 @@ export async function GET(context: APIContext) {
 			collection: entry.collection,
 			pubDate: entry.data.pubDate.toISOString(),
 		};
+		if (entry.collection === 'links') {
+			const { title, link, byline } = entry.data;
+			const credit = linkCredit(link, byline);
+			return { ...base, title, description: credit, text: `${title}, ${credit}` };
+		}
 		if (entry.collection !== 'notes') {
 			return { ...base, title: entry.data.title, text: entry.data.title };
 		}

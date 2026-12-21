@@ -5,6 +5,7 @@
  * as a function).
  */
 import type { TextLink } from './entryName.ts';
+import { listParts } from './list.ts';
 
 /** An entry as src/pages/syndication.json.ts lists it. */
 export interface Item {
@@ -12,6 +13,8 @@ export interface Item {
 	collection: 'notes' | 'articles' | 'links';
 	pubDate: string;
 	title?: string;
+	/** The Bluesky card's description. Links: who made the piece, and where. */
+	description?: string;
 	text: string;
 	/** Links in `text`, with absolute URLs. Notes only. */
 	links?: TextLink[];
@@ -40,6 +43,20 @@ export function fit(text: string, max: number): string {
 /** The link as it reads in a post: no scheme, no trailing slash. */
 export const displayURL = (url: string) =>
 	url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+/**
+ * Who made a linked piece and where it lives: "by Simon Willison
+ * (simonwillison.net)", or just "(simonwillison.net)" with no byline. A link
+ * post goes out from my account, so without this a first-person title like
+ * "My approach to running a link blog" reads as mine.
+ */
+export function linkCredit(link: string, byline: readonly string[] = []): string {
+	const host = URL.parse(link)?.hostname.replace(/^www\./, '');
+	const by = listParts(byline)
+		.map((part) => ('item' in part ? part.item : part.literal))
+		.join('');
+	return [by && `by ${by}`, host && `(${host})`].filter(Boolean).join(' ');
+}
 
 /** Mastodon's API takes plain text only, so links in a note stay as text. */
 export function mastodonText(item: Item): string {

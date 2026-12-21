@@ -85,7 +85,7 @@ async function postToBluesky(
 			external: {
 				uri: item.url,
 				title: item.title ?? fit(item.text, 100),
-				description: '',
+				description: item.description ?? '',
 			},
 		},
 	};
