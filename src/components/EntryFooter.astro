@@ -6,6 +6,7 @@ import { formatDay, formatTime, toISO } from '@utils/date';
 import { getCredits } from '@utils/loadSources';
 import CreditList from '@components/CreditList.astro';
 import { getPlacement } from '@utils/loadCollections';
+import { getTopics } from '@utils/loadTopics';
 
 // An entry's footer: time / by / via / mentions / collection / topics. In a feed the
 // time is the permalink. On the entry's own page it's the full date and
@@ -14,7 +15,10 @@ import { getPlacement } from '@utils/loadCollections';
 // Pagefind skips <footer> elements, so footers stay out of excerpts. It
 // still reads the topic filters there, and on the entry's page a hidden
 // attribute makes the topics searchable: a post tagged "cascade" is found
-// by "cascade" even when the word isn't in its text.
+// by "cascade" even when the word isn't in its text. A tag on one entry
+// isn't a topic yet (see MIN_TOPIC_ENTRIES): it has no page, so it isn't
+// shown, but it stays searchable and a Pagefind filter, which search
+// excerpts use to drop the topics from the end of an entry's text.
 
 interface Props {
 	entry: AnyEntry;
@@ -26,6 +30,9 @@ const { pubDate, tags } = entry.data;
 
 const { by, via, mentions } = await getCredits(entry);
 const placement = await getPlacement(entry);
+const topicTags = new Set((await getTopics()).map(({ tag }) => tag));
+const shownTags = tags.filter((tag) => topicTags.has(tag));
+const hiddenTags = tags.filter((tag) => !topicTags.has(tag));
 ---
 
 {
@@ -91,20 +98,27 @@ const placement = await getPlacement(entry);
 			)
 		}
 		{
-			tags.length > 0 && (
+			shownTags.length > 0 && (
 				<span>
 					{single && 'tagged '}
-					{tags.map((tag, i) => (
+					{shownTags.map((tag, i) => (
 						<>
 							<a href={`/tags/${slug(tag)}/`} rel="tag">
 								<span class="visually-hidden">Topic: </span>
 								<span data-pagefind-filter="tag">{tag}</span>
 							</a>
-							{i < tags.length - 1 && ', '}
+							{i < shownTags.length - 1 && ', '}
 						</>
 					))}
 				</span>
 			)
 		}
 	</p>
+	{
+		hiddenTags.map((tag) => (
+			<span hidden data-pagefind-filter="tag">
+				{tag}
+			</span>
+		))
+	}
 </footer>

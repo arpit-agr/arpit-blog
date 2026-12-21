@@ -6,16 +6,15 @@ import PageHeader from '@components/PageHeader.astro';
 import EntryList from '@components/EntryList.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import { loadAllEntries } from '@utils/loadAllEntries';
+import { getTopics } from '@utils/loadTopics';
 import { SITE_TITLE } from '@consts';
 
 export async function getStaticPaths() {
 	const allEntries = await loadAllEntries();
 
-	const uniqueTags = [
-		...new Set(allEntries.map((entry) => entry.data.tags).flat()),
-	];
-
-	return uniqueTags.map((tag) => {
+	// Only topics get a page: a tag on one entry has none until a second
+	// entry joins it (see MIN_TOPIC_ENTRIES).
+	return (await getTopics()).map(({ tag }) => {
 		const filteredEntries = allEntries.filter((entry) =>
 			entry.data.tags.includes(tag),
 		);

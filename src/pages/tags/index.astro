@@ -5,14 +5,14 @@ import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import PageHeader from '@components/PageHeader.astro';
-import { loadAllEntries } from '@utils/loadAllEntries';
-import { countTopics } from '@utils/topics';
+import { getTopics } from '@utils/loadTopics';
 import topics from '../../data/topics.json';
 import { TAGS_TITLE, TAGS_DESCRIPTION } from '@consts';
 
 // Topics: the featured ones (src/data/topics.json, as in the sidebar),
-// then every tag A to Z. People are Sources, not topics.
-const allTopics = countTopics(await loadAllEntries());
+// then every topic A to Z. A tag on one entry isn't a topic yet (see
+// MIN_TOPIC_ENTRIES). People are Sources, not topics.
+const allTopics = await getTopics();
 const featured = topics.featured.flatMap(
 	(tag) => allTopics.find((topic) => topic.tag === tag) ?? [],
 );

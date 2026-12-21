@@ -1,12 +1,12 @@
 ---
+import type { Topic } from '@utils/topics';
 import topics from '../data/topics.json';
-import { loadAllEntries } from '@utils/loadAllEntries';
 import { getSources } from '@utils/loadSources';
-import { countTopics, type Topic } from '@utils/topics';
+import { getTopics } from '@utils/loadTopics';
 import { getCollections } from '@utils/loadCollections';
 import { listParts } from '@utils/list';
 
-const allTopics = countTopics(await loadAllEntries());
+const allTopics = await getTopics();
 const featuredTopics = topics.featured.map(
 	(tag) => allTopics.find((topic) => topic.tag === tag) ?? { tag, count: 0 },
 );

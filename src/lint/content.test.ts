@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { parse } from 'yaml';
+import tagList from '../data/tags.json' with { type: 'json' };
 
 const root = new URL('../data/', import.meta.url).pathname;
 
@@ -51,7 +52,6 @@ const formatTags = new Set([
 // Entries from before these checks. Fix them and drop them from here; don't
 // add new ones.
 const grandfathered = {
-	singletonTags: new Set(['operating-system', 'dependencies', 'maths']),
 	formatOnly: new Set(['notes/sotb-2026.md', 'notes/web-day-out-2026.md']),
 };
 
@@ -116,18 +116,26 @@ test('content: every entry has a topic tag, not only format tags', () => {
 	);
 });
 
-test('content: no tag is used by only one entry (a tag on one entry connects nothing)', () => {
-	const counts = new Map<string, number>();
-	for (const e of entries)
-		for (const t of e.data.tags ?? []) counts.set(t, (counts.get(t) ?? 0) + 1);
-	const singletons = [...counts]
-		.filter(([t, n]) => n < 2 && !grandfathered.singletonTags.has(t))
-		.map(([t]) => t);
-	assert.deepEqual(
-		singletons,
-		[],
-		'Reuse an existing tag, or tag a second entry that fits',
-	);
+test('content: the known-tags list is A to Z, unique, slug-shaped and all in use', () => {
+	// src/data/tags.json: the schema in src/content.config.ts only lets an
+	// entry use a tag listed there. A tag on one published entry is fine;
+	// the site hides it until a second entry joins it (src/utils/topics.ts).
+	const known = tagList.tags;
+	const used = new Set(entries.flatMap((e) => e.data.tags ?? []));
+	const problems = [
+		...known
+			.filter((t) => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t))
+			.map((t) => `${t}: use lowercase words joined by hyphens`),
+		...known
+			.filter((t, i) => known.indexOf(t) !== i)
+			.map((t) => `${t}: listed twice`),
+		...known
+			.filter((t) => !used.has(t))
+			.map((t) => `${t}: no entry uses it, so drop it`),
+	];
+	const sorted = [...known].sort((a, b) => a.localeCompare(b, 'en'));
+	if (known.join() !== sorted.join()) problems.push('keep the list A to Z');
+	assert.deepEqual(problems, [], 'Fix src/data/tags.json');
 });
 
 test('content: people are credited, not tagged', () => {

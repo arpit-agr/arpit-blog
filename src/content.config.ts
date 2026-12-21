@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob, file } from 'astro/loaders';
 import { rssSchema } from '@astrojs/rss';
+import tagList from './data/tags.json';
 /* https://github.com/withastro/astro/blob/main/packages/astro-rss/src/schema.ts */
 
 // Quoted, with seconds and an offset: '2025-02-05T09:00:00+05:30'.
@@ -22,17 +23,24 @@ const names = z
 	})
 	.transform((value) => (typeof value === 'string' ? [value] : value));
 
-// Lowercase words joined by hyphens: 'keyboard-navigation'.
-const tag = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, {
-	error:
-		"Use a lowercase tag with words joined by hyphens, like 'keyboard-navigation'",
+// A tag from src/data/tags.json, which also keeps them lowercase words
+// joined by hyphens (src/lint/content.test.ts checks it).
+const knownTags = new Set(tagList.tags);
+const tag = z.string().refine((value) => knownTags.has(value), {
+	error: (issue) =>
+		`'${issue.input}' isn't a known tag. Use one from src/data/tags.json, or add it there first`,
 });
 
 // Collections are .strict(): an unknown or misspelt key fails the build
 // instead of being dropped without a word.
 const baseCollectionFields = {
 	pubDate: timestamp,
-	tags: z.array(tag).min(1),
+	tags: z
+		.array(tag)
+		.min(1)
+		.refine((tags) => new Set(tags).size === tags.length, {
+			error: 'Each tag once: this entry lists a tag twice',
+		}),
 	draft: z.boolean().optional(),
 	// People named in the post. Optional; feeds Sources as "mentioned".
 	mentions: names.optional(),

@@ -1,6 +1,5 @@
-import { loadAllEntries } from '@utils/loadAllEntries';
 import { getSources } from '@utils/loadSources';
-import { countTopics } from '@utils/topics';
+import { getTopics } from '@utils/loadTopics';
 import type { SearchPage } from '@utils/searchPages';
 
 /**
@@ -11,9 +10,11 @@ import type { SearchPage } from '@utils/searchPages';
  * someone credited once has none (see @utils/sources).
  */
 export async function GET() {
-	const topics: SearchPage[] = countTopics(await loadAllEntries()).map(
-		({ tag, count }) => ({ name: tag, url: `/tags/${tag}/`, count }),
-	);
+	const topics: SearchPage[] = (await getTopics()).map(({ tag, count }) => ({
+		name: tag,
+		url: `/tags/${tag}/`,
+		count,
+	}));
 
 	const people: SearchPage[] = (await getSources()).people.flatMap((person) =>
 		person.url
