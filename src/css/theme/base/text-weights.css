@@ -1,12 +1,12 @@
 :root {
 	--font-weight-regular: 400;
-	--font-weight-medium: 600;
+	--font-weight-medium: 550;
 	--font-weight-bold: 700;
 	--font-weight-heavy: 750; /* page, article and section headings */
 
 	@media (prefers-color-scheme: dark) {
 		--font-weight-regular: 350;
-		--font-weight-medium: 550;
+		--font-weight-medium: 500;
 		--font-weight-bold: 650;
 		--font-weight-heavy: 700;
 	}
