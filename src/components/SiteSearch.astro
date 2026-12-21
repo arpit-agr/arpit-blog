@@ -1,14 +1,29 @@
 ---
-// Submits to the site's search page, which reads ?q= and runs Pagefind.
+// Without JavaScript, searches arpit.blog on DuckDuckGo, as the search
+// page's own form does (SearchWithResults.astro): the search page only
+// reads ?q= with JavaScript, so without it there'd be an empty box to
+// fill in again. With JavaScript, the script below sends it to the
+// search page instead, which runs Pagefind.
 ---
 
 <search class="site-search">
-	<form action="/search/" method="get">
+	<form action="https://duckduckgo.com/" method="get" data-site-search>
 		<div>
 			<label class="visually-hidden" for="site-search-q">Search this site</label
 			>
 			<input id="site-search-q" type="search" name="q" autocomplete="off" />
+			<input type="hidden" name="sites" value="arpit.blog" />
 		</div>
 		<button class="sidebar" type="submit">Search</button>
 	</form>
 </search>
+
+<script>
+	// The search page takes only ?q=: the DuckDuckGo field goes, so it
+	// isn't carried into the search page's URL.
+	const form = document.querySelector<HTMLFormElement>('[data-site-search]');
+	if (form) {
+		form.action = '/search/';
+		form.querySelector('[name="sites"]')?.remove();
+	}
+</script>
