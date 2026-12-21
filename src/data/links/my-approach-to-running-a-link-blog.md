@@ -5,8 +5,7 @@ link: 'https://simonwillison.net/2024/Dec/22/link-blog/'
 byline: 'Simon Willison'
 tags:
   - 'blogging'
-  - 'community'
-draft: true
+  - 'writing'
 ---
 
 > I try to **add something extra**. My goal with any link blog post is that if you read both my post and the source material you’ll have an enhanced experience over if you read just the source material itself.
