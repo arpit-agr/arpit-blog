@@ -2,6 +2,10 @@
 	form {
 		--sidebar-gap: 0;
 		--sidebar-min-width: 6rem;
+
+		.no-js & {
+			max-inline-size: var(--measure);
+		}
 	}
 
 	input {

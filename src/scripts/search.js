@@ -2,6 +2,7 @@ import { searchExcerpt } from '@utils/searchExcerpt';
 import { matchPages } from '@utils/searchPages';
 import { checkWords, dropFiller, rewrite } from '@utils/searchFallback';
 import { formatShortDay } from '@utils/date';
+import { joinChosen } from '@utils/joinChosen';
 
 /**
  * Utility: Debounce
@@ -17,8 +18,18 @@ const debounce = (fn, ms) => {
 
 const KINDS = { notes: 'Note', links: 'Link', articles: 'Article' };
 const anyOf = new Intl.ListFormat('en', { type: 'disjunction' });
+const allOf = new Intl.ListFormat('en', { type: 'conjunction' });
 const quoted = (words) => words.map((word) => `‘${word}’`);
 const PAGE_SIZE = 20;
+// How many topics the facets offer besides the chosen ones, until Show
+// more asks for the rest.
+const MAX_TAGS = 12;
+// The kind facet, in the site's order.
+const KIND_FACETS = [
+	['notes', 'Notes'],
+	['links', 'Links'],
+	['articles', 'Articles'],
+];
 // How long a search runs before screen readers are told it's searching.
 const SLOW_SEARCH_MS = 1000;
 
@@ -40,9 +51,32 @@ class Search {
 		// Bumped by every search, so one that finishes late can tell
 		// a newer one has started and drop its results.
 		this.latestSearch = 0;
-		this.searchControls = null;
-		this.kindButtons = [];
+		// What the results are narrowed to, and how they're sorted. The
+		// facet buttons are rebuilt by every search, so these are kept
+		// here rather than read from them.
+		this.selectedKinds = new Set();
+		this.selectedTags = new Set();
+		this.newest = false;
+		// The facets (SearchFacets.astro), the sidebar column they live in,
+		// and the Filter disclosure they move to when the column falls
+		// below the results.
+		this.facets = null;
+		this.sidebar = null;
+		this.aside = null;
+		this.filters = null;
+		this.facetsShown = false;
 		this.sortButton = null;
+		this.clearFacets = null;
+		// Show more: whether every topic shows, and the counts the facets
+		// were last drawn from, to draw them again with or without.
+		this.moreTags = null;
+		this.allTags = false;
+		this.lastFacets = null;
+		// The tags that are topics, with a page (from /search/pages.json).
+		this.topicNames = null;
+		// Each facet's button, kept across searches (facetButton).
+		this.facetButtons = new Map();
+		this.text = null;
 		this.searchPages = null;
 		this.pages = null;
 		this.suggestions = null;
@@ -127,6 +161,17 @@ class Search {
 	 * is what was searched instead, and it's a link to that search: "21
 	 * results for ‘accessibility’, no matches found for ‘accessibilityx’".
 	 */
+	// "… in notes or links tagged css and grid": the "or" says the kinds
+	// are a union, the "and" that the topics narrow.
+	scope() {
+		const kinds = this.pressedKinds();
+		const tags = [...this.selectedTags];
+		return (
+			(kinds.length ? ` in ${anyOf.format(kinds)}` : '') +
+			(tags.length ? ` tagged ${allOf.format(tags)}` : '')
+		);
+	}
+
 	updateUI(count, query, isLoading = false, missed = []) {
 		let titleText = 'Search';
 		// The status either side of the query, where its link may go; with
@@ -134,9 +179,7 @@ class Search {
 		let before = 'Results';
 		let after = '';
 
-		// "… in notes or links": the "or" says the kinds are a union.
-		const kinds = this.pressedKinds();
-		const scope = kinds.length ? ` in ${anyOf.format(kinds)}` : '';
+		const scope = this.scope();
 		const corrected = missed.length
 			? `, no matches found for ${anyOf.format(quoted(missed))}`
 			: '';
@@ -215,6 +258,10 @@ class Search {
 	getPages() {
 		this.pages ??= fetch('/search/pages.json')
 			.then((response) => response.json())
+			.then((pages) => {
+				this.topicNames = new Set(pages.topics.map(({ name }) => name));
+				return pages;
+			})
 			.catch((error) => {
 				console.error('Error loading topic and person pages:', error);
 				return { topics: [], people: [] };
@@ -280,29 +327,12 @@ class Search {
 			]);
 			if (isStale()) return;
 			if (!pagefind) {
-				// Pagefind didn't download. Say so, rather than "Searching…"
-				// for ever; the next search tries again.
-				this.setBusy(null);
-				this.searchResultsCount.textContent =
-					'Search couldn’t load. Check your connection and try again.';
-				this.announcer.textContent = this.searchResultsCount.textContent;
+				this.showLoadError();
 				return;
 			}
 
-			const kinds = this.pressedKinds();
-			const run = (query) =>
-				pagefind.search(query, {
-					// Always a collection filter: an empty `any` matches every
-					// kind, and Pagefind only counts by kind when filtering.
-					filters: { collection: { any: kinds } },
-					// Without a sort, Pagefind ranks by relevance.
-					...(this.newestFirst() && { sort: { date: 'desc' } }),
-				});
-			// Only the first page's data loads now (each result is a fetch);
-			// the rest wait for Show more. Loaded before the old results go,
-			// so the list never flashes empty.
-			const load = (search) =>
-				Promise.all(search.results.slice(0, PAGE_SIZE).map((r) => r.data()));
+			const run = (query, kinds) => this.run(pagefind, query, kinds);
+			const load = (search) => this.load(search);
 
 			// Filler ("why is", "the") left out, as Pagefind would otherwise
 			// want it in every result. In quotes, the words are the phrase.
@@ -358,20 +388,17 @@ class Search {
 			this.unshown = search.results.slice(PAGE_SIZE);
 			this.updateMore();
 
-			// Each kind's count ignores the kinds pressed, so it says what
-			// pressing it would add. With no match at all there is nothing
-			// to filter, so the controls go; with a filter pressed they
-			// stay, or there'd be no way to unpress it.
-			const totals = search.totalFilters?.collection ?? {};
-			for (const button of this.kindButtons) {
-				const total = totals[button.value] ?? 0;
-				button.querySelector('.count').textContent = `(${total})`;
-				// Dimmed, not disabled: a pressed kind can reach 0 as the
-				// query changes, and it still has to be unpressable.
-				button.toggleAttribute('data-empty', total === 0);
-			}
-			this.searchControls.hidden =
-				search.unfilteredResultCount === 0 && kinds.length === 0;
+			const totals =
+				search.results.length || search.unfilteredResultCount
+					? await this.kindTotals(search, (kinds) => run(query, kinds))
+					: {};
+			if (isStale()) return;
+			this.renderFacets(
+				totals,
+				search.filters?.tag ?? {},
+				search.results.length,
+			);
+			this.renderSort(search.results.length);
 
 			// 2. Update with the actual results
 			const count = search.results.length;
@@ -390,18 +417,291 @@ class Search {
 			elsewhere.searchParams.set('q', value);
 			elsewhere.searchParams.set('sites', 'arpit.blog');
 			this.noResults.querySelector('.search-elsewhere').href = elsewhere;
-		} else {
+		} else if (value.length === 1) {
+			// One letter: only the status shows, asking for another. The
+			// facets stay as they were until there's something to search.
 			this.setBusy(null);
 			this.clearResults();
 			this.suggestions.hidden = false;
 			this.updateUI(0, value);
-			// One letter: only the status shows, asking for another.
-			const oneLetter = value.length === 1;
-			this.searchResults.classList.toggle('hidden', !oneLetter);
+			this.searchResults.classList.remove('hidden');
 			this.searchPages.hidden = true;
-			this.searchControls.hidden = true;
+			this.sortButton.hidden = true;
 			this.noResults.hidden = true;
+		} else {
+			await this.browse(isStale);
 		}
+	}
+
+	// Pagefind, searched for `query` within the facets chosen. Always both
+	// filters: an empty `any` or `all` matches every entry, and Pagefind
+	// only counts by a filter it was given. Kinds widen (any of them),
+	// topics narrow (all of them). With no query there's no relevance to
+	// rank by, so it's newest first.
+	run(pagefind, query, kinds = this.pressedKinds()) {
+		const newest = query === null || this.newestFirst();
+		return pagefind.search(query, {
+			filters: {
+				collection: { any: kinds },
+				tag: { all: [...this.selectedTags] },
+			},
+			...(newest && { sort: { date: 'desc' } }),
+		});
+	}
+
+	// Only the first page's data loads now (each result is a fetch); the
+	// rest wait for Show more. Loaded before the old results go, so the
+	// list never flashes empty.
+	load(search) {
+		return Promise.all(
+			search.results.slice(0, PAGE_SIZE).map((result) => result.data()),
+		);
+	}
+
+	// Each kind's count ignores the kinds pressed, so it says what pressing
+	// it would add, but counts within the topics pressed. Pagefind's
+	// filtered counts honour every filter and its totals none, so with
+	// both pressed it takes a search without the kinds.
+	async kindTotals(search, runWithKinds) {
+		if (this.pressedKinds().length === 0)
+			return search.filters?.collection ?? {};
+		if (this.selectedTags.size === 0)
+			return search.totalFilters?.collection ?? {};
+		return (await runWithKinds([])).filters?.collection ?? {};
+	}
+
+	// No query: the facets for every entry, as a way in besides typing,
+	// with suggestions. With a facet chosen, its entries, newest first:
+	// "12 entries in notes tagged css".
+	// Pagefind didn't download. Say so, rather than "Searching…" for ever
+	// or nothing at all; the next search tries again.
+	showLoadError() {
+		this.setBusy(null);
+		this.searchResultsCount.textContent =
+			'Search couldn’t load. Check your connection and try again.';
+		this.announcer.textContent = this.searchResultsCount.textContent;
+	}
+
+	async browse(isStale) {
+		this.setBusy(null);
+		this.searchPages.hidden = true;
+		this.noResults.hidden = true;
+		// Newest first is the only order without a query.
+		this.sortButton.hidden = true;
+
+		const [pagefind] = await Promise.all([this.getLibrary(), this.getPages()]);
+		if (isStale()) return;
+
+		const filtered =
+			this.pressedKinds().length > 0 || this.selectedTags.size > 0;
+		if (!pagefind) {
+			// A facet link (?tag=css) asked for something: say it couldn't
+			// be had. With nothing asked, the suggestions are enough.
+			if (filtered) {
+				this.clearResults();
+				this.suggestions.hidden = true;
+				this.searchResults.classList.remove('hidden');
+				this.showLoadError();
+			}
+			return;
+		}
+		if (!filtered) {
+			const all = await pagefind.filters();
+			if (isStale()) return;
+			this.clearResults();
+			this.updateUI(0, '');
+			this.searchResults.classList.add('hidden');
+			this.suggestions.hidden = false;
+			const total = Object.values(all.collection ?? {}).reduce(
+				(sum, n) => sum + n,
+				0,
+			);
+			this.renderFacets(all.collection ?? {}, all.tag ?? {}, total);
+			return;
+		}
+
+		const search = await this.run(pagefind, null);
+		if (isStale()) return;
+		const firstPage = await this.load(search);
+		if (isStale()) return;
+		// With no query, Pagefind's totals count nothing (a search for
+		// no words matches nothing until a filter narrows it), so with no
+		// topic chosen, the kinds' counts are every entry's.
+		const totals =
+			this.selectedTags.size === 0
+				? ((await pagefind.filters()).collection ?? {})
+				: await this.kindTotals(search, (kinds) =>
+						this.run(pagefind, null, kinds),
+					);
+		if (isStale()) return;
+
+		this.suggestions.hidden = true;
+		this.searchResults.classList.remove('hidden');
+		this.searchResultsList.innerHTML = firstPage
+			.map((result) => this.createResultHTML(result))
+			.join('');
+		this.unshown = search.results.slice(PAGE_SIZE);
+		this.updateMore();
+		const count = search.results.length;
+		this.searchResultsList.classList.toggle(
+			'search-results-notfound',
+			count === 0,
+		);
+		this.renderFacets(totals, search.filters?.tag ?? {}, count);
+
+		const status = `${count} ${count === 1 ? 'entry' : 'entries'}${this.scope()}`;
+		this.searchResultsCount.textContent = status;
+		this.announcer.textContent = status;
+		document.title = `${status} - Search | Arpit's Blog`;
+	}
+
+	// A toggle button, "html (2)": pressed when chosen. Each facet keeps
+	// its button from one search to the next, only updated: focusgroup
+	// remembers the last button used in a group by the element itself,
+	// so a new one in its place would send Shift+Tab back to the first.
+	facetButton(facet, value, label, count) {
+		const key = `${facet}:${value}`;
+		let button = this.facetButtons.get(key);
+		if (!button) {
+			button = document.createElement('button');
+			button.type = 'button';
+			button.dataset.variant = 'outline';
+			button.dataset.facet = facet;
+			button.value = value;
+			const total = document.createElement('span');
+			total.className = 'count';
+			button.append(`${label} `, total);
+			this.facetButtons.set(key, button);
+		}
+		const chosen = (
+			facet === 'kind' ? this.selectedKinds : this.selectedTags
+		).has(value);
+		button.setAttribute('aria-pressed', String(chosen));
+		// Dimmed when chosen and the query has left it nothing.
+		button.toggleAttribute('data-empty', count === 0);
+		button.querySelector('.count').textContent = `(${count})`;
+		return button;
+	}
+
+	// The facets for these results, each with how many results it would
+	// leave. Chosen ones come first and always stay, so they can be
+	// unpressed. Others show only if choosing them would change the
+	// results: a topic on every result narrows nothing, and with no kind
+	// chosen, nor does the only kind there is. Rebuilt for each search,
+	// so the button that had focus gets it back, or the nearest one.
+	renderFacets(kindCounts, tagCounts, total) {
+		// Clear filters hides itself: its focus goes to the first facet.
+		const active = document.activeElement;
+		const focused =
+			active === this.clearFacets
+				? { facet: null, value: null }
+				: active?.dataset.facet
+					? { facet: active.dataset.facet, value: active.value }
+					: null;
+
+		const kinds = KIND_FACETS.filter(([value]) => {
+			const count = kindCounts[value] ?? 0;
+			return (
+				this.selectedKinds.has(value) ||
+				(count > 0 && (this.selectedKinds.size > 0 || count < total))
+			);
+		})
+			// Chosen first, so the "or" between them reads as a phrase.
+			.sort(([a], [b]) => this.selectedKinds.has(b) - this.selectedKinds.has(a))
+			.map(([value, label]) =>
+				this.facetButton('kind', value, label, kindCounts[value] ?? 0),
+			);
+
+		this.lastFacets = [kindCounts, tagCounts, total];
+		// Only topics: a tag on one entry has no page and isn't shown
+		// anywhere else (MIN_TOPIC_ENTRIES), though Pagefind still has it.
+		const isTopic = (tag) => !this.topicNames || this.topicNames.has(tag);
+		const offered = Object.entries(tagCounts)
+			.filter(
+				([tag, n]) =>
+					isTopic(tag) && !this.selectedTags.has(tag) && n > 0 && n < total,
+			)
+			.sort(([a, m], [b, n]) => n - m || a.localeCompare(b))
+			.map(([tag]) => tag);
+		const others = this.allTags ? offered : offered.slice(0, MAX_TAGS);
+		this.moreTags.hidden = offered.length <= MAX_TAGS;
+		this.moreTags.setAttribute('aria-expanded', String(this.allTags));
+		this.moreTags.textContent = this.allTags
+			? 'Show fewer topics'
+			: // How many more buttons, not "all 60": that would read as a
+				// filter for every topic.
+				`Show ${offered.length - MAX_TAGS} more ${offered.length - MAX_TAGS === 1 ? 'topic' : 'topics'}`;
+		const tags = [...this.selectedTags, ...others].map((tag) =>
+			this.facetButton('tag', tag, tag, tagCounts[tag] ?? 0),
+		);
+
+		// Kinds widen ("Notes or Links"), topics narrow ("css and layout").
+		for (const [facet, items, word] of [
+			['kind', kinds, 'or'],
+			['tag', tags, 'and'],
+		]) {
+			const group = this.facets.querySelector(`[data-facet="${facet}"]`);
+			const pressed = (button) =>
+				button.getAttribute('aria-pressed') === 'true';
+			group.replaceChildren(
+				...joinChosen(
+					items.filter(pressed),
+					items.filter((button) => !pressed(button)),
+					word,
+				),
+			);
+			group.parentElement.hidden = items.length === 0;
+		}
+
+		const chosen = this.selectedKinds.size + this.selectedTags.size;
+		this.filters.querySelector('summary').textContent = chosen
+			? `Filter · ${chosen} chosen`
+			: 'Filter';
+		this.clearFacets.hidden = chosen === 0;
+		this.showFacets(kinds.length + tags.length > 0);
+
+		if (focused) {
+			const buttons = (facet) => [
+				...this.facets.querySelectorAll(
+					facet ? `button[data-facet="${facet}"]` : 'button[data-facet]',
+				),
+			];
+			const next =
+				buttons(focused.facet).find(
+					(button) => button.value === focused.value,
+				) ??
+				buttons(focused.facet)[0] ??
+				buttons()[0];
+			(next ?? this.text).focus();
+		}
+	}
+
+	showFacets(shown) {
+		this.facetsShown = shown;
+		this.placeFacets();
+	}
+
+	// In the sidebar column while it's beside the results; in the Filter
+	// disclosure above them once it falls below (when it's wider than
+	// half the window, as site-sidebar.css also judges). Fallen below,
+	// the column has nothing left to show, so it goes.
+	placeFacets() {
+		const stacked =
+			this.sidebar.getBoundingClientRect().width > window.innerWidth / 2;
+		if (stacked && this.facets.parentElement !== this.filters) {
+			this.filters.append(this.facets);
+		} else if (!stacked && this.facets.parentElement !== this.aside) {
+			this.aside.append(this.facets);
+		}
+		this.facets.hidden = !this.facetsShown;
+		this.filters.hidden = !(this.facetsShown && stacked);
+		this.aside.hidden = stacked;
+	}
+
+	// The Newest first toggle: only worth offering with two results or more.
+	renderSort(count) {
+		this.sortButton.setAttribute('aria-pressed', String(this.newest));
+		this.sortButton.hidden = count < 2;
 	}
 
 	// "Show 20 more", or as many as are left; hidden when none are.
@@ -438,23 +738,22 @@ class Search {
 	}
 
 	pressedKinds() {
-		return this.kindButtons
-			.filter((button) => button.getAttribute('aria-pressed') === 'true')
-			.map((button) => button.value);
+		return [...this.selectedKinds];
 	}
 
 	newestFirst() {
-		return this.sortButton?.getAttribute('aria-pressed') === 'true';
+		return this.newest;
 	}
 
-	// The query, kinds and sort live in the URL (?q=css&kind=notes,links
-	// &sort=newest), so a search can be shared or come back to.
+	// The query, facets and sort live in the URL (?q=css&kind=notes,links
+	// &tag=grid&sort=newest), so a search can be shared or come back to.
 	updateURL(query) {
 		const url = new URL(window.location);
 		const set = (key, value) =>
 			value ? url.searchParams.set(key, value) : url.searchParams.delete(key);
 		set('q', query);
 		set('kind', this.pressedKinds().join(','));
+		set('tag', [...this.selectedTags].join(','));
 		set('sort', this.newestFirst() ? 'newest' : '');
 		window.history.replaceState({}, '', url);
 	}
@@ -467,7 +766,6 @@ class Search {
 		this.searchResults = document.getElementById('search-results');
 		this.searchResultsList = document.getElementById('search-results-list');
 		this.searchResultsCount = document.getElementById('search-results-count');
-		this.searchControls = document.querySelector('.search-controls');
 		this.searchPages = document.querySelector('.search-pages');
 		this.suggestions = document.querySelector('.search-suggestions');
 		this.noResults = document.querySelector('.search-noresults');
@@ -475,45 +773,82 @@ class Search {
 		this.moreButton = document.querySelector('.search-more');
 		this.moreButton.addEventListener('click', () => this.showMore());
 
-		const toolbar = this.searchControls?.querySelector('[role="toolbar"]');
-		this.kindButtons = Array.from(toolbar?.querySelectorAll('button') ?? []);
-		this.sortButton = this.searchControls?.querySelector('[name="sort"]');
-
-		// Arrow keys between the kinds come from focusgroup. Where it isn't
-		// built in, load the polyfill (as book-filters.js does).
-		const supportsFocusgroup =
-			'focusgroup' in HTMLElement.prototype ||
-			'focusGroup' in HTMLElement.prototype;
-		if (toolbar && !supportsFocusgroup) {
-			import('@microsoft/focusgroup-polyfill/shadowless').then(({ polyfill }) =>
-				polyfill(toolbar),
-			);
-		}
+		this.text = text;
+		this.facets = document.querySelector('.search-facets');
+		this.aside = this.facets.parentElement;
+		this.sidebar = this.aside.closest('.search-sidebar');
+		this.filters = document.querySelector('.search-filters');
+		this.sortButton = document.querySelector('.search-sort');
+		this.clearFacets = this.facets.querySelector('.search-facets-clear');
+		this.moreTags = this.facets.querySelector('.search-facets-more');
 
 		const params = new URLSearchParams(window.location.search);
-		const initialKinds = (params.get('kind') ?? '').split(',');
-		for (const button of this.kindButtons) {
-			button.setAttribute(
-				'aria-pressed',
-				String(initialKinds.includes(button.value)),
-			);
-		}
-		this.sortButton?.setAttribute(
-			'aria-pressed',
-			String(params.get('sort') === 'newest'),
-		);
+		const fromURL = (key) =>
+			new Set((params.get(key) ?? '').split(',').filter(Boolean));
+		this.selectedKinds = fromURL('kind');
+		this.selectedTags = fromURL('tag');
+		this.newest = params.get('sort') === 'newest';
 
-		// A kind or the sort changes the search at once: no typing to wait for.
-		this.searchControls?.addEventListener('click', (event) => {
-			const button = event.target.closest('button');
+		// The sidebar falls below the results, or comes back beside them,
+		// as the window resizes: the facets follow it.
+		new ResizeObserver(() => this.placeFacets()).observe(this.sidebar);
+
+		// A facet or a sort changes the search at once, here: no typing to
+		// wait for, and no page load.
+		this.facets.addEventListener('click', (event) => {
+			const button = event.target.closest('button[data-facet]');
 			if (!button) return;
 
-			const pressed = button.getAttribute('aria-pressed') === 'true';
-			button.setAttribute('aria-pressed', String(!pressed));
+			const { facet } = button.dataset;
+			const { value } = button;
+			const chosen = facet === 'kind' ? this.selectedKinds : this.selectedTags;
+			if (chosen.has(value)) chosen.delete(value);
+			else chosen.add(value);
+			// Shows the press at once; the search then rebuilds the facets.
+			button.setAttribute('aria-pressed', String(chosen.has(value)));
 
 			this.updateURL(text.value);
 			this.performSearch(text.value);
 		});
+
+		// Every topic, or back to the most common: the same counts drawn
+		// again, so no search. It stays as it is for the searches after.
+		this.moreTags.addEventListener('click', () => {
+			this.allTags = !this.allTags;
+			if (this.lastFacets) this.renderFacets(...this.lastFacets);
+		});
+
+		// Every chosen kind and topic at once; the query stays.
+		this.clearFacets.addEventListener('click', () => {
+			this.selectedKinds.clear();
+			this.selectedTags.clear();
+			this.updateURL(text.value);
+			this.performSearch(text.value);
+		});
+
+		this.sortButton.addEventListener('click', () => {
+			this.newest = !this.newest;
+			this.sortButton.setAttribute('aria-pressed', String(this.newest));
+			this.updateURL(text.value);
+			this.performSearch(text.value);
+		});
+
+		// Arrow keys between a group's buttons come from focusgroup. Where
+		// it isn't built in, load the polyfill (as book-filters.js does).
+		const supportsFocusgroup =
+			'focusgroup' in HTMLElement.prototype ||
+			'focusGroup' in HTMLElement.prototype;
+		if (!supportsFocusgroup) {
+			import('@microsoft/focusgroup-polyfill/shadowless').then(
+				({ polyfill }) => {
+					for (const group of this.facets.querySelectorAll(
+						'[role="toolbar"]',
+					)) {
+						polyfill(group);
+					}
+				},
+			);
+		}
 
 		// Clear does nothing on an empty field, so it says so.
 		const updateClear = () => {
@@ -566,18 +901,18 @@ class Search {
 				if (value.length > 1) this.updateUI(0, value, true);
 			});
 
-			const initialQuery = params.get('q');
-			if (initialQuery) {
-				text.value = initialQuery;
-				this.performSearch(initialQuery);
-			} else {
-				// Arriving with nothing to search: offer some, and be ready
-				// to type. Warmed up here too: focus() fires no focus event
-				// while the window itself isn't focused.
+			const initialQuery = params.get('q') ?? '';
+			text.value = initialQuery;
+			if (!initialQuery) {
+				// Arriving with nothing to search: offer some, and the facets
+				// for every entry, and be ready to type.
+				// Warmed up here too: focus() fires no focus event while the
+				// window itself isn't focused.
 				this.suggestions.hidden = false;
 				text.focus();
 				this.warmUp();
 			}
+			this.performSearch(initialQuery);
 			updateClear();
 		}
 

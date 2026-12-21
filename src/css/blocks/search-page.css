@@ -40,22 +40,37 @@
 	--cluster-gap: var(--space-3xs) var(--space-s);
 }
 
-/* The kind filter and the sort toggle (search.js), above the count. */
-.search-controls {
-	--repel-gap: var(--space-xs);
+.no-js .search-sidebar {
+	display: none;
+}
+
+/* The facets (SearchFacets.astro): groups of toggle buttons, in the
+   search page's sidebar column. */
+.search-facets {
+	--flow-space: var(--space-l);
 	--cluster-gap: var(--space-2xs);
 
-	/* The count's soft grey is unreadable on a pressed button's fill. */
+	/* A pressed facet's count is as dark as its name: one more sign it's
+	   pressed. */
 	[aria-pressed='true'] .count {
 		color: inherit;
 	}
 
-	/* A kind with no results for the query: pressing it finds nothing,
-	   so it steps back. Pressed, it keeps its fill: it's still in use. */
-	[data-empty][aria-pressed='false'] {
-		--btn-color-text: var(--color-text-soft);
-		--btn-color-text-hover: var(--color-text-soft);
+	/* A chosen facet the query has left nothing: it steps back, but keeps
+	   its fill, as it's still in use. */
+	[data-empty][aria-pressed='true'] {
+		opacity: 0.6;
 	}
+}
+
+/* On a narrow screen the facets move into this, under the search box
+   (search.js); its summary says how many are chosen. */
+.search-filters {
+	--details-content-padding-block: var(--space-s);
+}
+
+.search-facets-clear {
+	font-size: var(--font-size-meta);
 }
 
 /* While a search runs (search.js marks it aria-busy), everything but

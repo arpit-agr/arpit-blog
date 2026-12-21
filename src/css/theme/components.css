@@ -44,17 +44,22 @@ button[data-variant='outline'] {
 	}
 
 	&[aria-pressed='true'] {
-		--btn-color-border: var(--color-bg-inverse);
-		--btn-color-bg: var(--color-bg-inverse);
-		--btn-color-bg-hover: var(--color-bg-inverse);
-		--btn-color-text: var(--color-text-inverse);
-		--btn-color-text-hover: var(--color-text-inverse);
+		--btn-color-border: var(--color-text);
+		--btn-color-bg: var(--color-fill-pressed);
+		--btn-color-bg-hover: var(--color-fill-pressed-hover);
+
+		/* Focus paints every button marigold (reset.css), which would hide
+		   whether this one's pressed: a deeper marigold says it is. */
+		&:focus-visible {
+			background: var(--focus-color-bg-pressed);
+		}
 	}
 
 	/* Forced colours drop the pressed fill: use the system's own colours
 	   for a selected item instead. */
 	@media (forced-colors: active) {
-		&[aria-pressed='true'] {
+		&[aria-pressed='true'],
+		&[aria-pressed='true']:focus-visible {
 			forced-color-adjust: none;
 			border-color: SelectedItem;
 			background: SelectedItem;

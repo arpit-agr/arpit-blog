@@ -39,6 +39,7 @@
 @import url(/src/css/blocks/home-intro.css) layer(blocks);
 @import url(/src/css/blocks/ruled-heading.css) layer(blocks);
 @import url(/src/css/blocks/count.css) layer(blocks);
+@import url(/src/css/blocks/join-word.css) layer(blocks);
 @import url(/src/css/blocks/topics-page.css) layer(blocks);
 @import url(/src/css/blocks/sources.css) layer(blocks);
 @import url(/src/css/blocks/blogroll.css) layer(blocks);

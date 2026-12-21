@@ -7,3 +7,11 @@
 	overflow: hidden;
 	white-space: nowrap;
 }
+
+/* "Jump to sidebar" only while there's a sidebar to jump to. The search
+   page's column is hidden without JavaScript (search-page.css), and with
+   it once the facets move above the results (search.js hides #aside). */
+:root:is(.no-js:has(.search-sidebar), :has(#aside[hidden]))
+	.skip-link[href='#aside'] {
+	display: none;
+}

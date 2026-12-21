@@ -2,15 +2,16 @@
 // Pagefind results as you type (src/scripts/search.js). Without
 // JavaScript the form searches arpit.blog on DuckDuckGo.
 //
-// The kind filter works like the library's tag filter: a multi-select
-// toggle button group, one tab stop, arrow keys between the buttons
-// (focusgroup). None pressed shows every kind. search.js fills in the
-// counts for the current query. The values are Pagefind's collection
-// filter (data-pagefind-filter in EntryPage.astro).
+// The facets, kinds and topics, are in the sidebar (SearchFacets.astro).
+// On a narrow screen, where the sidebar falls below the results,
+// search.js moves them into the Filter disclosure here, under the box.
+// Under the count, the sort: a Newest first toggle; not pressed,
+// results come by relevance. With no query, a chosen facet lists its
+// entries, newest first.
 //
-// Above them, the topic and person pages whose names match the query
-// (search.js fills them in from /search/pages.json). The kind filter
-// is for entries, so it doesn't apply to these.
+// Above the count, the topic and person pages whose names match the
+// query (search.js fills them in from /search/pages.json). The facets
+// are for entries, so they don't apply to these.
 //
 // Before a search, suggestions: the sidebar's featured topics and the
 // people with the most entries, each a search for its name. Hidden
@@ -34,12 +35,6 @@ const topPeople = (await getSources()).people
 	.slice(0, 3)
 	.map((person) => person.name);
 const suggestions = [...topics.featured, ...topPeople];
-
-const kinds = [
-	{ value: 'notes', label: 'Notes' },
-	{ value: 'links', label: 'Links' },
-	{ value: 'articles', label: 'Articles' },
-];
 ---
 
 <div class="search-page flow pbe-space-gutter pi-space-gutter">
@@ -65,7 +60,14 @@ const kinds = [
 			</div>
 		</form>
 	</search>
-	<div id="search-results" class="flow hidden">
+	<details class="search-filters" hidden>
+		<summary class="heading-5">Filter</summary>
+	</details>
+	{
+		/* Its own flow space: after the hidden Filter disclosure, the flow
+		   would otherwise start afresh with none (flow.css). */
+	}
+	<div id="search-results" class="flow flow-space-l hidden">
 		<div class="search-pages flow flow-space-l" hidden>
 			<section
 				class="flow"
@@ -87,34 +89,14 @@ const kinds = [
 			</section>
 		</div>
 		<hr />
-		<h2 id="search-results-count" class="heading-5">Results</h2>
-		<div class="search-controls repel flow-space-s" hidden>
-			<div
-				class="cluster"
-				role="toolbar"
-				focusgroup="toolbar"
-				aria-label="Show only"
-			>
-				{
-					kinds.map(({ value, label }) => (
-						<button
-							type="button"
-							data-variant="outline"
-							name="kind"
-							value={value}
-							aria-pressed="false"
-						>
-							{label} <span class="count" />
-						</button>
-					))
-				}
-			</div>
+		<div class="repel">
+			<h2 id="search-results-count" class="heading-5">Results</h2>
 			<button
 				type="button"
+				class="search-sort flow-space-xs"
 				data-variant="outline"
-				name="sort"
-				value="newest"
 				aria-pressed="false"
+				hidden
 			>
 				Newest first
 			</button>

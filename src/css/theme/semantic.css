@@ -28,6 +28,16 @@
 		var(--color-ink) 18%,
 		var(--color-paper)
 	);
+	/* A pressed toggle button's fill, and deeper on hover. Stronger in
+	   dark mode, where a tint shows less on the dark page. */
+	--color-fill-pressed: light-dark(
+		color-mix(in oklab, var(--color-ink) 9%, var(--color-paper)),
+		color-mix(in oklab, var(--color-ink) 15%, var(--color-paper))
+	);
+	--color-fill-pressed-hover: light-dark(
+		color-mix(in oklab, var(--color-ink) 15%, var(--color-paper)),
+		color-mix(in oklab, var(--color-ink) 25%, var(--color-paper))
+	);
 	/* Swapped text and background, as on a checked filter chip. */
 	--color-bg-inverse: var(--color-ink);
 	--color-text-inverse: var(--color-paper);
@@ -48,6 +58,13 @@
 	--focus-ring-width: var(--border-width-xl);
 	--focus-ring-color: var(--color-accent);
 	--focus-ring-offset: 0px;
+	/* A focused toggle that's pressed: a deeper marigold, so pressing
+	   one shows while it has focus. Its dark text stays readable. */
+	--focus-color-bg-pressed: color-mix(
+		in oklab,
+		var(--color-midnight) 25%,
+		var(--color-accent)
+	);
 
 	/* Fonts. --font-sans-serif comes from the <Font> component in BaseHead. */
 	--font-body: var(--font-sans-serif);

@@ -1,0 +1,7 @@
+/* The word between pressed toggle buttons that says how they combine:
+   "css and layout", "Fiction or Essays" (@utils/joinChosen). Quiet, like
+   a count, so the buttons stay what you read first. */
+.join-word {
+	font-size: var(--font-size-meta);
+	color: var(--color-text-soft);
+}

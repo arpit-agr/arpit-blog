@@ -1,0 +1,62 @@
+---
+// The search page's facets: what the results can be narrowed to, each
+// with how many results it would leave, after Simon Willison's search
+// (simonwillison.net/2017/Oct/5/django-postgresql-faceted-search/).
+// search.js fills them in after each search, and before one, for every
+// entry; without JavaScript the form goes to DuckDuckGo, so they stay
+// hidden.
+//
+// Each group works like the library's tag filter: a multi-select toggle
+// button group, one tab stop, arrow keys between the buttons
+// (focusgroup). Kinds widen (notes or links), topics narrow (css and
+// grid).
+//
+// They have the search page's sidebar column to themselves. When that
+// column would fall below the results on a narrow screen, search.js
+// moves them into the Filter disclosure under the search box instead.
+---
+
+<div class="search-facets flow" hidden>
+	<div class="flow">
+		<p id="facets-kind" class="heading-5">Kind</p>
+		<div
+			class="cluster flow-space-2xs"
+			role="toolbar"
+			focusgroup="toolbar"
+			aria-labelledby="facets-kind"
+			data-facet="kind"
+		>
+		</div>
+	</div>
+	<div class="flow">
+		<p id="facets-tag" class="heading-5">Topics</p>
+		<div
+			class="cluster flow-space-2xs"
+			role="toolbar"
+			focusgroup="toolbar"
+			aria-labelledby="facets-tag"
+			data-facet="tag"
+		>
+		</div>
+		{
+			/* The most common topics show, the rest on request (search.js).
+			   Outside the toolbar: it isn't one of its toggles. */
+		}
+		<button
+			type="button"
+			class="search-facets-more flow-space-xs"
+			data-variant="outline"
+			aria-expanded="false"
+			hidden
+		>
+			Show more topics
+		</button>
+	</div>
+	{
+		/* Shown once something's chosen (search.js): the field's Clear
+		   only empties the field. */
+	}
+	<button type="button" class="search-facets-clear flow-space-l" hidden>
+		Clear filters
+	</button>
+</div>

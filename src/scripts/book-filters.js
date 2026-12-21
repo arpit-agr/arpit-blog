@@ -3,6 +3,8 @@
 // to drop it. With several pressed, a book shows if it has any of them;
 // with none pressed, every book shows.
 
+import { joinChosen } from '@utils/joinChosen';
+
 // The gallery leaves the filter out when no tag is on two books.
 const toolbar = document.querySelector('.book-filters [role="toolbar"]');
 const buttons = Array.from(toolbar?.querySelectorAll('button') ?? []);
@@ -34,6 +36,22 @@ function pressedTags() {
 function matches(book, tags) {
 	const bookTags = book.dataset.tags.split(',');
 	return tags.length === 0 || tags.some((tag) => bookTags.includes(tag));
+}
+
+// The pressed tags first, with "or" between them ("Fiction or Essays"),
+// as several widen the filter; then the rest, in their own order. The
+// button with focus keeps it as it moves.
+function arrangeButtons() {
+	const focused = buttons.find((button) => button === document.activeElement);
+	const pressed = (button) => button.getAttribute('aria-pressed') === 'true';
+	toolbar.replaceChildren(
+		...joinChosen(
+			buttons.filter(pressed),
+			buttons.filter((button) => !pressed(button)),
+			'or',
+		),
+	);
+	focused?.focus();
 }
 
 function showBooks(tags) {
@@ -94,6 +112,7 @@ toolbar?.addEventListener('click', async (event) => {
 
 	const pressed = button.getAttribute('aria-pressed') === 'true';
 	button.setAttribute('aria-pressed', String(!pressed));
+	arrangeButtons();
 
 	if (!document.startViewTransition) {
 		showBooks(pressedTags());

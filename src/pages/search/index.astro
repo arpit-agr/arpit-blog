@@ -2,9 +2,9 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
-import SiteSidebar from '@components/SiteSidebar.astro';
 import PageHeader from '@components/PageHeader.astro';
 import SearchWithResults from '@components/SearchWithResults.astro';
+import SearchFacets from '@components/SearchFacets.astro';
 
 import { SEARCH_TITLE, SEARCH_DESCRIPTION } from '@consts';
 
@@ -32,10 +32,15 @@ const isDev = import.meta.env.DEV;
 					}
 				</PageHeader>
 				<SearchWithResults />
-				<script src="/src/scripts/search.js" />
+				<script src="/src/scripts/search.js"></script>
 			</main>
 		</div>
-		<SiteSidebar />
+		{/* No site sidebar here: its column is the facets'. */}
+		<div class="search-sidebar sidebar">
+			<aside class="p-space-gutter" id="aside" aria-label="Filter results">
+				<SearchFacets />
+			</aside>
+		</div>
 	</div>
 	<SiteFooter />
 </BaseLayout>
