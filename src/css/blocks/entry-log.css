@@ -24,6 +24,12 @@
 	content-visibility: auto;
 	contain-intrinsic-block-size: auto 500px;
 
+	/* WebKit sometimes never renders `auto` entries that are on screen at
+	   load (blank until a scroll or reload), so the first few opt out. */
+	&[data-eager] {
+		content-visibility: visible;
+	}
+
 	article {
 		--flow-space: var(--space-s);
 	}

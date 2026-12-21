@@ -15,6 +15,10 @@ for (const entry of entries) {
 	const day = toDayISO(entry.data.pubDate);
 	days.set(day, [...(days.get(day) ?? []), entry]);
 }
+
+// Safari sometimes leaves on-screen `content-visibility: auto` entries blank
+// at load, so the first few (whatever their day) always render.
+const eager = new Set(entries.slice(0, 3));
 ---
 
 <div class="entry-log">
@@ -31,7 +35,10 @@ for (const entry of entries) {
 				</div>
 				<ul class="flow pi-space-gutter" role="list">
 					{dayEntries.map((entry) => (
-						<li class="entry-item flow-space-gutter">
+						<li
+							class="entry-item flow-space-gutter"
+							data-eager={eager.has(entry) || undefined}
+						>
 							<EntryItem entry={entry} />
 						</li>
 					))}
