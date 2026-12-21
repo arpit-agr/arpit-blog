@@ -7,6 +7,12 @@ import PageHeader from '@components/PageHeader.astro';
 import SearchWithResults from '@components/SearchWithResults.astro';
 
 import { SEARCH_TITLE, SEARCH_DESCRIPTION } from '@consts';
+
+// Pagefind indexes the built HTML when `astro build` finishes, and
+// `astro dev` serves /pagefind/ from dist/ (astro-pagefind's dev hook).
+// So in dev, search runs against the last build: say so, as entries
+// added or edited since won't show, or will show their old text.
+const isDev = import.meta.env.DEV;
 ---
 
 <BaseLayout pageTitle={SEARCH_TITLE} pageDesc={SEARCH_DESCRIPTION}>
@@ -14,20 +20,19 @@ import { SEARCH_TITLE, SEARCH_DESCRIPTION } from '@consts';
 	<div class="page wrapper" data-wrapper-type="no-padding">
 		<div>
 			<main id="main">
-				{
-					import.meta.env.DEV ? (
-						<PageHeader title="Search is disabled in Dev mode." />
-					) : (
-						<Fragment>
-							<PageHeader
-								title="Search"
-								description="Search across all my notes, articles and links"
-							/>
-							<SearchWithResults />
-							<script src="/src/scripts/search.js" />
-						</Fragment>
-					)
-				}
+				<PageHeader title="Search">
+					<p>Search across all my notes, articles and links</p>
+					{
+						isDev && (
+							<p>
+								<strong>Dev mode:</strong> results come from the last build’s
+								index. Run <code>npm run build</code> to refresh it.
+							</p>
+						)
+					}
+				</PageHeader>
+				<SearchWithResults />
+				<script src="/src/scripts/search.js" />
 			</main>
 		</div>
 		<SiteSidebar />

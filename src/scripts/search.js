@@ -140,8 +140,13 @@ class Search {
 	// (init). One promise, so the warm-up on focus and the first search
 	// share a download. A failed load is forgotten, so the next search
 	// tries again rather than failing for good on one dropped request.
+	//
+	// The path is a variable so Vite leaves the import to the browser: in
+	// dev it would try to resolve /pagefind/ as a module of the project,
+	// which isn't there, and fail the whole script.
 	getLibrary() {
-		this.pagefind ??= import('/pagefind/pagefind.js')
+		const pagefindUrl = '/pagefind/pagefind.js';
+		this.pagefind ??= import(/* @vite-ignore */ pagefindUrl)
 			.then(async (pagefind) => {
 				await pagefind.options({ excerptLength: 35 });
 				await pagefind.init();
