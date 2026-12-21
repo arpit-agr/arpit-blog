@@ -13,8 +13,13 @@ const { as: Tag = 'h1', entry, linkedTitle = false } = Astro.props as Props;
 
 // The data-pagefind-* attributes only count on entry pages, the only
 // pages with data-pagefind-body. Every entry gives Pagefind its title
-// through an attribute: indexing the heading as well would repeat the
-// title at the start of each excerpt.
+// through an attribute, for the result's heading. Articles and links
+// also have their heading indexed: as a heading, Pagefind weights it
+// above the prose, so a search for a title finds that entry first. It
+// starts the indexed text, so the search page's excerpt skips it
+// (@utils/searchExcerpt). A link's site in brackets is left out of it,
+// so "com" or "dev" don't get a title's weight. A note's heading is its
+// first sentence, already in the prose, so it isn't indexed again.
 
 // A link's site, in brackets after its title.
 const linkHost = entry.collection === 'links' ? host(entry.data.link) : '';
@@ -39,7 +44,7 @@ const site = linkHost === 'youtube.com' ? 'YouTube' : linkHost;
 	entry.collection === 'articles' && (
 		<>
 			<span hidden data-pagefind-meta="title[data-title]" data-title={entry.data.title} />
-			<Tag class="entry-title" data-kind="article" data-pagefind-ignore>
+			<Tag class="entry-title" data-kind="article">
 				{linkedTitle ? (
 					<a href={entry.absoluteURL}>{entry.data.title}</a>
 				) : (
@@ -54,9 +59,9 @@ const site = linkHost === 'youtube.com' ? 'YouTube' : linkHost;
 		<>
 			<span hidden data-pagefind-meta="title[data-title]" data-title={entry.data.title} />
 			<span hidden data-pagefind-meta="site[data-site]" data-site={site} />
-			<Tag class="entry-title" data-pagefind-ignore>
+			<Tag class="entry-title">
 				<a href={entry.data.link}>{entry.data.title}</a>{' '}
-				<span class="entry-title-source">({site})</span>
+				<span class="entry-title-source" data-pagefind-ignore>({site})</span>
 			</Tag>
 		</>
 	)

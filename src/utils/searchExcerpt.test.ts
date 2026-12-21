@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { proseLength, searchExcerpt } from './searchExcerpt.ts';
+import { proseLength, proseStart, searchExcerpt } from './searchExcerpt.ts';
 
 const at = (...locations: number[]) =>
 	locations.map((location) => ({ location, weight: 1 }));
@@ -73,4 +73,33 @@ test('text is escaped, matches included', () => {
 		excerpt,
 		'Use <mark>&lt;dialog&gt;</mark> &amp; &quot;close&quot;',
 	);
+});
+
+test('proseStart skips a title the text starts with', () => {
+	const words = 'Transparent borders. In forced colors mode…'.split(' ');
+	assert.equal(proseStart(words, 'Transparent borders'), 2);
+	assert.equal(proseStart(words, 'Opaque borders'), 0);
+	assert.equal(proseStart(words), 0);
+});
+
+test('a match in the title is not marked or shown', () => {
+	const excerpt = searchExcerpt({
+		content: 'Transparent borders Use transparent borders, not none.',
+		locations: at(0, 1, 3, 4),
+		title: 'Transparent borders',
+	});
+	assert.equal(
+		excerpt,
+		'Use <mark>transparent</mark> <mark>borders,</mark> not none.',
+	);
+});
+
+test('a link with only its title shows the title', () => {
+	const excerpt = searchExcerpt({
+		content: 'Embrace the Platform css.',
+		locations: at(0),
+		tags: ['css'],
+		title: 'Embrace the Platform',
+	});
+	assert.equal(excerpt, '<mark>Embrace</mark> the Platform');
 });

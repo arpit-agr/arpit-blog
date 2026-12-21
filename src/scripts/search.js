@@ -92,6 +92,7 @@ class Search {
 			content: result.content,
 			locations: result.weighted_locations,
 			tags: result.filters.tag,
+			title: result.meta.title,
 		});
 
 		return `
