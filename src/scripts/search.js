@@ -119,10 +119,6 @@ class Search {
 
 		const url = this.escapeHTML(result.url);
 		const title = this.escapeHTML(result.meta.title || result.url);
-		// Links carry their site, e.g. "(web.dev)", for the bracket.
-		const site = result.meta.site
-			? ` <span class="entry-title-source">(${this.escapeHTML(result.meta.site)})</span>`
-			: '';
 		// Escaped, with the matches in <mark> and without the topics.
 		const excerpt = searchExcerpt({
 			content: result.content,
@@ -133,7 +129,7 @@ class Search {
 
 		return `
 			<li class="search-result flow">
-				<h3 class="entry-title"><a href="${url}">${title}</a>${site}</h3>
+				<h3 class="entry-title"><a href="${url}">${title}</a></h3>
 				<p>${excerpt}</p>
 				<p class="entry-footer">${KINDS[kind] ?? ''} · <time datetime="${this.escapeHTML(result.meta.date)}">${date}</time></p>
 			</li>
