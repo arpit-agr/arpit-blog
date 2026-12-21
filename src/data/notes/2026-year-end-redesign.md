@@ -3,6 +3,9 @@ pubDate: '2026-12-13T13:56:40+05:30'
 tags:
   - 'design'
   - 'blogging'
+syndication:
+  mastodon: 'https://indieweb.social/@arpit/117778403433136395'
+  bluesky: 'https://bsky.app/profile/arpit.codes/post/3n4k5syquhg27'
 ---
 
 I just completed the, mandatory for developers, yearly redesign of my blog. It began with me wanting to inject some personality into my blog and give it an early web feel. But I settled on remaining relatively close to the existing look.

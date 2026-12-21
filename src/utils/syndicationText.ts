@@ -5,11 +5,16 @@
  * as a function).
  */
 import type { TextLink } from './entryName.ts';
+import type { SyndicationLinks } from './syndicationLinks.ts';
 import { listParts } from './list.ts';
 
 /** An entry as src/pages/syndication.json.ts lists it. */
 export interface Item {
 	url: string;
+	/** The entry's file, from the project root: where its links get written. */
+	source: string;
+	/** Where it was posted already, from its front matter. */
+	syndication?: SyndicationLinks;
 	collection: 'notes' | 'articles' | 'links';
 	pubDate: string;
 	title?: string;

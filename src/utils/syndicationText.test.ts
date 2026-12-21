@@ -4,6 +4,7 @@ import { blueskyText, fit, linkCredit, mastodonText, type Item } from './syndica
 
 const note = (text: string, links: Item['links'] = []): Item => ({
 	url: 'https://arpit.blog/notes/a/',
+	source: 'src/data/notes/a.md',
 	collection: 'notes',
 	pubDate: '2026-12-15T00:00:00.000Z',
 	text,

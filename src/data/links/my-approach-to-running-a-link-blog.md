@@ -6,6 +6,9 @@ byline: 'Simon Willison'
 tags:
   - 'blogging'
   - 'writing'
+syndication:
+  mastodon: 'https://indieweb.social/@arpit/117823562951435288'
+  bluesky: 'https://bsky.app/profile/arpit.codes/post/3n567l6fmto2n'
 ---
 
 > I try to **add something extra**. My goal with any link blog post is that if you read both my post and the source material you’ll have an enhanced experience over if you read just the source material itself.

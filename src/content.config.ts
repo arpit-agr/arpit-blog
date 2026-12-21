@@ -44,6 +44,16 @@ const baseCollectionFields = {
 	draft: z.boolean().optional(),
 	// People named in the post. Optional; feeds Sources as "mentioned".
 	mentions: names.optional(),
+	// Where the entry was posted, for its "Reply on…" links. Written by
+	// netlify/functions/post-to-socials.mts; add one by hand for a post it
+	// didn't make, and it won't post there again.
+	syndication: z
+		.object({
+			mastodon: z.url({ protocol: /^https$/ }).optional(),
+			bluesky: z.url({ protocol: /^https$/ }).optional(),
+		})
+		.strict()
+		.optional(),
 };
 
 const notes = defineCollection({

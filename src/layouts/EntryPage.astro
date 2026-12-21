@@ -11,7 +11,6 @@ import EntryFooter from '@components/EntryFooter.astro';
 import EntryActions from '@components/EntryActions.astro';
 import LinkedFrom from '@components/LinkedFrom.astro';
 import Responses from '@components/Responses.astro';
-import { getSyndicationLinks } from '@utils/syndicationLinks';
 import CollectionNav from '@components/CollectionNav.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import { mdxComponents } from '@components/mdxComponents';
@@ -39,7 +38,7 @@ const sectionTitles = {
 };
 const pageTitle = `${name} - ${sectionTitles[entry.collection]}`;
 const permalink = new URL(entry.absoluteURL, Astro.site).href;
-const syndication = await getSyndicationLinks(permalink);
+const syndication = entry.data.syndication ?? {};
 ---
 
 <BaseLayout

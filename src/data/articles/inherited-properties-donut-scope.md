@@ -9,6 +9,8 @@ tags:
   - 'til'
 mentions:
   - 'Miriam Suzanne'
+syndication:
+  bluesky: 'https://bsky.app/profile/arpit.codes/post/3mgzeffs2ws22'
 ---
 
 Today I learned about a potential pitfall with `@scope`.

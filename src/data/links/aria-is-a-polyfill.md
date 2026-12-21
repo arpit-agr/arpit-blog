@@ -7,6 +7,8 @@ tags:
   - 'accessibility'
   - 'semantic-html'
   - 'html'
+syndication:
+  bluesky: 'https://bsky.app/profile/arpit.codes/post/3n3szyzonsk2o'
 ---
 
 > ARIA is a polyfill for HTML semantics.

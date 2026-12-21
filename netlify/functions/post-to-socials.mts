@@ -1,20 +1,28 @@
 /**
- * Posts new entries to Mastodon and Bluesky after each production deploy.
+ * Posts new entries to Mastodon and Bluesky after each production deploy,
+ * then writes where each went into the entry's front matter.
  *
  * Netlify calls its deploySucceeded handler whenever a deploy succeeds.
  * It reads /syndication.json from the deploy, skips anything already posted
- * (remembered in Netlify Blobs) or older than a week, and posts the rest.
- * Each platform is tracked separately, so if one fails it is retried on the
- * next deploy without posting twice to the other.
+ * (remembered in Netlify Blobs, or in the entry's front matter) or older than
+ * a week, and posts the rest. Each platform is tracked separately, so if one
+ * fails it is retried on the next deploy without posting twice to the other.
+ *
+ * The post URLs then go into the entry's `syndication` front matter (see
+ * src/utils/syndicationLinks.ts), as a commit to main through the GitHub
+ * API. That push deploys the site again, which shows the new "Reply on…"
+ * links; the deploy finds nothing new to post, so it ends there. If the
+ * commit fails, the URLs are still in Netlify Blobs, and the next deploy
+ * within the week tries the commit again. Pull before editing an entry that
+ * was just posted, as main has moved on.
  *
  * Environment variables (Netlify → Site configuration → Environment variables):
  * - MASTODON_TOKEN: access token of an app on indieweb.social with write:statuses
  * - BLUESKY_APP_PASSWORD: an app password from Bluesky → Settings → App passwords
  * Leave one unset to skip that platform.
- * - SYNDICATION_BUILD_HOOK: after posting anything, this rebuilds the site
- *   once, so the new entry's "Join the conversation" links (found at build
- *   time by src/utils/syndicationLinks.ts) appear. That build posts nothing
- *   new, so it ends there.
+ * - GITHUB_TOKEN: a fine-grained token for arpit-agr/arpit-blog alone, with
+ *   Contents: read and write. Unset, nothing is written to the entries, and
+ *   their "Reply on…" links don't appear.
  */
 import { getStore } from '@netlify/blobs';
 import type { DeploySucceededEvent } from '@netlify/functions';
@@ -24,16 +32,17 @@ import {
 	mastodonText,
 	type Item,
 } from '../../src/utils/syndicationText.ts';
+import {
+	withSyndication,
+	type SyndicationLinks,
+} from '../../src/utils/syndicationLinks.ts';
 
 const MASTODON_INSTANCE = 'https://indieweb.social';
 const BLUESKY_HANDLE = 'arpit.codes';
 const BLUESKY_SERVICE = 'https://bsky.social';
 const MAX_AGE_DAYS = 7;
-
-interface Syndicated {
-	mastodon?: string;
-	bluesky?: string;
-}
+const GITHUB_REPO = 'arpit-agr/arpit-blog';
+const GITHUB_BRANCH = 'main';
 
 async function postToMastodon(item: Item, token: string): Promise<string> {
 	const res = await fetch(`${MASTODON_INSTANCE}/api/v1/statuses`, {
@@ -107,6 +116,42 @@ async function postToBluesky(
 	return `https://bsky.app/profile/${BLUESKY_HANDLE}/post/${uri.split('/').pop()}`;
 }
 
+/**
+ * Writes `links` into the entry's front matter on GitHub, as one commit.
+ * False if the file already had them.
+ */
+async function commitLinks(item: Item, links: SyndicationLinks, token: string): Promise<boolean> {
+	const path = item.source.split('/').map(encodeURIComponent).join('/');
+	const api = `https://api.github.com/repos/${GITHUB_REPO}/contents/${path}`;
+	const headers = {
+		Authorization: `Bearer ${token}`,
+		Accept: 'application/vnd.github+json',
+		'X-GitHub-Api-Version': '2022-11-28',
+	};
+
+	const res = await fetch(`${api}?ref=${GITHUB_BRANCH}`, { headers });
+	if (!res.ok) throw new Error(`GitHub ${res.status}: ${await res.text()}`);
+	const { content, sha } = await res.json();
+	const before = Buffer.from(content, 'base64').toString('utf8');
+	const after = withSyndication(before, links);
+	if (after === before) return false;
+
+	// The sha makes GitHub refuse the write if the file changed since it was
+	// read: the next deploy then tries again on the new version.
+	const put = await fetch(api, {
+		method: 'PUT',
+		headers,
+		body: JSON.stringify({
+			message: `Note where ${item.source} was posted`,
+			content: Buffer.from(after).toString('base64'),
+			sha,
+			branch: GITHUB_BRANCH,
+		}),
+	});
+	if (!put.ok) throw new Error(`GitHub ${put.status}: ${await put.text()}`);
+	return true;
+}
+
 async function postNewEntries(event: DeploySucceededEvent): Promise<string> {
 	// Deploy previews and branch deploys trigger this too; only production posts.
 	if (event.deploy.context !== 'production') {
@@ -123,18 +168,17 @@ async function postNewEntries(event: DeploySucceededEvent): Promise<string> {
 	const store = getStore({ name: 'syndication', consistency: 'strong' });
 	const mastodonToken = process.env.MASTODON_TOKEN;
 	const blueskyPassword = process.env.BLUESKY_APP_PASSWORD;
+	const githubToken = process.env.GITHUB_TOKEN;
 	let session: Awaited<ReturnType<typeof blueskySession>> | undefined;
 	const log: string[] = [];
-	let posted = false;
 
 	// Oldest first, so posts appear in the order they were published.
 	for (const item of fresh.reverse()) {
-		const record: Syndicated = (await store.get(item.url, { type: 'json' })) ?? {};
+		const record: SyndicationLinks = (await store.get(item.url, { type: 'json' })) ?? {};
 
 		try {
-			if (mastodonToken && !record.mastodon) {
+			if (mastodonToken && !record.mastodon && !item.syndication?.mastodon) {
 				record.mastodon = await postToMastodon(item, mastodonToken);
-				posted = true;
 				log.push(`Mastodon: ${item.url} → ${record.mastodon}`);
 			}
 		} catch (error) {
@@ -142,10 +186,9 @@ async function postNewEntries(event: DeploySucceededEvent): Promise<string> {
 		}
 
 		try {
-			if (blueskyPassword && !record.bluesky) {
+			if (blueskyPassword && !record.bluesky && !item.syndication?.bluesky) {
 				session ??= await blueskySession(blueskyPassword);
 				record.bluesky = await postToBluesky(item, session);
-				posted = true;
 				log.push(`Bluesky: ${item.url} → ${record.bluesky}`);
 			}
 		} catch (error) {
@@ -153,15 +196,24 @@ async function postNewEntries(event: DeploySucceededEvent): Promise<string> {
 		}
 
 		await store.setJSON(item.url, record);
-	}
 
-	const hook = process.env.SYNDICATION_BUILD_HOOK;
-	if (posted && hook) {
+		// Whatever was posted, now or on an earlier deploy, that the front
+		// matter doesn't have yet. The front matter wins where both have one.
+		const links = { ...record, ...item.syndication };
+		const missing = (['mastodon', 'bluesky'] as const).some(
+			(network) => links[network] && !item.syndication?.[network],
+		);
+		if (!missing) continue;
+		if (!githubToken) {
+			log.push(`Not written to ${item.source}: GITHUB_TOKEN is unset`);
+			continue;
+		}
 		try {
-			const res = await fetch(hook, { method: 'POST', body: '{}' });
-			log.push(res.ok ? 'Rebuilding for the new posts' : `Build hook ${res.status}`);
+			if (await commitLinks(item, links, githubToken)) {
+				log.push(`Committed the links to ${item.source}`);
+			}
 		} catch (error) {
-			log.push(`Build hook failed: ${error}`);
+			log.push(`Commit failed for ${item.source}: ${error}`);
 		}
 	}
 

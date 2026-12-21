@@ -6,6 +6,9 @@ tags:
   - 'theme-color'
   - 'safari'
   - 'browser-support'
+syndication:
+  mastodon: 'https://indieweb.social/@arpit/115520297222597931'
+  bluesky: 'https://bsky.app/profile/arpit.codes/post/3m57e5ylj222f'
 ---
 
 The `<meta name="theme-color">` tag is no longer supported in Safari 26 on macOS and iOS.

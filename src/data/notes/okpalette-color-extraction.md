@@ -7,6 +7,8 @@ tags:
   - 'resource'
 mentions:
   - 'David Aerne'
+syndication:
+  bluesky: 'https://bsky.app/profile/arpit.codes/post/3md2xzbl6xk24'
 ---
 
 Just spent some time playing with [OKpalette](https://okpalette.color.pizza/), a color extraction tool by [David Aerne](https://elastiq.ch/), and I'm in awe.

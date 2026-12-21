@@ -15,8 +15,13 @@ import { linkCredit, type Item } from '@utils/syndicationText';
  * Every post links back to the entry on this site, so Bridgy can later
  * send responses back here as webmentions.
  *
- * The 10 is only a window: the function's 7-day cutoff and its record in
- * Netlify Blobs decide what actually gets posted.
+ * Each item also says which file the entry is (`source`), and where it was
+ * posted already (`syndication`, from its front matter), so the function
+ * knows what to post and where to write down the posts it makes.
+ *
+ * The 10 is only a window: the function's 7-day cutoff, its record in
+ * Netlify Blobs and the entries' front matter decide what actually gets
+ * posted.
  */
 export async function GET(context: APIContext) {
 	const origin = context.site!.origin;
@@ -26,6 +31,8 @@ export async function GET(context: APIContext) {
 		const url = new URL(entry.absoluteURL, origin).href;
 		const base = {
 			url,
+			source: entry.filePath!,
+			syndication: entry.data.syndication,
 			collection: entry.collection,
 			pubDate: entry.data.pubDate.toISOString(),
 		};

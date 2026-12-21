@@ -3,8 +3,8 @@ import type { SyndicationLinks } from '@utils/syndicationLinks';
 import { listParts } from '@utils/list';
 
 // After an entry: where to reply. Links to the entry's own posts on Bluesky
-// and Mastodon, where replies come back here through Bridgy (see
-// @utils/syndicationLinks), and email. Entries never posted there get email only.
+// and Mastodon, kept in its front matter (see @utils/syndicationLinks), where
+// replies come back here through Bridgy, and email. Entries never posted there get email only.
 // Then a form for replies written on other blogs: it sends a webmention to
 // webmention.io, which checks that the page links here. The visitor lands
 // on webmention.io's status page; the response shows after the next

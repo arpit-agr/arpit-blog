@@ -8,6 +8,8 @@ tags:
   - 'til'
 mentions:
   - 'Paweł Grzybek'
+syndication:
+  bluesky: 'https://bsky.app/profile/arpit.codes/post/3mmnnyecnik2p'
 ---
 
 Today I learned that text decorations aren't inherited. They propagate to their descendants. I picked this up from [Paweł Grzybek's post on Mastodon](https://mastodon.social/@pawelgrzybek/116623309838307564), where [Temani Afif](https://front-end.social/@css/116623467529621115) pointed it out.

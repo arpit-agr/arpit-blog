@@ -4,6 +4,8 @@ tags:
   - 'css'
   - 'cascade'
   - 'inheritance'
+syndication:
+  bluesky: 'https://bsky.app/profile/arpit.codes/post/3mfnvhemi4s2n'
 ---
 
 I keep forgetting how each of the following CSS values rolls back a declaration to a different point in the cascade. It was about time I jotted it down for my future self before it slips my mind again for the 1000th time.

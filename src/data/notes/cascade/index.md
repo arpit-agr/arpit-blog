@@ -7,6 +7,8 @@ mentions:
   - 'Miriam Suzanne'
   - 'Manuel Matuzović'
   - 'Bramus'
+syndication:
+  bluesky: 'https://bsky.app/profile/arpit.codes/post/3mi777hlens2c'
 ---
 
 I built a [visual explainer of the CSS Cascade](https://cascade.arpit.codes/), the algorithm that determines the "winning value" from a list of competing declarations.
