@@ -1,6 +1,6 @@
 import type { APIContext } from 'astro';
 import { loadAllEntries } from '@utils/loadAllEntries';
-import { plainTextWithLinks } from '@utils/entryName';
+import { parseOptions, plainTextWithLinks } from '@utils/entryName';
 import type { Item } from '@utils/syndicationText';
 
 /**
@@ -32,7 +32,10 @@ export async function GET(context: APIContext) {
 		if (entry.collection !== 'notes') {
 			return { ...base, title: entry.data.title, text: entry.data.title };
 		}
-		const { text, links } = plainTextWithLinks(entry.body ?? '');
+		const { text, links } = plainTextWithLinks(
+			entry.body ?? '',
+			parseOptions(entry),
+		);
 		return {
 			...base,
 			text,

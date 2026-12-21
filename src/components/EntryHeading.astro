@@ -1,6 +1,6 @@
 ---
 import type { AnyEntry } from '@appTypes/entries';
-import { firstSentence } from '@utils/entryName';
+import { firstSentence, parseOptions } from '@utils/entryName';
 import { host } from '@utils/sources';
 
 interface Props {
@@ -25,12 +25,12 @@ const site = linkHost === 'youtube.com' ? 'YouTube' : linkHost;
 	entry.collection === 'notes' && (
 		<>
 			<Tag class="visually-hidden" data-pagefind-ignore>
-				{firstSentence(entry.body ?? '')}
+				{firstSentence(entry.body ?? '', parseOptions(entry))}
 			</Tag>
 			<span
 				hidden
 				data-pagefind-meta="title[data-title]"
-				data-title={firstSentence(entry.body ?? '')}
+				data-title={firstSentence(entry.body ?? '', parseOptions(entry))}
 			/>
 		</>
 	)
