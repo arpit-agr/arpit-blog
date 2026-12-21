@@ -17,6 +17,11 @@
 // until search.js shows them, so without JavaScript (when the form goes
 // to DuckDuckGo) and on arriving with ?q= there's nothing to hide.
 //
+// When a word of the query is in no entry, the results are for the rest
+// of it, or for a close word instead (@utils/searchFallback). The status
+// says so, and links to the search that ran: "21 results for
+// ‘accessibility’, no matches found for ‘accessibilityx’".
+//
 // Results come 20 at a time, with Show more for the rest. The status
 // heading isn't a live region: it also says "Searching…", so screen
 // readers would hear every search twice. #search-announcer, last and

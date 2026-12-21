@@ -1,5 +1,6 @@
 import { searchExcerpt } from '@utils/searchExcerpt';
 import { matchPages } from '@utils/searchPages';
+import { checkWords, dropFiller, rewrite } from '@utils/searchFallback';
 import { formatShortDay } from '@utils/date';
 
 /**
@@ -16,6 +17,7 @@ const debounce = (fn, ms) => {
 
 const KINDS = { notes: 'Note', links: 'Link', articles: 'Article' };
 const anyOf = new Intl.ListFormat('en', { type: 'disjunction' });
+const quoted = (words) => words.map((word) => `‘${word}’`);
 const PAGE_SIZE = 20;
 // How long a search runs before screen readers are told it's searching.
 const SLOW_SEARCH_MS = 1000;
@@ -104,36 +106,66 @@ class Search {
 		`;
 	}
 
+	// A link to this page searching for `query`, with the kinds and sort
+	// as they are. A click runs it in place (hydrate); the href is for
+	// opening it in a new tab.
+	searchLink(query) {
+		const url = new URL(window.location);
+		url.searchParams.set('q', query);
+		const link = document.createElement('a');
+		link.href = url;
+		link.textContent = query;
+		return link;
+	}
+
 	/**
 	 * The status above the results, and the page title. "Searching…" and
 	 * the one-letter hint are only shown: screen readers hear the final
 	 * status alone, from the live region, not every step to it.
+	 *
+	 * `missed` are the words of the query in no entry. With them, `query`
+	 * is what was searched instead, and it's a link to that search: "21
+	 * results for ‘accessibility’, no matches found for ‘accessibilityx’".
 	 */
-	updateUI(count, query, isLoading = false) {
-		let statusText = 'Results';
+	updateUI(count, query, isLoading = false, missed = []) {
 		let titleText = 'Search';
+		// The status either side of the query, where its link may go; with
+		// nothing after, there's no query in it.
+		let before = 'Results';
+		let after = '';
 
 		// "… in notes or links": the "or" says the kinds are a union.
 		const kinds = this.pressedKinds();
 		const scope = kinds.length ? ` in ${anyOf.format(kinds)}` : '';
+		const corrected = missed.length
+			? `, no matches found for ${anyOf.format(quoted(missed))}`
+			: '';
 
 		if (query.length === 1) {
-			statusText = 'Keep typing: searches start at two letters';
+			before = 'Keep typing: searches start at two letters';
 		} else if (isLoading) {
-			statusText = `Searching for ‘${query}’…`;
+			before = `Searching for ‘${query}’…`;
 		} else if (query.length > 1) {
 			if (count > 0) {
 				const plural = count !== 1 ? 's' : '';
-				statusText = `${count} result${plural} for ‘${query}’${scope}`;
+				before = `${count} result${plural} for ‘`;
 			} else {
-				statusText = `No matches found for ‘${query}’${scope}`;
+				before = 'No matches found for ‘';
 			}
+			after = `’${scope}${corrected}`;
+		}
+		const statusText = after ? `${before}${query}${after}` : before;
+
+		if (after) {
 			titleText = `${statusText} - Search`;
 			this.announcer.textContent = statusText;
 		}
-
 		if (query.length <= 1) this.announcer.textContent = '';
-		this.searchResultsCount.textContent = statusText;
+		this.searchResultsCount.replaceChildren(
+			...(after
+				? [before, missed.length ? this.searchLink(query) : query, after]
+				: [before]),
+		);
 		document.title = `${titleText} | Arpit's Blog`;
 	}
 
@@ -258,22 +290,66 @@ class Search {
 			}
 
 			const kinds = this.pressedKinds();
-			const search = await pagefind.search(expandAliases(value), {
-				// Always a collection filter: an empty `any` matches every
-				// kind, and Pagefind only counts by kind when filtering.
-				filters: { collection: { any: kinds } },
-				// Without a sort, Pagefind ranks by relevance.
-				...(this.newestFirst() && { sort: { date: 'desc' } }),
-			});
-			if (isStale()) return;
-
+			const run = (query) =>
+				pagefind.search(query, {
+					// Always a collection filter: an empty `any` matches every
+					// kind, and Pagefind only counts by kind when filtering.
+					filters: { collection: { any: kinds } },
+					// Without a sort, Pagefind ranks by relevance.
+					...(this.newestFirst() && { sort: { date: 'desc' } }),
+				});
 			// Only the first page's data loads now (each result is a fetch);
 			// the rest wait for Show more. Loaded before the old results go,
 			// so the list never flashes empty.
-			const firstPage = await Promise.all(
-				search.results.slice(0, PAGE_SIZE).map((r) => r.data()),
-			);
+			const load = (search) =>
+				Promise.all(search.results.slice(0, PAGE_SIZE).map((r) => r.data()));
+
+			// Filler ("why is", "the") left out, as Pagefind would otherwise
+			// want it in every result. In quotes, the words are the phrase.
+			const exact = value.includes('"');
+			let query = exact
+				? expandAliases(value)
+				: dropFiller(expandAliases(value));
+			let search = await run(query);
 			if (isStale()) return;
+			let firstPage = await load(search);
+			if (isStale()) return;
+
+			// A word in no entry, Pagefind cuts short and searches anyway
+			// ("inclusive" finds "in"): search without it, or for the word
+			// it's close to, and say so (@utils/searchFallback). A query
+			// in quotes is exact already, so it can't fall back.
+			let missed = [];
+			if (!exact) {
+				const checks = await checkWords(
+					query,
+					firstPage.flatMap((result) => {
+						const content = result.content.split(/\s+/);
+						return result.locations.map((i) => content[i] ?? '');
+					}),
+					async (word) =>
+						(await pagefind.search(`"${word}"`)).results.length > 0,
+				);
+				if (isStale()) return;
+				const rewritten = rewrite(checks);
+				if (rewritten !== null) {
+					// With nothing left to search for, there are simply no
+					// matches: the status says so, nothing more to explain.
+					if (rewritten) {
+						missed = checks
+							.filter((c) => c.status !== 'found')
+							.map((c) => c.word);
+						query = rewritten;
+						search = await run(query);
+						if (isStale()) return;
+						firstPage = await load(search);
+						if (isStale()) return;
+					} else {
+						search = { results: [], unfilteredResultCount: 0 };
+						firstPage = [];
+					}
+				}
+			}
 
 			this.renderPages(pages, expandAliases(value));
 			this.searchResultsList.innerHTML = firstPage
@@ -300,7 +376,8 @@ class Search {
 			// 2. Update with the actual results
 			const count = search.results.length;
 			this.setBusy(null);
-			this.updateUI(count, value, false);
+			// After a rewrite, the count is for what was searched.
+			this.updateUI(count, missed.length ? query : value, false, missed);
 			this.searchResultsList.classList.toggle(
 				'search-results-notfound',
 				count === 0,
@@ -446,6 +523,20 @@ class Search {
 		// A suggestion searches here and now, without reloading the page.
 		// It hides once the search runs, so focus goes back to the field.
 		this.suggestions.addEventListener('click', (event) => {
+			const link = event.target.closest('a');
+			if (!link) return;
+			event.preventDefault();
+
+			text.value = link.textContent;
+			this.updateURL(text.value);
+			updateClear();
+			this.performSearch(text.value);
+			text.focus();
+		});
+
+		// So does the corrected search the status links to: its words go
+		// in the field, ready to type on from.
+		this.searchResultsCount.addEventListener('click', (event) => {
 			const link = event.target.closest('a');
 			if (!link) return;
 			event.preventDefault();
