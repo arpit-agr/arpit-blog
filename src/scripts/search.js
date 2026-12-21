@@ -52,6 +52,8 @@ class Search {
 		// Bumped by every search, so one that finishes late can tell
 		// a newer one has started and drop its results.
 		this.latestSearch = 0;
+		// The query whose results the status counts, if it counts any.
+		this.shownQuery = null;
 		// What the results are narrowed to, and how they're sorted. The
 		// facet buttons are rebuilt by every search, so these are kept
 		// here rather than read from them.
@@ -317,8 +319,11 @@ class Search {
 		const isStale = () => searchId !== this.latestSearch;
 
 		if (value.length > 1) {
-			// 1. Show the "Searching..." state immediately
-			this.updateUI(0, value, true);
+			// 1. A new query says "Searching…" at once. A sort or facet
+			// re-runs the query shown: its status stays until the new one,
+			// as the longer "Searching…" would wrap the sort onto a line
+			// of its own and back on a narrow screen.
+			if (value !== this.shownQuery) this.updateUI(0, value, true);
 			this.searchResults.classList.remove('hidden');
 			this.suggestions.hidden = true;
 			this.setBusy(value);
@@ -407,6 +412,7 @@ class Search {
 			this.setBusy(null);
 			// After a rewrite, the count is for what was searched.
 			this.updateUI(count, missed.length ? query : value, false, missed);
+			this.shownQuery = value;
 			this.searchResultsList.classList.toggle(
 				'search-results-notfound',
 				count === 0,
@@ -421,7 +427,9 @@ class Search {
 			this.searchResults.classList.remove('hidden');
 			this.searchPages.hidden = true;
 			this.sortButton.hidden = true;
+			this.shownQuery = null;
 		} else {
+			this.shownQuery = null;
 			await this.browse(isStale);
 		}
 	}
@@ -470,6 +478,7 @@ class Search {
 	// or nothing at all; the next search tries again.
 	showLoadError() {
 		this.setBusy(null);
+		this.shownQuery = null;
 		this.searchResultsCount.textContent =
 			'Search couldn’t load. Check your connection and try again.';
 		this.announcer.textContent = this.searchResultsCount.textContent;

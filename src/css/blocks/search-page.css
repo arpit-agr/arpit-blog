@@ -85,14 +85,15 @@
 }
 
 /* While a search runs (search.js marks it aria-busy), everything but
-   the status is the last query's: it fades. The delay is longer than a
-   fast search (the 300ms debounce plus a little), so on a quick
-   connection nothing flickers as you type; on a slow one it fades. */
-#search-results > :not(#search-results-count) {
+   the status row (the status and the sort just pressed) is the last
+   query's: it fades. The delay is longer than a fast search (the 300ms
+   debounce plus a little), so on a quick connection nothing flickers as
+   you type; on a slow one it fades. */
+#search-results > :not(:has(#search-results-count)) {
 	transition: opacity 0.15s var(--ease-2);
 }
 
-#search-results[aria-busy='true'] > :not(#search-results-count) {
+#search-results[aria-busy='true'] > :not(:has(#search-results-count)) {
 	opacity: 0.4;
 	transition-delay: 0.4s;
 }
