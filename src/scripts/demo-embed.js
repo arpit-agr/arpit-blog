@@ -28,18 +28,20 @@ class DemoEmbed extends HTMLElement {
 		this.iframe = this.stage.querySelector('iframe');
 		this.video = this.stage.querySelector('video');
 
-		if (this.video) this.addSwitch();
+		if (!this.video) return;
+		this.addSwitch();
 
 		// A browser without what the demo needs starts on the recording.
 		// Saying so is the demo's job, so CodePen shows it too.
 		const needs = this.dataset.supports;
-		if (this.video && needs && !CSS.supports(needs)) this.show('recording');
+		this.show(needs && !CSS.supports(needs) ? 'recording' : 'live');
 	}
 
-	// Live demo / Recording, in place of the page's Live demo label: switching
-	// one switches every demo in the same post, as a reader who wants one
-	// recording likely wants them all. Only the post: a list page's other
-	// posts are other demos altogether.
+	// Live demo / Recording, in place of the page's Live demo label. Each
+	// demo has its own: why a reader switches (their browser lacks what
+	// this demo needs, or they want to compare its two) is about the one
+	// demo, and a switch that changed others off-screen would put a demo
+	// its browser can't run back on its live version.
 	addSwitch() {
 		const group = document.createElement('div');
 		group.className = 'demo-modes';
@@ -51,45 +53,17 @@ class DemoEmbed extends HTMLElement {
 				'data-mode': mode,
 				'aria-pressed': String(mode === 'live'),
 			});
-			option.addEventListener('click', () => this.showEverywhere(mode));
+			// The pressed one is already showing: pressing it again does nothing.
+			option.addEventListener('click', () => {
+				if (this.dataset.mode !== mode) this.show(mode, true);
+			});
 			return option;
 		});
-		// Says when the switch changed the post's other demos too, which a
-		// screen reader wouldn't otherwise know.
-		this.status = document.createElement('p');
-		this.status.className = 'visually-hidden';
-		this.status.setAttribute('role', 'status');
-		group.append(...this.modeButtons, this.status);
+		group.append(...this.modeButtons);
 		this.querySelector('[data-demo-modes]').replaceChildren(group);
 	}
 
-	showEverywhere(mode) {
-		const post = this.closest('article') ?? document;
-		const others = [...post.querySelectorAll('demo-embed')].filter(
-			(demo) => demo !== this && demo.video && demo.dataset.mode !== mode,
-		);
-		// Demos above this one change height too: keep this one in place.
-		// Measuring forces a layout mid-click, so only when one above changes:
-		// with none (a post with one demo, say) this one can't move.
-		const above = others.some(
-			(demo) => demo.compareDocumentPosition(this) & Node.DOCUMENT_POSITION_FOLLOWING,
-		);
-		const top = above ? this.getBoundingClientRect().top : 0;
-		this.show(mode, true);
-		for (const demo of others) demo.show(mode);
-		if (above) {
-			const shift = this.getBoundingClientRect().top - top;
-			if (Math.abs(shift) > 0.5)
-				window.scrollBy({ top: shift, behavior: 'instant' });
-		}
-		const count = others.length;
-		this.status.textContent = count
-			? `The post’s other ${count === 1 ? 'demo shows its' : `${count} demos show their`} ${mode === 'live' ? 'live demo' : 'recording'} too.`
-			: '';
-	}
-
 	show(mode, play = false) {
-		if (!this.video) return;
 		const recording = mode === 'recording';
 		this.dataset.mode = mode;
 		for (const option of this.modeButtons) {
