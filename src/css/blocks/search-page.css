@@ -48,7 +48,7 @@
    search page's sidebar column. */
 .search-facets {
 	--flow-space: var(--space-l);
-	--cluster-gap: var(--space-2xs);
+	--cluster-gap: var(--space-2xs) var(--space-3xs);
 
 	/* A pressed facet's count is as dark as its name: one more sign it's
 	   pressed. */

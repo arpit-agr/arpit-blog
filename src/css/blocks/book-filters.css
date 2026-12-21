@@ -1,5 +1,5 @@
 .book-filters {
-	--cluster-gap: var(--space-2xs);
+	--cluster-gap: var(--space-2xs) var(--space-3xs);
 	/* It only works with JavaScript, so without it there is no filter. */
 	display: none;
 
