@@ -33,6 +33,7 @@ const KIND_FACETS = [
 ];
 // How long a search runs before screen readers are told it's searching.
 const SLOW_SEARCH_MS = 1000;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 // Numeronyms the posts spell out. Pagefind doesn't index "a11y" as a
 // word, so on its own it loosely matches most of the site.
@@ -129,8 +130,14 @@ class Search {
 			title: result.meta.title,
 		});
 
+		// Its view transition name, from its URL, so a sort or facet can
+		// move it to its new place (swap). A custom property, only used
+		// while that runs (search-page.css): named all the time, results
+		// would join the cross-document transitions too.
+		const name = this.escapeHTML(`result-${CSS.escape(result.url)}`);
+
 		return `
-			<li class="search-result flow">
+			<li class="search-result flow" style="--result-name: ${name}">
 				<h3 class="entry-title"><a href="${url}">${title}</a></h3>
 				<p>${excerpt}</p>
 				<p class="entry-footer">${KINDS[kind] ?? ''} · <time datetime="${this.escapeHTML(result.meta.date)}">${date}</time></p>
@@ -314,7 +321,41 @@ class Search {
 		}, SLOW_SEARCH_MS);
 	}
 
-	async performSearch(value) {
+	// Puts new results in place with `render`, which only writes: what it
+	// shows is loaded first. After a sort or a facet (`animate`), in a
+	// view transition (search-page.css): results that stay slide to their
+	// new places, the rest fade out or in. A newer search makes the
+	// render a no-op, so a transition that ends late can't bring back
+	// results the newer one replaced.
+	swap(render, { animate, isStale }) {
+		const update = () => {
+			if (!isStale()) render();
+		};
+		if (!animate || !document.startViewTransition || reduceMotion.matches) {
+			update();
+			return;
+		}
+
+		// Only the results are snapshotted: while the class is on, the
+		// page isn't, so the status, sort and facets update in place.
+		const root = document.documentElement;
+		root.classList.add('moving-results');
+		// A second press before the first transition ends skips it (as
+		// book-filters.js does); the rejections that raises can be
+		// ignored. Only the latest transition takes the class off.
+		const transition = document.startViewTransition(update);
+		this.latestTransition = transition;
+		transition.ready.catch(() => {});
+		transition.updateCallbackDone.catch(() => {});
+		transition.finished
+			.catch(() => {})
+			.then(() => {
+				if (transition !== this.latestTransition) return;
+				root.classList.remove('moving-results');
+			});
+	}
+
+	async performSearch(value, { animate = false } = {}) {
 		const searchId = ++this.latestSearch;
 		const isStale = () => searchId !== this.latestSearch;
 
@@ -388,34 +429,34 @@ class Search {
 				}
 			}
 
-			this.renderPages(pages, expandAliases(value));
-			this.searchResultsList.innerHTML = firstPage
-				.map((result) => this.createResultHTML(result))
-				.join('');
-			this.unshown = search.results.slice(PAGE_SIZE);
-			this.updateMore();
-
 			const totals =
 				search.results.length || search.unfilteredResultCount
 					? await this.kindTotals(search, (kinds) => run(query, kinds))
 					: {};
 			if (isStale()) return;
-			this.renderFacets(
-				totals,
-				search.filters?.tag ?? {},
-				search.results.length,
-			);
-			this.renderSort(search.results.length);
 
 			// 2. Update with the actual results
 			const count = search.results.length;
-			this.setBusy(null);
-			// After a rewrite, the count is for what was searched.
-			this.updateUI(count, missed.length ? query : value, false, missed);
-			this.shownQuery = value;
-			this.searchResultsList.classList.toggle(
-				'search-results-notfound',
-				count === 0,
+			this.swap(
+				() => {
+					this.renderPages(pages, expandAliases(value));
+					this.searchResultsList.innerHTML = firstPage
+						.map((result) => this.createResultHTML(result))
+						.join('');
+					this.unshown = search.results.slice(PAGE_SIZE);
+					this.updateMore();
+					this.renderFacets(totals, search.filters?.tag ?? {}, count);
+					this.renderSort(count);
+					this.setBusy(null);
+					// After a rewrite, the count is for what was searched.
+					this.updateUI(count, missed.length ? query : value, false, missed);
+					this.shownQuery = value;
+					this.searchResultsList.classList.toggle(
+						'search-results-notfound',
+						count === 0,
+					);
+				},
+				{ animate, isStale },
 			);
 		} else if (value.length === 1) {
 			// One letter: only the status shows, asking for another. The
@@ -430,7 +471,7 @@ class Search {
 			this.shownQuery = null;
 		} else {
 			this.shownQuery = null;
-			await this.browse(isStale);
+			await this.browse(isStale, animate);
 		}
 	}
 
@@ -484,7 +525,7 @@ class Search {
 		this.announcer.textContent = this.searchResultsCount.textContent;
 	}
 
-	async browse(isStale) {
+	async browse(isStale, animate) {
 		this.setBusy(null);
 		this.searchPages.hidden = true;
 		// Newest first is the only order without a query.
@@ -536,24 +577,33 @@ class Search {
 					);
 		if (isStale()) return;
 
-		this.suggestions.hidden = true;
-		this.searchResults.classList.remove('hidden');
-		this.searchResultsList.innerHTML = firstPage
-			.map((result) => this.createResultHTML(result))
-			.join('');
-		this.unshown = search.results.slice(PAGE_SIZE);
-		this.updateMore();
 		const count = search.results.length;
-		this.searchResultsList.classList.toggle(
-			'search-results-notfound',
-			count === 0,
-		);
-		this.renderFacets(totals, search.filters?.tag ?? {}, count);
-
 		const status = `${count} ${count === 1 ? 'entry' : 'entries'}${this.scope()}`;
-		this.searchResultsCount.textContent = status;
-		this.announcer.textContent = status;
-		document.title = `${status} - Search | Arpit's Blog`;
+		this.swap(
+			() => {
+				this.suggestions.hidden = true;
+				this.searchResults.classList.remove('hidden');
+				this.searchResultsList.innerHTML = firstPage
+					.map((result) => this.createResultHTML(result))
+					.join('');
+				this.unshown = search.results.slice(PAGE_SIZE);
+				this.updateMore();
+				this.searchResultsList.classList.toggle(
+					'search-results-notfound',
+					count === 0,
+				);
+				this.renderFacets(totals, search.filters?.tag ?? {}, count);
+				this.searchResultsCount.textContent = status;
+				this.announcer.textContent = status;
+				document.title = `${status} - Search | Arpit's Blog`;
+			},
+			// From the facets for every entry to the first chosen, the
+			// results only appear: nothing to move from.
+			{
+				animate: animate && !this.searchResults.classList.contains('hidden'),
+				isStale,
+			},
+		);
 	}
 
 	// A toggle button, "html (2)": pressed when chosen. Each facet keeps
@@ -808,7 +858,7 @@ class Search {
 			button.setAttribute('aria-pressed', String(chosen.has(value)));
 
 			this.updateURL(text.value);
-			this.performSearch(text.value);
+			this.performSearch(text.value, { animate: true });
 		});
 
 		// Every topic, or back to the most common: the same counts drawn
@@ -823,14 +873,14 @@ class Search {
 			this.selectedKinds.clear();
 			this.selectedTags.clear();
 			this.updateURL(text.value);
-			this.performSearch(text.value);
+			this.performSearch(text.value, { animate: true });
 		});
 
 		this.sortButton.addEventListener('click', () => {
 			this.newest = !this.newest;
 			this.sortButton.setAttribute('aria-pressed', String(this.newest));
 			this.updateURL(text.value);
-			this.performSearch(text.value);
+			this.performSearch(text.value, { animate: true });
 		});
 
 		// Arrow keys between a group's buttons come from focusgroup. Where

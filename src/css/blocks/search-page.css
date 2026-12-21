@@ -98,6 +98,50 @@
 	transition-delay: 0.4s;
 }
 
+/* A sort or facet swaps the results in a view transition (search.js),
+   as the book filters do (book-list.css). Results that stay slide to
+   their new places; results that leave fade out first, and new ones
+   fade in after them, so nothing slides across a result still fading.
+   While it runs, the page isn't snapshotted: the status, sort and
+   facets update in place, and stay clickable through the overlay. */
+:root.moving-results {
+	view-transition-name: none;
+
+	&::view-transition {
+		pointer-events: none;
+	}
+
+	& #search-results-list > li {
+		view-transition-name: var(--result-name);
+		view-transition-class: result;
+	}
+}
+
+::view-transition-group(.result) {
+	animation-duration: 350ms;
+	animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-old(.result):only-child {
+	animation: result-leave 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(.result):only-child {
+	animation: result-enter 250ms cubic-bezier(0, 0, 0.2, 1) 150ms both;
+}
+
+@keyframes result-leave {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes result-enter {
+	from {
+		opacity: 0;
+	}
+}
+
 /* Loading the next page: the label says so; the cursor agrees. */
 .search-more[aria-disabled='true'] {
 	cursor: progress;
