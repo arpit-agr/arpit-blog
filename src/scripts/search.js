@@ -80,7 +80,6 @@ class Search {
 		this.searchPages = null;
 		this.pages = null;
 		this.suggestions = null;
-		this.noResults = null;
 		this.announcer = null;
 		this.moreButton = null;
 		// Results found but not shown yet: Show more loads them.
@@ -409,14 +408,6 @@ class Search {
 				'search-results-notfound',
 				count === 0,
 			);
-
-			// No match isn't the end: other words, the topic and people
-			// pages, or the same search on DuckDuckGo (as without JavaScript).
-			this.noResults.hidden = count > 0;
-			const elsewhere = new URL('https://duckduckgo.com/');
-			elsewhere.searchParams.set('q', value);
-			elsewhere.searchParams.set('sites', 'arpit.blog');
-			this.noResults.querySelector('.search-elsewhere').href = elsewhere;
 		} else if (value.length === 1) {
 			// One letter: only the status shows, asking for another. The
 			// facets stay as they were until there's something to search.
@@ -427,7 +418,6 @@ class Search {
 			this.searchResults.classList.remove('hidden');
 			this.searchPages.hidden = true;
 			this.sortButton.hidden = true;
-			this.noResults.hidden = true;
 		} else {
 			await this.browse(isStale);
 		}
@@ -485,7 +475,6 @@ class Search {
 	async browse(isStale) {
 		this.setBusy(null);
 		this.searchPages.hidden = true;
-		this.noResults.hidden = true;
 		// Newest first is the only order without a query.
 		this.sortButton.hidden = true;
 
@@ -768,7 +757,6 @@ class Search {
 		this.searchResultsCount = document.getElementById('search-results-count');
 		this.searchPages = document.querySelector('.search-pages');
 		this.suggestions = document.querySelector('.search-suggestions');
-		this.noResults = document.querySelector('.search-noresults');
 		this.announcer = document.getElementById('search-announcer');
 		this.moreButton = document.querySelector('.search-more');
 		this.moreButton.addEventListener('click', () => this.showMore());
