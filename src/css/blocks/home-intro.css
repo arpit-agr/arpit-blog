@@ -5,7 +5,6 @@
 		shape-outside: circle(50%) border-box;
 		shape-margin: 1ch;
 		margin-inline-end: 1ch;
-		margin-block-start: 0.5ex;
 		inline-size: 3lh;
 		block-size: 3lh;
 		border-radius: 50%;
@@ -17,6 +16,6 @@
 	.greeting {
 		--flow-space: 0;
 
-		font-size: var(--font-size-display);
+		font-size: var(--font-size-page-title);
 	}
 }
