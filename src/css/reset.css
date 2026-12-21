@@ -8,12 +8,6 @@
 	margin: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	@view-transition {
-		navigation: auto;
-	}
-}
-
 html {
 	block-size: 100%;
 	@media (prefers-reduced-motion: no-preference) {

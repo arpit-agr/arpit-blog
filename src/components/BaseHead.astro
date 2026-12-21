@@ -35,6 +35,18 @@ const {
 	document.documentElement.classList.add('js');
 </script>
 
+<!-- Cross-document view transitions. Inline, not in style.css: Chrome looks
+     for the opt-in early in the new page, and when it isn't there yet it
+     skips the transition and logs "InvalidStateError: Transition was aborted
+     because of invalid state. ViewTransition opt-in disabled". -->
+<style is:inline>
+	@media (prefers-reduced-motion: no-preference) {
+		@view-transition {
+			navigation: auto;
+		}
+	}
+</style>
+
 <Font cssVariable="--font-sans-serif" preload />
 <link rel="stylesheet" href={stylesUrl} />
 
