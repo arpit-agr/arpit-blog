@@ -3,6 +3,7 @@ import { matchPages } from '@utils/searchPages';
 import { checkWords, dropFiller, rewrite } from '@utils/searchFallback';
 import { formatShortDay } from '@utils/date';
 import { joinChosen } from '@utils/joinChosen';
+import { listParts } from '@utils/list';
 
 /**
  * Utility: Debounce
@@ -268,15 +269,20 @@ class Search {
 		return this.pages;
 	}
 
-	// Each group lists its matches as links with their entry counts, and
-	// hides when it has none; the block hides when both do.
+	// Each group lists its matches as a sentence, like the sidebar's
+	// Topics: "css (34), css-grid (5) and layout (3)." It hides when it
+	// has none; the block hides when both do.
 	renderPages(pages, query) {
 		let any = false;
 		for (const section of this.searchPages.querySelectorAll('[data-pages]')) {
 			const matches = matchPages(pages[section.dataset.pages] ?? [], query);
-			section.querySelector('ul').replaceChildren(
-				...matches.map(({ name, url, count }) => {
-					const item = document.createElement('li');
+			section.querySelector('p').replaceChildren(
+				...listParts(matches).map((part) => {
+					if ('literal' in part) return part.literal;
+					const { name, url, count } = part.item;
+					// A name and its count wrap together.
+					const item = document.createElement('span');
+					item.className = 'text-nowrap';
 					const link = document.createElement('a');
 					link.href = url;
 					link.textContent = name;
@@ -286,6 +292,7 @@ class Search {
 					item.append(link, ' ', total);
 					return item;
 				}),
+				matches.length ? '.' : '',
 			);
 			section.hidden = matches.length === 0;
 			any ||= matches.length > 0;

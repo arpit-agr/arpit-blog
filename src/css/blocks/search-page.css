@@ -33,11 +33,22 @@
 }
 
 /* Topic and person pages matching the query (search.js), above the
-   entries, and before a search, suggested searches: a line of links
-   each, like the sidebar's Topics. */
-.search-pages,
+   entries: each group a label and a sentence of links, like the
+   sidebar's Topics. */
+.search-pages {
+	--cluster-gap: var(--space-2xs) var(--space-3xs);
+}
+
+/* Before a search, suggested searches: a line of links. */
 .search-suggestions {
-	--cluster-gap: var(--space-3xs) var(--space-s);
+	--cluster-gap: var(--space-3xs) var(--space-2xs);
+}
+
+#search-topics,
+#search-people {
+	font-size: var(--font-size-body);
+	font-weight: var(--font-weight-medium);
+	text-transform: none;
 }
 
 .no-js .search-sidebar {
