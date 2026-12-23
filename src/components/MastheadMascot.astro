@@ -1,0 +1,27 @@
+---
+import { MASTHEAD, mastheadPair, type Pose } from '@utils/mascot';
+
+// It says hi on the homepage, reads among the books and helps with searching.
+const { pathname } = Astro.url;
+const pose: Pose =
+	pathname === '/'
+		? 'waving'
+		: /^\/(library|antilibrary)\//.test(pathname)
+			? 'reading'
+			: /^\/search\//.test(pathname)
+				? 'searching'
+				: 'standing';
+
+const { width, height, head } = MASTHEAD;
+const art = {
+	'--art-width': `${width}px`,
+	'--art-height': `${height}px`,
+	'--art-head-x': `${head.x}px`,
+	'--art-head-y': `${head.y}px`,
+	'--art-head-radius': `${head.r}px`,
+};
+---
+
+<div class="masthead-mascot" data-pose={pose} style={art} aria-hidden="true">
+	<svg viewBox={`0 0 ${width} ${height}`} set:html={mastheadPair(pose)} />
+</div>

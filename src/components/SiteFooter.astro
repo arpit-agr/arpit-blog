@@ -1,4 +1,6 @@
 ---
+import SiteCrowd from '@components/SiteCrowd.astro';
+
 // The footer holds only what the navigation and sidebar don't.
 const links = [
 	{ label: 'Archive', href: '/archive/' },
@@ -32,3 +34,4 @@ const { pathname } = Astro.url;
 		}
 	</ul>
 </footer>
+<SiteCrowd />

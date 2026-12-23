@@ -1,0 +1,262 @@
+/**
+ * The mascot: the favicon's marigold, with its dark middle grown into a face.
+ * Pure functions that return SVG markup, so the masthead can inline it and
+ * /mascot/*.svg can serve it as images. By day it's awake; in a dark scheme
+ * it's asleep.
+ */
+
+// The theme's --color-midnight and --color-marigold, spelled out because an
+// SVG used as an image can't read the page's custom properties.
+const INK = '#1b2130';
+const MARIGOLD = '#ffb800';
+const CREAM = '#fff8e6';
+const LEAF = '#4f9a5f';
+const BLUE = '#2c4b85';
+const SKY = '#9cb8ee';
+
+export type Eyes = 'open' | 'happy' | 'wink' | 'asleep';
+export type Extra = 'glasses' | 'headphones' | 'beret' | 'bow';
+/** What the masthead's mascot is up to. */
+export type Pose = 'standing' | 'waving' | 'reading' | 'searching';
+
+interface Flower {
+	x: number;
+	y: number;
+	/** Radius, petals included. */
+	r: number;
+	colour?: string;
+	petals?: number;
+	/** One set of eyes, or a pair for CSS to pick from by colour scheme. */
+	eyes: Eyes | { day: Eyes; night: Eyes };
+	extra?: Extra;
+	tilt?: number;
+	/** Degrees its head droops when it falls asleep. */
+	nod?: number;
+	/** Seconds before it blinks. */
+	blinkAt?: number;
+}
+
+const n = (value: number) => +value.toFixed(1);
+
+function petalRing(r: number, count: number): string {
+	const rx = n(Math.min(r * 0.36, (r * 1.75) / count));
+	return Array.from(
+		{ length: count },
+		(_, i) =>
+			`<ellipse rx="${rx}" ry="${n(r * 0.4)}" cy="${n(-r * 0.6)}" transform="rotate(${n((i * 360) / count)})"/>`,
+	).join('');
+}
+
+// Eyes and extras are drawn in units of the face's radius, s.
+function drawEyes(eyes: Eyes, s: number): string {
+	const line = (d: string) =>
+		`<path d="${d}" fill="none" stroke="${CREAM}" stroke-width="${n(s * 0.17)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+	const bar = (x: number) =>
+		`<rect x="${n(x * s)}" y="${n(s * -0.44)}" width="${n(s * 0.28)}" height="${n(s * 0.8)}" rx="${n(s * 0.14)}" fill="${CREAM}"/>`;
+	const arcs = (y: number, bend: number) =>
+		line(
+			`M${n(s * -0.58)} ${n(s * y)}q${n(s * 0.22)} ${n(s * bend)} ${n(s * 0.44)} 0M${n(s * 0.14)} ${n(s * y)}q${n(s * 0.22)} ${n(s * bend)} ${n(s * 0.44)} 0`,
+		);
+	switch (eyes) {
+		case 'open':
+			return bar(-0.52) + bar(0.24);
+		case 'happy':
+			return arcs(0.1, -0.5);
+		case 'asleep':
+			return arcs(-0.05, 0.38);
+		case 'wink':
+			return (
+				bar(-0.42) +
+				line(
+					`M${n(s * 0.5)} ${n(s * -0.3)}l${n(s * -0.34)} ${n(s * 0.3)}l${n(s * 0.34)} ${n(s * 0.3)}`,
+				)
+			);
+	}
+}
+
+function drawExtra(extra: Extra, s: number): string {
+	switch (extra) {
+		case 'glasses':
+			return `<g fill="none" stroke="${CREAM}" stroke-width="${n(s * 0.12)}"><circle cx="${n(s * -0.46)}" r="${n(s * 0.4)}"/><circle cx="${n(s * 0.46)}" r="${n(s * 0.4)}"/><path d="M${n(s * -0.86)} 0L${n(s * -1.3)} ${n(s * -0.2)}M${n(s * 0.86)} 0L${n(s * 1.3)} ${n(s * -0.2)}"/></g>`;
+		case 'headphones':
+			return `<path d="M${n(s * -1.55)} ${n(s * 0.1)}A${n(s * 1.6)} ${n(s * 1.75)} 0 0 1 ${n(s * 1.55)} ${n(s * 0.1)}" fill="none" stroke="${SKY}" stroke-width="${n(s * 0.24)}"/><g fill="${BLUE}"><rect x="${n(s * -1.85)}" y="${n(s * -0.25)}" width="${n(s * 0.62)}" height="${n(s * 1.05)}" rx="${n(s * 0.3)}"/><rect x="${n(s * 1.23)}" y="${n(s * -0.25)}" width="${n(s * 0.62)}" height="${n(s * 1.05)}" rx="${n(s * 0.3)}"/></g>`;
+		case 'beret':
+			return `<g transform="rotate(-14) translate(0 ${n(s * -1.7)})"><ellipse rx="${n(s * 1.35)}" ry="${n(s * 0.58)}" fill="${BLUE}"/><path d="M0 ${n(s * -0.4)}q${n(s * 0.05)} ${n(s * -0.4)} ${n(s * 0.22)} ${n(s * -0.42)}" fill="none" stroke="${BLUE}" stroke-width="${n(s * 0.18)}" stroke-linecap="round"/></g>`;
+		case 'bow':
+			return `<g transform="translate(${n(s * 1.05)} ${n(s * -1.35)}) rotate(24)"><path d="M0 0L${n(s * -0.75)} ${n(s * -0.5)}V${n(s * 0.5)}ZM0 0L${n(s * 0.75)} ${n(s * -0.5)}V${n(s * 0.5)}Z" fill="${SKY}" stroke="${SKY}" stroke-width="${n(s * 0.2)}" stroke-linejoin="round"/><circle r="${n(s * 0.22)}" fill="${BLUE}"/></g>`;
+	}
+}
+
+function flower({
+	x,
+	y,
+	r,
+	colour = MARIGOLD,
+	petals = 6,
+	eyes,
+	extra,
+	tilt = 0,
+	nod,
+	blinkAt,
+}: Flower): string {
+	const s = r * 0.46;
+	const ring = petalRing(r, petals);
+	// Behind glasses, eyes are smaller, so they fit the lenses.
+	const look = (which: Eyes) =>
+		drawEyes(which, extra === 'glasses' ? s * 0.72 : s);
+	const blink =
+		blinkAt === undefined ? '' : ` style="animation-delay:${n(blinkAt)}s"`;
+	const face =
+		typeof eyes === 'string'
+			? `<g class="eyes"${blink}>${look(eyes)}</g>`
+			: `<g class="by-day"><g class="eyes"${blink}>${look(eyes.day)}</g></g><g class="by-night">${look(eyes.night)}</g>`;
+	const head = `<g fill="${INK}" stroke="${INK}" stroke-width="${n(Math.max(4, r * 0.13))}">${ring}</g><g fill="${colour}">${ring}<circle r="${n(r * 0.5)}"/></g><circle r="${n(s)}" fill="${INK}"/><g class="face">${face}${extra ? drawExtra(extra, s) : ''}</g>`;
+	return `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(tilt)})">${nod === undefined ? head : `<g class="head" style="--nod:${nod}deg">${head}</g>`}</g>`;
+}
+
+const stem = (d: string, width: number) =>
+	`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${width + 4.6}"/><path d="${d}" fill="none" stroke="${LEAF}" stroke-width="${width}"/>`;
+
+const leaf = (x: number, y: number, turn: number, scale: number) =>
+	`<g transform="translate(${x} ${y}) rotate(${turn}) scale(${scale})"><path class="leaf" d="M0 0C9-3 22-3 30-14C22-22 6-18 0 0Z" fill="${LEAF}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/></g>`;
+
+/** The masthead drawing's size, and its big flower's head: the CSS places the
+    drawing by these. */
+export const MASTHEAD = {
+	width: 300,
+	height: 140,
+	head: { x: 150, y: 52, r: 41 },
+};
+
+/** The masthead's pair, to go inside an <svg> of MASTHEAD's size. */
+export function mastheadPair(pose: Pose): string {
+	const props: Partial<Record<Pose, string>> = {
+		reading: `<g transform="translate(150 104) rotate(-6)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"><path d="M0 0L-24-7V14L0 21L24 14V-7Z" fill="${BLUE}"/><path d="M0-3L-21-9V10L0 16L21 10V-9Z" fill="${CREAM}"/><path d="M0-3V16"/></g>`,
+		searching: `<g transform="translate(196 74) rotate(24)" fill="none" stroke="${INK}"><path d="M0 14V34" stroke-width="7" stroke-linecap="round"/><circle r="14" fill="${SKY}" fill-opacity=".55" stroke-width="4"/></g>`,
+	};
+	const small = { x: 243, y: 90, r: 23, colour: '#ff8a1f', petals: 8 };
+	return [
+		stem('M238 144Q236 118 242 98', 4),
+		leaf(238, 128, 8, 0.62),
+		flower({
+			...small,
+			eyes: { day: 'happy', night: 'asleep' },
+			tilt: -10,
+			nod: 26,
+			blinkAt: 3.4,
+		}),
+		// Longer than the drawing is tall, to reach the window's edge on a phone.
+		stem('M150 170V144Q143 112 150 70', 5),
+		leaf(147, 118, 176, 0.95),
+		`<g class="hand">${leaf(147, 110, -12, 1.05)}</g>`,
+		flower({
+			...MASTHEAD.head,
+			eyes: { day: 'open', night: 'asleep' },
+			extra: pose === 'reading' ? 'glasses' : undefined,
+			tilt: pose === 'searching' ? 12 : 4,
+			nod: -18,
+			blinkAt: 2,
+		}),
+		props[pose] ? `<g class="by-day">${props[pose]}</g>` : '',
+		`<g class="by-night snore" font-weight="800"><text x="192" y="36" font-size="15">z</text><text x="206" y="20" font-size="11">z</text></g>`,
+	].join('');
+}
+
+// A flower on its own, with its outline, just fits this box.
+const SOLO = { x: 26, y: 26, r: 23 };
+export const SOLO_VIEWBOX = '0 0 52 52';
+
+/** The small one on my photo, to go inside an <svg viewBox={SOLO_VIEWBOX}>. */
+export const photoFriend = () =>
+	flower({
+		...SOLO,
+		eyes: { day: 'happy', night: 'asleep' },
+		tilt: 14,
+	});
+
+/**
+ * The one beside a day or year heading: the photo's friend, standing up
+ * straight. ruled-heading.css has it as a data URI, so it shows at once;
+ * mascot.test.ts checks that the two still match.
+ */
+export function headingMarkURI(eyes: Eyes): string {
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${SOLO_VIEWBOX}">${flower({ ...SOLO, eyes })}</svg>`;
+	return `data:image/svg+xml,${encodeURIComponent(svg).replace(/[()]/g, (c) => (c === '(' ? '%28' : '%29'))}`;
+}
+
+/** Repeatable random numbers, so every build draws the same crowd. */
+function seeded(seed: number): () => number {
+	return () => {
+		seed = (seed + 0x6d2b79f5) | 0;
+		let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+	};
+}
+
+export const CROWD_SIZE = { width: 2720, height: 230 };
+export type CrowdMood = 'blinking' | 'still' | 'asleep';
+
+/** The crowd at the end of every page, as a standalone SVG file. */
+export function crowdSVG(mood: CrowdMood): string {
+	const { width, height } = CROWD_SIZE;
+	const random = seeded(77);
+	const pick = <T>(list: readonly T[]): T =>
+		list[Math.floor(random() * list.length)];
+	// Repeats make a choice likelier.
+	const colours = [
+		MARIGOLD,
+		MARIGOLD,
+		'#ff8a1f',
+		'#ffd95e',
+		'#c4481c',
+		'#fff0c4',
+		'#ffa51f',
+	];
+	const awake: Eyes[] = ['open', 'open', 'open', 'happy', 'wink'];
+	const extras: Extra[] = ['glasses', 'headphones', 'beret', 'bow'];
+	const rows = [
+		{ y: 74, r: 44, step: 104 },
+		{ y: 134, r: 50, step: 112 },
+		{ y: 200, r: 56, step: 122 },
+	];
+	let last = '';
+	let flowers = '';
+	for (const row of rows) {
+		let x = -20 + random() * row.step;
+		while (x < width + 60) {
+			// Every value is drawn whatever the mood, so the same flowers
+			// stand in the same places awake and asleep.
+			let colour = pick(colours);
+			while (colour === last) colour = pick(colours);
+			last = colour;
+			const r = row.r * (0.84 + random() * 0.34);
+			const extra = random() < 0.24 ? pick(extras) : undefined;
+			const y = row.y + (random() - 0.5) * 34;
+			const petals = pick([5, 6, 6, 7, 8, 10]);
+			const dayEyes = pick(awake);
+			const nightOwl = random() < 0.06;
+			const tilt = (random() - 0.5) * 34;
+			const blinkAt = random() * 4.5;
+			flowers += flower({
+				x,
+				y,
+				r,
+				colour,
+				petals,
+				eyes: mood === 'asleep' ? (nightOwl ? 'open' : 'asleep') : dayEyes,
+				extra,
+				tilt,
+				blinkAt: mood === 'blinking' ? blinkAt : undefined,
+			});
+			x += row.step * (0.82 + random() * 0.36);
+		}
+	}
+	// Each blinks once, all within five seconds: movement that goes on for
+	// longer needs a way to pause it (WCAG 2.2.2).
+	const style =
+		mood === 'blinking'
+			? '<style>.eyes{transform-box:fill-box;transform-origin:center;animation:blink .25s}@keyframes blink{50%{transform:scaleY(.1)}}</style>'
+			: '';
+	return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${style}${flowers}</svg>`;
+}

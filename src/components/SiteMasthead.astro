@@ -1,5 +1,6 @@
 ---
 import { SITE_TITLE } from '@consts';
+import MastheadMascot from '@components/MastheadMascot.astro';
 import SiteNav from '@components/SiteNav.astro';
 import SiteSearch from '@components/SiteSearch.astro';
 
@@ -19,4 +20,5 @@ const onSearchPage = /^\/search\/?$/.test(Astro.url.pathname);
 			)
 		}
 	</div>
+	<MastheadMascot />
 </header>

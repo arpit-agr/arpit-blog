@@ -1,0 +1,178 @@
+/* The mascot: the favicon's marigold with a face (src/utils/mascot.ts). It
+   stands on the masthead's rule, peeks out from behind my photo and fills
+   the end of the page. Awake in a light scheme, asleep in a dark one. The
+   faces beside the day headings are in ruled-heading.css. */
+
+.by-night {
+	display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+	.by-day {
+		display: none;
+	}
+
+	.by-night {
+		display: inline;
+	}
+
+	.masthead-mascot .head {
+		rotate: var(--nod);
+	}
+}
+
+.masthead {
+	position: relative;
+}
+
+/* The --art-* sizes are the drawing's own, set by MastheadMascot.astro. The
+   box is the whole masthead, to crop the drawing at its edges. */
+.masthead-mascot {
+	position: absolute;
+	inset: 0;
+	overflow: clip;
+	/* Only the flowers themselves can be pointed at. */
+	pointer-events: none;
+
+	/* On the masthead's rule, ending where the text column's text does: the
+	   sidebar has a gutter either side, and so does the column. */
+	svg {
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline-end: calc(var(--measure-sidebar) + 3 * var(--gutter));
+		inline-size: var(--art-width);
+		block-size: var(--art-height);
+		pointer-events: visiblePainted;
+	}
+
+	.snore {
+		fill: var(--color-text-soft);
+	}
+
+	/* Below this the navigation and the search box leave no room between
+	   them. The big one leans in from the window's edge instead, its head a
+	   gutter in from the side and centred a gutter down. Everything turns
+	   about the head, so that's the only point to place. */
+	@media (width < 59rem) {
+		--turn: -90deg;
+		--scale: 0.5;
+		--from-edge: calc(var(--gutter) + var(--art-head-radius) * var(--scale));
+
+		svg {
+			inset-block: calc(var(--gutter) - var(--art-head-y)) auto;
+			inset-inline: calc(100% - var(--from-edge) - var(--art-head-x)) auto;
+			transform-origin: var(--art-head-x) var(--art-head-y);
+			rotate: var(--turn);
+			scale: var(--scale);
+			overflow: visible;
+		}
+
+		/* The face and the z's stay upright. */
+		.face {
+			rotate: calc(-1 * var(--turn));
+		}
+
+		.snore {
+			--lean: -30deg; /* clear of the window's top edge */
+
+			transform-origin: var(--art-head-x) var(--art-head-y);
+			rotate: var(--lean);
+		}
+
+		.snore text {
+			transform-box: fill-box;
+			transform-origin: center;
+			rotate: calc(-1 * (var(--turn) + var(--lean)));
+		}
+	}
+}
+
+/* A line tall, in the lower right corner of the photo's box. No lower: on a
+   phone, text wraps right below the photo. */
+.photo-friend {
+	--size: 1lh;
+	--offset: calc(var(--gutter) + var(--photo-size) - var(--size));
+
+	position: absolute;
+	inset-block-start: var(--offset);
+	inset-inline-start: var(--offset);
+	inline-size: var(--size);
+	block-size: var(--size);
+	margin: 0;
+	pointer-events: none;
+}
+
+/* At its own size, showing the middle; only a window wider than the drawing
+   scales it up. */
+.crowd {
+	display: block;
+	overflow: clip;
+
+	img {
+		position: relative;
+		inset-inline-start: 50%;
+		translate: -50%;
+		min-inline-size: 100%;
+		max-inline-size: none;
+	}
+}
+
+/* All of it ends within five seconds, so none of it needs a pause button.
+   Pointing at the masthead's pair gets another wave. */
+@media (prefers-reduced-motion: no-preference) {
+	.masthead-mascot {
+		.eyes {
+			transform-box: fill-box;
+			transform-origin: center;
+			animation: mascot-blink 0.25s;
+		}
+
+		.hand .leaf {
+			transform-origin: 0 0;
+			animation: mascot-wave 0.5s ease-in-out var(--waves, 0) alternate;
+		}
+
+		&[data-pose='waving'] {
+			--waves: 6;
+		}
+
+		svg:hover {
+			--waves: infinite;
+		}
+
+		.snore text {
+			animation: mascot-snore 1.5s ease-in-out 3;
+		}
+
+		.snore text + text {
+			animation-delay: 0.4s;
+		}
+	}
+}
+
+@keyframes mascot-blink {
+	50% {
+		transform: scaleY(0.1);
+	}
+}
+
+@keyframes mascot-wave {
+	to {
+		transform: rotate(-26deg);
+	}
+}
+
+@keyframes mascot-snore {
+	50% {
+		opacity: 0.2;
+	}
+}
+
+/* Decoration steps aside for forced colours and for paper. */
+@media print, (forced-colors: active) {
+	.masthead-mascot,
+	.photo-friend,
+	.crowd {
+		display: none;
+	}
+}
