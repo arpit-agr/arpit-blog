@@ -143,7 +143,7 @@ const MAGNIFIER = `<g transform="translate(25 -13) rotate(20) scale(.8)" fill="n
     the drawing, from the left, that flower takes up by night. The CSS places
     the drawing by these. */
 export const MASTHEAD = {
-	width: 300,
+	width: 270,
 	height: 140,
 	head: { x: 150, y: 52, r: 41 },
 	sleeperWidth: 162,
@@ -173,11 +173,13 @@ function slumped(extra?: Extra): string {
 	].join('')}</g>`;
 }
 
-/** The little one beside it, which stays standing. */
-const little = (look: Pick<Flower, 'eyes' | 'tilt' | 'blinkAt'>) =>
-	stem('M238 144Q236 118 242 98', 4) +
-	leaf(238, 128, 8, 0.62) +
-	flower({ ...look, x: 243, y: 90, r: 23, colour: '#ff8a1f', petals: 8 });
+/** Its little friend, which stays standing. x is the middle of its head. */
+const little = (x: number, look: Pick<Flower, 'eyes' | 'tilt' | 'blinkAt'>) =>
+	`<g class="little" transform="translate(${x} 90)">${[
+		stem('M-5 54Q-7 28-1 8', 4),
+		leaf(-5, 38, 8, 0.62),
+		flower({ ...look, x: 0, y: 0, r: 23, colour: '#ff8a1f', petals: 8 }),
+	].join('')}</g>`;
 
 /** The masthead's pair, to go inside an <svg> of MASTHEAD's size. */
 export function mastheadPair(pose: Pose): string {
@@ -187,7 +189,7 @@ export function mastheadPair(pose: Pose): string {
 	const hand = `<g class="hand">${searching ? leaf(147, 112, 0, 1.25, MAGNIFIER) : leaf(147, 110, -12, 1.05)}</g>`;
 	const extra = pose === 'reading' ? 'glasses' : undefined;
 	const awake = [
-		little({ eyes: 'happy', tilt: -10, blinkAt: 3.4 }),
+		little(212, { eyes: 'happy', tilt: -10, blinkAt: 3.4 }),
 		// Longer than the drawing is tall, to reach the window's edge on a phone.
 		stem('M150 170V144Q143 112 150 70', 5),
 		leaf(147, 118, 176, 0.95),
@@ -203,7 +205,7 @@ export function mastheadPair(pose: Pose): string {
 		pose === 'reading' ? book : '',
 	].join('');
 	const asleep = [
-		little({ eyes: 'asleep', tilt: 16 }),
+		little(190, { eyes: 'asleep', tilt: -16 }),
 		slumped(extra),
 		`<g class="snore" font-weight="800"><text x="128" y="56" font-size="20">z</text><text x="146" y="38" font-size="15">z</text></g>`,
 	].join('');

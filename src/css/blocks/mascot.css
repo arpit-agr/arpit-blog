@@ -76,6 +76,11 @@
 			overflow: visible;
 		}
 
+		/* Beside the big one, turned, is half outside the window. */
+		.little {
+			display: none;
+		}
+
 		/* The face stays upright. */
 		.face {
 			rotate: calc(-1 * var(--turn));
