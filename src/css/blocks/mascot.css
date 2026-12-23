@@ -49,6 +49,19 @@
 		fill: var(--color-text-soft);
 	}
 
+	/* Eyes on the book, lowered, until it's pointed at. */
+	.reader .eyes {
+		transform-box: fill-box;
+		transform-origin: center;
+		translate: 0 3px;
+		scale: 1 0.7;
+	}
+
+	svg:hover .reader .eyes {
+		translate: none;
+		scale: none;
+	}
+
 	/* Below this the navigation and the search box leave no room between
 	   them. The big one leans in from the window's edge instead, its head a
 	   gutter in from the side and centred a gutter down. Everything turns
@@ -84,6 +97,17 @@
 			transform-origin: center;
 			rotate: calc(-1 * (var(--turn) + var(--lean)));
 		}
+
+		/* Here the book is beside its face, not below. */
+		svg:not(:hover) .reader .eyes {
+			translate: 3px;
+			scale: none;
+		}
+
+		/* Keeps the whole magnifier inside the window. */
+		&[data-pose='searching'] .hand .leaf {
+			rotate: -10deg;
+		}
 	}
 }
 
@@ -117,8 +141,8 @@
 	}
 }
 
-/* All of it ends within five seconds, so none of it needs a pause button.
-   Pointing at the masthead's pair gets another wave. */
+/* What moves by itself ends within five seconds, so it needs no pause
+   button. */
 @media (prefers-reduced-motion: no-preference) {
 	.masthead-mascot {
 		.eyes {
@@ -127,9 +151,23 @@
 			animation: mascot-blink 0.25s;
 		}
 
-		.hand .leaf {
-			transform-origin: 0 0;
-			animation: mascot-wave 0.5s ease-in-out var(--waves, 0) alternate;
+		.snore text {
+			animation: mascot-snore 1.5s ease-in-out 3;
+		}
+
+		.snore text + text {
+			animation-delay: 0.4s;
+		}
+	}
+}
+
+/* Awake, it also reacts to being pointed at: with a wave if its hand is
+   free, by looking up from its book, or by lifting the magnifier to its
+   eye. */
+@media (prefers-reduced-motion: no-preference) and (prefers-color-scheme: light) {
+	.masthead-mascot {
+		&:is([data-pose='standing'], [data-pose='waving']) .hand .leaf {
+			animation: mascot-wave 0.5s ease-in-out 0.6s var(--waves, 0) alternate;
 		}
 
 		&[data-pose='waving'] {
@@ -140,12 +178,20 @@
 			--waves: infinite;
 		}
 
-		.snore text {
-			animation: mascot-snore 1.5s ease-in-out 3;
+		.reader .eyes {
+			transition:
+				translate 0.2s ease-out,
+				scale 0.2s ease-out;
 		}
 
-		.snore text + text {
-			animation-delay: 0.4s;
+		&[data-pose='searching'] {
+			.hand .leaf {
+				transition: transform 0.3s ease-out;
+			}
+
+			svg:hover .hand .leaf {
+				transform: rotate(-34deg);
+			}
 		}
 	}
 }

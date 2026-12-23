@@ -122,15 +122,19 @@ function flower({
 		typeof eyes === 'string'
 			? `<g class="eyes"${blink}>${look(eyes)}</g>`
 			: `<g class="by-day"><g class="eyes"${blink}>${look(eyes.day)}</g></g><g class="by-night">${look(eyes.night)}</g>`;
-	const head = `<g fill="${INK}" stroke="${INK}" stroke-width="${n(Math.max(4, r * 0.13))}">${ring}</g><g fill="${colour}">${ring}<circle r="${n(r * 0.5)}"/></g><circle r="${n(s)}" fill="${INK}"/><g class="face">${extra ? drawExtra(extra, s) : ''}${face}</g>`;
+	const head = `<g fill="${INK}" stroke="${INK}" stroke-width="${n(Math.max(4, r * 0.13))}">${ring}</g><g fill="${colour}">${ring}<circle r="${n(r * 0.5)}"/></g><circle r="${n(s)}" fill="${INK}"/><g class="face${extra === 'glasses' ? ' reader' : ''}">${extra ? drawExtra(extra, s) : ''}${face}</g>`;
 	return `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(tilt)})">${nod === undefined ? head : `<g class="head" style="--nod:${nod}deg">${head}</g>`}</g>`;
 }
 
 const stem = (d: string, width: number) =>
 	`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${width + 4.6}"/><path d="${d}" fill="none" stroke="${LEAF}" stroke-width="${width}"/>`;
 
-const leaf = (x: number, y: number, turn: number, scale: number) =>
-	`<g transform="translate(${x} ${y}) rotate(${turn}) scale(${scale})"><path class="leaf" d="M0 0C9-3 22-3 30-14C22-22 6-18 0 0Z" fill="${LEAF}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/></g>`;
+/** A leaf, with anything it holds drawn behind it, in the leaf's own space. */
+const leaf = (x: number, y: number, turn: number, scale: number, held = '') =>
+	`<g transform="translate(${x} ${y}) rotate(${turn}) scale(${scale})"><g class="leaf">${held}<path d="M0 0C9-3 22-3 30-14C22-22 6-18 0 0Z" fill="${LEAF}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/></g></g>`;
+
+// Its origin is where the handle is gripped: just inside the leaf's tip.
+const MAGNIFIER = `<g class="by-day" transform="translate(25 -13) rotate(20) scale(.8)" fill="none" stroke="${INK}"><path d="M0-12V10" stroke-width="7" stroke-linecap="round"/><circle cy="-26" r="14" fill="${SKY}" fill-opacity=".55" stroke-width="4"/></g>`;
 
 /** The masthead drawing's size, and its big flower's head: the CSS places the
     drawing by these. */
@@ -142,10 +146,10 @@ export const MASTHEAD = {
 
 /** The masthead's pair, to go inside an <svg> of MASTHEAD's size. */
 export function mastheadPair(pose: Pose): string {
-	const props: Partial<Record<Pose, string>> = {
-		reading: `<g transform="translate(150 104) rotate(-6)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"><path d="M0 0L-24-7V14L0 21L24 14V-7Z" fill="${BLUE}"/><path d="M0-3L-21-9V10L0 16L21 10V-9Z" fill="${CREAM}"/><path d="M0-3V16"/></g>`,
-		searching: `<g transform="translate(196 74) rotate(24)" fill="none" stroke="${INK}"><path d="M0 14V34" stroke-width="7" stroke-linecap="round"/><circle r="14" fill="${SKY}" fill-opacity=".55" stroke-width="4"/></g>`,
-	};
+	const book = `<g transform="translate(150 104) rotate(-6)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"><path d="M0 0L-24-7V14L0 21L24 14V-7Z" fill="${BLUE}"/><path d="M0-3L-21-9V10L0 16L21 10V-9Z" fill="${CREAM}"/><path d="M0-3V16"/></g>`;
+	const searching = pose === 'searching';
+	// Held out in front of the petals to search, tucked behind them otherwise.
+	const hand = `<g class="hand">${searching ? leaf(147, 112, 0, 1.25, MAGNIFIER) : leaf(147, 110, -12, 1.05)}</g>`;
 	const small = { x: 243, y: 90, r: 23, colour: '#ff8a1f', petals: 8 };
 	return [
 		stem('M238 144Q236 118 242 98', 4),
@@ -160,16 +164,17 @@ export function mastheadPair(pose: Pose): string {
 		// Longer than the drawing is tall, to reach the window's edge on a phone.
 		stem('M150 170V144Q143 112 150 70', 5),
 		leaf(147, 118, 176, 0.95),
-		`<g class="hand">${leaf(147, 110, -12, 1.05)}</g>`,
+		searching ? '' : hand,
 		flower({
 			...MASTHEAD.head,
 			eyes: { day: 'open', night: 'asleep' },
 			extra: pose === 'reading' ? 'glasses' : undefined,
-			tilt: pose === 'searching' ? 12 : 4,
+			tilt: searching ? 12 : 4,
 			nod: -18,
 			blinkAt: 2,
 		}),
-		props[pose] ? `<g class="by-day">${props[pose]}</g>` : '',
+		searching ? hand : '',
+		pose === 'reading' ? `<g class="by-day">${book}</g>` : '',
 		`<g class="by-night snore" font-weight="800"><text x="192" y="36" font-size="15">z</text><text x="206" y="20" font-size="11">z</text></g>`,
 	].join('');
 }
