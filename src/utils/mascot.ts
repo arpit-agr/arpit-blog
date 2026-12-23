@@ -47,28 +47,36 @@ function petalRing(r: number, count: number): string {
 	).join('');
 }
 
-// Eyes and extras are drawn in units of the face's radius, s.
-function drawEyes(eyes: Eyes, s: number): string {
+// The glasses' lenses, in units of the face's radius: how far each is from the
+// middle, and its size. The eyes in them go by these too.
+const LENS = { x: 0.5, r: 0.44 };
+
+// Eyes and extras are drawn in units of the face's radius, s. On glasses, eyes
+// are dark, smaller and in the middle of the lenses, looking down a little.
+function drawEyes(eyes: Eyes, s: number, glasses: boolean): string {
+	const e = glasses ? s * 0.86 : s;
+	const colour = glasses ? INK : CREAM;
+	const down = glasses ? s * 0.06 : 0;
+	const tall = glasses ? 0.54 : 0.8;
+	const at = (x: number) => s * (glasses ? Math.sign(x) * LENS.x : x);
 	const line = (d: string) =>
-		`<path d="${d}" fill="none" stroke="${CREAM}" stroke-width="${n(s * 0.17)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+		`<path d="${d}" fill="none" stroke="${colour}" stroke-width="${n(e * 0.17)}" stroke-linecap="round" stroke-linejoin="round"/>`;
 	const bar = (x: number) =>
-		`<rect x="${n(x * s)}" y="${n(s * -0.44)}" width="${n(s * 0.28)}" height="${n(s * 0.8)}" rx="${n(s * 0.14)}" fill="${CREAM}"/>`;
-	const arcs = (y: number, bend: number) =>
-		line(
-			`M${n(s * -0.58)} ${n(s * y)}q${n(s * 0.22)} ${n(s * bend)} ${n(s * 0.44)} 0M${n(s * 0.14)} ${n(s * y)}q${n(s * 0.22)} ${n(s * bend)} ${n(s * 0.44)} 0`,
-		);
+		`<rect x="${n(at(x) - e * 0.14)}" y="${n(down - e * (tall / 2 + 0.04))}" width="${n(e * 0.28)}" height="${n(e * tall)}" rx="${n(e * 0.14)}" fill="${colour}"/>`;
+	const arc = (x: number, y: number, bend: number) =>
+		`M${n(at(x) - e * 0.22)} ${n(down + e * y)}q${n(e * 0.22)} ${n(e * bend)} ${n(e * 0.44)} 0`;
 	switch (eyes) {
 		case 'open':
-			return bar(-0.52) + bar(0.24);
+			return bar(-0.38) + bar(0.38);
 		case 'happy':
-			return arcs(0.1, -0.5);
+			return line(arc(-0.36, 0.1, -0.5) + arc(0.36, 0.1, -0.5));
 		case 'asleep':
-			return arcs(-0.05, 0.38);
+			return line(arc(-0.36, -0.05, 0.38) + arc(0.36, -0.05, 0.38));
 		case 'wink':
 			return (
-				bar(-0.42) +
+				bar(-0.28) +
 				line(
-					`M${n(s * 0.5)} ${n(s * -0.3)}l${n(s * -0.34)} ${n(s * 0.3)}l${n(s * 0.34)} ${n(s * 0.3)}`,
+					`M${n(at(0.33) + e * 0.17)} ${n(down - e * 0.3)}l${n(e * -0.34)} ${n(e * 0.3)}l${n(e * 0.34)} ${n(e * 0.3)}`,
 				)
 			);
 	}
@@ -76,8 +84,14 @@ function drawEyes(eyes: Eyes, s: number): string {
 
 function drawExtra(extra: Extra, s: number): string {
 	switch (extra) {
-		case 'glasses':
-			return `<g fill="none" stroke="${CREAM}" stroke-width="${n(s * 0.12)}"><circle cx="${n(s * -0.46)}" r="${n(s * 0.4)}"/><circle cx="${n(s * 0.46)}" r="${n(s * 0.4)}"/><path d="M${n(s * -0.86)} 0L${n(s * -1.3)} ${n(s * -0.2)}M${n(s * 0.86)} 0L${n(s * 1.3)} ${n(s * -0.2)}"/></g>`;
+		case 'glasses': {
+			const lenses = [-LENS.x, LENS.x]
+				.map((x) => `<circle cx="${n(s * x)}" r="${n(s * LENS.r)}"/>`)
+				.join('');
+			const arm = (side: 1 | -1) =>
+				`M${n(s * side)} ${n(s * -0.08)}l${n(s * 0.45 * side)} ${n(s * -0.16)}`;
+			return `<path d="${arm(-1)}${arm(1)}" stroke="${INK}" stroke-width="${n(s * 0.13)}" stroke-linecap="round"/><g fill="${CREAM}">${lenses}</g><path d="M${n(s * -0.1)} ${n(s * -0.08)}q${n(s * 0.1)} ${n(s * -0.12)} ${n(s * 0.2)} 0" fill="none" stroke="${CREAM}" stroke-width="${n(s * 0.12)}"/>`;
+		}
 		case 'headphones':
 			return `<path d="M${n(s * -1.55)} ${n(s * 0.1)}A${n(s * 1.6)} ${n(s * 1.75)} 0 0 1 ${n(s * 1.55)} ${n(s * 0.1)}" fill="none" stroke="${SKY}" stroke-width="${n(s * 0.24)}"/><g fill="${BLUE}"><rect x="${n(s * -1.85)}" y="${n(s * -0.25)}" width="${n(s * 0.62)}" height="${n(s * 1.05)}" rx="${n(s * 0.3)}"/><rect x="${n(s * 1.23)}" y="${n(s * -0.25)}" width="${n(s * 0.62)}" height="${n(s * 1.05)}" rx="${n(s * 0.3)}"/></g>`;
 		case 'beret':
@@ -101,16 +115,14 @@ function flower({
 }: Flower): string {
 	const s = r * 0.46;
 	const ring = petalRing(r, petals);
-	// Behind glasses, eyes are smaller, so they fit the lenses.
-	const look = (which: Eyes) =>
-		drawEyes(which, extra === 'glasses' ? s * 0.72 : s);
+	const look = (which: Eyes) => drawEyes(which, s, extra === 'glasses');
 	const blink =
 		blinkAt === undefined ? '' : ` style="animation-delay:${n(blinkAt)}s"`;
 	const face =
 		typeof eyes === 'string'
 			? `<g class="eyes"${blink}>${look(eyes)}</g>`
 			: `<g class="by-day"><g class="eyes"${blink}>${look(eyes.day)}</g></g><g class="by-night">${look(eyes.night)}</g>`;
-	const head = `<g fill="${INK}" stroke="${INK}" stroke-width="${n(Math.max(4, r * 0.13))}">${ring}</g><g fill="${colour}">${ring}<circle r="${n(r * 0.5)}"/></g><circle r="${n(s)}" fill="${INK}"/><g class="face">${face}${extra ? drawExtra(extra, s) : ''}</g>`;
+	const head = `<g fill="${INK}" stroke="${INK}" stroke-width="${n(Math.max(4, r * 0.13))}">${ring}</g><g fill="${colour}">${ring}<circle r="${n(r * 0.5)}"/></g><circle r="${n(s)}" fill="${INK}"/><g class="face">${extra ? drawExtra(extra, s) : ''}${face}</g>`;
 	return `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(tilt)})">${nod === undefined ? head : `<g class="head" style="--nod:${nod}deg">${head}</g>`}</g>`;
 }
 
