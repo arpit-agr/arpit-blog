@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { crowdSVG, headingMarkURI, mastheadPair } from './mascot.ts';
+import { crowdSVG, headingMarkURI, mastheadPair, type Pose } from './mascot.ts';
 
 const places = (svg: string) => svg.match(/<g transform="translate[^"]+"/g);
 
@@ -21,11 +21,18 @@ test('crowd: only the blinking one moves, and for under five seconds', () => {
 	assert.doesNotMatch(crowdSVG('asleep'), /animation/);
 });
 
-test('masthead: a prop only shows in its own pose', () => {
-	const props = (svg: string) => svg.split('class="by-day"').length;
-	assert.equal(props(mastheadPair('waving')), props(mastheadPair('standing')));
-	assert.ok(props(mastheadPair('reading')) > props(mastheadPair('standing')));
-	assert.ok(props(mastheadPair('searching')) > props(mastheadPair('standing')));
+test('masthead: it falls asleep without its props, but with its glasses on', () => {
+	const [day, night] = [0, 1].map(
+		(half) => (pose: Pose) =>
+			mastheadPair(pose).split('class="by-night"')[half],
+	);
+	assert.equal(day('waving'), day('standing'));
+	assert.notEqual(day('searching'), day('standing'));
+	assert.notEqual(day('reading'), day('standing'));
+	assert.equal(night('waving'), night('standing'));
+	assert.equal(night('searching'), night('standing'));
+	assert.match(night('reading'), /reader/);
+	assert.doesNotMatch(night('standing'), /reader/);
 });
 
 test('heading marks: ruled-heading.css has the mascot as drawn here', () => {

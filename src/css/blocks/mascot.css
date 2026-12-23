@@ -15,10 +15,6 @@
 	.by-night {
 		display: inline;
 	}
-
-	.masthead-mascot .head {
-		rotate: var(--nod);
-	}
 }
 
 .masthead {
@@ -50,7 +46,7 @@
 	}
 
 	/* Eyes on the book, lowered, until it's pointed at. */
-	.reader .eyes {
+	.by-day .reader .eyes {
 		transform-box: fill-box;
 		transform-origin: center;
 		translate: 0 3px;
@@ -62,11 +58,11 @@
 		scale: none;
 	}
 
-	/* Below this the navigation and the search box leave no room between
-	   them. The big one leans in from the window's edge instead, its head a
+	/* Below 59rem the navigation and the search box leave no room between
+	   them. By day the big one leans in from the window's edge instead, its head a
 	   gutter in from the side and centred a gutter down. Everything turns
 	   about the head, so that's the only point to place. */
-	@media (width < 59rem) {
+	@media (width < 59rem) and (prefers-color-scheme: light) {
 		--turn: -90deg;
 		--scale: 0.5;
 		--from-edge: calc(var(--gutter) + var(--art-head-radius) * var(--scale));
@@ -80,22 +76,9 @@
 			overflow: visible;
 		}
 
-		/* The face and the z's stay upright. */
+		/* The face stays upright. */
 		.face {
 			rotate: calc(-1 * var(--turn));
-		}
-
-		.snore {
-			--lean: -30deg; /* clear of the window's top edge */
-
-			transform-origin: var(--art-head-x) var(--art-head-y);
-			rotate: var(--lean);
-		}
-
-		.snore text {
-			transform-box: fill-box;
-			transform-origin: center;
-			rotate: calc(-1 * (var(--turn) + var(--lean)));
 		}
 
 		/* Here the book is beside its face, not below. */
@@ -109,6 +92,45 @@
 			rotate: -10deg;
 		}
 	}
+
+	/* By night only the big one fits, slumped over on top of the search box,
+	   or on the masthead's rule if there's no box (the search page). */
+	@media (width < 59rem) and (prefers-color-scheme: dark) {
+		--scale: 0.5;
+
+		position: static; /* so the svg can be placed by the search box */
+
+		svg {
+			inset-block-end: anchor(--masthead-search top, 0px);
+			inset-inline-end: anchor(--masthead-search end, var(--gutter));
+			inline-size: var(--art-sleeper-width);
+			transform-origin: 100% 100%;
+			scale: var(--scale);
+			pointer-events: none;
+		}
+
+		/* The navigation reaches over the sleeper: fit below it. */
+		@media (width < 24rem) {
+			--scale: 0.4;
+		}
+
+		/* And here over its nightcap and its z's too. */
+		@media (width < 21rem) {
+			--scale: 0.34;
+
+			.snore {
+				display: none;
+			}
+		}
+
+		@supports not (anchor-name: --masthead-search) {
+			display: none;
+		}
+	}
+}
+
+.masthead .site-search form {
+	anchor-name: --masthead-search;
 }
 
 /* A line tall, in the lower right corner of the photo's box. No lower: on a
@@ -145,7 +167,7 @@
    button. */
 @media (prefers-reduced-motion: no-preference) {
 	.masthead-mascot {
-		.eyes {
+		.by-day .eyes {
 			transform-box: fill-box;
 			transform-origin: center;
 			animation: mascot-blink 0.25s;

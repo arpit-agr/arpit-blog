@@ -12,16 +12,22 @@ const pose: Pose =
 				? 'searching'
 				: 'standing';
 
-const { width, height, head } = MASTHEAD;
+const { width, height, head, sleeperWidth } = MASTHEAD;
 const art = {
 	'--art-width': `${width}px`,
 	'--art-height': `${height}px`,
 	'--art-head-x': `${head.x}px`,
 	'--art-head-y': `${head.y}px`,
 	'--art-head-radius': `${head.r}px`,
+	'--art-sleeper-width': `${sleeperWidth}px`,
 };
 ---
 
 <div class="masthead-mascot" data-pose={pose} style={art} aria-hidden="true">
-	<svg viewBox={`0 0 ${width} ${height}`} set:html={mastheadPair(pose)} />
+	{/* Made narrower, it crops from the right rather than shrinks. */}
+	<svg
+		viewBox={`0 0 ${width} ${height}`}
+		preserveAspectRatio="xMinYMax slice"
+		set:html={mastheadPair(pose)}
+	/>
 </div>
