@@ -157,6 +157,15 @@ const NIGHTCAP = `<g transform="scale(.86)" stroke="${INK}" stroke-linejoin="rou
 // The big one's head, standing up.
 const HEAD = { x: 150, y: 52, r: 41 };
 
+/** What the wind moves: around (x, y), where it's rooted. */
+const swaying = (x: number, y: number, drawing: string) =>
+	`<g class="sway" style="transform-origin:${x}px ${y}px">${drawing}</g>`;
+
+/** Where a flower can be pointed at. It keeps still, unlike the flower, and
+    leaves no gap between the two. */
+const target = (x: number, y: number, width: number, height: number) =>
+	`<rect class="target" x="${x}" y="${y}" width="${width}" height="${height}" fill="none"/>`;
+
 /** The big one, asleep on its feet: the stem has bent over, and the head has
     landed beside it, on whatever it was standing on. */
 function slumped(extra?: Extra): string {
@@ -180,11 +189,19 @@ function slumped(extra?: Extra): string {
 
 /** Its little friend, which stays standing. x is the middle of its head. */
 const little = (x: number, look: Pick<Flower, 'eyes' | 'tilt' | 'blinkAt'>) =>
-	`<g class="little" transform="translate(${x} 90)">${[
-		leaf(-5, 38, 8, 0.62),
-		stem('M-5 54Q-7 28-1 8', 4),
-		flower({ ...look, x: 0, y: 0, r: 23, colour: '#ff8a1f', petals: 8 }),
-	].join('')}</g>`;
+	`<g class="little" transform="translate(${x} 90)">${swaying(
+		-5,
+		54,
+		[
+			leaf(-5, 38, 8, 0.62),
+			stem('M-5 54Q-7 28-1 8', 4),
+			swaying(
+				0,
+				10,
+				flower({ ...look, x: 0, y: 0, r: 23, colour: '#ff8a1f', petals: 8 }),
+			),
+		].join(''),
+	)}${target(-26, -26, 54, 76)}</g>`;
 
 /** The masthead's pair, to go inside an <svg> of MASTHEAD's size. */
 export function mastheadPair(pose: Pose): string {
@@ -193,23 +210,30 @@ export function mastheadPair(pose: Pose): string {
 	// Held out in front of the petals to search, tucked behind them otherwise.
 	const hand = `<g class="hand">${searching ? leaf(147, 112, 0, 1.25, MAGNIFIER) : leaf(147, 110, -12, 1.05)}</g>`;
 	const extra = pose === 'reading' ? 'glasses' : undefined;
-	const awake = [
-		little(212, { eyes: 'happy', tilt: -10, blinkAt: 3.4 }),
+	const big = [
 		leaf(147, 118, 176, 0.95),
 		searching ? '' : hand,
 		stem('M150 144Q143 112 150 70', 5),
-		flower({
-			...HEAD,
-			eyes: 'open',
-			extra,
-			tilt: searching ? 12 : 4,
-			blinkAt: 2,
-		}),
+		swaying(
+			150,
+			78,
+			flower({
+				...HEAD,
+				eyes: 'open',
+				extra,
+				tilt: searching ? 12 : 4,
+				blinkAt: 3.9,
+			}),
+		),
 		// The stem again, up to the petals: the hand is in front of them, but
 		// still behind it.
 		searching ? hand + stem('M150 144Q144.7 119.7 147.4 89.6', 5) : '',
 		pose === 'reading' ? book : '',
 	].join('');
+	const awake =
+		little(212, { eyes: 'happy', tilt: -10, blinkAt: 4.4 }) +
+		swaying(150, 144, big) +
+		target(104, 6, 100, 134);
 	const asleep = [
 		little(190, { eyes: 'asleep', tilt: -16 }),
 		slumped(extra),

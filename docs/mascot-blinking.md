@@ -43,13 +43,6 @@ What it takes:
   check that it isn't pressed by accident. On the narrowest ones it's hidden,
   so there's nothing to stop.
 
-## Also to fix: the wave
-
-While it's pointed at, the mascot waves for as long as the pointer stays
-(`--waves: infinite` in `mascot.css`). The same W3C page counts movement that
-starts on hover as starting by itself, so the wave should end within five
-seconds too. This doesn't depend on the rest.
-
 ## Tried and reverted
 
 Staying within five seconds, but livelier: a double blink at 2 seconds and

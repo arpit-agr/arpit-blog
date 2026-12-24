@@ -26,8 +26,7 @@
 .masthead-mascot {
 	position: absolute;
 	inset: 0;
-	overflow: clip;
-	/* Only the flowers themselves can be pointed at. */
+	overflow-y: clip;
 	pointer-events: none;
 
 	/* On the masthead's rule, ending where the text column's text does: the
@@ -38,7 +37,12 @@
 		inset-inline-end: calc(var(--measure-sidebar) + 3 * var(--gutter));
 		inline-size: var(--art-width);
 		block-size: var(--art-height);
-		pointer-events: visiblePainted;
+		overflow: visible; /* for when the wind blows */
+	}
+
+	/* Only the flowers can be pointed at. */
+	.target {
+		pointer-events: all;
 	}
 
 	.snore {
@@ -110,10 +114,6 @@
 			--scale: 0.4;
 			--pair: var(--art-night-pair);
 			--alone: var(--art-night-alone);
-
-			svg {
-				pointer-events: none;
-			}
 
 			@container masthead-mascot (width < 86px) {
 				svg {
@@ -188,6 +188,30 @@
 			animation: mascot-blink 0.25s;
 		}
 
+		/* A breeze comes by. The heads trail behind their stems, and the little
+		   one is lighter. */
+		.sway {
+			--lean: 3deg;
+			--lag: 0s;
+
+			animation: mascot-breeze 3.1s ease-in-out calc(0.2s + var(--lag));
+
+			.sway {
+				--lean: 2deg;
+				--lag: 0.12s;
+			}
+		}
+
+		.little .sway {
+			--lean: 4deg;
+			--lag: 0.22s;
+
+			.sway {
+				--lean: 3deg;
+				--lag: 0.34s;
+			}
+		}
+
 		.snore text {
 			animation: mascot-snore 1.5s ease-in-out 3;
 		}
@@ -198,21 +222,48 @@
 	}
 }
 
-/* Awake, it also reacts to being pointed at: with a wave if its hand is
-   free, by looking up from its book, or by lifting the magnifier to its
-   eye. */
+/* Awake, the big one waves hello on the homepage, once the breeze is over.
+   They also react to being pointed at. Both lean, and the big one holds out
+   its hand if that's free, looks up from its book, or lifts the magnifier to
+   its eye. Those are transitions, so they can turn back halfway. */
 @media (prefers-reduced-motion: no-preference) and (prefers-color-scheme: light) {
 	.masthead-mascot {
-		&:is([data-pose='standing'], [data-pose='waving']) .hand .leaf {
-			animation: mascot-wave 0.5s ease-in-out 0.6s var(--waves, 0) alternate;
+		/* Swings a little too far, and settles. */
+		--spring: linear(
+			0,
+			0.03 2%,
+			0.12 5%,
+			0.62 14%,
+			0.83 19%,
+			0.96 24%,
+			1.04 29%,
+			1.07 36%,
+			1.06 41%,
+			1.01 53%,
+			1 62%,
+			1
+		);
+
+		&[data-pose='waving'] .hand .leaf {
+			animation: mascot-wave 0.35s ease-in-out 3.4s 4 alternate;
 		}
 
-		&[data-pose='waving'] {
-			--waves: 6;
+		&:is([data-pose='standing'], [data-pose='waving']) {
+			.hand .leaf {
+				transition: rotate 0.9s var(--spring);
+			}
+
+			svg:hover .hand .leaf {
+				rotate: 22deg;
+			}
 		}
 
-		svg:hover {
-			--waves: infinite;
+		.sway {
+			transition: rotate 1.2s var(--spring);
+		}
+
+		svg:hover .sway {
+			rotate: calc(var(--lean) / 2);
 		}
 
 		.reader .eyes {
@@ -243,6 +294,24 @@
 @keyframes mascot-blink {
 	50% {
 		transform: scaleY(0.1);
+	}
+}
+
+@keyframes mascot-breeze {
+	22% {
+		transform: rotate(var(--lean));
+	}
+
+	41% {
+		transform: rotate(calc(var(--lean) * 0.5));
+	}
+
+	62% {
+		transform: rotate(calc(var(--lean) * 1.1));
+	}
+
+	84% {
+		transform: rotate(calc(var(--lean) * -0.3));
 	}
 }
 
