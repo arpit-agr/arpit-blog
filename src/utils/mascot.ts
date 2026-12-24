@@ -133,12 +133,13 @@ function flower({
 const stem = (d: string, width: number) =>
 	`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${width + 4.6}"/><path d="${d}" fill="none" stroke="${LEAF}" stroke-width="${width}"/>`;
 
-/** A leaf, with anything it holds drawn behind it, in the leaf's own space. */
+/** A leaf, with anything it holds drawn behind it, in the leaf's own space.
+    It grows from behind the stem, so draw it before that. */
 const leaf = (x: number, y: number, turn: number, scale: number, held = '') =>
 	`<g transform="translate(${x} ${y}) rotate(${turn}) scale(${scale})"><g class="leaf">${held}<path d="M0 0C9-3 22-3 30-14C22-22 6-18 0 0Z" fill="${LEAF}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/></g></g>`;
 
 // Its origin is where the handle is gripped: just inside the leaf's tip.
-const MAGNIFIER = `<g transform="translate(25 -13) rotate(20) scale(.8)" fill="none" stroke="${INK}"><path d="M0-12V10" stroke-width="7" stroke-linecap="round"/><circle cy="-26" r="14" fill="${SKY}" fill-opacity=".55" stroke-width="4"/></g>`;
+const MAGNIFIER = `<g transform="translate(25 -13) rotate(20) scale(.8)" fill="none" stroke="${INK}"><g class="magnifier"><path d="M0-12V10" stroke-width="7" stroke-linecap="round"/><circle cy="-26" r="14" fill="${SKY}" fill-opacity=".55" stroke-width="4"/></g></g>`;
 
 /** The masthead drawing's size, and how much of it, from the left, the big
     flower takes up standing by day and slumped over by night. The CSS places
@@ -163,8 +164,8 @@ function slumped(extra?: Extra): string {
 	const faceTilt = -24;
 	// From the stem's foot.
 	return `<g transform="translate(153 ${MASTHEAD.height})">${[
-		stem('M0 8C4-52-25-78-57-44', 5),
 		leaf(-1, -20, -172, 0.62),
+		stem('M0 8C4-52-25-78-57-44', 5),
 		flower({
 			...head,
 			r: HEAD.r,
@@ -180,8 +181,8 @@ function slumped(extra?: Extra): string {
 /** Its little friend, which stays standing. x is the middle of its head. */
 const little = (x: number, look: Pick<Flower, 'eyes' | 'tilt' | 'blinkAt'>) =>
 	`<g class="little" transform="translate(${x} 90)">${[
-		stem('M-5 54Q-7 28-1 8', 4),
 		leaf(-5, 38, 8, 0.62),
+		stem('M-5 54Q-7 28-1 8', 4),
 		flower({ ...look, x: 0, y: 0, r: 23, colour: '#ff8a1f', petals: 8 }),
 	].join('')}</g>`;
 
@@ -194,9 +195,9 @@ export function mastheadPair(pose: Pose): string {
 	const extra = pose === 'reading' ? 'glasses' : undefined;
 	const awake = [
 		little(212, { eyes: 'happy', tilt: -10, blinkAt: 3.4 }),
-		stem('M150 144Q143 112 150 70', 5),
 		leaf(147, 118, 176, 0.95),
 		searching ? '' : hand,
+		stem('M150 144Q143 112 150 70', 5),
 		flower({
 			...HEAD,
 			eyes: 'open',
@@ -204,7 +205,9 @@ export function mastheadPair(pose: Pose): string {
 			tilt: searching ? 12 : 4,
 			blinkAt: 2,
 		}),
-		searching ? hand : '',
+		// The stem again, up to the petals: the hand is in front of them, but
+		// still behind it.
+		searching ? hand + stem('M150 144Q144.7 119.7 147.4 89.6', 5) : '',
 		pose === 'reading' ? book : '',
 	].join('');
 	const asleep = [

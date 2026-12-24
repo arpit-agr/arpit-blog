@@ -195,12 +195,19 @@
 		}
 
 		&[data-pose='searching'] {
-			.hand .leaf {
+			.hand .leaf,
+			.magnifier {
 				transition: transform 0.3s ease-out;
 			}
 
+			/* Any further and the leaf is in front of the stem. */
 			svg:hover .hand .leaf {
-				transform: rotate(-34deg);
+				transform: rotate(-20deg);
+			}
+
+			/* So this turns in its grip, to reach the eye. */
+			svg:hover .magnifier {
+				transform: rotate(-16deg) translateY(-5px);
 			}
 		}
 	}
