@@ -4,6 +4,8 @@
  * crowd's script to add. By day it's awake; in a dark scheme it's asleep.
  */
 
+import { svgURI } from './svgURI.ts';
+
 // The theme's --color-midnight and --color-marigold, spelled out because an
 // SVG used as an image (the heading marks) can't read the page's custom
 // properties.
@@ -12,7 +14,7 @@ const MARIGOLD = '#ffb800';
 const CREAM = '#fff8e6';
 const LEAF = '#4f9a5f';
 const BLUE = '#2c4b85';
-const SKY = '#9cb8ee';
+export const SKY = '#9cb8ee';
 
 export type Eyes = 'open' | 'happy' | 'wink' | 'asleep' | 'surprised';
 export type Extra = 'glasses' | 'headphones' | 'beret' | 'bow';
@@ -158,17 +160,17 @@ export const MASTHEAD = {
 // Its origin is the middle of the head that wears it.
 const NIGHTCAP = `<g transform="scale(.86)" stroke="${INK}" stroke-linejoin="round"><path d="M20-25C20-48 2-58-14-55C-32-52-42-44-46-32C-38-39-28-40-20-25Z" fill="${BLUE}" stroke-width="4"/><path d="M3-51Q3-40-3-28M-19-52Q-17-43-20-32M-36-43L-37-37" fill="none" stroke="${SKY}" stroke-width="6"/><circle cx="-46" cy="-30" r="7" fill="${CREAM}" stroke-width="3"/><path d="M-21-23Q0-33 21-23" fill="none" stroke-width="13" stroke-linecap="round"/><path d="M-21-23Q0-33 21-23" fill="none" stroke="${CREAM}" stroke-width="9" stroke-linecap="round"/></g>`;
 
+// The umbrella for the monsoon, which season.css shows. Its origin is where
+// it's held, and its top is that far up from there.
+const umbrella = (x: number, y: number, turn: number, up: number) =>
+	`<g class="in-monsoon"><g transform="translate(${x} ${y}) rotate(${turn})" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M0 ${-up - 23}V8q0 6-5.5 6t-5.5-5" fill="none" stroke-width="6.6"/><path d="M0 ${-up - 23}V8q0 6-5.5 6t-5.5-5" fill="none" stroke="${CREAM}" stroke-width="2.4"/><g transform="translate(0 ${-up})"><path d="M-35 0C-33-27 33-27 35 0Q29-6 23.3 0Q17.5-6 11.7 0Q0-7-11.7 0Q-17.5-6-23.3 0Q-29-6-35 0Z" fill="${BLUE}"/><path d="M-11.7 0C-11-14-6-20 0-20C6-20 11 -14 11.7 0Q0-7-11.7 0Z" fill="${SKY}"/></g></g></g>`;
+
 // The big one's head, standing up.
 const HEAD = { x: 150, y: 52, r: 41 };
 
 /** What the wind moves: around (x, y), where it's rooted. */
 const swaying = (x: number, y: number, drawing: string) =>
 	`<g class="sway" style="transform-origin:${x}px ${y}px">${drawing}</g>`;
-
-/** Where a flower can be pointed at. It keeps still, unlike the flower, and
-    leaves no gap between the two. */
-const target = (x: number, y: number, width: number, height: number) =>
-	`<rect class="target" x="${x}" y="${y}" width="${width}" height="${height}" fill="none"/>`;
 
 /** The big one, asleep on its feet: the stem has bent over, and the head has
     landed beside it, on whatever it was standing on. */
@@ -191,12 +193,18 @@ function slumped(extra?: Extra): string {
 	].join('')}</g>`;
 }
 
-/** Its little friend, which stays standing. x is the middle of its head. */
-const little = (x: number, look: Pick<Flower, 'eyes' | 'tilt' | 'blinkAt'>) =>
+/** Its little friend, which stays standing. x is the middle of its head. The
+    umbrella is its own to hold when the big one can't. */
+const little = (
+	x: number,
+	look: Pick<Flower, 'eyes' | 'tilt' | 'blinkAt'>,
+	hasUmbrella: boolean,
+) =>
 	`<g class="little" transform="translate(${x} 90)">${swaying(
 		-5,
 		54,
 		[
+			hasUmbrella ? umbrella(15, 33, -8, 74) : '',
 			leaf(-5, 38, 8, 0.62),
 			stem('M-5 54Q-7 28-1 8', 4),
 			swaying(
@@ -205,7 +213,7 @@ const little = (x: number, look: Pick<Flower, 'eyes' | 'tilt' | 'blinkAt'>) =>
 				flower({ ...look, x: 0, y: 0, r: 23, colour: '#ff8a1f', petals: 8 }),
 			),
 		].join(''),
-	)}${target(-26, -26, 54, 76)}</g>`;
+	)}</g>`;
 
 /** The masthead's pair, to go inside an <svg> of MASTHEAD's size. */
 export function mastheadPair(pose: Pose): string {
@@ -218,6 +226,7 @@ export function mastheadPair(pose: Pose): string {
 	const extra = reading ? 'glasses' : undefined;
 	const big = [
 		leaf(147, 118, 176, 0.95),
+		searching || reading ? '' : umbrella(174, 99, 28, 66),
 		searching ? '' : hand,
 		stem('M150 144Q143 112 150 70', 5),
 		swaying(
@@ -237,11 +246,13 @@ export function mastheadPair(pose: Pose): string {
 		reading ? book : '',
 	].join('');
 	const awake =
-		little(212, { eyes: 'happy', tilt: -10, blinkAt: 3.4 }) +
-		swaying(150, 144, big) +
-		target(104, 6, 100, 134);
+		little(
+			212,
+			{ eyes: 'happy', tilt: -10, blinkAt: 3.4 },
+			searching || reading,
+		) + swaying(150, 144, big);
 	const asleep = [
-		little(190, { eyes: 'asleep', tilt: -16 }),
+		little(190, { eyes: 'asleep', tilt: -16 }, true),
 		slumped(extra),
 		`<g class="snore" font-weight="800"><text x="128" y="56" font-size="20">z</text><text x="146" y="38" font-size="15">z</text></g>`,
 	].join('');
@@ -276,7 +287,7 @@ export const stageFlower = (face: boolean) =>
  */
 export function headingMarkURI(eyes: Eyes): string {
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${SOLO_VIEWBOX}">${flower({ ...SOLO, eyes })}</svg>`;
-	return `data:image/svg+xml,${encodeURIComponent(svg).replace(/[()]/g, (c) => (c === '(' ? '%28' : '%29'))}`;
+	return svgURI(svg);
 }
 
 // Repeats make a choice likelier.

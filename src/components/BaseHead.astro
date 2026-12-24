@@ -35,6 +35,26 @@ const {
 	document.documentElement.classList.add('js');
 </script>
 
+<!-- The monsoon in India is June to September (season.css). Inline, so it's
+     there for the first paint. Browsers without Temporal never have it. -->
+<script is:inline>
+	if (window.Temporal) {
+		const { month } = Temporal.Now.plainDateISO('Asia/Kolkata');
+		if (month >= 6 && month <= 9) {
+			document.documentElement.dataset.season = 'monsoon';
+		}
+	}
+</script>
+{
+	/* To see it out of season: ?season=monsoon. */
+	import.meta.env.DEV && (
+		<script is:inline>
+			const wanted = new URLSearchParams(location.search).get('season');
+			if (wanted) document.documentElement.dataset.season = wanted;
+		</script>
+	)
+}
+
 <!-- Cross-document view transitions. Inline, not in style.css: Chrome looks
      for the opt-in early in the new page, and when it isn't there yet it
      skips the transition and logs "InvalidStateError: Transition was aborted

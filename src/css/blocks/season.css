@@ -1,0 +1,154 @@
+/* The masthead in season: rain and an umbrella in the monsoon. An inline
+   script in BaseHead.astro sets the season, by the date in India. */
+
+.masthead-season {
+	display: none;
+	pointer-events: none;
+
+	@media not print {
+		@media (forced-colors: none) {
+			[data-season] & {
+				display: block;
+			}
+		}
+	}
+}
+
+/* Behind the text, and the flowers. */
+[data-season='monsoon'] .masthead-season {
+	/* In a lap, a drop falls as far as its tile is high, and lands once. These
+	   are for the drops nearby, and their splashes. */
+	--lap: 0.4s;
+	--laps: 9;
+
+	position: absolute;
+	z-index: -1;
+
+	/* As wide as the window. Not with a border image, like the masthead's rule:
+	   Safari doesn't paint one that moves. */
+	inset: 0 calc(50% - 50vw);
+	overflow: clip;
+	opacity: 0.6; /* or a drop beside a link looks like a letter */
+
+	@media (prefers-color-scheme: dark) {
+		opacity: 0.35;
+	}
+
+	/* With a mouse, 100vw can include a scrollbar, and the page would scroll
+	   sideways. Half of it is on this side, as the masthead is centred. */
+	@media (any-pointer: fine) {
+		--scrollbar: 20px; /* wider than any */
+
+		inset-inline-end: calc(50% - 50vw + var(--scrollbar) / 2);
+	}
+
+	&::before,
+	&::after,
+	.splashes::before {
+		content: '';
+		position: absolute;
+		background: var(--tile) 50% 100%;
+	}
+
+	/* The drops nearby, and those further away (src/utils/rain.ts). --fall is the
+	   tile's height, and they're that much higher than the masthead, to fall
+	   that far. */
+	&::before,
+	&::after {
+		inset: calc(-1 * var(--fall)) 0 0;
+	}
+
+	&::before {
+		--fall: 160px;
+		--tile: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22190%22%20height%3D%22160%22%3E%3Cpath%20d%3D%22M14%2020v13M61%2096v12M102%2044v14M139%20128v13M171%2070v12%22%20stroke%3D%22%239cb8ee%22%20stroke-opacity%3D%220.9%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E');
+	}
+
+	&::after {
+		--lap: 0.5s;
+		--laps: 7;
+		--fall: 120px;
+		--tile: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22130%22%20height%3D%22120%22%3E%3Cpath%20d%3D%22M8%2064v8M33%2014v7M55%2090v8M79%2038v7M104%2074v8M121%208v7%22%20stroke%3D%22%239cb8ee%22%20stroke-opacity%3D%220.6%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E');
+	}
+
+	/* Where the nearby ones land. It shows one frame of a film strip, which has
+	   them one above the other: a lap, in equal steps. Its splashes are below
+	   the tile's drops. */
+	.splashes {
+		--frames: 8;
+		--frame-height: 8px;
+
+		position: absolute;
+		inset: auto 0 0;
+		block-size: var(--frame-height);
+		overflow: clip;
+	}
+
+	.splashes::before {
+		--tile: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22190%22%20height%3D%2264%22%20fill%3D%22none%22%20stroke%3D%22%239cb8ee%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M12.5%2063l-1-2M15.5%2063l1-2M59.5%2031l-1-2M62.5%2031l1-2M100.5%2055l-1-2M103.5%2055l1-2M137.5%2015l-1-2M140.5%2015l1-2M169.5%2039l-1-2M172.5%2039l1-2M11%205.5l-1.5-2.5M17%205.5l1.5-2.5M14%204v-1.5M58%2037.5l-1.5-2.5M64%2037.5l1.5-2.5M61%2036v-1.5M99%2061.5l-1.5-2.5M105%2061.5l1.5-2.5M102%2060v-1.5M136%2021.5l-1.5-2.5M142%2021.5l1.5-2.5M139%2020v-1.5M168%2045.5l-1.5-2.5M174%2045.5l1.5-2.5M171%2044v-1.5%22%2F%3E%3Cpath%20d%3D%22M8.5%2012.5l-.5%201M19.5%2012.5l.5%201M55.5%2044.5l-.5%201M66.5%2044.5l.5%201M96.5%204.5l-.5%201M107.5%204.5l.5%201M133.5%2028.5l-.5%201M144.5%2028.5l.5%201M165.5%2052.5l-.5%201M176.5%2052.5l.5%201%22%20stroke-opacity%3D%22.6%22%2F%3E%3C%2Fsvg%3E');
+
+		inset: 0 0 auto;
+		block-size: calc(var(--frames) * var(--frame-height));
+		visibility: hidden;
+	}
+
+	/* The last lap takes twice as long, so it starts at the same speed, eases
+	   off and leaves the drops where they are. All of it is within five seconds,
+	   so it needs no pause button. */
+	@media (prefers-reduced-motion: no-preference) {
+		&::before,
+		&::after {
+			--ease-off: cubic-bezier(0.25, 0.5, 0.5, 1); /* twice as fast at first */
+
+			animation:
+				season-rain var(--lap) linear var(--laps),
+				season-rain calc(2 * var(--lap)) var(--ease-off)
+					calc(var(--laps) * var(--lap));
+		}
+
+		/* As long as the drops are at full speed. */
+		.splashes::before {
+			animation: season-splash var(--lap) steps(var(--frames)) var(--laps);
+		}
+	}
+}
+
+/* It stays dry in there. */
+[data-season='monsoon'] .masthead .site-search input {
+	background-color: var(--color-bg);
+}
+
+@keyframes season-rain {
+	to {
+		translate: 0 var(--fall);
+	}
+}
+
+@keyframes season-splash {
+	from,
+	to {
+		visibility: visible;
+	}
+
+	to {
+		translate: 0 -100%;
+	}
+}
+
+/* The umbrella, drawn along with the flowers (src/utils/mascot.ts). */
+.in-monsoon {
+	display: none;
+}
+
+[data-season='monsoon'] .in-monsoon {
+	display: inline;
+}
+
+/* No waving: it's holding the umbrella. */
+[data-season='monsoon']
+	.masthead
+	.masthead-mascot:is([data-pose='standing'], [data-pose='waving'])
+	.hand
+	.leaf {
+	animation: none;
+	rotate: none;
+}

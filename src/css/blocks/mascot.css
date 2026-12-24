@@ -40,16 +40,11 @@
 		overflow: visible; /* for when the wind blows */
 	}
 
-	/* Only the flowers can be pointed at. */
-	.target {
-		pointer-events: all;
-	}
-
 	.snore {
 		fill: var(--color-text-soft);
 	}
 
-	/* Eyes on the book, lowered, until it's pointed at. */
+	/* Eyes on the book, lowered, until the masthead is pointed at. */
 	.by-day .reader .eyes {
 		transform-box: fill-box;
 		transform-origin: center;
@@ -57,7 +52,7 @@
 		scale: 1 0.7;
 	}
 
-	svg:hover .reader .eyes {
+	.masthead:hover & .reader .eyes {
 		translate: none;
 		scale: none;
 	}
@@ -216,9 +211,10 @@ body {
 }
 
 /* Awake, the big one waves hello on the homepage, as the breeze dies down.
-   They also react to being pointed at. Both lean, and the big one holds out
-   its hand if that's free, looks up from its book, or lifts the magnifier to
-   its eye. Those are transitions, so they can turn back halfway. */
+   They also react when any of the masthead is pointed at. Both lean, and the
+   big one holds out its hand if that's free, looks up from its book, or lifts
+   the magnifier to its eye. Those are transitions, so they can turn back
+   halfway. The breeze comes by again too (src/scripts/masthead.ts). */
 @media (prefers-reduced-motion: no-preference) and (prefers-color-scheme: light) {
 	.masthead-mascot {
 		/* Swings a little too far, and settles. */
@@ -246,7 +242,7 @@ body {
 				transition: rotate 0.9s var(--spring);
 			}
 
-			svg:hover .hand .leaf {
+			.masthead:hover & .hand .leaf {
 				rotate: 22deg;
 			}
 		}
@@ -255,7 +251,7 @@ body {
 			transition: rotate 1.2s var(--spring);
 		}
 
-		svg:hover .sway {
+		.masthead:hover & .sway {
 			rotate: calc(var(--lean) / 2);
 		}
 
@@ -272,12 +268,12 @@ body {
 			}
 
 			/* Any further and the leaf is in front of the stem. */
-			svg:hover .hand .leaf {
+			.masthead:hover & .hand .leaf {
 				transform: rotate(-20deg);
 			}
 
 			/* So this turns in its grip, to reach the eye. */
-			svg:hover .magnifier {
+			.masthead:hover & .magnifier {
 				transform: rotate(-16deg) translateY(-5px);
 			}
 		}

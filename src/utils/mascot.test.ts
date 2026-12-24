@@ -42,3 +42,11 @@ test('heading marks: ruled-heading.css has the mascot as drawn here', () => {
 	assert.ok(css.includes(`url('${headingMarkURI('happy')}')`));
 	assert.ok(css.includes(`url('${headingMarkURI('asleep')}')`));
 });
+
+test('masthead: one umbrella between them, whatever the pose', () => {
+	for (const pose of ['standing', 'waving', 'reading', 'searching'] as const) {
+		for (const half of mastheadPair(pose).split('class="by-night"')) {
+			assert.equal(half.match(/in-monsoon/g)?.length, 1);
+		}
+	}
+});
