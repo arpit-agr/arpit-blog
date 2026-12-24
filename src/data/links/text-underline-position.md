@@ -17,3 +17,5 @@ a {
 	text-underline-position: under;
 }
 ```
+
+To move the underline further from the text, there's also [`text-underline-offset`](/notes/2024/01/text-underline-offset/).

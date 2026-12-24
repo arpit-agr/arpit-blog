@@ -16,7 +16,7 @@ The nesting selector `&` behaves the same way. It desugars to the parent rule's 
 However, neither of them fails loudly. `:is()` and `:where()` take a _forgiving_ selector list, so an invalid argument is dropped and the rest of the rule carries on. Similarly, nesting inside a pseudo-element rule parses fine. The nested style rule just never matches anything, unless the parent list also contains non-pseudo-element selectors.
 
 ```css
-/* exmaple 1 */
+/* example 1 */
 .card::before {
 	content: '';
 
@@ -29,7 +29,7 @@ However, neither of them fails loudly. `:is()` and `:where()` take a _forgiving_
 Either hoist the element out to the top level.
 
 ```css
-/* exmaple 2 */
+/* example 2 */
 .card::before {
 	content: '';
 }
@@ -42,7 +42,7 @@ Either hoist the element out to the top level.
 Or restructure so `&` refers to the element and the pseudo-element is nested in it.
 
 ```css
-/* exmaple 3 */
+/* example 3 */
 .card {
 	&::before {
 		content: '';
@@ -57,7 +57,7 @@ Or restructure so `&` refers to the element and the pseudo-element is nested in 
 A pseudo-element in the parent selector list doesn't poison the whole list. `&` drops just that entry and still represents the rest.
 
 ```css
-/* exmaple 4 */
+/* example 4 */
 .card,
 .card::before {
 	color: black;
@@ -73,7 +73,7 @@ The nested rule desugars to `.dark :is(.card, .card::before)`, and the forgiving
 From Chrome 130 / Safari 18.2 / Firefox 132 and onwards, bare declarations nested inside an at-rule are the exception. They do apply to the pseudo-element.
 
 ```css
-/* exmaple 5 */
+/* example 5 */
 .card::before {
 	content: '';
 	color: black;
@@ -87,7 +87,7 @@ From Chrome 130 / Safari 18.2 / Firefox 132 and onwards, bare declarations neste
 Wrap those same declarations in `& { ... }` and they stop applying.
 
 ```css
-/* exmaple 6 */
+/* example 6 */
 .card::before {
 	content: '';
 	color: black;

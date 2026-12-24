@@ -8,7 +8,7 @@ tags:
   - 'how-browsers-work'
 ---
 
-Before the browser can render a single pixel, it has to work through the following steps. It is known as the critical rendering path.
+Before the browser can render a single pixel, it has to work through the following steps. It is known as the critical rendering path. The article is a closer look at the last step in [how the web works](/links/2025/09/how-the-web-works/).
 
 > - Constructing the Document Object Model (DOM) from the HTML.
 > - Constructing the CSS Object Model (CSSOM) from the CSS.
