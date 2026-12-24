@@ -6,7 +6,7 @@ tags:
   - 'til'
 ---
 
-Today I learned, in the relative color syntax, `calc()` needs `alpha`, not `a`.
+TIL in the relative color syntax, `calc()` needs `alpha`, not `a`.
 
 [Ana Tudor wrote on Mastodon](https://mastodon.social/@anatudor/115214693132139947):
 

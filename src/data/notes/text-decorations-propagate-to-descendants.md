@@ -13,7 +13,7 @@ syndication:
   bluesky: 'https://bsky.app/profile/arpit.codes/post/3mmnnyecnik2p'
 ---
 
-Today I learned that text decorations aren't inherited. They propagate to their descendants. I picked this up from [Paweł Grzybek's post on Mastodon](https://mastodon.social/@pawelgrzybek/116623309838307564), where [Temani Afif](https://front-end.social/@css/116623467529621115) pointed it out.
+TIL text decorations aren't inherited. They propagate to their descendants. I picked this up from [Paweł Grzybek's post on Mastodon](https://mastodon.social/@pawelgrzybek/116623309838307564), where [Temani Afif](https://front-end.social/@css/116623467529621115) pointed it out.
 
 The difference between propagation and inheritance is that the descendants don't get their own `text-decoration` property. So, the line, color, style and thickness are all determined by the ancestor where `text-decoration` was declared.
 

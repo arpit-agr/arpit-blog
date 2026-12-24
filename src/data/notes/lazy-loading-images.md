@@ -8,7 +8,7 @@ tags:
   - 'til'
 ---
 
-Today I learned, via [Calibre's article on Lazy Loading Images](https://calibreapp.com/blog/native-lazy-loading#how-far-ahead-each-browser-fetches-lazy-images), there is a difference in how far ahead each browser fetches lazy images.
+TIL browsers differ in how far ahead they fetch lazy images. Here are the distances, via [Calibre's article on Lazy Loading Images](https://calibreapp.com/blog/native-lazy-loading#how-far-ahead-each-browser-fetches-lazy-images):
 
 > | Browser    | Images       | Iframes | Video and audio |
 > | ---------- | ------------ | ------- | --------------- |

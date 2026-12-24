@@ -7,7 +7,7 @@ tags:
   - 'til'
 ---
 
-Today I learned that modal `<dialog>`s opened with `showModal()` can have their own `<h1>`.
+TIL modal `<dialog>`s opened with `showModal()` can have their own `<h1>`.
 
 I discovered this while reading [Modern Web Guidance's HTML guide](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/html/html.md). I was skeptical at first because it's bad practice to have multiple `<h1>`s on a single web page.
 
