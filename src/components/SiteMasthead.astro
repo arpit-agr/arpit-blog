@@ -10,7 +10,7 @@ const onSearchPage = /^\/search\/?$/.test(Astro.url.pathname);
 
 <header class="masthead wrapper pb-space-gutter rule-bleed-end">
 	<a href="/" class="masthead-logo"> {SITE_TITLE} </a>
-	<div class="masthead-bar">
+	<div class:list={['masthead-bar', { 'with-sidebar': !onSearchPage }]}>
 		<SiteNav />
 		{
 			!onSearchPage && (

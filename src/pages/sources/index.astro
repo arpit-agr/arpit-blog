@@ -38,7 +38,10 @@ const once = Object.entries(onceLabels)
 
 <BaseLayout pageTitle={SOURCES_TITLE} pageDesc={SOURCES_DESCRIPTION}>
 	<SiteMasthead />
-	<div class="sources-page page wrapper" data-wrapper-type="no-padding">
+	<div
+		class="sources-page page wrapper with-sidebar"
+		data-wrapper-type="no-padding"
+	>
 		<div>
 			<main id="main">
 				<PageHeader title="Sources">
@@ -98,7 +101,7 @@ const once = Object.entries(onceLabels)
 							<dl class="source-once flow flow-space-gutter">
 								{
 									once.map(({ relationship, label, people }) => (
-										<div>
+										<div class="with-sidebar">
 											<dt class="sidebar">
 												<i
 													data-relationship={relationship}
