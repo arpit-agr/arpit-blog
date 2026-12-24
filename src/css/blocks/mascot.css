@@ -59,72 +59,55 @@
 	}
 
 	/* Below 59rem the navigation and the search box leave no room between
-	   them. By day the big one leans in from the window's edge instead, its head a
-	   gutter in from the side and centred a gutter down. Everything turns
-	   about the head, so that's the only point to place. */
-	@media (width < 59rem) and (prefers-color-scheme: light) {
-		--turn: -90deg;
-		--scale: 0.5;
-		--from-edge: calc(var(--gutter) + var(--art-head-radius) * var(--scale));
-
-		svg {
-			inset-block: calc(var(--gutter) - var(--art-head-y)) auto;
-			inset-inline: calc(100% - var(--from-edge) - var(--art-head-x)) auto;
-			transform-origin: var(--art-head-x) var(--art-head-y);
-			rotate: var(--turn);
-			scale: var(--scale);
-			overflow: visible;
-		}
-
-		/* Beside the big one, turned, is half outside the window. */
-		.little {
-			display: none;
-		}
-
-		/* The face stays upright. */
-		.face {
-			rotate: calc(-1 * var(--turn));
-		}
-
-		/* Here the book is beside its face, not below. */
-		svg:not(:hover) .reader .eyes {
-			translate: 3px;
-			scale: none;
-		}
-
-		/* Keeps the whole magnifier inside the window. */
-		&[data-pose='searching'] .hand .leaf {
-			rotate: -10deg;
-		}
-	}
-
-	/* By night only the big one fits, slumped over on top of the search box,
-	   or on the masthead's rule if there's no box (the search page). */
-	@media (width < 59rem) and (prefers-color-scheme: dark) {
-		--scale: 0.5;
+	   them, so only the big one shows, on top of the search box. On the search
+	   page, with no box there, it's on the masthead's rule. */
+	@media (width < 59rem) {
+		--scale: 0.43; /* on a tablet, as tall as the space above the box */
+		--visible-width: var(--art-stander-width);
 
 		position: static; /* so the svg can be placed by the search box */
 
 		svg {
 			inset-block-end: anchor(--masthead-search top, 0px);
 			inset-inline-end: anchor(--masthead-search end, var(--gutter));
-			inline-size: var(--art-sleeper-width);
+			inline-size: var(--visible-width);
 			transform-origin: 100% 100%;
 			scale: var(--scale);
-			pointer-events: none;
 		}
 
-		/* The navigation reaches over the sleeper: fit below it. */
+		.little {
+			display: none;
+		}
+
+		/* The navigation reaches closer: stay beside it. */
 		@media (width < 24rem) {
-			--scale: 0.4;
+			--scale: 0.38;
 		}
 
-		/* And here over its nightcap and its z's too. */
+		/* And here right over the box's end: fit below it. */
 		@media (width < 21rem) {
-			--scale: 0.34;
+			--scale: 0.22;
+		}
 
-			.snore {
-				display: none;
+		/* Slumped over it's wider, but not as tall. */
+		@media (prefers-color-scheme: dark) {
+			--scale: 0.5;
+			--visible-width: var(--art-sleeper-width);
+
+			svg {
+				pointer-events: none;
+			}
+
+			@media (width < 24rem) {
+				--scale: 0.4;
+			}
+
+			@media (width < 21rem) {
+				--scale: 0.34;
+
+				.snore {
+					display: none;
+				}
 			}
 		}
 

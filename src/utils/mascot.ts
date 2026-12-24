@@ -140,18 +140,21 @@ const leaf = (x: number, y: number, turn: number, scale: number, held = '') =>
 // Its origin is where the handle is gripped: just inside the leaf's tip.
 const MAGNIFIER = `<g transform="translate(25 -13) rotate(20) scale(.8)" fill="none" stroke="${INK}"><path d="M0-12V10" stroke-width="7" stroke-linecap="round"/><circle cy="-26" r="14" fill="${SKY}" fill-opacity=".55" stroke-width="4"/></g>`;
 
-/** The masthead drawing's size, its big flower's head by day, and how much of
-    the drawing, from the left, that flower takes up by night. The CSS places
-    the drawing by these. */
+/** The masthead drawing's size, and how much of it, from the left, the big
+    flower takes up standing by day and slumped over by night. The CSS places
+    and crops the drawing by these. */
 export const MASTHEAD = {
 	width: 270,
 	height: 140,
-	head: { x: 150, y: 52, r: 41 },
+	standerWidth: 206,
 	sleeperWidth: 162,
 };
 
 // Its origin is the middle of the head that wears it.
 const NIGHTCAP = `<g transform="scale(.86)" stroke="${INK}" stroke-linejoin="round"><path d="M20-25C20-48 2-58-14-55C-32-52-42-44-46-32C-38-39-28-40-20-25Z" fill="${BLUE}" stroke-width="4"/><path d="M3-51Q3-40-3-28M-19-52Q-17-43-20-32M-36-43L-37-37" fill="none" stroke="${SKY}" stroke-width="6"/><circle cx="-46" cy="-30" r="7" fill="${CREAM}" stroke-width="3"/><path d="M-21-23Q0-33 21-23" fill="none" stroke-width="13" stroke-linecap="round"/><path d="M-21-23Q0-33 21-23" fill="none" stroke="${CREAM}" stroke-width="9" stroke-linecap="round"/></g>`;
+
+// The big one's head, standing up.
+const HEAD = { x: 150, y: 52, r: 41 };
 
 /** The big one, asleep on its feet: the stem has bent over, and the head has
     landed beside it, on whatever it was standing on. */
@@ -164,7 +167,7 @@ function slumped(extra?: Extra): string {
 		leaf(-1, -20, -172, 0.62),
 		flower({
 			...head,
-			r: MASTHEAD.head.r,
+			r: HEAD.r,
 			eyes: 'asleep',
 			extra,
 			tilt: 18,
@@ -191,12 +194,11 @@ export function mastheadPair(pose: Pose): string {
 	const extra = pose === 'reading' ? 'glasses' : undefined;
 	const awake = [
 		little(212, { eyes: 'happy', tilt: -10, blinkAt: 3.4 }),
-		// Longer than the drawing is tall, to reach the window's edge on a phone.
-		stem('M150 170V144Q143 112 150 70', 5),
+		stem('M150 144Q143 112 150 70', 5),
 		leaf(147, 118, 176, 0.95),
 		searching ? '' : hand,
 		flower({
-			...MASTHEAD.head,
+			...HEAD,
 			eyes: 'open',
 			extra,
 			tilt: searching ? 12 : 4,
