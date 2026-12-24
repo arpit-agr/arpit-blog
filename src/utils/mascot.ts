@@ -207,9 +207,11 @@ const little = (x: number, look: Pick<Flower, 'eyes' | 'tilt' | 'blinkAt'>) =>
 export function mastheadPair(pose: Pose): string {
 	const book = `<g transform="translate(150 104) rotate(-6)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"><path d="M0 0L-24-7V14L0 21L24 14V-7Z" fill="${BLUE}"/><path d="M0-3L-21-9V10L0 16L21 10V-9Z" fill="${CREAM}"/><path d="M0-3V16"/></g>`;
 	const searching = pose === 'searching';
+	const reading = pose === 'reading';
 	// Held out in front of the petals to search, tucked behind them otherwise.
-	const hand = `<g class="hand">${searching ? leaf(147, 112, 0, 1.25, MAGNIFIER) : leaf(147, 110, -12, 1.05)}</g>`;
-	const extra = pose === 'reading' ? 'glasses' : undefined;
+	// Reading, it's higher up, to show above the book it holds.
+	const hand = `<g class="hand">${searching ? leaf(147, 112, 0, 1.25, MAGNIFIER) : leaf(147, reading ? 110 : 118, -12, 1.05)}</g>`;
+	const extra = reading ? 'glasses' : undefined;
 	const big = [
 		leaf(147, 118, 176, 0.95),
 		searching ? '' : hand,
@@ -228,7 +230,7 @@ export function mastheadPair(pose: Pose): string {
 		// The stem again, up to the petals: the hand is in front of them, but
 		// still behind it.
 		searching ? hand + stem('M150 144Q144.7 119.7 147.4 89.6', 5) : '',
-		pose === 'reading' ? book : '',
+		reading ? book : '',
 	].join('');
 	const awake =
 		little(212, { eyes: 'happy', tilt: -10, blinkAt: 3.4 }) +
