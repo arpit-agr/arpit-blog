@@ -1,12 +1,12 @@
 /**
  * The mascot: a marigold with a face, the same one as in the favicon.
- * Pure functions that return SVG markup, so the masthead can inline it and
- * /mascot/*.svg can serve it as images. By day it's awake; in a dark scheme
- * it's asleep.
+ * Pure functions that return SVG markup, for the pages to inline and for the
+ * crowd's script to add. By day it's awake; in a dark scheme it's asleep.
  */
 
 // The theme's --color-midnight and --color-marigold, spelled out because an
-// SVG used as an image can't read the page's custom properties.
+// SVG used as an image (the heading marks) can't read the page's custom
+// properties.
 const INK = '#1b2130';
 const MARIGOLD = '#ffb800';
 const CREAM = '#fff8e6';
@@ -14,7 +14,7 @@ const LEAF = '#4f9a5f';
 const BLUE = '#2c4b85';
 const SKY = '#9cb8ee';
 
-export type Eyes = 'open' | 'happy' | 'wink' | 'asleep';
+export type Eyes = 'open' | 'happy' | 'wink' | 'asleep' | 'surprised';
 export type Extra = 'glasses' | 'headphones' | 'beret' | 'bow';
 /** What the masthead's mascot is up to. */
 export type Pose = 'standing' | 'waving' | 'reading' | 'searching';
@@ -26,8 +26,9 @@ interface Flower {
 	r: number;
 	colour?: string;
 	petals?: number;
-	/** One set of eyes, or a pair for CSS to pick from by colour scheme. */
-	eyes: Eyes | { day: Eyes; night: Eyes };
+	/** One set of eyes, or a pair for CSS to pick from by colour scheme, and
+	    maybe another for when it's disturbed. */
+	eyes: Eyes | { day: Eyes; night: Eyes; disturbed?: Eyes };
 	extra?: Extra;
 	/** Degrees the whole head is turned. */
 	tilt?: number;
@@ -70,6 +71,8 @@ function drawEyes(eyes: Eyes, s: number, glasses: boolean): string {
 	switch (eyes) {
 		case 'open':
 			return bar(-0.38) + bar(0.38);
+		case 'surprised':
+			return `${bar(-0.38)}${bar(0.38)}<ellipse cy="${n(s * 0.78)}" rx="${n(s * 0.17)}" ry="${n(s * 0.22)}" fill="${INK}"/>`;
 		case 'happy':
 			return line(arc(-0.36, 0.1, -0.5) + arc(0.36, 0.1, -0.5));
 		case 'asleep':
@@ -123,7 +126,7 @@ function flower({
 	const face =
 		typeof eyes === 'string'
 			? `<g class="eyes"${blink}>${look(eyes)}</g>`
-			: `<g class="by-day"><g class="eyes"${blink}>${look(eyes.day)}</g></g><g class="by-night">${look(eyes.night)}</g>`;
+			: `<g class="by-day"><g class="eyes"${blink}>${look(eyes.day)}</g></g><g class="by-night">${look(eyes.night)}</g>${eyes.disturbed ? `<g class="when-disturbed">${look(eyes.disturbed)}</g>` : ''}`;
 	const turn =
 		faceTilt === tilt ? '' : ` transform="rotate(${n(faceTilt - tilt)})"`;
 	const head = `<g fill="${INK}" stroke="${INK}" stroke-width="${n(Math.max(4, r * 0.13))}">${ring}</g><g fill="${colour}">${ring}<circle r="${n(r * 0.5)}"/></g><g class="face${extra === 'glasses' ? ' reader' : ''}"${turn}>${extra ? drawExtra(extra, s) : ''}${face}</g>`;
@@ -266,79 +269,46 @@ export function headingMarkURI(eyes: Eyes): string {
 	return `data:image/svg+xml,${encodeURIComponent(svg).replace(/[()]/g, (c) => (c === '(' ? '%28' : '%29'))}`;
 }
 
-/** Repeatable random numbers, so every build draws the same crowd. */
-function seeded(seed: number): () => number {
-	return () => {
-		seed = (seed + 0x6d2b79f5) | 0;
-		let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-	};
-}
+// Repeats make a choice likelier.
+export const CROWD_COLOURS = [
+	MARIGOLD,
+	MARIGOLD,
+	'#ff8a1f',
+	'#ffd95e',
+	'#e8683c',
+	'#fff0c4',
+	'#ffa51f',
+] as const;
+const CROWD = {
+	petals: [5, 6, 6, 7, 8, 10],
+	eyes: ['open', 'open', 'open', 'happy', 'wink'],
+	extras: ['glasses', 'headphones', 'beret', 'bow'],
+} as const;
 
-export const CROWD_SIZE = { width: 2720, height: 230 };
-export type CrowdMood = 'blinking' | 'still' | 'asleep';
-
-/** The crowd at the end of every page, as a standalone SVG file. */
-export function crowdSVG(mood: CrowdMood): string {
-	const { width, height } = CROWD_SIZE;
-	const random = seeded(77);
+/** One of the crowd at the end of every page, put together at random. Its
+    middle is at the middle of the <svg>, which is twice its radius wide. */
+export function crowdFlower(
+	r: number,
+	colour: string,
+	random: () => number = Math.random,
+): string {
 	const pick = <T>(list: readonly T[]): T =>
 		list[Math.floor(random() * list.length)];
-	// Repeats make a choice likelier.
-	const colours = [
-		MARIGOLD,
-		MARIGOLD,
-		'#ff8a1f',
-		'#ffd95e',
-		'#e8683c',
-		'#fff0c4',
-		'#ffa51f',
-	];
-	const awake: Eyes[] = ['open', 'open', 'open', 'happy', 'wink'];
-	const extras: Extra[] = ['glasses', 'headphones', 'beret', 'bow'];
-	const rows = [
-		{ y: 74, r: 44, step: 104 },
-		{ y: 134, r: 50, step: 112 },
-		{ y: 200, r: 56, step: 122 },
-	];
-	let last = '';
-	let flowers = '';
-	for (const row of rows) {
-		let x = -20 + random() * row.step;
-		while (x < width + 60) {
-			// Every value is drawn whatever the mood, so the same flowers
-			// stand in the same places awake and asleep.
-			let colour = pick(colours);
-			while (colour === last) colour = pick(colours);
-			last = colour;
-			const r = row.r * (0.84 + random() * 0.34);
-			const extra = random() < 0.24 ? pick(extras) : undefined;
-			const y = row.y + (random() - 0.5) * 34;
-			const petals = pick([5, 6, 6, 7, 8, 10]);
-			const dayEyes = pick(awake);
-			const nightOwl = random() < 0.06;
-			const tilt = (random() - 0.5) * 34;
-			const blinkAt = random() * 4.5;
-			flowers += flower({
-				x,
-				y,
-				r,
-				colour,
-				petals,
-				eyes: mood === 'asleep' ? (nightOwl ? 'open' : 'asleep') : dayEyes,
-				extra,
-				tilt,
-				blinkAt: mood === 'blinking' ? blinkAt : undefined,
-			});
-			x += row.step * (0.82 + random() * 0.36);
-		}
-	}
-	// Each blinks once, all within five seconds: movement that goes on for
-	// longer needs a way to pause it (WCAG 2.2.2).
-	const style =
-		mood === 'blinking'
-			? '<style>.eyes{transform-box:fill-box;transform-origin:center;animation:blink .25s}@keyframes blink{50%{transform:scaleY(.1)}}</style>'
-			: '';
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${style}${flowers}</svg>`;
+	const drawing = flower({
+		x: 0,
+		y: 0,
+		r,
+		colour,
+		petals: pick(CROWD.petals),
+		eyes: {
+			day: pick(CROWD.eyes),
+			night: random() < 0.06 ? 'open' : 'asleep', // a night owl
+			disturbed: 'surprised',
+		},
+		extra: random() < 0.28 ? pick(CROWD.extras) : undefined,
+		// With the time it takes to blink, within five seconds: movement that
+		// goes on for longer needs a way to pause it (WCAG 2.2.2).
+		blinkAt: 1 + random() * 3.5,
+	});
+	return `<svg style="width:${n(2 * r)}px;height:${n(2 * r)}px" viewBox="${n(-r)} ${n(-r)} ${n(2 * r)} ${n(2 * r)}">${drawing}</svg>`;
 }

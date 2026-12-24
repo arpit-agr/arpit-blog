@@ -1,22 +1,4 @@
----
-import { CROWD_SIZE } from '@utils/mascot';
----
-
 {/* Marigolds at the end of the page: asleep in a dark scheme. */}
-<picture class="crowd">
-	<source
-		media="(prefers-color-scheme: dark)"
-		srcset="/mascot/crowd-asleep.svg"
-	/>
-	<source
-		media="(prefers-reduced-motion: reduce)"
-		srcset="/mascot/crowd-still.svg"
-	/>
-	<img
-		src="/mascot/crowd-blinking.svg"
-		alt=""
-		width={CROWD_SIZE.width}
-		height={CROWD_SIZE.height}
-		loading="lazy"
-	/>
-</picture>
+<div class="crowd" aria-hidden="true"></div>
+
+<script src="/src/scripts/crowd.ts"></script>

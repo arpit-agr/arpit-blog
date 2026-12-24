@@ -1,24 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { crowdSVG, headingMarkURI, mastheadPair, type Pose } from './mascot.ts';
+import {
+	crowdFlower,
+	headingMarkURI,
+	mastheadPair,
+	type Pose,
+} from './mascot.ts';
 
-const places = (svg: string) => svg.match(/<g transform="translate[^"]+"/g);
-
-test('crowd: the same flowers stand in the same places in every mood', () => {
-	const awake = places(crowdSVG('blinking'));
-	assert.deepEqual(places(crowdSVG('still')), awake);
-	assert.deepEqual(places(crowdSVG('asleep')), awake);
-});
-
-test('crowd: only the blinking one moves, and for under five seconds', () => {
-	const delays = [
-		...crowdSVG('blinking').matchAll(/animation-delay:([\d.]+)s/g),
-	].map((match) => Number(match[1]));
-	assert.ok(delays.length > 0);
-	assert.ok(Math.max(...delays) + 0.25 < 5);
-	assert.doesNotMatch(crowdSVG('still'), /animation/);
-	assert.doesNotMatch(crowdSVG('asleep'), /animation/);
+test('crowd: each blinks once, within five seconds', () => {
+	for (const random of [() => 0, () => 0.999]) {
+		const delays = [
+			...crowdFlower(40, '#ffb800', random).matchAll(
+				/animation-delay:([\d.]+)s/g,
+			),
+		].map((match) => Number(match[1]));
+		assert.equal(delays.length, 1);
+		assert.ok(delays[0] + 0.25 < 5);
+	}
 });
 
 test('masthead: it falls asleep without its props, but with its glasses on', () => {
