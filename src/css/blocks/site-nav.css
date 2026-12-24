@@ -1,11 +1,20 @@
 .site-nav {
 	padding-block: var(--field-padding-block, 0.5rem);
 	border: var(--field-border-width, 1px) var(--field-border-style, solid) #0000;
+	container-type: inline-size;
 
 	ul {
 		--_col-gap: var(--space-xs);
 		--cluster-gap: var(--space-3xs) var(--_col-gap);
 		font-weight: var(--font-weight-bold);
+
+		/* When the search box is on its own row below, the flowers stand at the
+		   end of this one (see mascot.css). This keeps room for both, so the
+		   links wrap before they push a flower out. On a wide screen it also
+		   applies, but the links end well before it. */
+		@container (width > 60vi) {
+			padding-inline-end: var(--space-3xl);
+		}
 	}
 
 	a {
