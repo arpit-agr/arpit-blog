@@ -12,20 +12,24 @@ const pose: Pose =
 				? 'searching'
 				: 'standing';
 
-const { width, height, standerWidth, sleeperWidth } = MASTHEAD;
+const { width, height, day, night } = MASTHEAD;
 const art = {
 	'--art-width': `${width}px`,
 	'--art-height': `${height}px`,
-	'--art-stander-width': `${standerWidth}px`,
-	'--art-sleeper-width': `${sleeperWidth}px`,
+	'--art-day-pair': `${day.pair}px`,
+	'--art-day-alone': `${day.alone}px`,
+	'--art-night-pair': `${night.pair}px`,
+	'--art-night-alone': `${night.alone}px`,
 };
 ---
 
 <div class="masthead-mascot" data-pose={pose} style={art} aria-hidden="true">
-	{/* Made narrower, it crops from the right rather than shrinks. */}
-	<svg
-		viewBox={`0 0 ${width} ${height}`}
-		preserveAspectRatio="xMinYMax slice"
-		set:html={mastheadPair(pose)}
-	/>
+	<div class="room">
+		{/* Made narrower, it crops from the right rather than shrinks. */}
+		<svg
+			viewBox={`0 0 ${width} ${height}`}
+			preserveAspectRatio="xMinYMax slice"
+			set:html={mastheadPair(pose)}
+		/>
+	</div>
 </div>

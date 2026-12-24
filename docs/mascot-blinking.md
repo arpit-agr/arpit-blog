@@ -39,8 +39,9 @@ What it takes:
 - The "z"s stop within five seconds, and should still do so.
 - Decide what the button does in a dark scheme, where it's already asleep:
   wake it up, or not be there.
-- On phones it's small (about 30px tall under 21rem) and right above the
-  search box, so check that it isn't pressed by accident.
+- On phones it's small (under 60px tall) and right above the search box, so
+  check that it isn't pressed by accident. On the narrowest ones it's hidden,
+  so there's nothing to stop.
 
 ## Also to fix: the wave
 

@@ -59,53 +59,74 @@
 	}
 
 	/* Below 59rem the navigation and the search box leave no room between
-	   them, so only the big one shows, on top of the search box. On the search
-	   page, with no box there, it's on the masthead's rule. */
+	   them, so the flowers stand on the search box. On the search page, with no
+	   box there, they're on the masthead's rule. */
 	@media (width < 59rem) {
 		--scale: 0.43; /* on a tablet, as tall as the space above the box */
-		--visible-width: var(--art-stander-width);
+		--pair: var(--art-day-pair);
+		--alone: var(--art-day-alone);
 
-		position: static; /* so the svg can be placed by the search box */
+		/* As wide as what's free beside the links. */
+		inset-block: auto anchor(--masthead-search top, 0px);
+		inset-inline: anchor(--masthead-links end)
+			anchor(--masthead-search end, var(--gutter));
+		block-size: calc(var(--art-height) * var(--scale));
+
+		/* To see who fits. An element of its own, as Safari 27 takes a container
+		   that's placed by anchors to be 0 wide. */
+		.room {
+			container: masthead-mascot / inline-size;
+			block-size: 100%;
+		}
 
 		svg {
-			inset-block-end: anchor(--masthead-search top, 0px);
-			inset-inline-end: anchor(--masthead-search end, var(--gutter));
-			inline-size: var(--visible-width);
-			transform-origin: 100% 100%;
-			scale: var(--scale);
+			inset-inline-end: 0;
+			inline-size: calc(var(--visible, var(--pair)) * var(--scale));
+			max-inline-size: none; /* the empty part on the left can stick out */
+			block-size: 100%;
 		}
 
-		.little {
-			display: none;
+		/* The little one is the first to make way for the links, then the big one.
+		   The limits are what's drawn, at its scale, and about as much space as
+		   there is between the links. */
+		@container masthead-mascot (width < 71px) {
+			svg {
+				--visible: var(--alone);
+			}
+
+			.little {
+				display: none;
+			}
 		}
 
-		/* The navigation reaches closer: stay beside it. */
-		@media (width < 24rem) {
-			--scale: 0.38;
+		@container masthead-mascot (width < 54px) {
+			svg {
+				display: none;
+			}
 		}
 
-		/* And here right over the box's end: fit below it. */
-		@media (width < 21rem) {
-			--scale: 0.22;
-		}
-
-		/* Slumped over it's wider, but not as tall. */
+		/* Slumped over, they need more room. */
 		@media (prefers-color-scheme: dark) {
-			--scale: 0.5;
-			--visible-width: var(--art-sleeper-width);
+			--scale: 0.4;
+			--pair: var(--art-night-pair);
+			--alone: var(--art-night-alone);
 
 			svg {
 				pointer-events: none;
 			}
 
-			@media (width < 24rem) {
-				--scale: 0.4;
+			@container masthead-mascot (width < 86px) {
+				svg {
+					--visible: var(--alone);
+				}
+
+				.little {
+					display: none;
+				}
 			}
 
-			@media (width < 21rem) {
-				--scale: 0.34;
-
-				.snore {
+			@container masthead-mascot (width < 64px) {
+				svg {
 					display: none;
 				}
 			}
@@ -117,8 +138,14 @@
 	}
 }
 
-.masthead .site-search form {
-	anchor-name: --masthead-search;
+.masthead {
+	.site-nav li:last-child {
+		anchor-name: --masthead-links;
+	}
+
+	.site-search form {
+		anchor-name: --masthead-search;
+	}
 }
 
 /* A line tall, in the lower right corner of the photo's box. No lower: on a
