@@ -8,7 +8,7 @@ tags:
   - 'til'
 ---
 
-Today I learned, lazy loading only works when JavaScript is enabled.
+TIL lazy loading only works when JavaScript is enabled.
 
 As per the [HTML spec](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#lazy-loading-attributes),
 

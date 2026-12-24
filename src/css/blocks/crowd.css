@@ -1,0 +1,80 @@
+/* The flowers in the heap (src/scripts/crowd.ts), in a shadow root. Outside
+   one, adding them had the browser restyle the whole page, which took a slow
+   phone a tenth of a second. So none of the page's styles get in here, and
+   what these share with mascot.css is repeated. */
+
+/* Behind the text, and tall enough to fall down a whole window. */
+.air {
+	position: absolute;
+	inset-inline: 0;
+	inset-block-end: 0;
+	z-index: -1;
+	block-size: 200lvh;
+	overflow: clip;
+}
+
+/* Placed by its transform, from the lower left corner. */
+svg {
+	position: absolute;
+	inset-block-end: 0;
+	left: 0;
+	overflow: visible;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+:host([data-moving]) svg {
+	will-change: transform;
+}
+
+.by-night,
+.when-disturbed {
+	display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+	.by-day {
+		display: none;
+	}
+
+	.by-night {
+		display: inline;
+	}
+}
+
+[data-disturbed] {
+	.by-day,
+	.by-night {
+		display: none;
+	}
+
+	.when-disturbed {
+		display: inline;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* They can be picked up and thrown, but a finger still scrolls the page. */
+	svg > g {
+		pointer-events: auto;
+		cursor: grab;
+		touch-action: pan-y;
+	}
+
+	[data-held] > g {
+		cursor: grabbing;
+	}
+
+	/* Once, when they're first seen. */
+	:host([data-seen]) .by-day .eyes {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: blink 0.25s;
+	}
+}
+
+@keyframes blink {
+	50% {
+		transform: scaleY(0.1);
+	}
+}

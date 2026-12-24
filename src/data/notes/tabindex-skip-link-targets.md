@@ -9,7 +9,7 @@ mentions:
   - 'Manuel Matuzović'
 ---
 
-Today I learned, adding `tabindex="-1"` to skip link targets is likely no longer necessary in modern browsers.
+TIL adding `tabindex="-1"` to skip link targets is likely no longer necessary in modern browsers.
 
 Manuel Matuzović [tested skip links without `tabindex="-1"` on targets](https://www.matuzo.at/blog/2026/skip-links-tabindex) across major browsers and screen readers on macOS, Windows and Android, concluding it is safe to remove in most setups, thanks to [sequential focus navigation starting point](https://html.spec.whatwg.org/multipage/interaction.html#sequential-focus-navigation).
 

@@ -19,7 +19,7 @@ In cases where there isn't any real user data:
 
 > […] you can get a general idea of support for different Baseline targets through [RUM Archive Insights](https://rumarchive.com/insights/#baseline), even allowing you to filter down to the country level.
 
-They also address a practical follow-up question: **what to do about features that don’t meet your chosen Baseline target.**
+They also address a follow-up question: **what to do about features that don’t meet your chosen Baseline target.**
 
 Baseline doesn’t prescribe a specific path here, but the authors suggest a useful framework for categorizing features based on their "failure mode":
 
@@ -27,4 +27,4 @@ Baseline doesn’t prescribe a specific path here, but the authors suggest a use
 > - **Additive:** The feature provides some additive benefits that may be noticeable—such as changes in page styling or some functionality. The difference may not be noticeable to users if the feature is unsupported, barring comparison in a browser that does support it. Example: Subgrid
 > - **Critical:** If the feature is unsupported, the user will have a negative user experience—possibly even one that's broken altogether. Example: File System Access API used as a central and necessary feature.
 
-They also highlight [Clearleft's browser support policy](https://browsersupport.clearleft.com/), where they target Baseline Widely available while still evaluating whether newer features can be used as progressive enhancements before ruling them out entirely.
+They also highlight [Clearleft's browser support policy](https://browsersupport.clearleft.com/) (which I [quoted last week](/links/2025/12/browser-support-at-clearleft/)), where they target Baseline Widely available while still evaluating whether newer features can be used as progressive enhancements before ruling them out entirely.

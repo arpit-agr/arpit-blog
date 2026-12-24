@@ -1,12 +1,14 @@
 /* The introduction at the top of the homepage's first page. */
 .home-intro {
+	--photo-size: 3lh; /* also places .photo-friend, in mascot.css */
+
 	img {
 		float: inline-start;
 		shape-outside: circle(50%) border-box;
 		shape-margin: 1ch;
 		margin-inline-end: 1ch;
-		inline-size: 3lh;
-		block-size: 3lh;
+		inline-size: var(--photo-size);
+		block-size: var(--photo-size);
 		border-radius: 50%;
 	}
 

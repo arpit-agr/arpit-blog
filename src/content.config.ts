@@ -35,6 +35,9 @@ const tag = z.string().refine((value) => knownTags.has(value), {
 // instead of being dropped without a word.
 const baseCollectionFields = {
 	pubDate: timestamp,
+	// When the text last changed in a way a reader would notice, not a typo
+	// or formatting fix. Shown on the entry's own page.
+	updatedDate: timestamp.optional(),
 	tags: z
 		.array(tag)
 		.min(1)
@@ -73,7 +76,6 @@ const articles = defineCollection({
 		.extend({
 			...baseCollectionFields,
 			title: z.string(),
-			updatedDate: timestamp.optional(),
 			// Only why-is-grid-row-1--1-not-working has one; nothing renders it yet.
 			summary: z.string().optional(),
 		})

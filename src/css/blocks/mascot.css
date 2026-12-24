@@ -1,0 +1,326 @@
+/* The mascot: the favicon's marigold (src/utils/mascot.ts). It stands on the
+   masthead's rule, peeks out from behind my photo and lies in a heap at the
+   end of the page. Awake in a light scheme, asleep in a dark one. The faces
+   beside the day headings are in ruled-heading.css. */
+
+.by-night {
+	display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+	.by-day {
+		display: none;
+	}
+
+	.by-night {
+		display: inline;
+	}
+}
+
+.masthead {
+	position: relative;
+}
+
+/* The --art-* sizes are the drawing's own, set by MastheadMascot.astro. The
+   box is the whole masthead, to crop the drawing at its edges. */
+.masthead-mascot {
+	position: absolute;
+	inset: 0;
+	overflow-y: clip;
+	pointer-events: none;
+
+	/* On the masthead's rule, ending where the text column's text does: the
+	   sidebar has a gutter either side, and so does the column. */
+	svg {
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline-end: calc(var(--measure-sidebar) + 3 * var(--gutter));
+		inline-size: var(--art-width);
+		block-size: var(--art-height);
+		overflow: visible; /* for when the wind blows */
+	}
+
+	.snore {
+		fill: var(--color-text-soft);
+	}
+
+	/* Eyes on the book, lowered, until the masthead is pointed at. */
+	.by-day .reader .eyes {
+		transform-box: fill-box;
+		transform-origin: center;
+		translate: 0 3px;
+		scale: 1 0.7;
+	}
+
+	.masthead:hover & .reader .eyes {
+		translate: none;
+		scale: none;
+	}
+
+	/* Below 59rem the navigation and the search box leave no room between
+	   them, so the flowers stand on the search box. On the search page, with no
+	   box there, they're on the masthead's rule. */
+	@media (width < 59rem) {
+		--scale: 0.43; /* on a tablet, as tall as the space above the box */
+		--visible: var(--art-day-pair);
+
+		/* As wide as what's free beside the links. */
+		inset-block: auto anchor(--masthead-search top, 0px);
+		inset-inline: anchor(--masthead-links end)
+			anchor(--masthead-search end, var(--gutter));
+		block-size: calc(var(--art-height) * var(--scale));
+
+		/* To see if both fit, asleep. An element of its own, as Safari 27 takes
+		   a container that's placed by anchors to be 0 wide. */
+		.room {
+			container: masthead-mascot / inline-size;
+			block-size: 100%;
+		}
+
+		svg {
+			inset-inline-end: 0;
+			inline-size: calc(var(--visible) * var(--scale));
+			max-inline-size: none; /* the empty part on the left can stick out */
+			block-size: 100%;
+		}
+
+		/* The navigation keeps room for both (see site-nav.css). But slumped over,
+		   they can need more than that, and the little one makes way for the
+		   links. The limit is what's drawn, at its scale, and about as much space
+		   as there is between the links. */
+		@media (prefers-color-scheme: dark) {
+			--scale: 0.4;
+			--visible: var(--art-night-pair);
+
+			@container masthead-mascot (width < 86px) {
+				svg {
+					--visible: var(--art-night-alone);
+				}
+
+				.little {
+					display: none;
+				}
+			}
+		}
+
+		@supports not (anchor-name: --masthead-search) {
+			display: none;
+		}
+	}
+}
+
+.masthead {
+	.site-nav li:last-child {
+		anchor-name: --masthead-links;
+	}
+
+	.site-search form {
+		anchor-name: --masthead-search;
+	}
+}
+
+/* A line tall, in the lower right corner of the photo's box. No lower: on a
+   phone, text wraps right below the photo. */
+.photo-friend {
+	--size: 1lh;
+	--offset: calc(var(--gutter) + var(--photo-size) - var(--size));
+
+	position: absolute;
+	inset-block-start: var(--offset);
+	inset-inline-start: var(--offset);
+	inline-size: var(--size);
+	block-size: var(--size);
+	margin: 0;
+	pointer-events: none;
+}
+
+/* A heap of them at the end of the page, dropped there by
+   src/scripts/crowd.ts. This is the room it takes up; in the corner on the
+   right it climbs higher, up beside the footer's links. The flowers have their
+   own styles, in crowd.css. */
+.crowd {
+	--size: clamp(8rem, 5rem + 10vi, 14rem);
+
+	position: relative;
+	flex: none;
+	block-size: var(--size);
+
+	.no-js & {
+		display: none;
+	}
+}
+
+/* The flowers are behind the page's text, and this keeps them in front of the
+   page itself, where they can be pointed at. */
+body {
+	isolation: isolate;
+}
+
+/* So the flowers behind these can be too. */
+.crowd,
+.site-footer {
+	pointer-events: none;
+}
+
+.site-footer a {
+	pointer-events: auto;
+}
+
+/* What moves by itself ends within five seconds, so it needs no pause
+   button. */
+@media (prefers-reduced-motion: no-preference) {
+	.masthead-mascot {
+		.by-day .eyes {
+			transform-box: fill-box;
+			transform-origin: center;
+			animation: mascot-blink 0.25s;
+		}
+
+		/* A breeze comes by. The heads trail behind their stems, and the little
+		   one is lighter. */
+		.sway {
+			--lean: 3deg;
+			--lag: 0s;
+
+			animation: mascot-breeze 3.1s ease-in-out calc(0.2s + var(--lag));
+
+			.sway {
+				--lean: 2deg;
+				--lag: 0.12s;
+			}
+		}
+
+		.little .sway {
+			--lean: 4deg;
+			--lag: 0.22s;
+
+			.sway {
+				--lean: 3deg;
+				--lag: 0.34s;
+			}
+		}
+
+		.snore text {
+			animation: mascot-snore 1.5s ease-in-out 3;
+		}
+
+		.snore text + text {
+			animation-delay: 0.4s;
+		}
+	}
+}
+
+/* Awake, the big one waves hello on the homepage, as the breeze dies down.
+   They also react when any of the masthead is pointed at. Both lean, and the
+   big one holds out its hand if that's free, looks up from its book, or lifts
+   the magnifier to its eye. Those are transitions, so they can turn back
+   halfway. The breeze comes by again too (src/scripts/masthead.ts). */
+@media (prefers-reduced-motion: no-preference) and (prefers-color-scheme: light) {
+	.masthead-mascot {
+		/* Swings a little too far, and settles. */
+		--spring: linear(
+			0,
+			0.03 2%,
+			0.12 5%,
+			0.62 14%,
+			0.83 19%,
+			0.96 24%,
+			1.04 29%,
+			1.07 36%,
+			1.06 41%,
+			1.01 53%,
+			1 62%,
+			1
+		);
+
+		&[data-pose='waving'] .hand .leaf {
+			animation: mascot-wave 0.35s ease-in-out 2.4s 4 alternate;
+		}
+
+		&:is([data-pose='standing'], [data-pose='waving']) {
+			.hand .leaf {
+				transition: rotate 0.9s var(--spring);
+			}
+
+			.masthead:hover & .hand .leaf {
+				rotate: 22deg;
+			}
+		}
+
+		.sway {
+			transition: rotate 1.2s var(--spring);
+		}
+
+		.masthead:hover & .sway {
+			rotate: calc(var(--lean) / 2);
+		}
+
+		.reader .eyes {
+			transition:
+				translate 0.2s ease-out,
+				scale 0.2s ease-out;
+		}
+
+		&[data-pose='searching'] {
+			.hand .leaf,
+			.magnifier {
+				transition: transform 0.3s ease-out;
+			}
+
+			/* Any further and the leaf is in front of the stem. */
+			.masthead:hover & .hand .leaf {
+				transform: rotate(-20deg);
+			}
+
+			/* So this turns in its grip, to reach the eye. */
+			.masthead:hover & .magnifier {
+				transform: rotate(-16deg) translateY(-5px);
+			}
+		}
+	}
+}
+
+@keyframes mascot-blink {
+	50% {
+		transform: scaleY(0.1);
+	}
+}
+
+@keyframes mascot-breeze {
+	22% {
+		transform: rotate(var(--lean));
+	}
+
+	41% {
+		transform: rotate(calc(var(--lean) * 0.5));
+	}
+
+	62% {
+		transform: rotate(calc(var(--lean) * 1.1));
+	}
+
+	84% {
+		transform: rotate(calc(var(--lean) * -0.3));
+	}
+}
+
+@keyframes mascot-wave {
+	to {
+		transform: rotate(-26deg);
+	}
+}
+
+@keyframes mascot-snore {
+	50% {
+		opacity: 0.2;
+	}
+}
+
+/* Decoration steps aside for forced colours and for paper. */
+@media print, (forced-colors: active) {
+	.masthead-mascot,
+	.photo-friend,
+	.crowd {
+		display: none;
+	}
+}

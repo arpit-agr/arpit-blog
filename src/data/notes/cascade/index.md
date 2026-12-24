@@ -15,7 +15,7 @@ I built a [visual explainer of the CSS Cascade](https://cascade.arpit.codes/), t
 
 [![CSS cascade - visual explainer](./cascade.jpeg)](https://cascade.arpit.codes/)
 
-After Web Day Out 2026, I was checking out [Manuel Matuzović's UA+ stylesheet](https://fokus.dev/tools/uaplus/). Manuel mentioned that he wraps all rules in an anonymous layer to avoid specificity issues. I realised I didn't actually understand how anonymous layers worked, so I went back and re-read [Miriam Suzanne's cascade layers guide on CSS-Tricks](https://css-tricks.com/css-cascade-layers/). I really liked the way Miriam presented the cascade and specifically the order of precedence within each step.
+After [Web Day Out 2026](/notes/2026/03/web-day-out-2026/), I was checking out [Manuel Matuzović's UA+ stylesheet](https://fokus.dev/tools/uaplus/). Manuel mentioned that he wraps all rules in an anonymous layer to avoid specificity issues. I realised I didn't actually understand how anonymous layers worked, so I went back and re-read [Miriam Suzanne's cascade layers guide on CSS-Tricks](https://css-tricks.com/css-cascade-layers/). I really liked the way Miriam presented the cascade and specifically the order of precedence within each step.
 
 Recently, while learning `@scope`, I had come across a diagram of the cascade in [Bramus' article on `@scope`](https://www.bram.us/2023/08/22/a-quick-introduction-to-css-scope/). I had seen it before in his [CSS Day 2022 talk](https://www.youtube.com/watch?v=zEPXyqj7pEA) as well but this time it stuck with me. The layout just made the cascade click visually.
 

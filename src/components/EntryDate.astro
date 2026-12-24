@@ -1,0 +1,23 @@
+---
+import type { AnyEntry } from '@appTypes/entries';
+import { formatDay, formatTime, toISO } from '@utils/date';
+
+// When an entry was published and, if it has changed since, when it was
+// last updated. On the entry's own page only.
+
+interface Props {
+	entry: AnyEntry;
+}
+
+const { pubDate, updatedDate } = Astro.props.entry.data;
+---
+
+<time datetime={toISO(pubDate)}>{formatDay(pubDate)}, {formatTime(pubDate)}</time
+>{
+	updatedDate && (
+		<>
+			{' · updated '}
+			<time datetime={toISO(updatedDate)}>{formatDay(updatedDate)}</time>
+		</>
+	)
+}

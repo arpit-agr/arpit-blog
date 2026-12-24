@@ -90,7 +90,7 @@
    debounce plus a little), so on a quick connection nothing flickers as
    you type; on a slow one it fades. */
 #search-results > :not(:has(#search-results-count)) {
-	transition: opacity 0.15s var(--ease-2);
+	transition: opacity 0.15s cubic-bezier(0.25, 0, 0.4, 1);
 }
 
 #search-results[aria-busy='true'] > :not(:has(#search-results-count)) {

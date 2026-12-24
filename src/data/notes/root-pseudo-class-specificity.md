@@ -7,6 +7,6 @@ tags:
   - 'til'
 ---
 
-Today I learned, `:root` (0-1-0) has a higher specificity than `html` (0-0-1).
+TIL `:root` (0-1-0) has a higher specificity than `html` (0-0-1).
 
 In hindsight, it's obvious. `:root` is a CSS pseudo-class selector and, like most pseudo-class selectors, it has the same specificity as a class selector or an attribute selector.

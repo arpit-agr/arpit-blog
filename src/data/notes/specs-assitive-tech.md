@@ -5,7 +5,7 @@ tags:
   - 'til'
 ---
 
-Today I learned, through [Sara Soueidan’s course, Practical Accessibility](https://practical-accessibility.today/), that spectacles/eyeglasses are a form of assistive technology.
+TIL spectacles are a form of assistive technology. I picked this up from [Sara Soueidan’s course, Practical Accessibility](https://practical-accessibility.today/).
 
 I've worn glasses for most of my life, but I've never really thought of myself as someone who uses assistive technology.
 

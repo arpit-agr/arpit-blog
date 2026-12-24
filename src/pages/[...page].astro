@@ -10,6 +10,7 @@ import PaginatedEntries from '@components/PaginatedEntries.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 
 import { loadAllEntries } from '@utils/loadAllEntries';
+import { photoFriend, SOLO_VIEWBOX } from '@utils/mascot';
 import { SITE_DESCRIPTION, SITE_TITLE } from '@consts';
 
 export const getStaticPaths = (async ({ paginate }) => {
@@ -32,12 +33,12 @@ const pageTitle =
 	pageDesc={SITE_DESCRIPTION}
 >
 	<SiteMasthead />
-	<div class="page wrapper" data-wrapper-type="no-padding">
+	<div class="page wrapper with-sidebar" data-wrapper-type="no-padding">
 		<div>
 			<main id="main">
 				{
 					page.currentPage === 1 ? (
-						<header class="home-intro flow flow-space-xs pbs-space-gutter pi-space-gutter">
+						<header class="home-intro relative flow pbs-space-gutter pi-space-gutter">
 							<Image
 								src={myImage}
 								alt=""
@@ -46,12 +47,22 @@ const pageTitle =
 								width={88}
 								height={88}
 							/>
+							<svg
+								class="photo-friend"
+								viewBox={SOLO_VIEWBOX}
+								aria-hidden="true"
+								set:html={photoFriend()}
+							/>
 							<h1 class="greeting">
 								Hi, I’m <a href="https://arpit.codes/">Arpit Agrawal</a>.
 							</h1>
-							<p class="text-balance">
+							<p class="text-balance flow-space-xs">
 								This is my online home, where I keep notes on what I’m reading
 								and learning, mostly about CSS, HTML and accessibility.
+							</p>
+							<p class="text-balance flow-space-2xs">
+								New here? Start with{' '}
+								<a href="/collections/how-css-decides/">How CSS decides</a>.
 							</p>
 						</header>
 					) : (

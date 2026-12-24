@@ -14,6 +14,7 @@ const root = new URL('../data/', import.meta.url).pathname;
 interface Entry {
 	path: string;
 	raw: string;
+	body: string;
 	data: {
 		title?: string;
 		tags?: string[];
@@ -33,9 +34,10 @@ const entries: Entry[] = ['notes', 'articles', 'links'].flatMap((kind) =>
 	walk(join(root, kind))
 		.filter((f) => /\.mdx?$/.test(f))
 		.map((f) => {
-			const raw =
-				readFileSync(f, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
-			return { path: relative(root, f), raw, data: parse(raw) ?? {} };
+			const text = readFileSync(f, 'utf8');
+			const raw = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+			const body = text.replace(/^---\n[\s\S]*?\n---/, '').trim();
+			return { path: relative(root, f), raw, body, data: parse(raw) ?? {} };
 		}),
 );
 
@@ -169,6 +171,20 @@ test("content: link titles don't carry the site's name", () => {
 		.filter((e) => siteName.some((re) => re.test(e.data.title ?? '')))
 		.map((e) => `${e.path}: ${e.data.title}`);
 	assert.deepEqual(bad, []);
+});
+
+test('content: notes open with "TIL", not "Today I learned"', () => {
+	// A note is named by its first sentence, cut at 90 characters (see
+	// src/utils/entryName.ts). Links and articles have titles.
+	const bad = entries
+		.filter((e) => e.path.startsWith('notes/'))
+		.filter((e) => /^today,? i learned\b/i.test(e.body))
+		.map((e) => e.path);
+	assert.deepEqual(
+		bad,
+		[],
+		'Start with "TIL", then what you learned, then where you learned it',
+	);
 });
 
 test('content: no TKTK placeholders left in an entry or its demo', () => {

@@ -1,4 +1,7 @@
-:has(> .sidebar) {
+/* A .sidebar beside its sibling, inside a .with-sidebar. The parent has its
+   own class because :has(> .sidebar) > * could match any element, so Chrome
+   recalculated the whole page's styles whenever one was added. */
+.with-sidebar {
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--sidebar-gap, var(--space-s-m));
@@ -9,14 +12,14 @@
 	flex-grow: 1;
 }
 
-:has(> .sidebar) > :not(.sidebar) {
+.with-sidebar > :not(.sidebar) {
 	flex-basis: 0;
 	flex-grow: 99999;
 	min-inline-size: var(--sidebar-wrap-at, 65%);
 }
 
-:has(> .sidebar) > :only-child,
-:has(> .sidebar) > :nth-child(3) {
+.with-sidebar > :only-child,
+.with-sidebar > :nth-child(3) {
 	--error: 'Sidebar layouts must include exactly two child elements.';
 	outline: var(--error-outline);
 }
