@@ -6,6 +6,7 @@ import {
 	headingMarkURI,
 	mastheadPair,
 	type Pose,
+	zeroFlower,
 } from './mascot.ts';
 
 test('crowd: each blinks once, within five seconds', () => {
@@ -48,5 +49,16 @@ test('masthead: one umbrella between them, whatever the pose', () => {
 		for (const half of mastheadPair(pose).split('class="by-night"')) {
 			assert.equal(half.match(/in-monsoon/g)?.length, 1);
 		}
+	}
+});
+
+test('the 404’s zero: every petal can fall, and the last one says “not here”', () => {
+	const [, outline, flower] = zeroFlower().split('class="zero-petals"');
+	const [petals, fallen] = flower.split('class="zero-fallen"');
+	const count = fallen.match(/<ellipse/g)!.length;
+	assert.equal(count % 2, 0);
+	// The petals come first, and then the circle in the middle.
+	for (const group of [outline, petals]) {
+		assert.equal(group.split('<circle')[0].match(/<ellipse/g)?.length, count);
 	}
 });

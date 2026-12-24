@@ -40,3 +40,5 @@ export const ARCHIVE_DESCRIPTION =
 export const BLOGROLL_TITLE = "Blogroll | Arpit's Blog";
 export const BLOGROLL_DESCRIPTION =
 	'The blogs, newsletters and other feeds Arpit Agrawal follows in his feed reader, with an OPML file to import them into yours.';
+
+export const NOT_FOUND_TITLE = "Page not found | Arpit's Blog";

@@ -55,6 +55,7 @@
 @import url(/src/css/blocks/responses.css) layer(blocks);
 @import url(/src/css/blocks/entry-actions.css) layer(blocks);
 @import url(/src/css/blocks/pagination-control.css) layer(blocks);
+@import url(/src/css/blocks/not-found.css) layer(blocks);
 /*@import url(/src/css/blocks/copy-to-clipboard.css) layer(blocks);*/
 @import url(/src/css/blocks/book-gallery.css) layer(blocks);
 @import url(/src/css/blocks/book-list.css) layer(blocks);

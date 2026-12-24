@@ -108,6 +108,18 @@ function drawExtra(extra: Extra, s: number): string {
 	}
 }
 
+function drawFace(
+	eyes: NonNullable<Flower['eyes']>,
+	look: (which: Eyes) => string,
+	blinkAt?: number,
+): string {
+	const blink =
+		blinkAt === undefined ? '' : ` style="animation-delay:${n(blinkAt)}s"`;
+	return typeof eyes === 'string'
+		? `<g class="eyes"${blink}>${look(eyes)}</g>`
+		: `<g class="by-day"><g class="eyes"${blink}>${look(eyes.day)}</g></g><g class="by-night">${look(eyes.night)}</g>${eyes.disturbed ? `<g class="when-disturbed">${look(eyes.disturbed)}</g>` : ''}`;
+}
+
 function flower({
 	x,
 	y,
@@ -123,13 +135,7 @@ function flower({
 	const s = r * 0.46;
 	const ring = petalRing(r, petals);
 	const look = (which: Eyes) => drawEyes(which, s, extra === 'glasses');
-	const blink =
-		blinkAt === undefined ? '' : ` style="animation-delay:${n(blinkAt)}s"`;
-	const face = !eyes
-		? ''
-		: typeof eyes === 'string'
-			? `<g class="eyes"${blink}>${look(eyes)}</g>`
-			: `<g class="by-day"><g class="eyes"${blink}>${look(eyes.day)}</g></g><g class="by-night">${look(eyes.night)}</g>${eyes.disturbed ? `<g class="when-disturbed">${look(eyes.disturbed)}</g>` : ''}`;
+	const face = eyes ? drawFace(eyes, look, blinkAt) : '';
 	const turn =
 		faceTilt === tilt ? '' : ` transform="rotate(${n(faceTilt - tilt)})"`;
 	const head = `<g fill="${INK}" stroke="${INK}" stroke-width="${n(Math.max(4, r * 0.13))}">${ring}</g><g fill="${colour}">${ring}<circle r="${n(r * 0.5)}"/></g><g class="face${extra === 'glasses' ? ' reader' : ''}"${turn}>${extra ? drawExtra(extra, s) : ''}${face}</g>`;
@@ -288,6 +294,45 @@ export const stageFlower = (face: boolean) =>
 export function headingMarkURI(eyes: Eyes): string {
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${SOLO_VIEWBOX}">${flower({ ...SOLO, eyes })}</svg>`;
 	return svgURI(svg);
+}
+
+// The 404 page's zero. Its box is as wide as it is, with its outline.
+const ZERO = { petals: 6, middle: 52, r: 46 };
+export const ZERO_VIEWBOX = `0 0 ${2 * ZERO.middle} ${2 * ZERO.middle}`;
+
+// Where its petals end up: how far along the ground, and turned how far.
+const FALLEN = [
+	{ x: 98, turn: 104 },
+	{ x: 122, turn: 72 },
+	{ x: 70, turn: 97 },
+	{ x: 32, turn: 80 },
+	{ x: -16, turn: 110 },
+	{ x: 6, turn: 66 },
+];
+
+/**
+ * The mascot, to pluck (src/scripts/not-found.ts), to go inside an
+ * <svg viewBox={ZERO_VIEWBOX}>. Each petal is in all three groups, in the same
+ * place: the outline, the flower itself, and the fallen ones, which
+ * not-found.css hides until they're plucked.
+ */
+export function zeroFlower(): string {
+	const { petals, middle, r } = ZERO;
+	const outline = n(r * 0.13);
+	const ring = petalRing(r, petals) + `<circle r="${n(r * 0.5)}"/>`;
+	const look = (which: Eyes) => drawEyes(which, r * 0.46, false);
+	const fallen = FALLEN.map(({ x, turn }, i) => {
+		const angle = 30 + (i * 360) / petals;
+		const radians = (angle * Math.PI) / 180;
+		// From where it was on the flower to where it lies.
+		const ground = 2 * middle - r * 0.33;
+		const from = {
+			x: middle + Math.sin(radians) * r * 0.6 - x,
+			y: middle - Math.cos(radians) * r * 0.6 - ground,
+		};
+		return `<g transform="translate(${x} ${n(ground)})"><ellipse rx="${n(r * 0.29)}" ry="${n(r * 0.4)}" style="--from:${n(from.x)}px ${n(from.y)}px;--from-turn:${angle}deg;--turn:${turn}deg"/></g>`;
+	}).join('');
+	return `<g transform="translate(${middle} ${middle})"><g class="zero-petals" fill="${INK}" stroke="${INK}" stroke-width="${outline}">${ring}</g><g class="zero-petals" fill="${MARIGOLD}">${ring}</g>${drawFace({ day: 'open', night: 'asleep', disturbed: 'surprised' }, look, 1.5)}</g><g class="zero-fallen" fill="${MARIGOLD}" stroke="${INK}" stroke-width="${n(outline / 2)}">${fallen}</g>`;
 }
 
 // Repeats make a choice likelier.

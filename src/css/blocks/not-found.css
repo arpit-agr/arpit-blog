@@ -1,0 +1,172 @@
+/* The 404 page. The zero is the mascot, drawn by src/utils/mascot.ts, and
+   src/scripts/not-found.ts makes it a button that plucks its petals. */
+
+/* In the middle of the window: the header above and the empty space below
+   share what's left equally. In a short window the header keeps its height,
+   and the space below goes first. Padding on either would come on top of its
+   share, so the header's is inside it. */
+.not-found-page {
+	.masthead,
+	&::after {
+		flex: 1 0 0;
+	}
+
+	&::after {
+		content: '';
+	}
+}
+
+.not-found {
+	--wrapper-max-width: 41rem; /* the text is in two even lines */
+
+	text-align: center;
+	text-wrap: balance;
+
+	h1 {
+		font-size: var(--font-size-display);
+	}
+
+	.site-search {
+		--flow-space: var(--space-l);
+		--sidebar-wrap-at: 50%; /* the button stays beside it, as in the masthead */
+	}
+}
+
+.not-found-number {
+	--cluster-gap: 0;
+	--cluster-wrap: nowrap;
+	--cluster-horizontal-alignment: center;
+
+	font-size: clamp(8rem, 5rem + 15vi, 15rem);
+	font-weight: 900;
+	line-height: 1;
+	-webkit-user-select: none;
+	user-select: none;
+
+	/* Only as tall as the numbers, which is where the petals land. */
+	> [aria-hidden] {
+		text-box: trim-both cap alphabetic;
+	}
+}
+
+.not-found-answer {
+	font-size: var(--font-size-section);
+	font-weight: var(--font-weight-bold);
+
+	.no-js & {
+		display: none;
+	}
+}
+
+.zero {
+	--size: 0.8em;
+
+	position: relative;
+	z-index: 1; /* its petals fall in front of both numbers */
+	flex: none;
+	inline-size: var(--size);
+	block-size: var(--size);
+
+	button {
+		display: block;
+		padding: 0;
+		border: none;
+		border-radius: 50%;
+		background: none;
+		box-shadow: none;
+		cursor: pointer;
+
+		/* Marigold, like the others, wouldn't show around a marigold. */
+		&:focus-visible {
+			outline: var(--focus-ring-width) solid var(--color-text);
+		}
+	}
+
+	svg {
+		display: block;
+		inline-size: var(--size);
+		block-size: var(--size);
+		overflow: visible;
+	}
+
+	.when-disturbed {
+		display: none;
+	}
+
+	&[data-disturbed] {
+		.by-day,
+		.by-night {
+			display: none;
+		}
+
+		.when-disturbed {
+			display: inline;
+		}
+	}
+}
+
+.zero-petals [data-plucked],
+.zero-fallen :not([data-plucked]) > ellipse {
+	display: none;
+}
+
+.zero-fallen {
+	pointer-events: none;
+
+	ellipse {
+		rotate: var(--turn);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.zero {
+		.eyes {
+			transform-box: fill-box;
+			transform-origin: center;
+			animation: mascot-blink 0.25s;
+		}
+
+		/* It knows what's coming. */
+		svg {
+			transition: rotate 0.3s ease-out;
+		}
+
+		@media (hover: hover) {
+			button:hover svg {
+				rotate: -6deg;
+			}
+		}
+
+		button:active svg {
+			rotate: 6deg;
+			transition-duration: 0.1s;
+		}
+	}
+
+	.zero-fallen ellipse {
+		animation:
+			petal-fall 1.1s ease-in,
+			petal-rock 1.1s ease-out;
+	}
+}
+
+@keyframes petal-fall {
+	from {
+		translate: var(--from);
+	}
+}
+
+/* Side to side on the way down, like a leaf. */
+@keyframes petal-rock {
+	from {
+		rotate: var(--from-turn);
+	}
+
+	40% {
+		rotate: calc(var(--turn) - 50deg);
+	}
+
+	75% {
+		rotate: calc(var(--turn) + 30deg);
+	}
+}

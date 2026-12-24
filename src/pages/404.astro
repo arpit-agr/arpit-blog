@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SiteSearch from '@components/SiteSearch.astro';
+import { ZERO_VIEWBOX, zeroFlower } from '@utils/mascot';
+import { NOT_FOUND_TITLE, SITE_TITLE } from '@consts';
+
+// Netlify shows this for any address that has no page. It's on its own in the
+// middle of the window, without the navigation, sidebar and footer.
+//
+// The zero is the mascot. With JavaScript its petals can be plucked, to ask it
+// whether the page is here (src/scripts/not-found.ts). It has six, so the
+// answer is always no.
+---
+
+<BaseLayout pageTitle={NOT_FOUND_TITLE} bodyClass="not-found-page" noindex>
+	<header class="masthead">
+		<div class="wrapper pb-space-gutter">
+			<a href="/" class="masthead-logo">{SITE_TITLE}</a>
+		</div>
+	</header>
+	<main id="main" class="not-found wrapper flow pb-space-gutter">
+		<div class="not-found-number cluster">
+			<span aria-hidden="true">4</span>
+			<span class="zero">
+				<svg
+					viewBox={ZERO_VIEWBOX}
+					aria-hidden="true"
+					set:html={zeroFlower()}
+				/>
+			</span>
+			<span aria-hidden="true">4</span>
+		</div>
+		<h1>This page isn’t here</h1>
+		<p class="not-found-answer" role="status">Not so sure? Pluck a petal.</p>
+		<p>
+			It may have moved, or there’s a typo in the address. Try searching for it,
+			look through <a href="/archive/">the archive</a>, or start again from <a
+				href="/">the homepage</a
+			>.
+		</p>
+		<SiteSearch />
+	</main>
+</BaseLayout>
+
+<script src="/src/scripts/not-found.ts"></script>

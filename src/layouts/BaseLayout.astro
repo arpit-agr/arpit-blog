@@ -15,6 +15,7 @@ const {
 	socialImageURL,
 	socialImageAlt,
 	canonicalURL,
+	noindex,
 	bodyClass,
 } = Astro.props;
 ---
@@ -30,6 +31,7 @@ const {
 			socialImageURL={socialImageURL}
 			socialImageAlt={socialImageAlt}
 			canonicalURL={canonicalURL}
+			noindex={noindex}
 		/>
 	</head>
 	<body class={bodyClass}>
