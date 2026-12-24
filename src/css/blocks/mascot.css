@@ -67,8 +67,7 @@
 	   box there, they're on the masthead's rule. */
 	@media (width < 59rem) {
 		--scale: 0.43; /* on a tablet, as tall as the space above the box */
-		--pair: var(--art-day-pair);
-		--alone: var(--art-day-alone);
+		--visible: var(--art-day-pair);
 
 		/* As wide as what's free beside the links. */
 		inset-block: auto anchor(--masthead-search top, 0px);
@@ -76,8 +75,8 @@
 			anchor(--masthead-search end, var(--gutter));
 		block-size: calc(var(--art-height) * var(--scale));
 
-		/* To see who fits. An element of its own, as Safari 27 takes a container
-		   that's placed by anchors to be 0 wide. */
+		/* To see if both fit, asleep. An element of its own, as Safari 27 takes
+		   a container that's placed by anchors to be 0 wide. */
 		.room {
 			container: masthead-mascot / inline-size;
 			block-size: 100%;
@@ -85,48 +84,25 @@
 
 		svg {
 			inset-inline-end: 0;
-			inline-size: calc(var(--visible, var(--pair)) * var(--scale));
+			inline-size: calc(var(--visible) * var(--scale));
 			max-inline-size: none; /* the empty part on the left can stick out */
 			block-size: 100%;
 		}
 
-		/* The little one is the first to make way for the links, then the big one.
-		   The limits are what's drawn, at its scale, and about as much space as
-		   there is between the links. */
-		@container masthead-mascot (width < 71px) {
-			svg {
-				--visible: var(--alone);
-			}
-
-			.little {
-				display: none;
-			}
-		}
-
-		@container masthead-mascot (width < 54px) {
-			svg {
-				display: none;
-			}
-		}
-
-		/* Slumped over, they need more room. */
+		/* The navigation keeps room for both (see site-nav.css). But slumped over,
+		   they can need more than that, and the little one makes way for the
+		   links. The limit is what's drawn, at its scale, and about as much space
+		   as there is between the links. */
 		@media (prefers-color-scheme: dark) {
 			--scale: 0.4;
-			--pair: var(--art-night-pair);
-			--alone: var(--art-night-alone);
+			--visible: var(--art-night-pair);
 
 			@container masthead-mascot (width < 86px) {
 				svg {
-					--visible: var(--alone);
+					--visible: var(--art-night-alone);
 				}
 
 				.little {
-					display: none;
-				}
-			}
-
-			@container masthead-mascot (width < 64px) {
-				svg {
 					display: none;
 				}
 			}

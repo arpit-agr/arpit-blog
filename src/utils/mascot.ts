@@ -141,13 +141,13 @@ const leaf = (x: number, y: number, turn: number, scale: number, held = '') =>
 // Its origin is where the handle is gripped: just inside the leaf's tip.
 const MAGNIFIER = `<g transform="translate(25 -13) rotate(20) scale(.8)" fill="none" stroke="${INK}"><g class="magnifier"><path d="M0-12V10" stroke-width="7" stroke-linecap="round"/><circle cy="-26" r="14" fill="${SKY}" fill-opacity=".55" stroke-width="4"/></g></g>`;
 
-/** The masthead drawing's size, and where the pair in it ends, and the big
-    flower alone, by day and by night. The CSS places and crops the drawing by
-    these. */
+/** The masthead drawing's size, and where the pair in it ends, by day and by
+    night. At night, also where the big flower ends when it's alone. The CSS
+    places and crops the drawing by these. */
 export const MASTHEAD = {
 	width: 270,
 	height: 140,
-	day: { pair: 238, alone: 206 },
+	day: { pair: 238 },
 	night: { pair: 216, alone: 162 },
 };
 
