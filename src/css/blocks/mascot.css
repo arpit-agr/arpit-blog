@@ -1,7 +1,7 @@
-/* The mascot: the favicon's marigold with a face (src/utils/mascot.ts). It
-   stands on the masthead's rule, peeks out from behind my photo and fills
-   the end of the page. Awake in a light scheme, asleep in a dark one. The
-   faces beside the day headings are in ruled-heading.css. */
+/* The mascot: the favicon's marigold (src/utils/mascot.ts). It stands on the
+   masthead's rule, peeks out from behind my photo and fills the end of the
+   page. Awake in a light scheme, asleep in a dark one. The faces beside the
+   day headings are in ruled-heading.css. */
 
 .by-night {
 	display: none;
