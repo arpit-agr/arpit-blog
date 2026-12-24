@@ -1,11 +1,12 @@
 ---
 import type { AnyEntry } from '@appTypes/entries';
-import { formatDay, formatTime, toISO } from '@utils/date';
+import { toISO } from '@utils/date';
 import { entryName } from '@utils/entryName';
 
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SiteMasthead from '@components/SiteMasthead.astro';
 import SiteFooter from '@components/SiteFooter.astro';
+import EntryDate from '@components/EntryDate.astro';
 import EntryHeading from '@components/EntryHeading.astro';
 import EntryFooter from '@components/EntryFooter.astro';
 import EntryActions from '@components/EntryActions.astro';
@@ -62,18 +63,7 @@ const syndication = entry.data.syndication ?? {};
 					{
 						entry.collection === 'articles' && (
 							<p class="entry-dateline" data-pagefind-ignore>
-								<time datetime={toISO(entry.data.pubDate)}>
-									{formatDay(entry.data.pubDate)},{' '}
-									{formatTime(entry.data.pubDate)}
-								</time>
-								{entry.data.updatedDate && (
-									<>
-										{' · updated '}
-										<time datetime={toISO(entry.data.updatedDate)}>
-											{formatDay(entry.data.updatedDate)}
-										</time>
-									</>
-								)}
+								<EntryDate entry={entry} />
 							</p>
 						)
 					}

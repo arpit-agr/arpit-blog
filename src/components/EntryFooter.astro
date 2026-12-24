@@ -4,13 +4,15 @@ import { slug } from 'github-slugger';
 import { entryName } from '@utils/entryName';
 import { formatDay, formatTime, toISO } from '@utils/date';
 import { getCredits } from '@utils/loadSources';
+import EntryDate from '@components/EntryDate.astro';
 import CreditList from '@components/CreditList.astro';
 import { getPlacement } from '@utils/loadCollections';
 import { getTopics } from '@utils/loadTopics';
 
 // An entry's footer: time / by / via / mentions / collection / topics. In a feed the
 // time is the permalink. On the entry's own page it's the full date and
-// time, except on articles, whose dateline is under the title.
+// time, and when it was last updated, except on articles, whose dateline
+// is under the title.
 // Credits link to Sources pages where they exist (see getCredits).
 // Pagefind skips <footer> elements, so footers stay out of excerpts. It
 // still reads the topic filters there, and on the entry's page a hidden
@@ -63,9 +65,7 @@ const hiddenTags = tags.filter((tag) => !topicTags.has(tag));
 		{
 			single && entry.collection !== 'articles' && (
 				<span>
-					<time class="entry-permalink" datetime={toISO(pubDate)}>
-						{formatDay(pubDate)}, {formatTime(pubDate)}
-					</time>
+					<EntryDate entry={entry} />
 				</span>
 			)
 		}
