@@ -3,7 +3,7 @@
 	border: var(--field-border-width, 1px) var(--field-border-style, solid) #0000;
 
 	ul {
-		--_col-gap: var(--space-s);
+		--_col-gap: var(--space-xs);
 		--cluster-gap: var(--space-3xs) var(--_col-gap);
 		font-weight: var(--font-weight-bold);
 	}
