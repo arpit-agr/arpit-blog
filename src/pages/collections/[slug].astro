@@ -6,11 +6,13 @@ import SiteFooter from '@components/SiteFooter.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import CompactEntryList from '@components/CompactEntryList.astro';
 import { getCollections } from '@utils/loadCollections';
+import { SOLO_VIEWBOX, stageFlower } from '@utils/mascot';
 
 // A collection is an index, not a feed: its map entry, then each stage
 // with its gloss and the entries placed in it. Every stage of the map is
 // listed, so the collection follows it to the end; a stage with nothing
-// placed yet says so.
+// placed yet says so. The stages are on a stem, and those with entries have
+// flowered.
 
 export const getStaticPaths = (async () =>
 	(await getCollections()).map((collection) => ({
@@ -19,6 +21,13 @@ export const getStaticPaths = (async () =>
 	}))) satisfies GetStaticPaths;
 
 const { collection } = Astro.props;
+
+const { stages } = collection;
+const lastFlower = stages.findLastIndex(({ entries }) => entries.length > 0);
+const stemAfter = (index: number) => {
+	if (index === stages.length - 1) return undefined;
+	return index < lastFlower ? 'grown' : 'bare';
+};
 ---
 
 <BaseLayout
@@ -37,25 +46,34 @@ const { collection } = Astro.props;
 					<h1>{collection.title}</h1>
 					<p class="collection-intro">{collection.intro}</p>
 				</div>
-				<ol class="collection-stages" role="list">
+				<ol class="collection-stages container-type-inline" role="list">
 					{
 						[
 							{
-								number: '→',
+								number: undefined,
 								name: 'Start here',
 								gloss: undefined,
 								entries: [collection.map],
+								stem: undefined,
 							},
-							...collection.stages,
-						].map(({ number, name, gloss, entries }) => (
-							<li class="collection-stage flow pb-space-s">
+							...stages.map((stage, i) => ({ ...stage, stem: stemAfter(i) })),
+						].map(({ number, name, gloss, entries, stem }) => (
+							<li class="collection-stage flow pb-space-s" data-stem={stem}>
 								<h2 class="cluster">
 									<span
 										class="collection-number"
-										aria-hidden={number === '→' || undefined}
+										data-flower={entries.length > 0 || undefined}
+										aria-hidden={!number || undefined}
 									>
+										{entries.length > 0 && (
+											<svg
+												viewBox={SOLO_VIEWBOX}
+												aria-hidden="true"
+												set:html={stageFlower(!number)}
+											/>
+										)}
 										{number}
-										{number !== '→' && <span class="visually-hidden">. </span>}
+										{number && <span class="visually-hidden">. </span>}
 									</span>
 									{name}
 								</h2>

@@ -27,8 +27,8 @@ interface Flower {
 	colour?: string;
 	petals?: number;
 	/** One set of eyes, or a pair for CSS to pick from by colour scheme, and
-	    maybe another for when it's disturbed. */
-	eyes: Eyes | { day: Eyes; night: Eyes; disturbed?: Eyes };
+	    maybe another for when it's disturbed. Without, it has no face. */
+	eyes?: Eyes | { day: Eyes; night: Eyes; disturbed?: Eyes };
 	extra?: Extra;
 	/** Degrees the whole head is turned. */
 	tilt?: number;
@@ -123,8 +123,9 @@ function flower({
 	const look = (which: Eyes) => drawEyes(which, s, extra === 'glasses');
 	const blink =
 		blinkAt === undefined ? '' : ` style="animation-delay:${n(blinkAt)}s"`;
-	const face =
-		typeof eyes === 'string'
+	const face = !eyes
+		? ''
+		: typeof eyes === 'string'
 			? `<g class="eyes"${blink}>${look(eyes)}</g>`
 			: `<g class="by-day"><g class="eyes"${blink}>${look(eyes.day)}</g></g><g class="by-night">${look(eyes.night)}</g>${eyes.disturbed ? `<g class="when-disturbed">${look(eyes.disturbed)}</g>` : ''}`;
 	const turn =
@@ -257,6 +258,15 @@ export const photoFriend = () =>
 		...SOLO,
 		eyes: { day: 'happy', night: 'asleep' },
 		tilt: 14,
+	});
+
+/** The one a collection's stage has its number in, to go inside an
+    <svg viewBox={SOLO_VIEWBOX}>. Only the one at the start has a face. */
+export const stageFlower = (face: boolean) =>
+	flower({
+		...SOLO,
+		eyes: face ? { day: 'open', night: 'asleep' } : undefined,
+		tilt: face ? 4 : 0,
 	});
 
 /**

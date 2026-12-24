@@ -1,5 +1,6 @@
-/* A collection's page: an index ordered by the stages of its map entry,
-   each numbered in marigold. */
+/* A collection's page: an index ordered by the stages of its map entry, on a
+   stem. A stage with entries has its number in one of the mascot's flowers
+   (src/utils/mascot.ts), and one without has it in a circle. */
 .collection-page {
 	--stack-gap: var(--space-s);
 	--number-size: 1.75rem;
@@ -31,29 +32,109 @@
 
 .collection-stage {
 	--flow-space: 0px;
-	border-block-start: var(--border-width-s) solid var(--color-rule);
+	--heading-wrap: nowrap;
+	--indent: calc(var(--number-size) + var(--space-xs));
+
+	position: relative;
+	isolation: isolate;
 
 	h2 {
 		--cluster-gap: var(--space-xs);
+		--cluster-wrap: var(--heading-wrap);
+		--cluster-vertical-alignment: flex-start;
 		font-size: var(--font-size-section);
 		font-weight: var(--font-weight-heavy);
+		line-height: var(--number-size); /* level with the number */
+	}
+
+	/* The rule above it, which leaves room for the stem. */
+	&::before {
+		content: '';
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline: var(--indent) 0;
+		border-block-start: var(--border-width-s) solid var(--color-rule);
+	}
+
+	/* The stem, from the middle of its number to the middle of the next. It's a
+	   border, to show in forced colours and on paper. */
+	&[data-stem]::after {
+		--stem-width: 0.1875rem;
+
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset-block-start: calc(var(--space-s) + var(--number-size) / 2);
+		inset-inline-start: calc((var(--number-size) - var(--stem-width)) / 2);
+		block-size: 100%;
+		border-inline-start: var(--stem-width) solid var(--color-rule);
+	}
+
+	/* With large text on a phone, the names need the whole width. */
+	@container (width < 14rem) {
+		--heading-wrap: wrap;
+		--indent: 0px;
+
+		&[data-stem]::after {
+			display: none;
+		}
 	}
 }
 
 .collection-number {
+	position: relative;
+	isolation: isolate;
+	flex: none;
 	display: inline-grid;
 	place-items: center;
 	inline-size: var(--number-size);
 	block-size: var(--number-size);
+	border: var(--border-width-m) solid;
 	border-radius: 50%;
-	background: var(--color-accent);
-	color: var(--color-text-on-accent);
+	background: var(--color-bg);
+	color: var(--color-text-soft);
 
-	font-size: var(--font-size-meta);
+	font-size: 0.75rem; /* fits inside the ring of petals */
 	font-weight: var(--font-weight-bold);
+	line-height: 1;
 
-	@media (forced-colors: active) {
-		border: 1px solid CanvasText;
+	/* Where the flower's face would be. */
+	&[data-flower] {
+		border: none;
+		background: none;
+		color: var(--color-text-on-accent);
+	}
+
+	/* As wide as the circles are. */
+	svg {
+		position: absolute;
+		z-index: -1;
+		inline-size: var(--number-size);
+		block-size: var(--number-size);
+	}
+}
+
+/* Circles for all in forced colours and on paper, like the rest of the
+   mascot's decoration (see mascot.css). With no flowers to go by, the stem is
+   dashed after the last stage with entries. */
+@media print, (forced-colors: active) {
+	.collection-number[data-flower] {
+		border: var(--border-width-m) solid;
+		background: var(--color-bg);
+		color: var(--color-text);
+
+		svg {
+			display: none;
+		}
+
+		&[aria-hidden]::before {
+			content: '→';
+		}
+	}
+
+	.collection-stage[data-stem='bare']::after {
+		--stem-width: var(--border-width-s);
+		border-inline-start-style: dashed;
 	}
 }
 
@@ -61,7 +142,7 @@
 .collection-gloss,
 .collection-empty,
 .collection-items {
-	margin-inline-start: calc(var(--number-size) + var(--space-xs));
+	margin-inline-start: var(--indent);
 }
 
 .collection-items {
