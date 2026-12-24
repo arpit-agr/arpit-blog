@@ -222,7 +222,7 @@ export function mastheadPair(pose: Pose): string {
 				eyes: 'open',
 				extra,
 				tilt: searching ? 12 : 4,
-				blinkAt: 3.9,
+				blinkAt: 2.9,
 			}),
 		),
 		// The stem again, up to the petals: the hand is in front of them, but
@@ -231,7 +231,7 @@ export function mastheadPair(pose: Pose): string {
 		pose === 'reading' ? book : '',
 	].join('');
 	const awake =
-		little(212, { eyes: 'happy', tilt: -10, blinkAt: 4.4 }) +
+		little(212, { eyes: 'happy', tilt: -10, blinkAt: 3.4 }) +
 		swaying(150, 144, big) +
 		target(104, 6, 100, 134);
 	const asleep = [

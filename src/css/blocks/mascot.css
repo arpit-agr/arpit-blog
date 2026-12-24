@@ -222,7 +222,7 @@
 	}
 }
 
-/* Awake, the big one waves hello on the homepage, once the breeze is over.
+/* Awake, the big one waves hello on the homepage, as the breeze dies down.
    They also react to being pointed at. Both lean, and the big one holds out
    its hand if that's free, looks up from its book, or lifts the magnifier to
    its eye. Those are transitions, so they can turn back halfway. */
@@ -245,7 +245,7 @@
 		);
 
 		&[data-pose='waving'] .hand .leaf {
-			animation: mascot-wave 0.35s ease-in-out 3.4s 4 alternate;
+			animation: mascot-wave 0.35s ease-in-out 2.4s 4 alternate;
 		}
 
 		&:is([data-pose='standing'], [data-pose='waving']) {
