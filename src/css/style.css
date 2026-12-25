@@ -25,6 +25,7 @@
 @import url(/src/css/composition/repel.css) layer(composition);
 @import url(/src/css/composition/sidebar.css) layer(composition);
 @import url(/src/css/composition/stack.css) layer(composition);
+@import url(/src/css/composition/switcher.css) layer(composition);
 @import url(/src/css/composition/wrapper.css) layer(composition);
 @import url(/src/css/blocks/skip-link.css) layer(blocks);
 @import url(/src/css/blocks/page.css) layer(blocks);

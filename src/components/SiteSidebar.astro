@@ -1,7 +1,6 @@
 ---
 import type { Topic } from '@utils/topics';
 import topics from '../data/topics.json';
-import { getSources } from '@utils/loadSources';
 import { getTopics } from '@utils/loadTopics';
 import { getCollections } from '@utils/loadCollections';
 import { listParts } from '@utils/list';
@@ -18,9 +17,6 @@ const topicItems: (Topic | string)[] = [
 	...shownTopics,
 	...(moreTopics > 0 ? [`${moreTopics} more`] : []),
 ];
-
-const sources = await getSources();
-const topPeople = sources.people.filter((person) => person.url).slice(0, 3);
 
 const collections = await getCollections();
 
@@ -82,26 +78,6 @@ const feeds = [
 						))
 					}
 				</ul>
-			</section>
-
-			<!-- Sources -->
-			<section class="flow flow-space-2xs" aria-labelledby="sidebar-sources">
-				<h2 id="sidebar-sources" class="heading-5">Sources</h2>
-				<p>
-					Whose work I read, share and mention: most often{' '}
-					{
-						listParts(topPeople).map((part) =>
-							'literal' in part ? (
-								part.literal
-							) : (
-								<a href={part.item.url}>{part.item.name}</a>
-							),
-						)
-					}.
-				</p>
-				<p class="site-sidebar-more">
-					<a href="/sources/">All {sources.people.length} people</a>
-				</p>
 			</section>
 
 			<!-- Elsewhere -->

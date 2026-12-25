@@ -1,4 +1,4 @@
-// The heap of marigolds at the end of the page (SiteCrowd.astro). Once a
+// The heap of marigolds on the footer's hairline (SiteCrowd.astro). Once a
 // visit, when a reader first scrolls to one, they rain down behind the text.
 // After that, if it's on screen from the start, or for people who'd rather
 // have less motion, they're lying there before anyone gets to see them. They
@@ -67,12 +67,11 @@ function start(crowd: HTMLElement) {
 	function surroundings(): Surroundings {
 		const floor = crowd.getBoundingClientRect();
 		const text = document.querySelectorAll(
-			'.site-footer a, #main, #aside :is(a, p, h2, label)',
+			'#main, #aside :is(a, p, h2, label)',
 		);
 		return {
 			width: crowd.clientWidth,
 			room: floor.height,
-			footer: crowd.previousElementSibling?.clientHeight ?? 0,
 			keepClear: Array.from(text, (element) => {
 				const { left, right, top, bottom } = element.getBoundingClientRect();
 				return {

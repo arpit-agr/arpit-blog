@@ -1,0 +1,21 @@
+/* Side by side in equal columns, or stacked in one: never three and one. It
+   switches when it's narrower than the threshold itself, whatever the
+   viewport. From https://every-layout.dev/layouts/switcher/ */
+.switcher {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--switcher-gap, var(--space-s-m));
+}
+
+/* Hugely negative above the threshold, which counts as 0, and hugely positive
+   below it, which fills the row. */
+.switcher > * {
+	flex-grow: 1;
+	flex-basis: calc((var(--switcher-threshold, 30rem) - 100%) * 999);
+}
+
+/* Five or more are always stacked: the columns would be too narrow. */
+.switcher > :nth-last-child(n + 5),
+.switcher > :nth-last-child(n + 5) ~ * {
+	flex-basis: 100%;
+}

@@ -246,11 +246,9 @@ function separate({ a, b, nx, ny, overlap }: Contact) {
 /** What's around the heap, from its lower left corner. */
 export interface Surroundings {
 	width: number;
-	/** The height it has to itself, below the footer. */
+	/** The height it has to itself. */
 	room: number;
-	/** The footer's height. */
-	footer: number;
-	/** What mustn't end up in front of flowers: links and other text. */
+	/** What mustn't end up in front of flowers: the text above. */
 	keepClear: Box[];
 }
 
@@ -273,17 +271,11 @@ const RAIN = 1.6;
 const heightAt = ({ left, right }: Slope, across: number) =>
 	left + (right - left) * across ** 3;
 
-/** Up past the footer in the corner, unless something's in the way there. */
-function slopeIn({ width, room, footer, keepClear }: Surroundings): Slope {
-	const corner = { left: width * 0.75, right: width };
-	const blocked = keepClear.some(
-		({ right, bottom }) => right > corner.left && bottom > -room - footer / 2,
-	);
-	return {
-		left: room * 0.4,
-		right: blocked ? room * 0.8 : room + footer * 2,
-	};
-}
+/** From under half its room to about all of it, in the corner on the right. */
+const slopeIn = ({ room }: Surroundings): Slope => ({
+	left: room * 0.45,
+	right: room * 1.2,
+});
 
 /** The area of the flowers it takes. The cube of 0 to 1 is a quarter on
     average, and circles leave about a sixth of a heap empty. */
@@ -302,7 +294,7 @@ function rain(
 ): Ball[] {
 	const highest = Math.max(slope.left, slope.right);
 	// In a low heap they'd be too small to see their faces.
-	const size = Math.max(highest, 190);
+	const size = Math.max(highest, 230);
 	const balls: Ball[] = [];
 	while (area > 0) {
 		let across = random();
@@ -311,7 +303,7 @@ function rain(
 		// two big ones on top of each other would already be too high.
 		const r = Math.min(
 			size * (0.06 + 0.09 * random() ** 1.6),
-			heightAt(slope, across) * 0.26,
+			heightAt(slope, across) * 0.32,
 		);
 		const lean = (random() - 0.5) * 0.9;
 		const ball = {
