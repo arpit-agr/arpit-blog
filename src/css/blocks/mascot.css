@@ -1,8 +1,7 @@
 /* The mascot: the favicon's marigold (src/utils/mascot.ts). It stands on the
    masthead's rule and lies in a heap at the end of the page. Awake in a light
    scheme, asleep in a dark one, though on some pages the masthead's are up
-   late. The faces beside the day headings are in ruled-heading.css, and the one
-   in glasses on the homepage is in home-intro.css. */
+   late. The faces beside the day headings are in ruled-heading.css. */
 
 .by-night {
 	display: none;

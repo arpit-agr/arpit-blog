@@ -8,7 +8,6 @@ import BookCover from '@components/BookCover.astro';
 import { bookCount } from '@utils/bookCount';
 import { listParts } from '@utils/list';
 import { getTopics } from '@utils/loadTopics';
-import { readingFriend, SOLO_VIEWBOX } from '@utils/mascot';
 import { topicName, topSubjects } from '@utils/topics';
 
 // The books with `status: reading`, as in CurrentlyReading.astro. The last
@@ -44,17 +43,7 @@ const topics = topSubjects(await getTopics(), featuredTopics.featured, 3);
 		</h1>
 		<p>
 			, a web designer-developer from India. This is my own little corner of the
-			web. Here I keep{' '}
-			<span class="pictured">
-				notes{' '}
-				<svg
-					class="friend"
-					viewBox={SOLO_VIEWBOX}
-					aria-hidden="true"
-					set:html={readingFriend()}
-				/>
-			</span>{' '}
-			on what I read and learn, mostly about{' '}
+			web. Here I keep notes on what I read and learn, mostly about{' '}
 			{
 				listParts(topics).map((part) =>
 					'literal' in part ? (
