@@ -269,12 +269,14 @@ export function mastheadPair(pose: Pose): string {
 const SOLO = { x: 26, y: 26, r: 23 };
 export const SOLO_VIEWBOX = '0 0 52 52';
 
-/** The small one on my photo, to go inside an <svg viewBox={SOLO_VIEWBOX}>. */
-export const photoFriend = () =>
+/** The one in glasses, among the words of the homepage's introduction, to go
+    inside an <svg viewBox={SOLO_VIEWBOX}>. */
+export const readingFriend = () =>
 	flower({
 		...SOLO,
-		eyes: { day: 'happy', night: 'asleep' },
-		tilt: 14,
+		eyes: { day: 'open', night: 'asleep' },
+		extra: 'glasses',
+		tilt: 6,
 	});
 
 /** The one a collection's stage has its number in, to go inside an
@@ -287,8 +289,8 @@ export const stageFlower = (face: boolean) =>
 	});
 
 /**
- * The one beside a day or year heading: the photo's friend, standing up
- * straight. ruled-heading.css has it as a data URI, so it shows at once;
+ * The one beside a day or year heading, standing up straight.
+ * ruled-heading.css has it as a data URI, so it shows at once;
  * mascot.test.ts checks that the two still match.
  */
 export function headingMarkURI(eyes: Eyes): string {

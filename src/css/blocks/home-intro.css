@@ -1,23 +1,103 @@
-/* The introduction at the top of the homepage's first page. */
-.home-intro {
-	--photo-size: 3lh; /* also places .photo-friend, in mascot.css */
+/* The introduction at the top of the homepage's first page: large text with
+   small pictures among its words (HomeIntro.astro). */
+.home-intro .sentence {
+	font-size: var(--font-size-intro);
+	font-weight: var(--font-weight-medium);
+	line-height: var(--leading-tight);
+	letter-spacing: var(--tracking-tight);
+	text-wrap: pretty;
 
-	img {
-		float: inline-start;
-		shape-outside: circle(50%) border-box;
-		shape-margin: 1ch;
-		margin-inline-end: 1ch;
-		inline-size: var(--photo-size);
-		block-size: var(--photo-size);
+	/* The heading and the paragraph run on as one. */
+	> * {
+		display: inline;
+		font: inherit;
+		letter-spacing: inherit;
+	}
+
+	a {
+		font-weight: var(--font-weight-heavy);
+	}
+
+	/* Words and their picture stay on one line. If the words are a link, the
+	   picture can be clicked too. */
+	.pictured {
+		position: relative;
+		white-space: nowrap;
+
+		a::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+		}
+	}
+
+	/* Shorter than a line, so that the lines stay evenly spaced. */
+	.photo,
+	.friend {
+		display: inline-block;
+		inline-size: 1.15em;
+		block-size: 1.15em;
+		vertical-align: -0.25em;
+	}
+
+	.photo {
 		border-radius: 50%;
 	}
 
-	/* The page's h1: level with the photo's top, and the same size as an
-	   article's title on its own page. Weight, leading and tracking come
-	   from h1. */
-	.greeting {
-		--flow-space: 0;
+	.covers {
+		margin-inline: 0.1em;
+		vertical-align: -0.175em; /* level with the photo, which is taller */
 
-		font-size: var(--font-size-page-title);
+		picture {
+			rotate: var(--turn);
+		}
+
+		picture + picture {
+			margin-inline-start: -0.15em;
+		}
+
+		picture:nth-child(1) {
+			--turn: -8deg;
+			--fan: -0.06em -0.06em;
+		}
+
+		picture:nth-child(2) {
+			--turn: 3deg;
+			--fan: 0 -0.1em;
+		}
+
+		picture:nth-child(3) {
+			--turn: 11deg;
+			--fan: 0.06em -0.06em;
+		}
+
+		/* Outlined in the mascot's ink. */
+		img {
+			inline-size: auto;
+			block-size: 1em;
+			max-inline-size: none;
+			border-radius: var(--border-width-m);
+			outline: var(--border-width-m) solid var(--color-midnight);
+		}
+	}
+
+	/* Pointed at, the books fan out. */
+	@media (prefers-reduced-motion: no-preference) {
+		.covers picture {
+			transition:
+				translate 0.3s var(--ease-out-3),
+				rotate 0.3s var(--ease-out-3);
+		}
+
+		.pictured:hover .covers picture {
+			translate: var(--fan);
+			rotate: calc(var(--turn) * 1.6);
+		}
+	}
+
+	@media print, (forced-colors: active) {
+		.friend {
+			display: none;
+		}
 	}
 }

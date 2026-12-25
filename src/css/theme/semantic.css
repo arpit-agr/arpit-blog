@@ -80,5 +80,6 @@
 	--font-size-section: var(--step-1); /* section headings */
 	--font-size-title: var(--step-2); /* article and single-entry titles */
 	--font-size-page-title: var(--step-2); /* page h1 */
+	--font-size-intro: var(--step-3); /* the homepage's introduction */
 	--font-size-display: var(--step-4); /* an article's title on its own page */
 }

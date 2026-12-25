@@ -1,7 +1,8 @@
 /* The mascot: the favicon's marigold (src/utils/mascot.ts). It stands on the
-   masthead's rule, peeks out from behind my photo and lies in a heap at the
-   end of the page. Awake in a light scheme, asleep in a dark one. The faces
-   beside the day headings are in ruled-heading.css. */
+   masthead's rule and lies in a heap at the end of the page. Awake in a light
+   scheme, asleep in a dark one. The faces beside the day headings are in
+   ruled-heading.css, and the one in glasses on the homepage is in
+   home-intro.css. */
 
 .by-night {
 	display: none;
@@ -117,21 +118,6 @@
 	.site-search form {
 		anchor-name: --masthead-search;
 	}
-}
-
-/* A line tall, in the lower right corner of the photo's box. No lower: on a
-   phone, text wraps right below the photo. */
-.photo-friend {
-	--size: 1lh;
-	--offset: calc(var(--gutter) + var(--photo-size) - var(--size));
-
-	position: absolute;
-	inset-block-start: var(--offset);
-	inset-inline-start: var(--offset);
-	inline-size: var(--size);
-	block-size: var(--size);
-	margin: 0;
-	pointer-events: none;
 }
 
 /* A heap of them on the footer's hairline, dropped there by
@@ -316,7 +302,6 @@ body {
 /* Decoration steps aside for forced colours and for paper. */
 @media print, (forced-colors: active) {
 	.masthead-mascot,
-	.photo-friend,
 	.crowd {
 		display: none;
 	}
