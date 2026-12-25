@@ -1,10 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import { slug } from 'github-slugger';
 import myImage from '@images/arpit.jpg';
+import featuredTopics from '../data/topics.json';
 import BookCover from '@components/BookCover.astro';
 import { bookCount } from '@utils/bookCount';
+import { listParts } from '@utils/list';
+import { getTopics } from '@utils/loadTopics';
 import { readingFriend, SOLO_VIEWBOX } from '@utils/mascot';
+import { topicName, topSubjects } from '@utils/topics';
 
 // The books with `status: reading`, as in CurrentlyReading.astro. The last
 // sentence counts them all and shows the first few. Without any, it's left out.
@@ -13,6 +18,9 @@ const books = await getCollection(
 	({ data }) => data.status === 'reading',
 );
 const shown = books.slice(0, 3);
+
+// What I write about the most, out of the sidebar's featured topics.
+const topics = topSubjects(await getTopics(), featuredTopics.featured, 3);
 ---
 
 <header class="home-intro pbs-space-gutter pi-space-gutter">
@@ -46,7 +54,18 @@ const shown = books.slice(0, 3);
 					set:html={readingFriend()}
 				/>
 			</span>{' '}
-			on what I read and learn, mostly about CSS, HTML and accessibility.
+			on what I read and learn, mostly about{' '}
+			{
+				listParts(topics).map((part) =>
+					'literal' in part ? (
+						part.literal
+					) : (
+						<a href={`/tags/${slug(part.item.tag)}/`}>
+							{topicName(part.item.tag)}
+						</a>
+					),
+				)
+			}.{' '}
 			{
 				books.length > 0 && (
 					<Fragment>

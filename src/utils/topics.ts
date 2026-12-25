@@ -37,3 +37,30 @@ export function listedTopics(
 ): Topic[] {
 	return countTopics(entries).filter(({ count }) => count >= MIN_TOPIC_ENTRIES);
 }
+
+/**
+ * The subjects with the most entries, most first. The subjects are given, as
+ * the most used tags also include formats, like 'til'.
+ */
+export function topSubjects(
+	topics: readonly Topic[],
+	subjects: readonly string[],
+	limit: number,
+): Topic[] {
+	return topics
+		.filter(({ tag }) => subjects.includes(tag))
+		.sort((a, b) => b.count - a.count)
+		.slice(0, limit);
+}
+
+const NAMES: Record<string, string> = {
+	ai: 'AI',
+	css: 'CSS',
+	html: 'HTML',
+	javascript: 'JavaScript',
+	typescript: 'TypeScript',
+};
+
+/** A tag as it's written in a sentence: "CSS", "software engineering". */
+export const topicName = (tag: string) =>
+	NAMES[tag] ?? tag.replaceAll('-', ' ');
