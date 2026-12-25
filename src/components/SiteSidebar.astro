@@ -1,16 +1,14 @@
 ---
-import type { Topic } from '@utils/topics';
+import { topSubjects, type Topic } from '@utils/topics';
 import topics from '../data/topics.json';
 import { getTopics } from '@utils/loadTopics';
 import { getCollections } from '@utils/loadCollections';
 import { listParts } from '@utils/list';
 
 const allTopics = await getTopics();
-const featuredTopics = topics.featured.map(
-	(tag) => allTopics.find((topic) => topic.tag === tag) ?? { tag, count: 0 },
-);
-// Topics as a sentence: "css (33), html (19) … and 44 more."
-const shownTopics = featuredTopics.slice(0, 5);
+// Topics as a sentence, the most used first: "css (33), html (19) … and 44
+// more."
+const shownTopics = topSubjects(allTopics, topics.featured, 5);
 const moreTopics = allTopics.length - shownTopics.length;
 // The rest are a count, not a link: "All topics" below links to them.
 const topicItems: (Topic | string)[] = [

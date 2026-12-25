@@ -45,7 +45,7 @@ export function listedTopics(
 export function topSubjects(
 	topics: readonly Topic[],
 	subjects: readonly string[],
-	limit: number,
+	limit?: number,
 ): Topic[] {
 	return topics
 		.filter(({ tag }) => subjects.includes(tag))

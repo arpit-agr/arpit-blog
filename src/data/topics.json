@@ -1,5 +1,5 @@
 {
-	"_comment": "Topics featured in the sidebar, in order. Chosen as subjects (not formats or 'til') used on 5 or more entries and still in use in 2026. Edit freely; every other tag stays reachable from 'All topics'.",
+	"_comment": "Topics featured in the sidebar, the introduction and on the Topics page, where the most used come first whatever their order here. Chosen as subjects (not formats or 'til') used on 5 or more entries and still in use in 2026. Edit freely; every other tag stays reachable from 'All topics'.",
 	"featured": [
 		"css",
 		"html",
