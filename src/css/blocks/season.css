@@ -143,6 +143,11 @@
 	display: inline;
 }
 
+/* The fireflies are out of the rain, and the umbrella is where the "z"s go. */
+[data-season='monsoon'] .masthead-mascot :is(.fireflies, .snore) {
+	display: none;
+}
+
 /* No waving: it's holding the umbrella. */
 [data-season='monsoon']
 	.masthead

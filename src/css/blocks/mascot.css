@@ -1,8 +1,8 @@
 /* The mascot: the favicon's marigold (src/utils/mascot.ts). It stands on the
    masthead's rule and lies in a heap at the end of the page. Awake in a light
-   scheme, asleep in a dark one. The faces beside the day headings are in
-   ruled-heading.css, and the one in glasses on the homepage is in
-   home-intro.css. */
+   scheme, asleep in a dark one, though on some pages the masthead's are up
+   late. The faces beside the day headings are in ruled-heading.css, and the one
+   in glasses on the homepage is in home-intro.css. */
 
 .by-night {
 	display: none;
@@ -46,7 +46,7 @@
 	}
 
 	/* Eyes on the book, lowered, until the masthead is pointed at. */
-	.by-day .reader .eyes {
+	.awake .reader .eyes {
 		transform-box: fill-box;
 		transform-origin: center;
 		translate: 0 3px;
@@ -63,20 +63,13 @@
 	   box there, they're on the masthead's rule. */
 	@media (width < 59rem) {
 		--scale: 0.43; /* on a tablet, as tall as the space above the box */
-		--visible: var(--art-day-pair);
+		--visible: var(--art-pair);
 
 		/* As wide as what's free beside the links. */
 		inset-block: auto anchor(--masthead-search top, 0px);
 		inset-inline: anchor(--masthead-links end)
 			anchor(--masthead-search end, var(--gutter));
 		block-size: calc(var(--art-height) * var(--scale));
-
-		/* To see if both fit, asleep. An element of its own, as Safari 27 takes
-		   a container that's placed by anchors to be 0 wide. */
-		.room {
-			container: masthead-mascot / inline-size;
-			block-size: 100%;
-		}
 
 		svg {
 			inset-inline-end: 0;
@@ -85,22 +78,14 @@
 			block-size: 100%;
 		}
 
-		/* The navigation keeps room for both (see site-nav.css). But slumped over,
-		   they can need more than that, and the little one makes way for the
-		   links. The limit is what's drawn, at its scale, and about as much space
-		   as there is between the links. */
-		@media (prefers-color-scheme: dark) {
-			--scale: 0.4;
-			--visible: var(--art-night-pair);
+		/* At this size they'd be specks. */
+		.firefly {
+			transform-box: fill-box;
+			transform-origin: center;
+			scale: 1.8;
 
-			@container masthead-mascot (width < 86px) {
-				svg {
-					--visible: var(--art-night-alone);
-				}
-
-				.little {
-					display: none;
-				}
+			&.far {
+				display: none;
 			}
 		}
 
@@ -153,7 +138,7 @@ body {
    button. */
 @media (prefers-reduced-motion: no-preference) {
 	.masthead-mascot {
-		.by-day .eyes {
+		.awake .eyes {
 			transform-box: fill-box;
 			transform-origin: center;
 			animation: mascot-blink 0.25s;
@@ -190,15 +175,20 @@ body {
 		.snore text + text {
 			animation-delay: 0.4s;
 		}
+
+		/* Each has its own delay, of 0.6s at most. */
+		.firefly {
+			animation: mascot-glow 1.4s ease-in-out 3;
+		}
 	}
 }
 
-/* Awake, the big one waves hello on the homepage, as the breeze dies down.
-   They also react when any of the masthead is pointed at. Both lean, and the
-   big one holds out its hand if that's free, looks up from its book, or lifts
-   the magnifier to its eye. Those are transitions, so they can turn back
-   halfway. The breeze comes by again too (src/scripts/masthead.ts). */
-@media (prefers-reduced-motion: no-preference) and (prefers-color-scheme: light) {
+/* By day, the big one waves hello on the homepage, as the breeze dies down.
+   Whenever they're awake, they also react when any of the masthead is pointed
+   at. Both lean, and the big one holds out its hand if that's free, looks up
+   from its book, or lifts the magnifier to its eye. Those are transitions, so
+   they can turn back halfway. The breeze comes by again too (src/scripts/masthead.ts). */
+@media (prefers-reduced-motion: no-preference) {
 	.masthead-mascot {
 		/* Swings a little too far, and settles. */
 		--spring: linear(
@@ -216,7 +206,7 @@ body {
 			1
 		);
 
-		&[data-pose='waving'] .hand .leaf {
+		&[data-pose='waving'] .by-day .hand .leaf {
 			animation: mascot-wave 0.35s ease-in-out 2.4s 4 alternate;
 		}
 
@@ -230,11 +220,11 @@ body {
 			}
 		}
 
-		.sway {
+		.awake .sway {
 			transition: rotate 1.2s var(--spring);
 		}
 
-		.masthead:hover & .sway {
+		.masthead:hover & .awake .sway {
 			rotate: calc(var(--lean) / 2);
 		}
 
@@ -296,6 +286,12 @@ body {
 @keyframes mascot-snore {
 	50% {
 		opacity: 0.2;
+	}
+}
+
+@keyframes mascot-glow {
+	50% {
+		opacity: 0.15;
 	}
 }
 

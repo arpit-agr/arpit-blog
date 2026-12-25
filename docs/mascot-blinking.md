@@ -20,7 +20,7 @@ people who know about the setting. I wouldn't count it as the way to stop it.
 ## The idea: click to sleep
 
 - It blinks every 8 seconds or so, for ever.
-- Clicking it puts it to sleep, nightcap and all. Clicking again wakes it.
+- Clicking it puts it to sleep. Clicking again wakes it.
   That's the pause button, as part of the character.
 
 What it takes:
@@ -29,15 +29,17 @@ What it takes:
   sleep" and `aria-pressed`, a visible focus style, and a target of at least
   24 by 24 pixels. The drawing is only decoration now, so check how it's
   hidden from screen readers.
-- The sleeping pose is already in the page: `mastheadPair()` in
-  `src/utils/mascot.ts` draws both `.by-day` and `.by-night`. `mascot.css`
-  picks one by colour scheme, and would need to go by the button too.
+- `mastheadPair()` in `src/utils/mascot.ts` draws both `.by-day` and
+  `.by-night`, and `mascot.css` picks one by colour scheme. But at night it's
+  only asleep on some pages: on the homepage, among the books and on search it's
+  up late. Those pages would need the sleeping pose (`asleepTogether()`) as
+  well, and the CSS would need to go by the button too.
 - A small script to toggle it and remember the choice between pages
   (`localStorage`), applied before the first paint so it doesn't fall asleep
   again on every page. Without JavaScript there's no way to stop it, so keep
   the single blink there.
 - The "z"s stop within five seconds, and should still do so.
-- Decide what the button does in a dark scheme, where it's already asleep:
+- Decide what the button does in a dark scheme, where it may already be asleep:
   wake it up, or not be there.
 - On phones it's small (under 60px tall) and right above the search box, so
   check that it isn't pressed by accident. On the narrowest ones it's hidden,
