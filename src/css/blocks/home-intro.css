@@ -41,7 +41,7 @@
 	}
 
 	.covers {
-		margin-inline: 0.1em;
+		margin-inline-end: 0.25em;
 		vertical-align: -0.25em;
 
 		picture {
