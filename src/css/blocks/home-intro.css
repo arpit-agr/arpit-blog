@@ -15,7 +15,7 @@
 	}
 
 	a {
-		font-weight: var(--font-weight-heavy);
+		font-weight: var(--font-weight-bold);
 	}
 
 	/* A link and its picture: they stay on one line, and the picture can be
