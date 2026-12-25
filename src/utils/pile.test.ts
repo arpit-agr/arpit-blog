@@ -26,39 +26,14 @@ const box = (left: number, right: number, bottom: number) => ({
 	bottom,
 });
 
-// A short note's page in a few windows: the footer's links on the left, and
-// the sidebar's last ones not far above the footer.
+// A short note's page in a few windows: the sidebar's last links are not far
+// above the heap.
 const pages: Record<string, Surroundings> = {
-	phone: {
-		width: 390,
-		room: 128,
-		footer: 65,
-		keepClear: [box(28, 325, -154), box(28, 282, -227)],
-	},
-	tablet: {
-		width: 900,
-		room: 170,
-		footer: 65,
-		keepClear: [box(29, 337, -194), box(29, 517, -264)],
-	},
-	small: {
-		width: 1024,
-		room: 182,
-		footer: 65,
-		keepClear: [box(29, 340, -206), box(722, 986, -277)],
-	},
-	laptop: {
-		width: 1280,
-		room: 208,
-		footer: 66,
-		keepClear: [box(94, 407, -231), box(914, 1179, -304)],
-	},
-	wide: {
-		width: 2560,
-		room: 224,
-		footer: 66,
-		keepClear: [box(734, 1047, -247), box(1554, 1819, -320)],
-	},
+	phone: { width: 390, room: 104, keepClear: [box(28, 282, -134)] },
+	tablet: { width: 900, room: 125, keepClear: [box(29, 517, -155)] },
+	small: { width: 1024, room: 131, keepClear: [box(722, 986, -161)] },
+	laptop: { width: 1280, room: 144, keepClear: [box(914, 1179, -176)] },
+	wide: { width: 2560, room: 144, keepClear: [box(1554, 1819, -176)] },
 };
 
 const heaps = Object.values(pages).flatMap((page) =>
@@ -87,20 +62,27 @@ test('pile: it stays between the walls and on the floor', () => {
 		}
 });
 
-test("pile: it stays clear of the footer's and the sidebar's links", () => {
+test("pile: it stays clear of the sidebar's links", () => {
 	for (const { page, lying } of heaps)
 		for (const ball of lying) assert.ok(!covers(ball, page.keepClear));
 });
 
-test('pile: it climbs past the footer if there is nothing in the corner', () => {
-	const [links] = pages.laptop.keepClear;
-	const { lying } = newHeap(
-		{ ...pages.laptop, keepClear: [links] },
-		1000,
-		seeded(1),
-	);
-	const top = Math.max(...lying.map(({ y, r }) => r - y));
-	assert.ok(top > pages.laptop.room + pages.laptop.footer);
+test('pile: it climbs to the right', () => {
+	const { width } = pages.laptop;
+	for (let seed = 0; seed < 12; seed++) {
+		const { lying } = newHeap(
+			{ ...pages.laptop, keepClear: [] },
+			1000,
+			seeded(seed),
+		);
+		const topOf = (from: number, to: number) =>
+			Math.max(
+				...lying
+					.filter(({ x }) => x >= from * width && x <= to * width)
+					.map(({ y, r }) => r - y),
+			);
+		assert.ok(topOf(0.75, 1) > topOf(0, 0.25) * 1.2);
+	}
 });
 
 test('pile: hardly any face ends up on its side', () => {

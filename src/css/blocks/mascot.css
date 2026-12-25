@@ -134,16 +134,12 @@
 	pointer-events: none;
 }
 
-/* A heap of them at the end of the page, dropped there by
-   src/scripts/crowd.ts. This is the room it takes up; in the corner on the
-   right it climbs higher, up beside the footer's links. The flowers have their
-   own styles, in crowd.css. */
+/* A heap of them on the footer's hairline, dropped there by
+   src/scripts/crowd.ts. This is the room it takes up, and it climbs to the
+   right. The flowers have their own styles, in crowd.css. */
 .crowd {
-	--size: clamp(8rem, 5rem + 10vi, 14rem);
-
 	position: relative;
-	flex: none;
-	block-size: var(--size);
+	block-size: clamp(6.5rem, 5rem + 5vi, 9rem);
 
 	.no-js & {
 		display: none;
@@ -156,13 +152,14 @@ body {
 	isolation: isolate;
 }
 
-/* So the flowers behind these can be too. */
-.crowd,
-.site-footer {
+/* The flowers are also behind the footer they're in. Without this it catches
+   the pointer, and they can't be picked up and thrown. */
+.site-footer,
+.crowd {
 	pointer-events: none;
 }
 
-.site-footer a {
+.site-footer > :not(.crowd) {
 	pointer-events: auto;
 }
 

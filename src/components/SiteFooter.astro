@@ -1,37 +1,62 @@
 ---
 import SiteCrowd from '@components/SiteCrowd.astro';
+import { getRoots } from '@utils/loadRoots';
 
-// The footer holds only what the navigation and sidebar don't.
-const links = [
-	{ label: 'Archive', href: '/archive/' },
-	{ label: 'Library', href: '/library/' },
-	{ label: 'Antilibrary', href: '/antilibrary/' },
-	{ label: 'Blogroll', href: '/blogroll/' },
+// The sidebar is for finding what I've written; this is what it grows from.
+// The flowers stand on the footer's hairline, and these are underneath.
+const { read, unread, feeds, people, since } = await getRoots();
+const roots = [
+	{
+		label: 'Library',
+		href: '/library/',
+		count: read,
+		gloss: 'Books I’ve read.',
+	},
+	{
+		label: 'Antilibrary',
+		href: '/antilibrary/',
+		count: unread,
+		gloss: 'Books I own and haven’t read yet.',
+	},
+	{
+		label: 'Blogroll',
+		href: '/blogroll/',
+		count: feeds,
+		gloss: 'Blogs and newsletters I follow.',
+	},
+	{
+		label: 'Sources',
+		href: '/sources/',
+		count: people,
+		gloss: 'People whose work I link to and mention.',
+	},
 ];
 
 const { pathname } = Astro.url;
+const current = (href: string) =>
+	pathname === href ? 'page' : pathname.startsWith(href) ? 'true' : null;
 ---
 
-<footer class="site-footer wrapper pb-space-s rule-bleed-start">
-	<ul class="cluster" role="list">
-		{
-			links.map(({ label, href }) => (
-				<li>
-					<a
-						href={href}
-						aria-current={
-							pathname === href
-								? 'page'
-								: pathname.startsWith(href)
-									? 'true'
-									: null
-						}
-					>
-						{label}
-					</a>
-				</li>
-			))
-		}
-	</ul>
+<footer class="site-footer">
+	<SiteCrowd />
+	<div class="wrapper flow flow-space-m pb-space-l rule-bleed-start">
+		<h2>What this garden grows from</h2>
+		<ul class="site-footer-roots switcher" role="list">
+			{
+				roots.map(({ label, href, count, gloss }) => (
+					<li>
+						<a href={href} aria-current={current(href)}>
+							{label}
+						</a>{' '}
+						<span class="count">({count})</span>
+						<p class="text-balance">{gloss}</p>
+					</li>
+				))
+			}
+		</ul>
+		<p>
+			Growing since {since}. To see what came up when, there’s the{' '}
+			<a href="/archive/" aria-current={current('/archive/')}>Archive</a>.
+		</p>
+	</div>
 </footer>
-<SiteCrowd />

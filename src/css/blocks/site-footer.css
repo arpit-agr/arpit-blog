@@ -1,15 +1,22 @@
+/* What the site grows from, under the flowers (.crowd in mascot.css). */
 .site-footer {
 	margin-block-start: auto;
 	font-size: var(--font-size-meta);
 	color: var(--color-text-soft);
 
-	ul {
-		--cluster-gap: var(--space-3xs) var(--space-2xs);
+	h2 {
+		font-size: var(--font-size-body);
+		font-weight: var(--font-weight-bold);
+		color: var(--color-text);
 	}
+}
 
-	/* The middle dot is decoration, so it has empty alternative text. */
-	li + li::before {
-		content: '·' / '';
-		margin-inline-end: var(--space-2xs);
+.site-footer-roots {
+	--switcher-gap: var(--space-m);
+	--switcher-threshold: 44rem;
+
+	a {
+		font-size: var(--font-size-body);
+		font-weight: var(--font-weight-medium);
 	}
 }
