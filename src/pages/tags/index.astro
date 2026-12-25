@@ -6,16 +6,15 @@ import SiteFooter from '@components/SiteFooter.astro';
 import SiteSidebar from '@components/SiteSidebar.astro';
 import PageHeader from '@components/PageHeader.astro';
 import { getTopics } from '@utils/loadTopics';
+import { topSubjects } from '@utils/topics';
 import topics from '../../data/topics.json';
 import { TAGS_TITLE, TAGS_DESCRIPTION } from '@consts';
 
-// Topics: the featured ones (src/data/topics.json, as in the sidebar),
-// then every topic A to Z. A tag on one entry isn't a topic yet (see
+// Topics: the featured ones (src/data/topics.json), the most used first as in
+// the sidebar, then every topic A to Z. A tag on one entry isn't a topic yet (see
 // MIN_TOPIC_ENTRIES). People are Sources, not topics.
 const allTopics = await getTopics();
-const featured = topics.featured.flatMap(
-	(tag) => allTopics.find((topic) => topic.tag === tag) ?? [],
-);
+const featured = topSubjects(allTopics, topics.featured);
 ---
 
 <BaseLayout pageTitle={TAGS_TITLE} pageDesc={TAGS_DESCRIPTION}>
