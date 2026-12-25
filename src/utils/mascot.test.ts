@@ -21,7 +21,7 @@ test('crowd: each blinks once, within five seconds', () => {
 	}
 });
 
-test('masthead: it falls asleep without its props, but with its glasses on', () => {
+test('masthead: up late on the homepage, among the books and on search, or else asleep', () => {
 	const [day, night] = [0, 1].map(
 		(half) => (pose: Pose) =>
 			mastheadPair(pose).split('class="by-night"')[half],
@@ -29,10 +29,26 @@ test('masthead: it falls asleep without its props, but with its glasses on', () 
 	assert.equal(day('waving'), day('standing'));
 	assert.notEqual(day('searching'), day('standing'));
 	assert.notEqual(day('reading'), day('standing'));
-	assert.equal(night('waving'), night('standing'));
-	assert.equal(night('searching'), night('standing'));
+	assert.doesNotMatch(night('standing'), /awake/);
+	assert.match(night('standing'), /snore/);
+	for (const pose of ['waving', 'reading', 'searching'] as const) {
+		assert.match(night(pose), /awake/);
+		assert.doesNotMatch(night(pose), /snore/);
+	}
+	assert.match(night('waving'), /firefly/);
 	assert.match(night('reading'), /reader/);
-	assert.doesNotMatch(night('standing'), /reader/);
+	assert.match(night('searching'), /magnifier/);
+});
+
+test('masthead: the fireflies glow three times, within five seconds', () => {
+	const delays = [
+		...mastheadPair('waving').matchAll(
+			/class="firefly[^>]*animation-delay:([\d.]+)s/g,
+		),
+	].map((match) => Number(match[1]));
+	assert.ok(delays.length > 0);
+	// 1.4s each time, in mascot.css.
+	assert.ok(Math.max(...delays) + 3 * 1.4 < 5);
 });
 
 test('heading marks: ruled-heading.css has the mascot as drawn here', () => {

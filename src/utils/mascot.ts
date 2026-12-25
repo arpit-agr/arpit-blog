@@ -1,7 +1,8 @@
 /**
  * The mascot: a marigold with a face, the same one as in the favicon.
  * Pure functions that return SVG markup, for the pages to inline and for the
- * crowd's script to add. By day it's awake; in a dark scheme it's asleep.
+ * crowd's script to add. By day it's awake. In a dark scheme it's asleep, but
+ * the masthead's may be up late.
  */
 
 import { svgURI } from './svgURI.ts';
@@ -15,6 +16,7 @@ const CREAM = '#fff8e6';
 const LEAF = '#4f9a5f';
 const BLUE = '#2c4b85';
 export const SKY = '#9cb8ee';
+const ORANGE = '#ff8a1f';
 
 export type Eyes = 'open' | 'happy' | 'wink' | 'asleep' | 'surprised';
 export type Extra = 'glasses' | 'headphones' | 'beret' | 'bow';
@@ -34,8 +36,8 @@ interface Flower {
 	extra?: Extra;
 	/** Degrees the whole head is turned. */
 	tilt?: number;
-	/** The same for the face alone, if it's not turned with the petals. */
-	faceTilt?: number;
+	/** How far the face is from the middle, to look that way. */
+	gaze?: { x: number; y: number };
 	/** Seconds before it blinks. */
 	blinkAt?: number;
 }
@@ -129,16 +131,15 @@ function flower({
 	eyes,
 	extra,
 	tilt = 0,
-	faceTilt = tilt,
+	gaze,
 	blinkAt,
 }: Flower): string {
 	const s = r * 0.46;
 	const ring = petalRing(r, petals);
-	const look = (which: Eyes) => drawEyes(which, s, extra === 'glasses');
-	const face = eyes ? drawFace(eyes, look, blinkAt) : '';
-	const turn =
-		faceTilt === tilt ? '' : ` transform="rotate(${n(faceTilt - tilt)})"`;
-	const head = `<g fill="${INK}" stroke="${INK}" stroke-width="${n(Math.max(4, r * 0.13))}">${ring}</g><g fill="${colour}">${ring}<circle r="${n(r * 0.5)}"/></g><g class="face${extra === 'glasses' ? ' reader' : ''}"${turn}>${extra ? drawExtra(extra, s) : ''}${face}</g>`;
+	const draw = (which: Eyes) => drawEyes(which, s, extra === 'glasses');
+	const face = eyes ? drawFace(eyes, draw, blinkAt) : '';
+	const look = gaze ? ` transform="translate(${gaze.x} ${gaze.y})"` : '';
+	const head = `<g fill="${INK}" stroke="${INK}" stroke-width="${n(Math.max(4, r * 0.13))}">${ring}</g><g fill="${colour}">${ring}<circle r="${n(r * 0.5)}"/></g><g class="face${extra === 'glasses' ? ' reader' : ''}"${look}>${extra ? drawExtra(extra, s) : ''}${face}</g>`;
 	return `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(tilt)})">${head}</g>`;
 }
 
@@ -151,20 +152,32 @@ const leaf = (x: number, y: number, turn: number, scale: number, held = '') =>
 	`<g transform="translate(${x} ${y}) rotate(${turn}) scale(${scale})"><g class="leaf">${held}<path d="M0 0C9-3 22-3 30-14C22-22 6-18 0 0Z" fill="${LEAF}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/></g></g>`;
 
 // Its origin is where the handle is gripped: just inside the leaf's tip.
-const MAGNIFIER = `<g transform="translate(25 -13) rotate(20) scale(.8)" fill="none" stroke="${INK}"><g class="magnifier"><path d="M0-12V10" stroke-width="7" stroke-linecap="round"/><circle cy="-26" r="14" fill="${SKY}" fill-opacity=".55" stroke-width="4"/></g></g>`;
+const magnifier = (frame: string) =>
+	`<g transform="translate(25 -13) rotate(20) scale(.8)" fill="none" stroke="${frame}"><g class="magnifier"><path d="M0-12V10" stroke-width="7" stroke-linecap="round"/><circle cy="-26" r="14" fill="${SKY}" fill-opacity=".55" stroke-width="4"/></g></g>`;
 
-/** The masthead drawing's size, and where the pair in it ends, by day and by
-    night. At night, also where the big flower ends when it's alone. The CSS
-    places and crops the drawing by these. */
-export const MASTHEAD = {
-	width: 270,
-	height: 140,
-	day: { pair: 238 },
-	night: { pair: 216, alone: 162 },
-};
+/** The masthead drawing's size, and where the pair in it ends. The CSS places
+    and crops the drawing by these. */
+export const MASTHEAD = { width: 270, height: 140, pair: 238 };
 
-// Its origin is the middle of the head that wears it.
-const NIGHTCAP = `<g transform="scale(.86)" stroke="${INK}" stroke-linejoin="round"><path d="M20-25C20-48 2-58-14-55C-32-52-42-44-46-32C-38-39-28-40-20-25Z" fill="${BLUE}" stroke-width="4"/><path d="M3-51Q3-40-3-28M-19-52Q-17-43-20-32M-36-43L-37-37" fill="none" stroke="${SKY}" stroke-width="6"/><circle cx="-46" cy="-30" r="7" fill="${CREAM}" stroke-width="3"/><path d="M-21-23Q0-33 21-23" fill="none" stroke-width="13" stroke-linecap="round"/><path d="M-21-23Q0-33 21-23" fill="none" stroke="${CREAM}" stroke-width="9" stroke-linecap="round"/></g>`;
+// Its origin is the top of its handle. The page clips its light at the ground.
+const lantern = (x: number, y: number) =>
+	`<g transform="translate(${x} ${y})" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"><g fill="${MARIGOLD}" stroke="none"><circle cy="17" r="48" opacity=".1"/><circle cy="17" r="31" opacity=".15"/></g><path d="M-7 5Q-7-5 0-5T7 5" fill="none" stroke-width="5.4"/><path d="M-7 5Q-7-5 0-5T7 5" fill="none" stroke="${SKY}" stroke-width="2.2"/><rect x="-9" y="9" width="18" height="18" rx="3" fill="#ffe9a8"/><path d="M0 24C-5 20-2 17 0 12C2 17 5 20 0 24Z" fill="${ORANGE}" stroke="none"/><rect x="-11" y="4" width="22" height="6" rx="2.5" fill="${BLUE}"/><rect x="-11" y="26" width="22" height="6" rx="2.5" fill="${BLUE}"/></g>`;
+
+// Small screens have only the near ones, drawn larger (see mascot.css).
+const FIREFLIES = [
+	{ x: 212, y: 36, r: 2.6, near: true },
+	{ x: 94, y: 34, r: 2.1, near: true },
+	{ x: 103, y: 104, r: 2.4, near: true },
+	{ x: 232, y: 16, r: 2.1 },
+	{ x: 250, y: 58, r: 2.3 },
+	{ x: 74, y: 76, r: 1.8 },
+];
+
+const fireflies = () =>
+	`<g class="fireflies" fill="#ffe27a">${FIREFLIES.map(
+		({ x, y, r, near }, i) =>
+			`<g class="firefly${near ? '' : ' far'}" style="animation-delay:${n((i % 3) * 0.3)}s"><circle cx="${x}" cy="${y}" r="${n(r * 3.4)}" opacity=".16"/><circle cx="${x}" cy="${y}" r="${r}"/></g>`,
+	).join('')}</g>`;
 
 // The umbrella for the monsoon, which season.css shows. Its origin is where
 // it's held, and its top is that far up from there.
@@ -178,32 +191,11 @@ const HEAD = { x: 150, y: 52, r: 41 };
 const swaying = (x: number, y: number, drawing: string) =>
 	`<g class="sway" style="transform-origin:${x}px ${y}px">${drawing}</g>`;
 
-/** The big one, asleep on its feet: the stem has bent over, and the head has
-    landed beside it, on whatever it was standing on. */
-function slumped(extra?: Extra): string {
-	const head = { x: -63, y: -37 };
-	const faceTilt = -24;
-	// From the stem's foot.
-	return `<g transform="translate(153 ${MASTHEAD.height})">${[
-		leaf(-1, -20, -172, 0.62),
-		stem('M0 8C4-52-25-78-57-44', 5),
-		flower({
-			...head,
-			r: HEAD.r,
-			eyes: 'asleep',
-			extra,
-			tilt: 18,
-			faceTilt,
-		}),
-		`<g transform="translate(${head.x} ${head.y + 3}) rotate(${faceTilt - 4})">${NIGHTCAP}</g>`,
-	].join('')}</g>`;
-}
-
-/** Its little friend, which stays standing. x is the middle of its head. The
-    umbrella is its own to hold when the big one can't. */
+/** Its little friend. x is the middle of its head. The umbrella is its own to
+    hold when the big one can't. */
 const little = (
 	x: number,
-	look: Pick<Flower, 'eyes' | 'tilt' | 'blinkAt'>,
+	look: Pick<Flower, 'eyes' | 'tilt' | 'gaze' | 'blinkAt'>,
 	hasUmbrella: boolean,
 ) =>
 	`<g class="little" transform="translate(${x} 90)">${swaying(
@@ -216,23 +208,26 @@ const little = (
 			swaying(
 				0,
 				10,
-				flower({ ...look, x: 0, y: 0, r: 23, colour: '#ff8a1f', petals: 8 }),
+				flower({ ...look, x: 0, y: 0, r: 23, colour: ORANGE, petals: 8 }),
 			),
 		].join(''),
 	)}</g>`;
 
-/** The masthead's pair, to go inside an <svg> of MASTHEAD's size. */
-export function mastheadPair(pose: Pose): string {
+/** The big one, awake. Up late, it has a lantern to read and search by, or
+    else fireflies to look up at. */
+function big(pose: Pose, upLate: boolean): string {
 	const book = `<g transform="translate(150 104) rotate(-6)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"><path d="M0 0L-24-7V14L0 21L24 14V-7Z" fill="${BLUE}"/><path d="M0-3L-21-9V10L0 16L21 10V-9Z" fill="${CREAM}"/><path d="M0-3V16"/></g>`;
 	const searching = pose === 'searching';
 	const reading = pose === 'reading';
+	const busy = searching || reading;
 	// Held out in front of the petals to search, tucked behind them otherwise.
 	// Reading, it's higher up, to show above the book it holds.
-	const hand = `<g class="hand">${searching ? leaf(147, 112, 0, 1.25, MAGNIFIER) : leaf(147, reading ? 110 : 118, -12, 1.05)}</g>`;
-	const extra = reading ? 'glasses' : undefined;
-	const big = [
-		leaf(147, 118, 176, 0.95),
-		searching || reading ? '' : umbrella(174, 99, 28, 66),
+	const hand = `<g class="hand">${searching ? leaf(147, 112, 0, 1.25, magnifier(upLate ? CREAM : INK)) : leaf(147, reading ? 110 : 118, -12, 1.05)}</g>`;
+	const drawing = [
+		upLate && busy
+			? leaf(147, 113, -146, 1.05) + lantern(119, 104)
+			: leaf(147, 118, 176, 0.95),
+		busy ? '' : umbrella(174, 99, 28, 66),
 		searching ? '' : hand,
 		stem('M150 144Q143 112 150 70', 5),
 		swaying(
@@ -241,8 +236,9 @@ export function mastheadPair(pose: Pose): string {
 			flower({
 				...HEAD,
 				eyes: 'open',
-				extra,
-				tilt: searching ? 12 : 4,
+				extra: reading ? 'glasses' : undefined,
+				tilt: searching ? 12 : upLate && !busy ? 10 : 4,
+				gaze: upLate && !busy ? { x: 4, y: -6 } : undefined,
 				blinkAt: 2.9,
 			}),
 		),
@@ -251,18 +247,73 @@ export function mastheadPair(pose: Pose): string {
 		searching ? hand + stem('M150 144Q144.7 119.7 147.4 89.6', 5) : '',
 		reading ? book : '',
 	].join('');
-	const awake =
-		little(
-			212,
-			{ eyes: 'happy', tilt: -10, blinkAt: 3.4 },
-			searching || reading,
-		) + swaying(150, 144, big);
-	const asleep = [
-		little(190, { eyes: 'asleep', tilt: -16 }, true),
-		slumped(extra),
-		`<g class="snore" font-weight="800"><text x="128" y="56" font-size="20">z</text><text x="146" y="38" font-size="15">z</text></g>`,
+	return swaying(150, 144, drawing);
+}
+
+/** Both asleep on their feet: the little one has nodded off on the big one,
+    which has a leaf around it. They sway as one, to stay together. */
+const asleepTogether = () =>
+	[
+		swaying(
+			150,
+			144,
+			[
+				leaf(147, 118, 172, 0.95),
+				umbrella(174, 99, 28, 66),
+				leaf(147, 118, -12, 1.05),
+				stem('M150 144Q143 112 148 74', 5),
+				flower({ ...HEAD, x: 146, y: 56, eyes: 'asleep', tilt: 10 }),
+			].join(''),
+		),
+		swaying(
+			208,
+			144,
+			[
+				leaf(209, 128, 8, 0.62),
+				stem('M208 144Q212 116 197 92', 4),
+				flower({
+					x: 193,
+					y: 84,
+					r: 23,
+					colour: ORANGE,
+					petals: 8,
+					eyes: 'asleep',
+					tilt: -24,
+				}),
+			].join(''),
+		),
+		`<g class="snore" font-weight="800"><text x="212" y="50" font-size="20">z</text><text x="229" y="33" font-size="15">z</text></g>`,
 	].join('');
-	return `<g class="by-day">${awake}</g><g class="by-night">${asleep}</g>`;
+
+/** What they're up to at night. */
+function nightScene(pose: Pose): string {
+	switch (pose) {
+		case 'standing':
+			return asleepTogether();
+		case 'waving': {
+			const friend = little(
+				212,
+				{ eyes: 'open', tilt: -14, gaze: { x: -1, y: -4 }, blinkAt: 3.4 },
+				false,
+			);
+			return `<g class="awake">${friend}${big(pose, true)}</g>${fireflies()}`;
+		}
+		case 'reading':
+		case 'searching': {
+			const friend = little(212, { eyes: 'asleep', tilt: -14 }, true);
+			return `${friend}<g class="awake">${big(pose, true)}</g>`;
+		}
+	}
+}
+
+/** The masthead's pair, to go inside an <svg> of MASTHEAD's size. */
+export function mastheadPair(pose: Pose): string {
+	const friend = little(
+		212,
+		{ eyes: 'happy', tilt: -10, blinkAt: 3.4 },
+		pose === 'searching' || pose === 'reading',
+	);
+	return `<g class="by-day"><g class="awake">${friend}${big(pose, false)}</g></g><g class="by-night">${nightScene(pose)}</g>`;
 }
 
 // A flower on its own, with its outline, just fits this box.
@@ -341,7 +392,7 @@ export function zeroFlower(): string {
 export const CROWD_COLOURS = [
 	MARIGOLD,
 	MARIGOLD,
-	'#ff8a1f',
+	ORANGE,
 	'#ffd95e',
 	'#e8683c',
 	'#fff0c4',
