@@ -320,16 +320,6 @@ export function mastheadPair(pose: Pose): string {
 const SOLO = { x: 26, y: 26, r: 23 };
 export const SOLO_VIEWBOX = '0 0 52 52';
 
-/** The one in glasses, among the words of the homepage's introduction, to go
-    inside an <svg viewBox={SOLO_VIEWBOX}>. */
-export const readingFriend = () =>
-	flower({
-		...SOLO,
-		eyes: { day: 'open', night: 'asleep' },
-		extra: 'glasses',
-		tilt: 6,
-	});
-
 /** The one a collection's stage has its number in, to go inside an
     <svg viewBox={SOLO_VIEWBOX}>. Only the one at the start has a face. */
 export const stageFlower = (face: boolean) =>

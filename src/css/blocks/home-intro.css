@@ -18,8 +18,8 @@
 		font-weight: var(--font-weight-heavy);
 	}
 
-	/* Words and their picture stay on one line. If the words are a link, the
-	   picture can be clicked too. */
+	/* A link and its picture: they stay on one line, and the picture can be
+	   clicked too. */
 	.pictured {
 		position: relative;
 		white-space: nowrap;
@@ -32,21 +32,17 @@
 	}
 
 	/* Shorter than a line, so that the lines stay evenly spaced. */
-	.photo,
-	.friend {
+	.photo {
 		display: inline-block;
 		inline-size: 1.15em;
 		block-size: 1.15em;
 		vertical-align: -0.25em;
-	}
-
-	.photo {
 		border-radius: 50%;
 	}
 
 	.covers {
 		margin-inline: 0.1em;
-		vertical-align: -0.175em; /* level with the photo, which is taller */
+		vertical-align: -0.25em;
 
 		picture {
 			rotate: var(--turn);
@@ -92,12 +88,6 @@
 		.pictured:hover .covers picture {
 			translate: var(--fan);
 			rotate: calc(var(--turn) * 1.6);
-		}
-	}
-
-	@media print, (forced-colors: active) {
-		.friend {
-			display: none;
 		}
 	}
 }
